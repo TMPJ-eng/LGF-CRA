@@ -1,0 +1,114 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "sons-doppler",
+  "exercices": [
+    {
+      "id": "dop-ex-1",
+      "title": "Cinémomètre Doppler et vitesse d'une balle (Bac Amérique du Nord 2024, J2)",
+      "notion": "Effet Doppler et mesure de vitesse",
+      "difficulty": "bac",
+      "estimatedMinutes": 12,
+      "isAnnale": true,
+      "annale": {
+        "session": "Amérique du Nord (Jour 2 — Cinémomètre Doppler)",
+        "annee": 2024,
+        "centre": "Amérique du Nord",
+        "titre": "Mesure de vitesse par effet Doppler (radar)",
+        "sourceName": "Labolycée — Annales Physique-Chimie",
+        "sourceUrl": "https://www.labolycee.org"
+      },
+      "reflexeCle": "Pour un radar (aller-retour de l'onde électromagnétique de célérité $c = 3{,}00 \\times 10^8\\ \\mathrm{m\\cdot s^{-1}}$), utiliser $\\Delta f = \\dfrac{2 v}{c} f_E$ puis convertir $\\mathrm{m\\cdot s^{-1}}$ en $\\mathrm{km\\cdot h^{-1}}$ en multipliant par $3{,}6$.",
+      "context": "Un cinémomètre radar émet une onde électromagnétique de fréquence $f_E = 24{,}0\\ \\mathrm{GHz}$ ($24{,}0 \\times 10^9\\ \\mathrm{Hz}$) en direction d'une balle qui s'approche en ligne droite dans l'axe du faisceau. Le décalage Doppler mesuré entre l'onde émise et l'onde réfléchie vaut $\\Delta f = 4{,}00\\ \\mathrm{kHz}$ ($4{,}00 \\times 10^3\\ \\mathrm{Hz}$).\nDonnée : $c = 3{,}00 \\times 10^8\\ \\mathrm{m\\cdot s^{-1}}$, relation du cinémomètre : $\\Delta f = \\dfrac{2 v}{c} f_E$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Vitesse en m/s",
+          "prompt": "Calculer la vitesse $v$ de la balle en $\\mathrm{m\\cdot s^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "25",
+          "expectedNumeric": 25,
+          "tolerance": 0.3,
+          "unit": "m/s",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Isole $v = \\dfrac{c \\cdot \\Delta f}{2 f_E}$.",
+            "Attention aux préfixes : $\\mathrm{kHz} = 10^3\\ \\mathrm{Hz}$ et $\\mathrm{GHz} = 10^9\\ \\mathrm{Hz}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Expression littérale",
+              "content": "$v = \\dfrac{c \\cdot \\Delta f}{2 f_E}$."
+            },
+            {
+              "title": "Application numérique",
+              "content": "$v = \\dfrac{3{,}00 \\times 10^8 \\times 4{,}00 \\times 10^3}{2 \\times 24{,}0 \\times 10^9} = \\dfrac{1{,}20 \\times 10^{12}}{4{,}80 \\times 10^{10}} = 25{,}0\\ \\mathrm{m\\cdot s^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$v = 25{,}0\\ \\mathrm{m\\cdot s^{-1}}$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Conversion en km/h",
+          "prompt": "Exprimer cette vitesse en $\\mathrm{km\\cdot h^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "90",
+          "expectedNumeric": 90,
+          "tolerance": 0.5,
+          "unit": "km/h",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Pour passer de $\\mathrm{m\\cdot s^{-1}}$ à $\\mathrm{km\\cdot h^{-1}}$, multiplie par $3{,}6$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Conversion",
+              "content": "$v = 25{,}0 \\times 3{,}6 = 90{,}0\\ \\mathrm{km\\cdot h^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$v = 90\\ \\mathrm{km\\cdot h^{-1}}$"
+        }
+      ]
+    },
+    {
+      "id": "dop-ex-2",
+      "title": "Risques auditifs lors d'un concert : intensité et atténuation (Type Bac original)",
+      "notion": "Niveau sonore et atténuation",
+      "difficulty": "moyen",
+      "estimatedMinutes": 12,
+      "isAnnale": false,
+      "reflexeCle": "Passer toujours par $I = I_0 \\cdot 10^{L/10}$ dès qu'on combine plusieurs sources ou qu'on utilise la loi en $1/d^2$.",
+      "context": "À une distance $d_1 = 5{,}0\\ \\mathrm{m}$ d'une enceinte assimilée à une source ponctuelle isotrope, le niveau sonore mesuré est $L_1 = 102\\ \\mathrm{dB}$. La réglementation fixe un seuil de vigilance à $L_2 = 90\\ \\mathrm{dB}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Distance de sécurité",
+          "prompt": "En supposant uniquement une atténuation géométrique ($I \\propto 1/d^2$), à quelle distance $d_2$ (en mètres) de l'enceinte le niveau sonore tombe-t-il à $L_2 = 90\\ \\mathrm{dB}$ ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "20",
+          "expectedNumeric": 20,
+          "tolerance": 0.5,
+          "unit": "m",
+          "keyboardPreset": "physique",
+          "hints": [
+            "L'atténuation souhaitée est $A = 102 - 90 = 12\\ \\mathrm{dB}$.",
+            "Or doubler la distance fait perdre $6\\ \\mathrm{dB}$ ! Donc perdre $12\\ \\mathrm{dB}$ correspond à multiplier la distance par $4$ (ou $10^{12/20} = 10^{0{,}6} \\approx 3{,}98 \\approx 4$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Relation d'atténuation géométrique",
+              "content": "$A = L_1 - L_2 = 10\\log\\!\\left(\\dfrac{I_1}{I_2}\\right) = 10\\log\\!\\left(\\dfrac{d_2^2}{d_1^2}\\right) = 20\\log\\!\\left(\\dfrac{d_2}{d_1}\\right) = 12\\ \\mathrm{dB}$."
+            },
+            {
+              "title": "Calcul de $d_2$",
+              "content": "$\\dfrac{d_2}{d_1} = 10^{12/20} = 10^{0{,}6} \\approx 3{,}98 \\implies d_2 \\approx 5{,}0 \\times 3{,}98 \\approx 20\\ \\mathrm{m}$."
+            }
+          ],
+          "expectedDisplay": "$d_2 \\approx 20\\ \\mathrm{m}$"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "sons-doppler",
+  "cards": [
+    {
+      "id": "dop-fc-1",
+      "notion": "Intensité sonore",
+      "category": "formule",
+      "front": "Définition de l'intensité sonore $I$ pour une puissance $P$ traversant une surface $S$ ?",
+      "back": "$I = \\dfrac{P}{S}$ (en $\\mathrm{W\\cdot m^{-2}}$)."
+    },
+    {
+      "id": "dop-fc-2",
+      "notion": "Source isotrope",
+      "category": "formule",
+      "front": "Expression de $I$ à distance $d$ d'une source sonore ponctuelle isotrope de puissance $P$ ?",
+      "back": "$I = \\dfrac{P}{4\\pi d^2}$ (car l'aire d'une sphère de rayon $d$ vaut $4\\pi d^2$)."
+    },
+    {
+      "id": "dop-fc-3",
+      "notion": "Niveau sonore L",
+      "category": "formule",
+      "front": "Relation entre le niveau sonore $L$ (en $\\mathrm{dB}$) et l'intensité sonore $I$ ?",
+      "back": "$L = 10\\log\\!\\left(\\dfrac{I}{I_0}\\right)$ avec $I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$."
+    },
+    {
+      "id": "dop-fc-4",
+      "notion": "Inversion de L",
+      "category": "formule",
+      "front": "Comment retrouver l'intensité sonore $I$ à partir du niveau sonore $L$ ?",
+      "back": "$I = I_0 \\cdot 10^{L/10}$."
+    },
+    {
+      "id": "dop-fc-5",
+      "notion": "Doublement d'intensité",
+      "category": "piege",
+      "front": "Si deux sources identiques de $70\\ \\mathrm{dB}$ émettent ensemble, obtient-on $140\\ \\mathrm{dB}$ ?",
+      "back": "**NON !** On additionne les intensités ($I' = 2I$), donc $L' = L + 10\\log 2 \\approx L + 3\\ \\mathrm{dB} = 73\\ \\mathrm{dB}$."
+    },
+    {
+      "id": "dop-fc-6",
+      "notion": "Multiplier I par 10",
+      "category": "repere",
+      "front": "De combien augmente le niveau sonore $L$ quand l'intensité $I$ est multipliée par $10$ ?",
+      "back": "De $+10\\ \\mathrm{dB}$ (car $10\\log 10 = 10$)."
+    },
+    {
+      "id": "dop-fc-7",
+      "notion": "Doublement de distance",
+      "category": "repere",
+      "front": "En champ libre (source ponctuelle), de combien diminue $L$ si on double la distance $d$ ?",
+      "back": "De $-6\\ \\mathrm{dB}$ (car $I$ est divisée par $2^2 = 4$, et $10\\log 4 \\approx 6{,}0\\ \\mathrm{dB}$)."
+    },
+    {
+      "id": "dop-fc-8",
+      "notion": "Atténuation",
+      "category": "formule",
+      "front": "Définition de l'atténuation $A$ entre deux points (1) et (2) ?",
+      "back": "$A = L_1 - L_2 = 10\\log\\!\\left(\\dfrac{I_1}{I_2}\\right)$ (en $\\mathrm{dB}$)."
+    },
+    {
+      "id": "dop-fc-9",
+      "notion": "Seuil de danger",
+      "category": "repere",
+      "front": "Quels sont les ordres de grandeur du seuil d'audibilité, du seuil de danger et du seuil de douleur ?",
+      "back": "Audibilité : $0\\ \\mathrm{dB}$ ($10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$) ; Danger prolongé : $85\\ \\mathrm{dB}$ ; Douleur : $120\\ \\mathrm{dB}$."
+    },
+    {
+      "id": "dop-fc-10",
+      "notion": "Effet Doppler — rapprochement",
+      "category": "formule",
+      "front": "Fréquence perçue $f_R$ quand la source s'approche à vitesse $v_S$ d'un récepteur fixe ?",
+      "back": "$f_R = \\dfrac{f_E}{1 - v_S/c} > f_E$ (son plus aigu)."
+    },
+    {
+      "id": "dop-fc-11",
+      "notion": "Effet Doppler — éloignement",
+      "category": "formule",
+      "front": "Fréquence perçue $f_R$ quand la source s'éloigne à vitesse $v_S$ d'un récepteur fixe ?",
+      "back": "$f_R = \\dfrac{f_E}{1 + v_S/c} < f_E$ (son plus grave)."
+    },
+    {
+      "id": "dop-fc-12",
+      "notion": "Piège signe Doppler",
+      "category": "piege",
+      "front": "Moyen mnémotechnique infaillible pour ne jamais confondre $+$ et $-$ dans la formule Doppler ?",
+      "back": "Rapprochement $\\implies$ son plus **aigu** ($f_R > f_E$) $\\implies$ il faut diviser par un nombre $< 1$, donc **$1 - v_S/c$** !"
+    },
+    {
+      "id": "dop-fc-13",
+      "notion": "Radar Doppler",
+      "category": "formule",
+      "front": "Relation entre le décalage Doppler $|\\Delta f|$ et la vitesse $v$ pour un radar (aller-retour, $v \\ll c$) ?",
+      "back": "$|\\Delta f| = \\dfrac{2 v}{c} f_E$ (facteur $2$ dû à la réflexion sur la cible mobile)."
+    },
+    {
+      "id": "dop-fc-14",
+      "notion": "Célérité du son",
+      "category": "repere",
+      "front": "Ordre de grandeur de la célérité du son dans l'air à $20\\,^\\circ\\mathrm{C}$ ?",
+      "back": "$c_{\\text{son}} \\approx 340\\ \\mathrm{m\\cdot s^{-1}}$ (contre $3{,}00 \\times 10^8\\ \\mathrm{m\\cdot s^{-1}}$ pour la lumière dans le vide)."
+    },
+    {
+      "id": "dop-fc-15",
+      "notion": "Effet Doppler-Fizeau",
+      "category": "definition",
+      "front": "Comment mesure-t-on la vitesse radiale d'une étoile ou d'une galaxie grâce à l'effet Doppler-Fizeau ?",
+      "back": "En mesurant le décalage en longueur d'onde $\\Delta\\lambda = \\lambda_R - \\lambda_E$ d'une raie spectrale connue : $\\dfrac{|\\Delta\\lambda|}{\\lambda_E} = \\dfrac{v}{c}$."
+    }
+  ]
+}
