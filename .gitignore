@@ -1,0 +1,8 @@
+.next
+out
+node_modules
+public/mathlive
+public/search-index.json
+.DS_Store
+tsconfig.tsbuildinfo
+.env*.local

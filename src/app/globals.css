@@ -1,0 +1,425 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces & Borders — Light (Minimaliste Focus) */
+  --bg-canvas: #FAF9F7;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F3F2EE;
+  --bg-elevated: #FFFFFF;
+  --border-default: #E5E3DC;
+  --border-subtle: #ECEAE4;
+
+  /* Ink */
+  --ink-primary: #18181B;
+  --ink-secondary: #52525B;
+  --ink-muted: #71717A;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px 0 rgba(24, 24, 27, 0.04), 0 1px 3px 0 rgba(24, 24, 27, 0.03);
+  --shadow-popover: 0 12px 32px -8px rgba(24, 24, 27, 0.12), 0 4px 12px -4px rgba(24, 24, 27, 0.06);
+
+  /* Discreet Subject Accents */
+  --accent-math: #4F46E5;
+  --accent-math-soft: rgba(79, 70, 229, 0.08);
+  --accent-pc: #0D9488;
+  --accent-pc-soft: rgba(13, 148, 136, 0.08);
+  --accent-philo: #D97706;
+  --accent-philo-soft: rgba(217, 119, 6, 0.09);
+  --accent-histoire: #E11D48;
+  --accent-histoire-soft: rgba(225, 29, 72, 0.08);
+
+  /* Callout Accents */
+  --callout-definition: #4F46E5;
+  --callout-theoreme: #2563EB;
+  --callout-methode: #0D9488;
+  --callout-attention: #D97706;
+  --callout-formule: #4F46E5;
+  --callout-prerequis: #52525B;
+
+  /* Font Stacks (self-hosted via @fontsource-variable/* + safe system fallbacks) */
+  --font-sans-stack: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif-stack: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono-stack: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* MathLive Virtual Keyboard (Light) */
+  --keyboard-background: #F3F2EE;
+  --keyboard-toolbar-background: #FAF9F7;
+  --keycap-background: #FFFFFF;
+  --keycap-background-hover: #F3F2EE;
+  --keycap-background-active: #E5E3DC;
+  --keycap-text: #18181B;
+  --keycap-secondary-text: #71717A;
+  --keycap-border: #E5E3DC;
+  --keyboard-key-background: #FFFFFF;
+  --keyboard-key-foreground: #18181B;
+  --keyboard-key-hover-background: #F3F2EE;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  /* Surfaces & Borders — Dark (Soft Slate, never #000000) */
+  --bg-canvas: #13161D;
+  --bg-surface: #1A1E27;
+  --bg-subtle: #1E232E;
+  --bg-elevated: #222733;
+  --border-default: #2B3140;
+  --border-subtle: #232836;
+
+  /* Ink */
+  --ink-primary: #E6E8EE;
+  --ink-secondary: #A0A7B7;
+  --ink-muted: #70788A;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.28), 0 1px 3px 0 rgba(0, 0, 0, 0.18);
+  --shadow-popover: 0 16px 36px -10px rgba(0, 0, 0, 0.55), 0 4px 12px -4px rgba(0, 0, 0, 0.35);
+
+  /* Discreet Subject Accents (Dark) */
+  --accent-math: #818CF8;
+  --accent-math-soft: rgba(129, 140, 248, 0.12);
+  --accent-pc: #2DD4BF;
+  --accent-pc-soft: rgba(45, 212, 191, 0.12);
+  --accent-philo: #FBBF24;
+  --accent-philo-soft: rgba(251, 191, 36, 0.12);
+  --accent-histoire: #FB7185;
+  --accent-histoire-soft: rgba(251, 113, 133, 0.12);
+
+  /* Callout Accents (Dark) */
+  --callout-definition: #818CF8;
+  --callout-theoreme: #60A5FA;
+  --callout-methode: #2DD4BF;
+  --callout-attention: #FBBF24;
+  --callout-formule: #818CF8;
+  --callout-prerequis: #A0A7B7;
+
+  /* MathLive Virtual Keyboard (Dark) */
+  --keyboard-background: #13161D;
+  --keyboard-toolbar-background: #1A1E27;
+  --keycap-background: #222733;
+  --keycap-background-hover: #2B3140;
+  --keycap-background-active: #343C4F;
+  --keycap-text: #E6E8EE;
+  --keycap-secondary-text: #A0A7B7;
+  --keycap-border: #2B3140;
+  --keyboard-key-background: #222733;
+  --keyboard-key-foreground: #E6E8EE;
+  --keyboard-key-hover-background: #2B3140;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-elevated: var(--bg-elevated);
+  --color-border: var(--border-default);
+  --color-border-subtle: var(--border-subtle);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent-math: var(--accent-math);
+  --color-accent-pc: var(--accent-pc);
+  --color-accent-philo: var(--accent-philo);
+  --color-accent-histoire: var(--accent-histoire);
+  --font-sans: var(--font-sans-stack);
+  --font-serif: var(--font-serif-stack);
+  --font-mono: var(--font-mono-stack);
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans-stack);
+}
+
+/* Course Prose Typography & Reading Comfort */
+.course-prose {
+  max-width: 72ch;
+  line-height: 1.7;
+  font-size: 1rem;
+  color: var(--ink-primary);
+}
+
+.course-prose > h1,
+.course-prose > h2,
+.course-prose > h3,
+.course-prose > h4 {
+  scroll-margin-top: 5.5rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+.course-prose > h2 {
+  font-size: 1.375rem;
+  line-height: 1.35;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.course-prose > h3 {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.course-prose p {
+  margin-block: 0.85rem;
+}
+
+.course-prose ul,
+.course-prose ol {
+  margin-block: 0.85rem;
+  padding-left: 1.4rem;
+}
+
+.course-prose ul {
+  list-style-type: disc;
+}
+
+.course-prose ol {
+  list-style-type: decimal;
+}
+
+.course-prose li {
+  margin-block: 0.3rem;
+}
+
+.course-prose blockquote {
+  font-family: var(--font-serif-stack);
+  font-style: italic;
+  border-left: 2px solid var(--border-default);
+  padding-left: 1rem;
+  margin-block: 1rem;
+  color: var(--ink-secondary);
+}
+
+.course-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.course-prose thead {
+  background-color: var(--bg-subtle);
+}
+
+.course-prose th,
+.course-prose td {
+  border: 1px solid var(--border-default);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.course-prose code:not(.language-math) {
+  font-family: var(--font-mono-stack);
+  font-size: 0.875em;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.375rem;
+  padding: 0.1rem 0.35rem;
+}
+
+.course-prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4rem 0;
+  margin-block: 0.75rem;
+}
+
+/* 6 Callout Cards */
+.callout,
+[data-callout-type] {
+  margin-block: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-default);
+  border-left-width: 3px;
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: 5.5rem;
+}
+
+.callout-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-primary);
+}
+
+.callout-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.callout-body > :first-child {
+  margin-top: 0;
+}
+
+.callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+[data-callout-type="definition"] {
+  border-left-color: var(--callout-definition);
+}
+[data-callout-type="definition"] .callout-badge {
+  color: var(--callout-definition);
+}
+
+[data-callout-type="theoreme"] {
+  border-left-color: var(--callout-theoreme);
+}
+[data-callout-type="theoreme"] .callout-badge {
+  color: var(--callout-theoreme);
+}
+
+[data-callout-type="methode"] {
+  border-left-color: var(--callout-methode);
+}
+[data-callout-type="methode"] .callout-badge {
+  color: var(--callout-methode);
+}
+
+[data-callout-type="attention"] {
+  border-left-color: var(--callout-attention);
+  background-color: color-mix(in srgb, var(--callout-attention) 5%, var(--bg-surface));
+}
+[data-callout-type="attention"] .callout-badge {
+  color: var(--callout-attention);
+}
+
+[data-callout-type="formule"] {
+  border-left-color: var(--callout-formule);
+  background-color: var(--bg-surface);
+}
+[data-callout-type="formule"] .callout-badge {
+  color: var(--callout-formule);
+}
+
+[data-callout-type="prerequis"] {
+  border-left-color: var(--callout-prerequis);
+  border-left-style: dashed;
+  background-color: var(--bg-subtle);
+}
+[data-callout-type="prerequis"] .callout-badge {
+  color: var(--callout-prerequis);
+}
+
+/* Enriched Formula Metadata Grid */
+.formula-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 640px) {
+  .formula-meta-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.formula-meta-item {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+
+.formula-meta-label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-bottom: 0.2rem;
+}
+
+/* Mode Formulaire Express */
+.course-prose[data-express-mode="true"]
+  > :not(h1):not(h2):not(h3):not(h4):not([data-callout-type="formule"]):not([data-callout-type="definition"]) {
+  display: none;
+}
+
+.course-prose[data-express-mode="true"] > h2,
+.course-prose[data-express-mode="true"] > h3 {
+  margin-top: 1.5rem;
+}
+
+/* MathLive <math-field> Minimaliste Focus Theming */
+math-field {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+  --background-color: var(--bg-surface);
+  --text-color: var(--ink-primary);
+  --caret-color: var(--accent-math);
+  --selection-background-color: rgba(79, 70, 229, 0.18);
+  --contains-highlight-background-color: rgba(79, 70, 229, 0.08);
+  --hue: 239;
+}
+
+html.dark math-field {
+  background-color: var(--bg-elevated);
+  --background-color: var(--bg-elevated);
+  --text-color: var(--ink-primary);
+  --caret-color: #818CF8;
+  --selection-background-color: rgba(129, 140, 248, 0.28);
+  --contains-highlight-background-color: rgba(129, 140, 248, 0.14);
+  --hue: 234;
+}
+
+math-field:focus-within {
+  border-color: var(--accent-math);
+  box-shadow: 0 0 0 3px var(--accent-math-soft);
+  outline: none;
+}
+
+math-field[read-only],
+math-field[aria-disabled="true"] {
+  opacity: 0.85;
+  background-color: var(--bg-subtle);
+  --background-color: var(--bg-subtle);
+}
+
+math-field::part(virtual-keyboard-toggle),
+math-field::part(menu-toggle) {
+  display: none;
+}

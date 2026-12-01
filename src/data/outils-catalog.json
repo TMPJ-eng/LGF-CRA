@@ -1,0 +1,731 @@
+{
+  "siPrefixes": [
+    { "symbol": "p", "name": "pico", "exponent": -12, "factorLabel": "10⁻¹²" },
+    { "symbol": "n", "name": "nano", "exponent": -9, "factorLabel": "10⁻⁹" },
+    { "symbol": "µ", "name": "micro", "exponent": -6, "factorLabel": "10⁻⁶" },
+    { "symbol": "m", "name": "milli", "exponent": -3, "factorLabel": "10⁻³" },
+    { "symbol": "c", "name": "centi", "exponent": -2, "factorLabel": "10⁻²" },
+    { "symbol": "d", "name": "déci", "exponent": -1, "factorLabel": "10⁻¹" },
+    { "symbol": "", "name": "unité SI", "exponent": 0, "factorLabel": "10⁰" },
+    { "symbol": "da", "name": "déca", "exponent": 1, "factorLabel": "10¹" },
+    { "symbol": "h", "name": "hecto", "exponent": 2, "factorLabel": "10²" },
+    { "symbol": "k", "name": "kilo", "exponent": 3, "factorLabel": "10³" },
+    { "symbol": "M", "name": "méga", "exponent": 6, "factorLabel": "10⁶" },
+    { "symbol": "G", "name": "giga", "exponent": 9, "factorLabel": "10⁹" },
+    { "symbol": "T", "name": "téra", "exponent": 12, "factorLabel": "10¹²" }
+  ],
+  "unitTraps": [
+    {
+      "id": "vitesse-kmh-ms",
+      "title": "Vitesse : km/h ↔ m/s",
+      "fromUnit": "km·h⁻¹",
+      "toUnit": "m·s⁻¹",
+      "ruleSummary": "1 m/s = 3,6 km/h. Diviser par 3,6 pour passer de km/h à m/s ; multiplier par 3,6 dans l'autre sens.",
+      "formulaLatex": "v(\\text{m}\\cdot\\text{s}^{-1}) = \\frac{v(\\text{km}\\cdot\\text{h}^{-1})}{3,6}",
+      "trap": "Multiplier par 3,6 au lieu de diviser ! Vérifier l'ordre de grandeur : 36 km/h = 10 m/s (plus petit en m/s).",
+      "example": "90 km/h = 25 m/s ; 340 m/s = 1224 km/h."
+    },
+    {
+      "id": "volume-l-m3",
+      "title": "Volume : L ↔ m³ (et mL ↔ cm³)",
+      "fromUnit": "L",
+      "toUnit": "m³",
+      "ruleSummary": "1 m³ = 1000 L = 10³ dm³, donc 1 L = 10⁻³ m³ et 1 mL = 1 cm³ = 10⁻⁶ m³.",
+      "formulaLatex": "V(\\text{m}^3) = V(\\text{L}) \\times 10^{-3} \\qquad 1\\text{ mol}\\cdot\\text{L}^{-1} = 1000\\text{ mol}\\cdot\\text{m}^{-3}",
+      "trap": "Dans la loi des gaz parfaits PV = nRT et la loi de Kohlrausch σ = Σ λᵢ[Xᵢ], oublier de convertir les L en m³ (facteur 1000 !).",
+      "example": "250 mL = 0,250 L = 2,50 × 10⁻⁴ m³."
+    },
+    {
+      "id": "energie-ev-j",
+      "title": "Énergie : eV ↔ J",
+      "fromUnit": "eV",
+      "toUnit": "J",
+      "ruleSummary": "1 eV = e × 1 V = 1,602 × 10⁻¹⁹ J (e = 1,602 × 10⁻¹⁹ C).",
+      "formulaLatex": "E(\\text{J}) = E(\\text{eV}) \\times 1,602\\times 10^{-19}",
+      "trap": "Utiliser E = hc/λ en eV sans avoir converti les joules en eV (ou inversement) lors du calcul d'une longueur d'onde en mètres.",
+      "example": "13,6 eV = 2,18 × 10⁻¹⁸ J."
+    },
+    {
+      "id": "temperature-c-k",
+      "title": "Température : °C ↔ K",
+      "fromUnit": "°C",
+      "toUnit": "K",
+      "ruleSummary": "L'échelle Kelvin est décalée de +273,15 par rapport au degré Celsius : T(K) = θ(°C) + 273,15.",
+      "formulaLatex": "T(\\text{K}) = \\theta(^\\circ\\text{C}) + 273,15",
+      "trap": "Laisser la température en °C dans PV = nRT ou oublier qu'un écart ΔT est identique en °C et en K.",
+      "example": "20,0 °C = 293,15 K ; 0 °C = 273,15 K."
+    }
+  ],
+  "sosPremiereFiches": [
+    {
+      "id": "derivation",
+      "title": "Dérivation (fonctions usuelles & opérations)",
+      "subject": "mathematiques",
+      "summary": "Formules indispensables de dérivation pour l'étude des variations, des tangentes et des limites.",
+      "formulasLatex": [
+        "(x^n)' = n x^{n-1} \\quad (e^x)' = e^x \\quad (\\ln x)' = \\frac{1}{x} \\quad (\\sqrt{x})' = \\frac{1}{2\\sqrt{x}}",
+        "(u v)' = u'v + uv' \\qquad \\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2} \\qquad (e^{u})' = u' e^{u}"
+      ],
+      "exampleLatex": "f(x) = (2x+1)e^{-x} \\implies f'(x) = 2e^{-x} + (2x+1)(-e^{-x}) = (-2x+1)e^{-x}",
+      "trap": "Oublier le facteur u'(x) lors de la dérivation d'une composée e^{u(x)} (ex : la dérivée de e^{-x} est -e^{-x}, pas e^{-x} !)."
+    },
+    {
+      "id": "trinome",
+      "title": "Trinôme du second degré & Discriminant Δ",
+      "subject": "mathematiques",
+      "summary": "Résolution de ax² + bx + c = 0 (a ≠ 0), factorisation et étude du signe.",
+      "formulasLatex": [
+        "\\Delta = b^2 - 4ac \\qquad x_{1,2} = \\frac{-b \\pm \\sqrt{\\Delta}}{2a} \\quad (\\Delta > 0)",
+        "\\text{Signe de } ax^2+bx+c : \\text{ signe de } a \\text{ à l'extérieur des racines } (\\Delta > 0)"
+      ],
+      "exampleLatex": "2x^2 - 5x + 2 = 0 : \\Delta = 25 - 16 = 9 > 0,\\; x_1 = \\frac{1}{2},\\; x_2 = 2.",
+      "trap": "Inverser le signe du trinôme : c'est le signe de (-a) entre les racines, et le signe de a à l'extérieur."
+    },
+    {
+      "id": "produit-scalaire",
+      "title": "Produit scalaire & Orthogonalité",
+      "subject": "mathematiques",
+      "summary": "Outil clé de géométrie dans le plan (1re) généralisé à l'espace orthonormé (Tle).",
+      "formulasLatex": [
+        "\\vec{u}\\cdot\\vec{v} = \\|\\vec{u}\\|\\|\\vec{v}\\|\\cos(\\theta) = x x' + y y' (+ z z')",
+        "\\vec{u} \\perp \\vec{v} \\iff \\vec{u}\\cdot\\vec{v} = 0"
+      ],
+      "exampleLatex": "\\vec{u}(2; -1; 3) \\text{ et } \\vec{v}(1; 5; 1) : \\vec{u}\\cdot\\vec{v} = 2 - 5 + 3 = 0 \\implies \\vec{u} \\perp \\vec{v}.",
+      "trap": "Utiliser xx' + yy' + zz' dans un repère qui n'est pas orthonormé, ou confondre colinéarité et orthogonalité."
+    },
+    {
+      "id": "quantite-matiere",
+      "title": "Quantité de matière & Dilution",
+      "subject": "physique-chimie",
+      "summary": "Relations fondamentales reliant masse, volume, concentration et nombre d'entités.",
+      "formulasLatex": [
+        "n = \\frac{m}{M} = \\frac{\\rho V}{M} = C \\cdot V = \\frac{V_{\\text{gaz}}}{V_m} = \\frac{N}{N_A}",
+        "\\text{Dilution : } C_{\\text{mère}} V_{\\text{mère}} = C_{\\text{fille}} V_{\\text{fille}} \\quad F = \\frac{C_{\\text{mère}}}{C_{\\text{fille}}} = \\frac{V_{\\text{fille}}}{V_{\\text{mère}}}"
+      ],
+      "exampleLatex": "n(\\text{NaCl}) = \\frac{5,85\\text{ g}}{58,5\\text{ g}\\cdot\\text{mol}^{-1}} = 0,100\\text{ mol}.",
+      "trap": "Confondre masse volumique ρ (g·mL⁻¹ ou kg·m⁻³) et concentration en masse C_m (masse de soluté / volume de solution)."
+    },
+    {
+      "id": "tableau-avancement",
+      "title": "Tableau d'avancement & Réactif limitant",
+      "subject": "physique-chimie",
+      "summary": "Méthode pour déterminer x_max, la composition finale et la relation à l'équivalence d'un titrage.",
+      "formulasLatex": [
+        "aA + bB \\longrightarrow cC + dD \\qquad x_{\\max} = \\min\\left(\\frac{n_0(A)}{a},\\; \\frac{n_0(B)}{b}\\right)",
+        "\\text{Proportions stœchiométriques : } \\frac{n_0(A)}{a} = \\frac{n_0(B)}{b}"
+      ],
+      "exampleLatex": "2\\text{H}_2 + \\text{O}_2 \\to 2\\text{H}_2\\text{O} \\text{ avec } n_0(\\text{H}_2)=4\\text{ mol},\\; n_0(\\text{O}_2)=3\\text{ mol} \\implies x_{\\max} = \\min(4/2, 3/1) = 2\\text{ mol}.",
+      "trap": "Oublier de diviser n₀ par le coefficient stœchiométrique lors de la recherche du réactif limitant."
+    },
+    {
+      "id": "lois-kirchhoff",
+      "title": "Lois des mailles, des nœuds & Loi d'Ohm",
+      "subject": "physique-chimie",
+      "summary": "Bases d'électricité indispensables pour les circuits RC, capteurs conductimétriques et énergie.",
+      "formulasLatex": [
+        "\\text{Nœud : } \\sum I_{\\text{entrants}} = \\sum I_{\\text{sortants}} \\qquad \\text{Maille : } \\sum U = 0",
+        "\\text{Convention récepteur : } U_R = R \\cdot I \\qquad P = U \\cdot I"
+      ],
+      "exampleLatex": "\\text{Dans une maille série } (E, R, C) : E - u_R - u_C = 0 \\implies E = R i + u_C.",
+      "trap": "Inverser le sens des flèches de tension en convention récepteur (flèches U et I de sens opposés) vs générateur (même sens)."
+    }
+  ],
+  "philoReperes": [
+    {
+      "id": "absolu-relatif",
+      "number": 1,
+      "title": "Absolu / Relatif",
+      "pairs": [
+        { "term": "Absolu", "definition": "Qui existe ou vaut par soi-même, indépendamment de toute condition ou relation extérieure." },
+        { "term": "Relatif", "definition": "Qui dépend d'une relation, d'un point de vue, d'une époque ou d'un système de référence." }
+      ],
+      "notions": ["La vérité", "La morale", "La justice", "Le temps"],
+      "example": "Chez Kant, l'impératif moral est absolu (catégorique), alors qu'une règle de prudence reste relative à un but."
+    },
+    {
+      "id": "abstrait-concret",
+      "number": 2,
+      "title": "Abstrait / Concret",
+      "pairs": [
+        { "term": "Abstrait", "definition": "Isolé par la pensée (concept général séparé de ses déterminations sensibles)." },
+        { "term": "Concret", "definition": "Donné dans l'expérience sensible, singulier, matériel et situé." }
+      ],
+      "notions": ["La raison", "La science", "Le langage", "L'art"],
+      "example": "Le nombre « 3 » ou le triangle géométrique est abstrait ; cette table triangulaire est concrète."
+    },
+    {
+      "id": "acte-puissance",
+      "number": 3,
+      "title": "En acte / En puissance",
+      "pairs": [
+        { "term": "En acte", "definition": "Pleinement réalisé, effectif, accompli dans la réalité." },
+        { "term": "En puissance", "definition": "À l'état de virtualité, de capacité ou de possibilité non encore actualisée." }
+      ],
+      "notions": ["Le temps", "Le travail", "La technique", "La liberté"],
+      "example": "Selon Aristote, le gland est un chêne en puissance ; le chêne adulte est un chêne en acte."
+    },
+    {
+      "id": "affect-affection",
+      "number": 4,
+      "title": "Affect / Affection",
+      "pairs": [
+        { "term": "Affect", "definition": "État vécu de la sensibilité (émotion, sentiment, désir, passion)." },
+        { "term": "Affection", "definition": "Modification subie par le corps ou l'esprit sous l'effet d'une cause extérieure." }
+      ],
+      "notions": ["La conscience", "L'inconscient", "Le bonheur"],
+      "example": "Chez Spinoza, une affection du corps accroît ou diminue notre puissance d'agir, ce qui se traduit par un affect (joie ou tristesse)."
+    },
+    {
+      "id": "conscient-inconscient",
+      "number": 5,
+      "title": "Conscient / Inconscient",
+      "pairs": [
+        { "term": "Conscient", "definition": "Accompagné d'une saisie claire et réfléchie par le sujet (le moi)." },
+        { "term": "Inconscient", "definition": "Processus psychique actif ou automatisme qui échappe à la conscience tout en influençant le comportement." }
+      ],
+      "notions": ["La conscience", "L'inconscient", "La liberté"],
+      "example": "Le lapsus ou le rêve manifestent selon Freud des désirs refoulés dans l'inconscient psychique."
+    },
+    {
+      "id": "contingent-necessaire-possible",
+      "number": 6,
+      "title": "Contingent / Nécessaire / Possible",
+      "pairs": [
+        { "term": "Contingent", "definition": "Qui existe mais pourrait ne pas être ou être autrement." },
+        { "term": "Nécessaire", "definition": "Qui ne peut pas ne pas être (s'impose universellement ou logiquement)." },
+        { "term": "Possible", "definition": "Non contradictoire logiquement, réalisable ou non." }
+      ],
+      "notions": ["La liberté", "La science", "La nature", "La raison"],
+      "example": "Un théorème mathématique est nécessaire ; le fait qu'il pleuve aujourd'hui est contingent."
+    },
+    {
+      "id": "croire-savoir",
+      "number": 7,
+      "title": "Croire / Savoir",
+      "pairs": [
+        { "term": "Croire", "definition": "Tenir pour vrai sans preuve suffisante, par confiance, foi ou opinion." },
+        { "term": "Savoir", "definition": "Tenir pour vrai sur des fondements rationnels, démontrables et vérifiables." }
+      ],
+      "notions": ["La religion", "La vérité", "La science", "La raison"],
+      "example": "Kant limite le savoir scientifique aux phénomènes pour laisser place à la croyance morale ou religieuse."
+    },
+    {
+      "id": "demontrer-expliquer-comprendre",
+      "number": 8,
+      "title": "Démontrer / Expliquer / Comprendre",
+      "pairs": [
+        { "term": "Démontrer", "definition": "Établir rigoureusement une proposition par déduction logique depuis des prémisses." },
+        { "term": "Expliquer", "definition": "Relier un phénomène à ses causes ou lois objectives (sciences de la nature)." },
+        { "term": "Comprendre", "definition": "Saisir le sens, les motifs ou les intentions d'une conduite humaine (sciences humaines)." }
+      ],
+      "notions": ["La science", "La raison", "La vérité"],
+      "example": "Dilthey oppose l'explication causale de la nature à la compréhension des vécus et œuvres humaines."
+    },
+    {
+      "id": "essentiel-accidentel",
+      "number": 9,
+      "title": "Essentiel / Accidentel",
+      "pairs": [
+        { "term": "Essentiel", "definition": "Propriété constitutive sans laquelle une chose cesse d'être ce qu'elle est." },
+        { "term": "Accidentel", "definition": "Propriété contingente qui peut varier sans altérer la nature fondamentale de la chose." }
+      ],
+      "notions": ["La conscience", "La nature", "La liberté"],
+      "example": "Avoir trois côtés est essentiel au triangle ; être tracé à la craie bleue est accidentel."
+    },
+    {
+      "id": "en-fait-en-droit",
+      "number": 10,
+      "title": "En fait / En droit",
+      "pairs": [
+        { "term": "En fait", "definition": "Ce qui est constaté empiriquement dans la réalité (de facto)." },
+        { "term": "En droit", "definition": "Ce qui doit être selon la règle légitime ou la norme de justice (de jure)." }
+      ],
+      "notions": ["La justice", "L'État", "Le devoir"],
+      "example": "En fait, le plus fort peut s'imposer ; en droit, la force ne fonde aucun devoir légitime (Rousseau)."
+    },
+    {
+      "id": "formel-materiel",
+      "number": 11,
+      "title": "Formel / Matériel",
+      "pairs": [
+        { "term": "Formel", "definition": "Relatif à la structure logique ou à la cohérence interne, indépendamment du contenu." },
+        { "term": "Matériel", "definition": "Relatif au contenu empirique, aux faits ou à la substance concrète." }
+      ],
+      "notions": ["La raison", "La vérité", "La science"],
+      "example": "Un raisonnement peut être formellement valide (sans contradiction) tout en partant d'une prémisse matériellement fausse."
+    },
+    {
+      "id": "genre-espece-individu",
+      "number": 12,
+      "title": "Genre / Espèce / Individu",
+      "pairs": [
+        { "term": "Genre", "definition": "Classe logique générale regroupant plusieurs espèces." },
+        { "term": "Espèce", "definition": "Subdivision d'un genre partageant des caractères communs." },
+        { "term": "Individu", "definition": "Être singulier et indivisible appartenant à une espèce." }
+      ],
+      "notions": ["La nature", "Le langage", "La science"],
+      "example": "Animal (genre) > Être humain (espèce) > Socrate (individu)."
+    },
+    {
+      "id": "ideal-reel",
+      "number": 13,
+      "title": "Idéal / Réel",
+      "pairs": [
+        { "term": "Idéal", "definition": "Modèle de perfection conçu par l'esprit qui sert d'horizon régulateur." },
+        { "term": "Réel", "definition": "Ce qui existe effectivement hors de nos souhaits ou représentations." }
+      ],
+      "notions": ["L'État", "La justice", "L'art", "Le bonheur"],
+      "example": "La cité juste chez Platon est un idéal auquel les lois réelles doivent tendre sans jamais l'égaler parfaitement."
+    },
+    {
+      "id": "identite-egalite-difference",
+      "number": 14,
+      "title": "Identité / Égalité / Différence",
+      "pairs": [
+        { "term": "Identité", "definition": "Fait d'être rigoureusement le même que soi (ou indiscernable)." },
+        { "term": "Égalité", "definition": "Même valeur, quantité ou statut juridique entre êtres distincts." },
+        { "term": "Différence", "definition": "Ce qui distingue deux réalités ou deux personnes." }
+      ],
+      "notions": ["La justice", "La conscience", "Le temps"],
+      "example": "L'égalité devant la loi reconnaît les mêmes droits à des citoyens différents sans exiger leur identité."
+    },
+    {
+      "id": "individu-personne-citoyen",
+      "number": 15,
+      "title": "Individu / Personne / Citoyen",
+      "pairs": [
+        { "term": "Individu", "definition": "Unité biologique ou sociale distincte, animée par ses intérêts particuliers." },
+        { "term": "Personne", "definition": "Sujet moral et juridique doté de raison, de responsabilité et d'une dignité inaliénable." },
+        { "term": "Citoyen", "definition": "Membre souverain d'une communauté politique qui participe à la loi commune." }
+      ],
+      "notions": ["L'État", "La justice", "Le devoir", "La liberté"],
+      "example": "Chez Kant, la personne ne doit jamais être traitée uniquement comme un moyen mais toujours comme une fin."
+    },
+    {
+      "id": "intuitif-discursif",
+      "number": 16,
+      "title": "Intuitif / Discursif",
+      "pairs": [
+        { "term": "Intuitif", "definition": "Saisie immédiate et directe d'un objet ou d'une évidence, sans étapes." },
+        { "term": "Discursif", "definition": "Raisonnement médiat qui progresse étape par étape par concepts et démonstration." }
+      ],
+      "notions": ["La raison", "La vérité", "La science"],
+      "example": "Le cogito cartésien est une intuition intellectuelle immédiate, là où la démonstration géométrique est discursive."
+    },
+    {
+      "id": "legal-legitime",
+      "number": 17,
+      "title": "Légal / Légitime",
+      "pairs": [
+        { "term": "Légal", "definition": "Conforme aux lois positives écrites et en vigueur dans un État." },
+        { "term": "Légitime", "definition": "Conforme à la justice morale, à la raison ou au consentement fondamental." }
+      ],
+      "notions": ["La justice", "L'État", "Le devoir"],
+      "example": "Antigone invoque la légitimité morale non écrite contre un décret légal mais tyrannique de Créon."
+    },
+    {
+      "id": "machine-technique",
+      "number": 18,
+      "title": "Machine / Technique",
+      "pairs": [
+        { "term": "Machine", "definition": "Assemblage artificiel de pièces déterminé de l'extérieur pour produire un effet." },
+        { "term": "Technique", "definition": "Ensemble réfléchi de procédés et de savoir-faire humains permettant de transformer le réel." }
+      ],
+      "notions": ["La technique", "Le travail", "La nature"],
+      "example": "Contrairement à la machine qui exécute un programme fixe, la technique humaine invente des fins et des outils nouveaux."
+    },
+    {
+      "id": "matiere-forme",
+      "number": 19,
+      "title": "Matière / Forme",
+      "pairs": [
+        { "term": "Matière", "definition": "Substrat brut ou contenu indéterminé susceptible de recevoir une organisation." },
+        { "term": "Forme", "definition": "Principe d'organisation, de structure ou d'intelligibilité qui détermine la matière." }
+      ],
+      "notions": ["L'art", "La technique", "La raison"],
+      "example": "Le marbre est la matière de la statue ; la figure sculptée par l'artiste en est la forme."
+    },
+    {
+      "id": "mediat-immediat",
+      "number": 20,
+      "title": "Médiat / Immédiat",
+      "pairs": [
+        { "term": "Médiat", "definition": "Qui passe par un intermédiaire (signe, outil, raisonnement, institution)." },
+        { "term": "Immédiat", "definition": "Direct, sans intermédiaire ni délai." }
+      ],
+      "notions": ["Le langage", "La conscience", "La technique"],
+      "example": "La sensation brute paraît immédiate, tandis que la connaissance scientifique est médiatisée par des instruments et théories."
+    },
+    {
+      "id": "nature-culture-artifice",
+      "number": 21,
+      "title": "Nature / Culture / Artifice",
+      "pairs": [
+        { "term": "Nature", "definition": "Ce qui est donné à la naissance ou existe indépendamment de l'intervention humaine." },
+        { "term": "Culture", "definition": "Ce qui est acquis, institué et transmis socialement par l'humanité." },
+        { "term": "Artifice", "definition": "Ce qui est fabriqué par l'art ou la technique humaine." }
+      ],
+      "notions": ["La nature", "La technique", "Le langage", "L'art"],
+      "example": "La faculté de parler relève de la nature biologique, mais telle langue particulière relève de la culture."
+    },
+    {
+      "id": "obligation-contrainte",
+      "number": 22,
+      "title": "Obligation / Contrainte",
+      "pairs": [
+        { "term": "Obligation", "definition": "Nécessité morale ou juridique consentie librement par la raison qui reconnaît un devoir." },
+        { "term": "Contrainte", "definition": "Force extérieure physique ou sociale qui s'impose contre la volonté." }
+      ],
+      "notions": ["Le devoir", "La liberté", "L'État"],
+      "example": "Rousseau : céder à la force est un acte de contrainte ; obéir à la loi qu'on s'est prescrite est une obligation libre."
+    },
+    {
+      "id": "origine-fondement",
+      "number": 23,
+      "title": "Origine / Fondement",
+      "pairs": [
+        { "term": "Origine", "definition": "Point de départ chronologique, historique ou causal d'un phénomène." },
+        { "term": "Fondement", "definition": "Principe rationnel ou moral qui justifie et légitime une valeur ou une institution." }
+      ],
+      "notions": ["L'État", "La justice", "La religion", "La science"],
+      "example": "L'origine historique d'un État peut être une conquête, mais son fondement légitime reste le contrat social."
+    },
+    {
+      "id": "persuader-convaincre",
+      "number": 24,
+      "title": "Persuader / Convaincre",
+      "pairs": [
+        { "term": "Persuader", "definition": "Obtenir l'adhésion d'autrui par les émotions, les désirs ou l'éloquence rhétorique." },
+        { "term": "Convaincre", "definition": "Obtenir l'adhésion par la raison, l'argumentation logique et la preuve." }
+      ],
+      "notions": ["Le langage", "La vérité", "La raison"],
+      "example": "Un sophiste cherche à persuader son auditoire ; un mathématicien ou un philosophe cherche à le convaincre."
+    },
+    {
+      "id": "principe-cause-fin",
+      "number": 25,
+      "title": "Principe / Cause / Fin",
+      "pairs": [
+        { "term": "Principe", "definition": "Règle première d'où découlent d'autres propositions ou règles d'action." },
+        { "term": "Cause", "definition": "Antécédent qui produit nécessairement un effet." },
+        { "term": "Fin", "definition": "But intentionnel en vue duquel une action est accomplie (finalité)." }
+      ],
+      "notions": ["La science", "La nature", "La liberté", "Le devoir"],
+      "example": "La physique moderne explique les phénomènes par des causes efficientes plutôt que par des fins (finalisme)."
+    },
+    {
+      "id": "public-prive",
+      "number": 26,
+      "title": "Public / Privé",
+      "pairs": [
+        { "term": "Public", "definition": "Ce qui relève de l'intérêt général, de l'espace civique commun et de l'État." },
+        { "term": "Privé", "definition": "Ce qui relève de la vie personnelle, familiale et de la liberté intime." }
+      ],
+      "notions": ["L'État", "La liberté", "La religion"],
+      "example": "Kant distingue l'usage public de la raison (libre devant tous en tant que savant) de son usage privé (dans une fonction officielle)."
+    },
+    {
+      "id": "ressemblance-analogie",
+      "number": 27,
+      "title": "Ressemblance / Analogie",
+      "pairs": [
+        { "term": "Ressemblance", "definition": "Similitude sensible directe entre deux choses ou deux images." },
+        { "term": "Analogie", "definition": "Identité de rapport entre des termes par ailleurs différents (A est à B ce que C est à D)." }
+      ],
+      "notions": ["L'art", "La raison", "Le langage"],
+      "example": "Un portrait ressemble au modèle ; comparer l'État à un organisme repose sur une analogie fonctionnelle."
+    },
+    {
+      "id": "theorie-pratique",
+      "number": 28,
+      "title": "Théorie / Pratique",
+      "pairs": [
+        { "term": "Théorie", "definition": "Système cohérent de connaissances explicatives visant la compréhension désintéressée." },
+        { "term": "Pratique", "definition": "Mise en œuvre concrète, action morale, politique ou technique dans le monde." }
+      ],
+      "notions": ["La science", "La technique", "Le travail", "Le devoir"],
+      "example": "La physique théorique formule des lois générales ; l'ingénierie pratique les applique à la construction d'un pont."
+    },
+    {
+      "id": "transcendant-immanent",
+      "number": 29,
+      "title": "Transcendant / Immanent",
+      "pairs": [
+        { "term": "Transcendant", "definition": "Extérieur et supérieur au monde sensible ou à la conscience (au-delà)." },
+        { "term": "Immanent", "definition": "Intérieur au réel lui-même, agissant au-dedans sans principe extérieur." }
+      ],
+      "notions": ["La religion", "La nature", "La morale"],
+      "example": "Le Dieu des monothéismes est souvent conçu comme transcendant au monde, alors que Spinoza pense un Dieu immanent à la Nature."
+    },
+    {
+      "id": "universel-general-particulier-singulier",
+      "number": 30,
+      "title": "Universel / Général / Particulier / Singulier",
+      "pairs": [
+        { "term": "Universel", "definition": "Qui vaut pour tous les cas sans aucune exception." },
+        { "term": "Général", "definition": "Qui vaut pour la majorité ou le plus grand nombre." },
+        { "term": "Particulier", "definition": "Qui ne concerne qu'une partie ou un groupe limité." },
+        { "term": "Singulier", "definition": "Qui est propre à un être ou un cas unique et irremplaçable." }
+      ],
+      "notions": ["La justice", "La raison", "Le devoir", "L'art"],
+      "example": "Les droits humains visent l'universel ; une coutume locale reste particulière ; une œuvre de génie est singulière."
+    },
+    {
+      "id": "vrai-probable-certain",
+      "number": 31,
+      "title": "Vrai / Probable / Certain",
+      "pairs": [
+        { "term": "Vrai", "definition": "Adéquation objective d'un énoncé avec la réalité ou les lois logiques." },
+        { "term": "Probable", "definition": "Vraisemblable à un certain degré, appuyé sur des indices sans certitude absolue." },
+        { "term": "Certain", "definition": "État subjectif d'adhésion ferme excluant le doute (parfois à tort)." }
+      ],
+      "notions": ["La vérité", "La science", "La raison"],
+      "example": "Une hypothèse scientifique bien confirmée est hautement probable, tandis qu'une croyance dogmatique est certaine sans être vraie."
+    }
+  ],
+  "histoireTimeline": [
+    {
+      "id": "hist-1929-krach",
+      "dateLabel": "Octobre 1929",
+      "year": 1929,
+      "themeNumber": 1,
+      "themeSlug": "democraties-totalitarismes-1929-1945",
+      "title": "Krach de Wall Street et Grande Dépression",
+      "summary": "L'effondrement boursier américain déclenche une crise économique et sociale mondiale qui fragilise les démocraties."
+    },
+    {
+      "id": "hist-1933-hitler-newdeal",
+      "dateLabel": "1933",
+      "year": 1933,
+      "themeNumber": 1,
+      "themeSlug": "democraties-totalitarismes-1929-1945",
+      "title": "Hitler chancelier en Allemagne ; lancement du New Deal",
+      "summary": "Tandis que l'Allemagne bascule dans la dictature nazie, Roosevelt répond à la crise aux États-Unis par l'interventionnisme démocratique."
+    },
+    {
+      "id": "hist-1936-1938-purges-fp-munich",
+      "dateLabel": "1936–1938",
+      "year": 1936,
+      "themeNumber": 1,
+      "themeSlug": "democraties-totalitarismes-1929-1945",
+      "title": "Front populaire, Grandes Purges en URSS et accords de Munich",
+      "summary": "Réformes sociales de 1936 en France, terreur stalinienne en URSS et impuissance des démocraties face à l'expansionnisme nazi (Munich 1938)."
+    },
+    {
+      "id": "hist-1939-guerre",
+      "dateLabel": "1er septembre 1939",
+      "year": 1939,
+      "themeNumber": 1,
+      "themeSlug": "democraties-totalitarismes-1929-1945",
+      "title": "Invasion de la Pologne et début de la Seconde Guerre mondiale",
+      "summary": "Après le pacte germano-soviétique, l'Allemagne envahit la Pologne ; la France et le Royaume-Uni déclarent la guerre."
+    },
+    {
+      "id": "hist-1940-vichy-appel",
+      "dateLabel": "Juin–Juillet 1940",
+      "year": 1940,
+      "themeNumber": 1,
+      "themeSlug": "democraties-totalitarismes-1929-1945",
+      "title": "Armistice, Appel du 18 Juin et régime de Vichy",
+      "summary": "Effondrement militaire français, appel de Charles de Gaulle à la Résistance extérieure et mise en place de l'État français de Pétain."
+    },
+    {
+      "id": "hist-1941-mondialisation",
+      "dateLabel": "1941",
+      "year": 1941,
+      "themeNumber": 1,
+      "themeSlug": "democraties-totalitarismes-1929-1945",
+      "title": "Opération Barbarossa et attaque de Pearl Harbor",
+      "summary": "L'invasion de l'URSS et l'attaque japonaise contre les États-Unis mondialisent le conflit et forment la Grande Alliance."
+    },
+    {
+      "id": "hist-1945-fin-gm2",
+      "dateLabel": "Mai & Août 1945",
+      "year": 1945,
+      "themeNumber": 1,
+      "themeSlug": "democraties-totalitarismes-1929-1945",
+      "title": "Capitulations allemande et japonaise, découverte de la Shoah",
+      "summary": "Fin de la guerre d'anéantissement en Europe (8 mai) et dans le Pacifique (Hiroshima/Nagasaki, capitulation le 2 septembre)."
+    },
+    {
+      "id": "hist-1945-onu-yalta",
+      "dateLabel": "1945",
+      "year": 1945,
+      "themeNumber": 2,
+      "themeSlug": "monde-bipolaire-1945-1970",
+      "title": "Conférences de Yalta et Potsdam ; création de l'ONU",
+      "summary": "Les Alliés organisent l'après-guerre, créent l'ONU et posent les bases de la reconstruction."
+    },
+    {
+      "id": "hist-1947-guerre-froide",
+      "dateLabel": "1947",
+      "year": 1947,
+      "themeNumber": 2,
+      "themeSlug": "monde-bipolaire-1945-1970",
+      "title": "Doctrine Truman, plan Marshall, doctrine Jdanov ; indépendance de l'Inde",
+      "summary": "Rupture entre les deux Grands (Guerre froide) et début de la grande vague de décolonisation en Asie."
+    },
+    {
+      "id": "hist-1948-1949-berlin-rpc",
+      "dateLabel": "1948–1949",
+      "year": 1948,
+      "themeNumber": 2,
+      "themeSlug": "monde-bipolaire-1945-1970",
+      "title": "Blocus de Berlin, création de l'OTAN et proclamation de la RPC",
+      "summary": "Division durable de l'Allemagne (RFA/RDA) et victoire communiste de Mao Zedong en Chine en 1949."
+    },
+    {
+      "id": "hist-1950-1953-coree",
+      "dateLabel": "1950–1953",
+      "year": 1950,
+      "themeNumber": 2,
+      "themeSlug": "monde-bipolaire-1945-1970",
+      "title": "Guerre de Corée",
+      "summary": "Conflit périphérique majeur de la Guerre froide opposant Corée du Nord soutenue par la Chine et coalition sous mandat ONU menée par les USA."
+    },
+    {
+      "id": "hist-1954-geneve-algerie",
+      "dateLabel": "1954",
+      "year": 1954,
+      "themeNumber": 2,
+      "themeSlug": "monde-bipolaire-1945-1970",
+      "title": "Accords de Genève et début de la guerre d'Algérie",
+      "summary": "Fin de la guerre d'Indochine après Diên Biên Phu et insurrection de la Toussaint rouge en Algérie."
+    },
+    {
+      "id": "hist-1955-bandung",
+      "dateLabel": "Avril 1955",
+      "year": 1955,
+      "themeNumber": 2,
+      "themeSlug": "monde-bipolaire-1945-1970",
+      "title": "Conférence de Bandung et émergence du Tiers-Monde",
+      "summary": "29 pays d'Asie et d'Afrique affirment leur solidarité anticoloniale et préparent le mouvement des Non-Alignés."
+    },
+    {
+      "id": "hist-1957-rome",
+      "dateLabel": "25 mars 1957",
+      "year": 1957,
+      "themeNumber": 2,
+      "themeSlug": "monde-bipolaire-1945-1970",
+      "title": "Traités de Rome (CEE et Euratom)",
+      "summary": "Six pays européens créent le Marché commun, étape décisive de la construction européenne."
+    },
+    {
+      "id": "hist-1961-mur-berlin",
+      "dateLabel": "Août 1961",
+      "year": 1961,
+      "themeNumber": 2,
+      "themeSlug": "monde-bipolaire-1945-1970",
+      "title": "Construction du mur de Berlin",
+      "summary": "La RDA et l'URSS érigent le « mur de la honte » pour stopper l'exode vers l'Ouest."
+    },
+    {
+      "id": "hist-1962-cuba-evian",
+      "dateLabel": "1962",
+      "year": 1962,
+      "themeNumber": 2,
+      "themeSlug": "monde-bipolaire-1945-1970",
+      "title": "Crise des missiles de Cuba et indépendance de l'Algérie",
+      "summary": "Paroxysme de la Guerre froide ouvrant vers la Détente (téléphone rouge) et fin de la guerre d'Algérie (accords d'Évian)."
+    },
+    {
+      "id": "hist-1973-choc-petrolier",
+      "dateLabel": "Octobre 1973",
+      "year": 1973,
+      "themeNumber": 3,
+      "themeSlug": "remises-en-cause-1970-1991",
+      "title": "Premier choc pétrolier et fin des Trente Glorieuses",
+      "summary": "La hausse brutale du prix du pétrole lors de la guerre du Kippour ouvre une période de stagflation et de chômage de masse."
+    },
+    {
+      "id": "hist-1979-iran-thatcher",
+      "dateLabel": "1979",
+      "year": 1979,
+      "themeNumber": 3,
+      "themeSlug": "remises-en-cause-1970-1991",
+      "title": "Second choc pétrolier, révolution iranienne et élection de Margaret Thatcher",
+      "summary": "Essor de l'islam politique en Iran et début du tournant néolibéral au Royaume-Uni."
+    },
+    {
+      "id": "hist-1981-reagan-mitterrand",
+      "dateLabel": "1981",
+      "year": 1981,
+      "themeNumber": 3,
+      "themeSlug": "remises-en-cause-1970-1991",
+      "title": "Tournant néolibéral de Reagan (USA) et alternance Mitterrand (France)",
+      "summary": "Politiques de dérégulation aux États-Unis et première alternance de gauche de la Ve République en France."
+    },
+    {
+      "id": "hist-1985-gorbatchev",
+      "dateLabel": "1985",
+      "year": 1985,
+      "themeNumber": 3,
+      "themeSlug": "remises-en-cause-1970-1991",
+      "title": "Arrivée de Gorbatchev au pouvoir : perestroïka et glasnost",
+      "summary": "Les réformes économiques et politiques destinées à sauver l'URSS accélèrent la contestation dans le bloc de l'Est."
+    },
+    {
+      "id": "hist-1989-chute-mur",
+      "dateLabel": "9 novembre 1989",
+      "year": 1989,
+      "themeNumber": 3,
+      "themeSlug": "remises-en-cause-1970-1991",
+      "title": "Chute du mur de Berlin",
+      "summary": "Symbole de l'effondrement des régimes communistes en Europe de l'Est et prélude à la réunification allemande."
+    },
+    {
+      "id": "hist-1991-fin-urss",
+      "dateLabel": "Décembre 1991",
+      "year": 1991,
+      "themeNumber": 3,
+      "themeSlug": "remises-en-cause-1970-1991",
+      "title": "Dissolution officielle de l'URSS",
+      "summary": "Fin de l'Union soviétique et de la Guerre froide ; émergence de la Fédération de Russie et de 14 autres États."
+    },
+    {
+      "id": "hist-1992-maastricht",
+      "dateLabel": "7 février 1992",
+      "year": 1992,
+      "themeNumber": 4,
+      "themeSlug": "monde-europe-france-depuis-1990",
+      "title": "Traité de Maastricht et création de l'Union européenne",
+      "summary": "Approfondissement institutionnel de l'Europe (citoyenneté européenne, PESC et projet de monnaie unique)."
+    },
+    {
+      "id": "hist-2001-11sept",
+      "dateLabel": "11 septembre 2001",
+      "year": 2001,
+      "themeNumber": 4,
+      "themeSlug": "monde-europe-france-depuis-1990",
+      "title": "Attentats du 11 septembre aux États-Unis",
+      "summary": "Affirmation de nouvelles conflictualités asymétriques (terrorisme transnational) et interventions en Afghanistan puis en Irak (2003)."
+    },
+    {
+      "id": "hist-2002-euro",
+      "dateLabel": "1er janvier 2002",
+      "year": 2002,
+      "themeNumber": 4,
+      "themeSlug": "monde-europe-france-depuis-1990",
+      "title": "Mise en circulation de l'euro fiduciaire",
+      "summary": "Douze pays de l'UE adoptent la monnaie unique ; élargissement historique à l'Est en 2004."
+    },
+    {
+      "id": "hist-2008-subprimes",
+      "dateLabel": "2008",
+      "year": 2008,
+      "themeNumber": 4,
+      "themeSlug": "monde-europe-france-depuis-1990",
+      "title": "Crise financière des subprimes",
+      "summary": "Crise bancaire américaine devenue récession mondiale puis crise des dettes souveraines en zone euro."
+    },
+    {
+      "id": "hist-2015-paris-climat",
+      "dateLabel": "2015",
+      "year": 2015,
+      "themeNumber": 4,
+      "themeSlug": "monde-europe-france-depuis-1990",
+      "title": "Accord de Paris sur le climat (COP21) et attentats en France",
+      "summary": "Enjeux de gouvernance climatique mondiale face aux intérêts nationaux et lutte contre le terrorisme en Europe."
+    }
+  ]
+}
