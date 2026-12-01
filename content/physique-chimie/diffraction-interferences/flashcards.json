@@ -1,0 +1,111 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "diffraction-interferences",
+  "cards": [
+    {
+      "id": "dif-fc-1",
+      "notion": "Écart angulaire",
+      "category": "formule",
+      "front": "Expression de l'écart angulaire de diffraction $\\theta$ pour une fente de largeur $a$ ?",
+      "back": "$\\theta = \\dfrac{\\lambda}{a}$ ($\\theta$ en radians, $\\lambda$ et $a$ en mètres)."
+    },
+    {
+      "id": "dif-fc-2",
+      "notion": "Largeur tache centrale",
+      "category": "formule",
+      "front": "Expression de la largeur $L$ de la tache centrale de diffraction sur un écran à distance $D$ ?",
+      "back": "$L = \\dfrac{2\\lambda D}{a}$ (en petits angles, $\\tan\\theta \\approx \\theta = \\dfrac{L}{2D}$)."
+    },
+    {
+      "id": "dif-fc-3",
+      "notion": "Condition de diffraction",
+      "category": "definition",
+      "front": "À quelle condition le phénomène de diffraction est-il nettement observable ?",
+      "back": "Lorsque la dimension $a$ de l'ouverture ou de l'obstacle est du même ordre de grandeur que la longueur d'onde $\\lambda$ (ou au plus quelques dizaines de $\\lambda$)."
+    },
+    {
+      "id": "dif-fc-4",
+      "notion": "Orientation diffraction",
+      "category": "piege",
+      "front": "Comment s'oriente la figure de diffraction par rapport à une fente ou un fil ?",
+      "back": "**Perpendiculairement** à la fente ou au fil (fente verticale $\\implies$ taches étalées horizontalement)."
+    },
+    {
+      "id": "dif-fc-5",
+      "notion": "Théorème de Babinet",
+      "category": "repere",
+      "front": "Un fil de diamètre $a$ et une fente de largeur $a$ produisent-ils la même figure de diffraction ?",
+      "back": "Oui (même écart angulaire $\\theta = \\lambda/a$ et même largeur de tache centrale $L = 2\\lambda D/a$)."
+    },
+    {
+      "id": "dif-fc-6",
+      "notion": "Cohérence",
+      "category": "definition",
+      "front": "Quand deux sources lumineuses sont-elles dites **cohérentes** ?",
+      "back": "Lorsqu'elles ont la **même fréquence** et un **déphasage constant** au cours du temps."
+    },
+    {
+      "id": "dif-fc-7",
+      "notion": "Différence de marche",
+      "category": "definition",
+      "front": "Définition de la différence de marche $\\delta$ en un point $M$ pour deux sources $S_1$ et $S_2$ ?",
+      "back": "$\\delta = d_2 - d_1 = S_2 M - S_1 M$ (dans un même milieu homogène)."
+    },
+    {
+      "id": "dif-fc-8",
+      "notion": "Interférences constructives",
+      "category": "formule",
+      "front": "Condition sur la différence de marche $\\delta$ pour des interférences **constructives** (frange brillante) ?",
+      "back": "$\\delta = k\\,\\lambda$ avec $k \\in \\mathbb{Z}$ (ondes en phase)."
+    },
+    {
+      "id": "dif-fc-9",
+      "notion": "Interférences destructives",
+      "category": "formule",
+      "front": "Condition sur la différence de marche $\\delta$ pour des interférences **destructives** (frange sombre) ?",
+      "back": "$\\delta = \\left(k + \\dfrac{1}{2}\\right)\\lambda$ avec $k \\in \\mathbb{Z}$ (ondes en opposition de phase)."
+    },
+    {
+      "id": "dif-fc-10",
+      "notion": "Interfrange de Young",
+      "category": "formule",
+      "front": "Formule de l'interfrange $i$ pour des fentes d'Young espacées de $b$ à distance $D$ de l'écran ?",
+      "back": "$i = \\dfrac{\\lambda D}{b}$ (toutes les longueurs en mètres !)."
+    },
+    {
+      "id": "dif-fc-11",
+      "notion": "Piège L vs i",
+      "category": "piege",
+      "front": "Quelle erreur de facteur $2$ faut-il éviter entre $L$ (diffraction) et $i$ (interférences) ?",
+      "back": "Diffraction : $L = \\dfrac{\\mathbf{2}\\lambda D}{a}$ (facteur $2$ car $L$ est la largeur totale de la tache centrale). Interférences : $i = \\dfrac{\\lambda D}{b}$ (pas de facteur $2$)."
+    },
+    {
+      "id": "dif-fc-12",
+      "notion": "Piège N franges vs N-1 interfranges",
+      "category": "piege",
+      "front": "Entre $10$ franges brillantes consécutives, combien y a-t-il d'interfranges ?",
+      "back": "**$9$ interfranges** (et non $10$ ! Toujours compter les intervalles : $N$ franges $\\implies N - 1$ interfranges)."
+    },
+    {
+      "id": "dif-fc-13",
+      "notion": "Couleurs et interfrange",
+      "category": "methode",
+      "front": "L'interfrange est-il plus grand en lumière rouge ou en lumière bleue ?",
+      "back": "Plus grand en **lumière rouge**, car $i = \\dfrac{\\lambda D}{b}$ et $\\lambda_{\\text{rouge}} > \\lambda_{\\text{bleu}}$."
+    },
+    {
+      "id": "dif-fc-14",
+      "notion": "Couches minces",
+      "category": "repere",
+      "front": "Pourquoi une bulle de savon ou une aile de papillon présente-t-elle des couleurs irisées ?",
+      "back": "À cause des **interférences lumineuses** entre les rayons réfléchis sur les deux faces de la couche mince (certaines longueurs d'onde sont renforcées, d'autres éteintes selon l'angle)."
+    },
+    {
+      "id": "dif-fc-15",
+      "notion": "Méthode d'étalonnage diffraction",
+      "category": "methode",
+      "front": "Quelle courbe trace-t-on pour vérifier la loi de diffraction $L = \\frac{2\\lambda D}{a}$ ?",
+      "back": "On trace $L = f\\!\\left(\\dfrac{1}{a}\\right)$ : on obtient une **droite passant par l'origine** de pente $2\\lambda D$."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "diffraction-interferences",
+  "exercices": [
+    {
+      "id": "dif-ex-1",
+      "title": "Utilisation d'un laser comme instrument de mesure (Bac Centres Étrangers 2024, J1)",
+      "notion": "Diffraction et interférences",
+      "difficulty": "bac",
+      "estimatedMinutes": 15,
+      "isAnnale": true,
+      "annale": {
+        "session": "Centres Étrangers (Jour 1 — Utilisation d'un laser comme instrument de mesure)",
+        "annee": 2024,
+        "centre": "Centres Étrangers",
+        "titre": "Mesure d'un diamètre par diffraction et d'un interfrange par fentes d'Young",
+        "sourceName": "Labolycée — Annales Physique-Chimie",
+        "sourceUrl": "https://www.labolycee.org"
+      },
+      "reflexeCle": "Convertir TOUTES les longueurs en mètres ($\\mathrm{nm} \\to 10^{-9}\\ \\mathrm{m}$, $\\mu\\mathrm{m} \\to 10^{-6}\\ \\mathrm{m}$, $\\mathrm{mm} \\to 10^{-3}\\ \\mathrm{m}$). Ne jamais confondre $N$ franges et $N-1$ interfranges !",
+      "context": "On utilise un laser rouge de longueur d'onde $\\lambda = 633\\ \\mathrm{nm}$ et un écran placé à la distance $D = 1{,}80\\ \\mathrm{m}$.\n1. On place un cheveu de diamètre $a$ sur le trajet du faisceau : la largeur de la tache centrale de diffraction mesurée vaut $L = 3{,}80\\ \\mathrm{cm}$.\n2. On remplace le cheveu par deux fentes d'Young distantes de $b$. On mesure une distance $d = 22{,}8\\ \\mathrm{mm}$ entre les milieux de **9 franges brillantes consécutives**.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Diamètre du cheveu par diffraction",
+          "prompt": "Calculer le diamètre $a$ du cheveu en micromètres ($\\mu\\mathrm{m}$), arrondi à l'entier près.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "60",
+          "expectedNumeric": 60,
+          "tolerance": 1,
+          "unit": "μm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Isole $a = \\dfrac{2\\lambda D}{L}$ en convertissant tout en mètres ($L = 3{,}80 \\times 10^{-2}\\ \\mathrm{m}$).",
+            "Convertis ensuite le résultat en $\\mu\\mathrm{m}$ ($1\\ \\mu\\mathrm{m} = 10^{-6}\\ \\mathrm{m}$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Relation de diffraction",
+              "content": "$\\theta = \\dfrac{\\lambda}{a} = \\dfrac{L}{2D} \\implies a = \\dfrac{2\\lambda D}{L}$."
+            },
+            {
+              "title": "Application numérique",
+              "content": "$a = \\dfrac{2 \\times 633 \\times 10^{-9} \\times 1{,}80}{3{,}80 \\times 10^{-2}} \\approx 6{,}00 \\times 10^{-5}\\ \\mathrm{m} = 60{,}0\\ \\mu\\mathrm{m}$."
+            }
+          ],
+          "expectedDisplay": "$a \\approx 60\\ \\mu\\mathrm{m}$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Interfrange $i$",
+          "prompt": "Calculer l'interfrange $i$ en millimètres ($\\mathrm{mm}$), arrondi à $0{,}05\\ \\mathrm{mm}$ près.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2.85",
+          "expectedNumeric": 2.85,
+          "tolerance": 0.05,
+          "unit": "mm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Attention : 9 franges brillantes consécutives délimitent $9 - 1 = 8$ interfranges !"
+          ],
+          "solutionSteps": [
+            {
+              "title": "Comptage des interfranges",
+              "content": "Entre 9 franges brillantes consécutives, il y a $8$ interfranges, donc $i = \\dfrac{22{,}8}{8} = 2{,}85\\ \\mathrm{mm}$."
+            }
+          ],
+          "expectedDisplay": "$i = 2{,}85\\ \\mathrm{mm}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Distance $b$ entre les fentes d'Young",
+          "prompt": "En déduire la distance $b$ entre les deux fentes d'Young en millimètres ($\\mathrm{mm}$), arrondie à $0{,}01\\ \\mathrm{mm}$ près.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.4",
+          "expectedNumeric": 0.4,
+          "tolerance": 0.02,
+          "unit": "mm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Utilise $i = \\dfrac{\\lambda D}{b} \\implies b = \\dfrac{\\lambda D}{i}$ en unités SI."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $b$",
+              "content": "$b = \\dfrac{633 \\times 10^{-9} \\times 1{,}80}{2{,}85 \\times 10^{-3}} \\approx 4{,}00 \\times 10^{-4}\\ \\mathrm{m} = 0{,}40\\ \\mathrm{mm}$."
+            }
+          ],
+          "expectedDisplay": "$b = 0{,}40\\ \\mathrm{mm}$"
+        }
+      ]
+    }
+  ]
+}

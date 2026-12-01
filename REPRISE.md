@@ -44,9 +44,10 @@ Utiliser uniquement de **vraies annales** (APMEP pour les maths, Labolycée pour
   - Page chapitre (`/matiere/[subject]/[chapter]`) : 4 onglets complets (`Cours & Fiche` avec TOC + Mode Formulaire Express + Cours lu, `Quiz/QCM` avec correction KaTeX + record `/20`, `Flashcards` avec raccourcis `Espace`/`1`/`2` + filtres, `Exercices & Annales` avec MathLive + tolérance + indices progressifs + corrigé + auto-évaluation).
   - `/controle` : configuration multi-chapitres, chronomètre en direct, navigation libre, bilan `/20`, historique localStorage.
   - `/outils` : 6 onglets complets (Chiffres significatifs, Unités SI & pièges, SOS Première, 31 Repères Philo, Frise Histoire, Simulateur Bac 2026/2027).
-- **Chapitres livrés & validés** :
-  - Maths (5/5 complets) : `suites`, `geometrie-espace`, `denombrement`, `limites-fonctions`, `schema-bernoulli`.
-  - Physique-Chimie : en cours.
+- **Chapitres livrés & validés (12/12 complets)** :
+  - Maths (5/5) : `suites`, `geometrie-espace`, `denombrement`, `limites-fonctions`, `schema-bernoulli`.
+  - Physique-Chimie (7/7) : `acides-bases`, `methodes-physiques-analyse`, `methodes-chimiques-analyse`, `newton`, `champ-uniforme`, `sons-doppler`, `diffraction-interferences`.
+- **Catalogue d'annales** : `annales_catalog.md` créé (8 annales officielles APMEP / Labolycée vérifiées avec liens cliquables, autres exercices en `isAnnale: false`).
 - **Fondations M1** : Config Next.js 16 export statique, Tailwind, KaTeX, MathLive, `src/lib/*`, `scripts/validate-content.mjs`, 25 tests unitaires verts.
 
 ## 3. 🟡 Presque fini (squelettes à compléter)
