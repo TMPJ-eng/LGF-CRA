@@ -1,0 +1,111 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "methodes-chimiques-analyse",
+  "cards": [
+    {
+      "id": "mca-fc-1",
+      "notion": "Réaction support",
+      "category": "definition",
+      "front": "Quelles sont les 3 propriétés requises pour une réaction support de titrage ?",
+      "back": "Elle doit être **rapide**, **totale** et **unique**."
+    },
+    {
+      "id": "mca-fc-2",
+      "notion": "Définition de l'équivalence",
+      "category": "definition",
+      "front": "Définir l'équivalence d'un titrage.",
+      "back": "C'est l'état où les réactifs titré et titrant ont été introduits dans les **proportions stœchiométriques** (changement de réactif limitant)."
+    },
+    {
+      "id": "mca-fc-3",
+      "notion": "Relation à l'équivalence",
+      "category": "formule",
+      "front": "Pour $a\\mathrm{A} + b\\mathrm{B} \\to \\text{produits}$, quelle relation relie $c_A, V_A, c_B, V_E$ ?",
+      "back": "$\\dfrac{c_A V_A}{a} = \\dfrac{c_B V_E}{b}$."
+    },
+    {
+      "id": "mca-fc-4",
+      "notion": "Avant l'équivalence",
+      "category": "definition",
+      "front": "Avant l'équivalence ($V < V_E$), quel est le réactif limitant ?",
+      "back": "Le **réactif titrant** (versé par la burette) est limitant ; le réactif titré est encore en excès."
+    },
+    {
+      "id": "mca-fc-5",
+      "notion": "Après l'équivalence",
+      "category": "definition",
+      "front": "Après l'équivalence ($V > V_E$), quel est le réactif limitant ?",
+      "back": "Le **réactif titré** (dans le bécher) est entièrement consommé (limitant) ; le réactif titrant s'accumule en excès."
+    },
+    {
+      "id": "mca-fc-6",
+      "notion": "Indicateur coloré",
+      "category": "methode",
+      "front": "Comment choisir un indicateur coloré adapté à un titrage acido-basique ?",
+      "back": "Sa **zone de virage** doit encadrer le pH à l'équivalence $\\mathrm{pH}_E$."
+    },
+    {
+      "id": "mca-fc-7",
+      "notion": "Méthode des tangentes",
+      "category": "methode",
+      "front": "Comment repérer $V_E$ sur une courbe $\\mathrm{pH} = f(V)$ ?",
+      "back": "Par la **méthode des tangentes parallèles** (au niveau du saut de pH) ou par le pic de la courbe dérivée $\\dfrac{\\mathrm{d}\\,\\mathrm{pH}}{\\mathrm{d}V}$."
+    },
+    {
+      "id": "mca-fc-8",
+      "notion": "Rupture de pente",
+      "category": "methode",
+      "front": "Comment repérer $V_E$ sur une courbe de titrage conductimétrique $\\sigma = f(V)$ ?",
+      "back": "À l'**intersection des deux segments de droite** (point de rupture de pente)."
+    },
+    {
+      "id": "mca-fc-9",
+      "notion": "Ajout d'eau en conductimétrie",
+      "category": "methode",
+      "front": "Pourquoi ajoute-t-on un grand volume d'eau distillée dans le bécher avant un titrage conductimétrique ?",
+      "back": "1) Pour immerger la cellule conductimétrique ; 2) Pour rendre la **dilution négligeable** durant l'ajout de titrant (courbe formée de droites). Cela ne change **pas** $V_E$."
+    },
+    {
+      "id": "mca-fc-10",
+      "notion": "Piège pH_E = 7",
+      "category": "piege",
+      "front": "Le pH à l'équivalence d'un titrage acido-basique vaut-il toujours $7$ ?",
+      "back": "**NON !** Seulement pour un acide fort titré par une base forte. Pour un acide faible titré par $\\mathrm{HO^-}$, $\\mathrm{pH}_E > 7$ (formation d'une base faible)."
+    },
+    {
+      "id": "mca-fc-11",
+      "notion": "Verrerie du titrage",
+      "category": "methode",
+      "front": "Quels sont les deux instruments de verrerie de précision dans un montage de titrage ?",
+      "back": "La **pipette jaugée** (prélève $V_A$) et la **burette graduée** (verse la solution titrante et mesure $V_E$)."
+    },
+    {
+      "id": "mca-fc-12",
+      "notion": "Pente en conductimétrie",
+      "category": "methode",
+      "front": "Comment justifier le signe de la pente avant l'équivalence en conductimétrie ?",
+      "back": "Faire le bilan des ions qui disparaissent et apparaissent, puis comparer leurs conductivités molaires ioniques $\\lambda_i$ (les ions spectateurs restent constants)."
+    },
+    {
+      "id": "mca-fc-13",
+      "notion": "Titrage vs étalonnage",
+      "category": "definition",
+      "front": "Quelle est la différence fondamentale entre un titrage et un dosage par étalonnage ?",
+      "back": "Un titrage repose sur une **réaction chimique** (méthode **destructive**), alors qu'un dosage par étalonnage repose sur une mesure physique (non destructive)."
+    },
+    {
+      "id": "mca-fc-14",
+      "notion": "Incertitude sur V_E",
+      "category": "repere",
+      "front": "À la burette graduée, comment s'appelle la limite de lecture à la goutte près ?",
+      "back": "L'incertitude liée à la goutte ($\\approx 0{,}05\\ \\mathrm{mL}$) et à la lecture du ménisque ; on réalise souvent plusieurs essais pour réduire l'incertitude."
+    },
+    {
+      "id": "mca-fc-15",
+      "notion": "Degré d'acidité",
+      "category": "definition",
+      "front": "Que signifie un vinaigre à $8^\\circ$ ?",
+      "back": "Cela signifie que $100\\ \\mathrm{g}$ de vinaigre contiennent $8\\ \\mathrm{g}$ d'acide éthanoïque pur (soit un pourcentage massique de $8\\,\\%$)."
+    }
+  ]
+}

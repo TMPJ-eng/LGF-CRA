@@ -1,0 +1,150 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "methodes-chimiques-analyse",
+  "questions": [
+    {
+      "id": "mca-q1",
+      "type": "mcq",
+      "notion": "Réaction support",
+      "difficulty": "facile",
+      "prompt": "Quelles sont les trois qualités indispensables d'une réaction support de titrage direct ?",
+      "choices": [
+        "Lente, totale et réversible",
+        "Rapide, totale et unique",
+        "Rapide, équilibrée et exothermique",
+        "Totale, colorée et lente"
+      ],
+      "correctIndex": 1,
+      "explanation": "Une réaction support de titrage doit être **rapide**, **totale** et **unique**."
+    },
+    {
+      "id": "mca-q2",
+      "type": "mcq",
+      "notion": "Équivalence",
+      "difficulty": "facile",
+      "prompt": "À l'équivalence d'un titrage, quel est le réactif limitant ?",
+      "choices": [
+        "Uniquement le réactif titré",
+        "Uniquement le réactif titrant",
+        "Les deux réactifs (titré et titrant) ont été introduits en proportions stœchiométriques et sont totalement consommés",
+        "Aucun des deux réactifs"
+      ],
+      "correctIndex": 2,
+      "explanation": "À l'équivalence, les réactifs titré et titrant sont en proportions stœchiométriques : il y a changement de réactif limitant."
+    },
+    {
+      "id": "mca-q3",
+      "type": "numeric",
+      "notion": "Relation à l'équivalence",
+      "difficulty": "facile",
+      "prompt": "On titre $V_A = 20{,}0\\ \\mathrm{mL}$ d'acide éthanoïque par de la soude de concentration $c_B = 0{,}10\\ \\mathrm{mol\\cdot L^{-1}}$ (stœchiométrie $1:1$). On mesure $V_E = 15{,}0\\ \\mathrm{mL}$. Calculer $c_A$ en $\\mathrm{mol\\cdot L^{-1}}$.",
+      "expectedNumeric": 0.075,
+      "expectedLatex": "0.075",
+      "tolerance": 0.001,
+      "expectedDisplay": "$c_A = 7{,}5 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "explanation": "$c_A V_A = c_B V_E \\implies c_A = \\dfrac{0{,}10 \\times 15{,}0}{20{,}0} = 0{,}075\\ \\mathrm{mol\\cdot L^{-1}}$."
+    },
+    {
+      "id": "mca-q4",
+      "type": "mcq",
+      "notion": "Stœchiométrie 1:2",
+      "difficulty": "moyen",
+      "prompt": "Pour la réaction support $\\mathrm{A} + 2\\,\\mathrm{B} \\longrightarrow \\text{produits}$ (où $\\mathrm{A}$ est titré et $\\mathrm{B}$ est titrant), quelle relation est vraie à l'équivalence ?",
+      "choices": [
+        "$n_0(\\mathrm{A}) = 2\\,n_E(\\mathrm{B})$",
+        "$n_0(\\mathrm{A}) = \\dfrac{n_E(\\mathrm{B})}{2}$",
+        "$2\\,n_0(\\mathrm{A}) = 2\\,n_E(\\mathrm{B})$",
+        "$n_0(\\mathrm{A}) + 2\\,n_E(\\mathrm{B}) = 0$"
+      ],
+      "correctIndex": 1,
+      "explanation": "On divise par les coefficients stœchiométriques : $\\dfrac{n_0(\\mathrm{A})}{1} = \\dfrac{n_E(\\mathrm{B})}{2}$."
+    },
+    {
+      "id": "mca-q5",
+      "type": "mcq",
+      "notion": "Indicateur coloré",
+      "difficulty": "facile",
+      "prompt": "Un titrage pH-métrique présente un pH à l'équivalence $\\mathrm{pH}_E = 8{,}6$. Quel indicateur coloré est adapté ?",
+      "choices": [
+        "Hélianthine (zone de virage $3{,}1\\text{–}4{,}4$)",
+        "Bleu de bromothymol (zone de virage $6{,}0\\text{–}7{,}6$)",
+        "Phénolphtaléine (zone de virage $8{,}2\\text{–}10{,}0$)",
+        "Rouge de méthyle (zone de virage $4{,}2\\text{–}6{,}2$)"
+      ],
+      "correctIndex": 2,
+      "explanation": "La zone de virage doit contenir $\\mathrm{pH}_E = 8{,}6$ : seule la phénolphtaléine ($8{,}2\\text{–}10{,}0$) convient."
+    },
+    {
+      "id": "mca-q6",
+      "type": "mcq",
+      "notion": "Ajout d'eau distillée",
+      "difficulty": "moyen",
+      "prompt": "Avant de commencer un titrage conductimétrique, on ajoute $150\\ \\mathrm{mL}$ d'eau distillée dans le bécher contenant les $10\\ \\mathrm{mL}$ de solution titrée. Quel est l'effet sur $V_E$ ?",
+      "choices": [
+        "$V_E$ est multiplié par $16$",
+        "$V_E$ est divisé par $16$",
+        "$V_E$ est rigoureusement inchangé, et la courbe $\\sigma(V)$ est bien formée de deux segments de droite",
+        "La réaction n'est plus totale"
+      ],
+      "correctIndex": 2,
+      "explanation": "L'ajout d'eau ne modifie pas la quantité de matière titrée $n_0(A)$ (donc $V_E$ ne change pas) et rend négligeable l'effet de dilution lors des ajouts de titrant."
+    },
+    {
+      "id": "mca-q7",
+      "type": "mcq",
+      "notion": "Courbe conductimétrique",
+      "difficulty": "moyen",
+      "prompt": "On titre de l'acide chlorhydrique ($\\mathrm{H_3O^+ + Cl^-}$) par de la soude ($\\mathrm{Na^+ + HO^-}$). Comment évolue la conductivité $\\sigma$ avant puis après l'équivalence ?",
+      "choices": [
+        "Elle augmente avant $V_E$, puis diminue après $V_E$",
+        "Elle diminue avant $V_E$ (car $\\mathrm{H_3O^+}$ très conducteur est remplacé par $\\mathrm{Na^+}$), puis augmente après $V_E$ (accumulation de $\\mathrm{Na^+}$ et $\\mathrm{HO^-}$)",
+        "Elle reste constante avant $V_E$",
+        "Elle diminue avant et après $V_E$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Avant $V_E$, $\\lambda(\\mathrm{H_3O^+}) = 35{,}0 > \\lambda(\\mathrm{Na^+}) = 5{,}0\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$, donc $\\sigma$ décroît fortement ; après $V_E$, les ions $\\mathrm{Na^+}$ et $\\mathrm{HO^-}$ s'accumulent et $\\sigma$ croît."
+    },
+    {
+      "id": "mca-q8",
+      "type": "mcq",
+      "notion": "Verrerie",
+      "difficulty": "facile",
+      "prompt": "Quelle verrerie utilise-t-on pour prélever précisément $V_A = 10{,}0\\ \\mathrm{mL}$ de solution à titrer ?",
+      "choices": [
+        "Une éprouvette graduée",
+        "Un bécher gradué",
+        "Une pipette jaugée de $10{,}0\\ \\mathrm{mL}$ munie d'une propipette",
+        "Un erlenmeyer"
+      ],
+      "correctIndex": 2,
+      "explanation": "Seule la **pipette jaugée** garantit un prélèvement précis du volume $V_A$."
+    },
+    {
+      "id": "mca-q9",
+      "type": "mcq",
+      "notion": "Méthode de la dérivée",
+      "difficulty": "facile",
+      "prompt": "En suivi pH-métrique, comment repère-t-on le volume équivalent $V_E$ sur la courbe $\\dfrac{\\mathrm{d}\\,\\mathrm{pH}}{\\mathrm{d}V} = f(V)$ ?",
+      "choices": [
+        "Là où la dérivée s'annule",
+        "À l'abscisse du pic (extremum) de la courbe dérivée",
+        "À $V = 0$",
+        "Là où $\\mathrm{pH} = 7$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Le saut de pH correspond au point d'inflexion de $\\mathrm{pH}(V)$, donc à l'extremum (pic) de sa dérivée $\\dfrac{\\mathrm{d}\\,\\mathrm{pH}}{\\mathrm{d}V}$."
+    },
+    {
+      "id": "mca-q10",
+      "type": "numeric",
+      "notion": "Calcul avec dilution préalable",
+      "difficulty": "bac",
+      "prompt": "On dilue $10$ fois un vinaigre, puis on titre $V_A = 10{,}0\\ \\mathrm{mL}$ de solution diluée par de la soude $c_B = 0{,}10\\ \\mathrm{mol\\cdot L^{-1}}$ (réaction $1:1$). On trouve $V_E = 12{,}0\\ \\mathrm{mL}$. Calculer la concentration $c_0$ du vinaigre non dilué en $\\mathrm{mol\\cdot L^{-1}}$.",
+      "expectedNumeric": 1.2,
+      "expectedLatex": "1.2",
+      "tolerance": 0.02,
+      "expectedDisplay": "$c_0 = 1{,}2\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "explanation": "$c_{\\text{dil}} = \\dfrac{0{,}10 \\times 12{,}0}{10{,}0} = 0{,}12\\ \\mathrm{mol\\cdot L^{-1}}$, puis $c_0 = 10 \\times c_{\\text{dil}} = 1{,}2\\ \\mathrm{mol\\cdot L^{-1}}$."
+    }
+  ]
+}

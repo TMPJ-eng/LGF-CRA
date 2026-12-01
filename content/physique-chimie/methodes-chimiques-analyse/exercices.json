@@ -1,0 +1,129 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "methodes-chimiques-analyse",
+  "exercices": [
+    {
+      "id": "mca-ex-1",
+      "title": "Titrage conductimétrique d'un sel régénérant (Type Bac original)",
+      "notion": "Titrage conductimétrique",
+      "difficulty": "bac",
+      "estimatedMinutes": 15,
+      "isAnnale": false,
+      "reflexeCle": "Écrire l'équation de précipitation $\\mathrm{Ag^+} + \\mathrm{Cl^-} \\to \\mathrm{AgCl}_{(s)}$, identifier les ions spectateurs, utiliser la rupture de pente $V_E$, puis remonter à la masse $m = n \\times M$ et au pourcentage massique.",
+      "context": "Pour vérifier la pureté d'un sel régénérant (chlorure de sodium $\\mathrm{NaCl}$, $M = 58{,}5\\ \\mathrm{g\\cdot mol^{-1}}$), on dissout $m_{\\text{éch}} = 0{,}500\\ \\mathrm{g}$ de sel dans une fiole jaugée de $V_{\\text{fiole}} = 100{,}0\\ \\mathrm{mL}$ (solution $S$). On prélève $V_A = 10{,}0\\ \\mathrm{mL}$ de $S$, on ajoute $150\\ \\mathrm{mL}$ d'eau distillée, et on titre les ions $\\mathrm{Cl^-}$ par une solution de nitrate d'argent ($\\mathrm{Ag^+ + NO_3^-}$) de concentration $c_B = 0{,}100\\ \\mathrm{mol\\cdot L^{-1}}$.\nLa courbe conductimétrique présente une rupture de pente à $V_E = 8{,}40\\ \\mathrm{mL}$.\nDonnées : $\\lambda(\\mathrm{Cl^-}) = 7{,}63$, $\\lambda(\\mathrm{NO_3^-}) = 7{,}14$, $\\lambda(\\mathrm{Ag^+}) = 6{,}19\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Allure de la courbe avant $V_E$",
+          "prompt": "Pourquoi la conductivité $\\sigma$ décroît-elle très légèrement avant l'équivalence puis augmente-t-elle nettement après $V_E$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Avant $V_E$, chaque ion $\\mathrm{Cl^-}$ ($\\lambda = 7{,}63$) précipité est remplacé par un ion $\\mathrm{NO_3^-}$ ($\\lambda = 7{,}14 < 7{,}63$) ; après $V_E$, les ions $\\mathrm{Ag^+}$ et $\\mathrm{NO_3^-}$ s'accumulent en solution.",
+            "Avant $V_E$, le solide $\\mathrm{AgCl}$ conduit le courant électrique.",
+            "Après $V_E$, les ions $\\mathrm{Na^+}$ disparaissent.",
+            "Avant $V_E$, l'eau distillée est consommée."
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Compare $\\lambda(\\mathrm{Cl^-}) = 7{,}63$ et $\\lambda(\\mathrm{NO_3^-}) = 7{,}14$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Bilan ionique",
+              "content": "Avant $V_E$, la réaction $\\mathrm{Ag^+ + Cl^- \\to AgCl_{(s)}}$ remplace $\\mathrm{Cl^-}$ par $\\mathrm{NO_3^-}$ : comme $\\lambda(\\mathrm{NO_3^-}) < \\lambda(\\mathrm{Cl^-})$, $\\sigma$ diminue légèrement. Après $V_E$, $\\mathrm{Ag^+}$ et $\\mathrm{NO_3^-}$ s'accumulent, donc $\\sigma$ augmente nettement."
+            }
+          ],
+          "expectedDisplay": "Remplacement de $\\mathrm{Cl^-}$ par $\\mathrm{NO_3^-}$ avant $V_E$, puis excès de $\\mathrm{Ag^+}$ et $\\mathrm{NO_3^-}$ après $V_E$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Quantité de matière dans la fiole",
+          "prompt": "Calculer la quantité de matière $n_{\\text{fiole}}(\\mathrm{NaCl})$ dans les $100{,}0\\ \\mathrm{mL}$ de solution $S$, en $\\mathrm{mmol}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "8.4",
+          "expectedNumeric": 8.4,
+          "tolerance": 0.05,
+          "unit": "mmol",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Dans la prise d'essai de $10{,}0\\ \\mathrm{mL}$, $n_A = c_B V_E = 0{,}100 \\times 8{,}40 = 0{,}840\\ \\mathrm{mmol}$.",
+            "Multiplie par le rapport $\\dfrac{100{,}0}{10{,}0} = 10$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Relation à l'équivalence (stœchiométrie 1:1)",
+              "content": "$n_A = c_B V_E = 0{,}100 \\times 8{,}40 \\times 10^{-3} = 8{,}40 \\times 10^{-4}\\ \\mathrm{mol} = 0{,}840\\ \\mathrm{mmol}$."
+            },
+            {
+              "title": "Passage à la fiole de 100 mL",
+              "content": "$n_{\\text{fiole}} = 10 \\times n_A = 8{,}40\\ \\mathrm{mmol}$."
+            }
+          ],
+          "expectedDisplay": "$n_{\\text{fiole}} = 8{,}40\\ \\mathrm{mmol}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Pureté massique du sel",
+          "prompt": "En déduire le pourcentage massique (pureté) en $\\mathrm{NaCl}$ du sel régénérant, en $\\%$ (arrondi à $0{,}1\\,\\%$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "98.3",
+          "expectedNumeric": 98.28,
+          "tolerance": 0.3,
+          "unit": "%",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule $m(\\mathrm{NaCl}) = n_{\\text{fiole}} \\times M = 8{,}40 \\times 10^{-3} \\times 58{,}5 \\approx 0{,}4914\\ \\mathrm{g}$.",
+            "Divise par $m_{\\text{éch}} = 0{,}500\\ \\mathrm{g}$ et multiplie par $100$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Masse de NaCl pur",
+              "content": "$m(\\mathrm{NaCl}) = 8{,}40 \\times 10^{-3} \\times 58{,}5 = 0{,}4914\\ \\mathrm{g}$."
+            },
+            {
+              "title": "Pourcentage massique",
+              "content": "$w = \\dfrac{0{,}4914}{0{,}500} \\times 100 \\approx 98{,}3\\,\\%$."
+            }
+          ],
+          "expectedDisplay": "$w \\approx 98{,}3\\,\\%$"
+        }
+      ]
+    },
+    {
+      "id": "mca-ex-2",
+      "title": "Titrage pH-métrique d'un détartrant à l'acide sulfamique (Type Bac original)",
+      "notion": "Titrage pH-métrique",
+      "difficulty": "moyen",
+      "estimatedMinutes": 10,
+      "isAnnale": false,
+      "reflexeCle": "Toujours vérifier la stœchiométrie de la réaction acide-base et convertir les unités de volume de façon cohérente dans $c_A V_A = c_B V_E$.",
+      "context": "On titre $V_A = 20{,}0\\ \\mathrm{mL}$ d'une solution d'acide sulfamique (monoacide $\\mathrm{AH}$) par une solution de soude ($\\mathrm{Na^+ + HO^-}$) de concentration $c_B = 5{,}0 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$. La méthode de la dérivée donne $V_E = 14{,}4\\ \\mathrm{mL}$ et $\\mathrm{pH}_E = 7{,}0$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Concentration de l'acide",
+          "prompt": "Calculer la concentration $c_A$ de la solution d'acide sulfamique en $\\mathrm{mol\\cdot L^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.036",
+          "expectedNumeric": 0.036,
+          "tolerance": 0.001,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Réaction $1:1$ : $c_A = \\dfrac{c_B V_E}{V_A}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application de la relation à l'équivalence",
+              "content": "$c_A = \\dfrac{5{,}0 \\times 10^{-2} \\times 14{,}4}{20{,}0} = 3{,}6 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$c_A = 3{,}6 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$"
+        }
+      ]
+    }
+  ]
+}
