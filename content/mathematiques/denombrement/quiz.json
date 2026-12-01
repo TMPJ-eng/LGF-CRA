@@ -1,0 +1,128 @@
+{
+  "subject": "mathematiques",
+  "chapterSlug": "denombrement",
+  "questions": [
+    {
+      "id": "den-q1",
+      "type": "numeric",
+      "notion": "k-uplets avec répétition",
+      "difficulty": "facile",
+      "prompt": "Combien de codes PIN à 4 chiffres peut-on former avec les chiffres de 0 à 9 (répétitions autorisées) ?",
+      "expectedNumeric": 10000,
+      "expectedLatex": "10000",
+      "expectedDisplay": "$10^4 = 10\\,000$",
+      "explanation": "L'ordre compte et les répétitions sont autorisées : c'est un $4$-uplet sur un ensemble de $10$ éléments, soit $10^4 = 10\\,000$."
+    },
+    {
+      "id": "den-q2",
+      "type": "numeric",
+      "notion": "Permutations",
+      "difficulty": "facile",
+      "prompt": "De combien de façons différentes peut-on ranger 5 livres distincts sur une étagère ?",
+      "expectedNumeric": 120,
+      "expectedLatex": "120",
+      "expectedDisplay": "$5! = 120$",
+      "explanation": "Il s'agit des permutations de $5$ éléments : $5! = 5 \\times 4 \\times 3 \\times 2 \\times 1 = 120$."
+    },
+    {
+      "id": "den-q3",
+      "type": "numeric",
+      "notion": "Combinaisons",
+      "difficulty": "facile",
+      "prompt": "Calculer $\\binom{6}{2}$.",
+      "expectedNumeric": 15,
+      "expectedLatex": "15",
+      "expectedDisplay": "$15$",
+      "explanation": "$\\binom{6}{2} = \\dfrac{6 \\times 5}{2} = 15$."
+    },
+    {
+      "id": "den-q4",
+      "type": "numeric",
+      "notion": "Arrangements",
+      "difficulty": "facile",
+      "prompt": "Dans une course de 8 athlètes, combien y a-t-il de podiums possibles (1er, 2e, 3e, sans ex aequo) ?",
+      "expectedNumeric": 336,
+      "expectedLatex": "336",
+      "expectedDisplay": "$8 \\times 7 \\times 6 = 336$",
+      "explanation": "L'ordre compte et il n'y a pas de répétition : $A_8^3 = 8 \\times 7 \\times 6 = 336$."
+    },
+    {
+      "id": "den-q5",
+      "type": "mcq",
+      "notion": "Relation de Pascal",
+      "difficulty": "moyen",
+      "prompt": "D'après la relation de Pascal, $\\binom{9}{3} + \\binom{9}{4}$ est égal à :",
+      "choices": [
+        "$\\binom{10}{3}$",
+        "$\\binom{10}{4}$",
+        "$\\binom{18}{7}$",
+        "$\\binom{9}{7}$"
+      ],
+      "correctIndex": 1,
+      "explanation": "La relation de Pascal donne $\\binom{n-1}{k-1} + \\binom{n-1}{k} = \\binom{n}{k}$, donc $\\binom{9}{3} + \\binom{9}{4} = \\binom{10}{4}$."
+    },
+    {
+      "id": "den-q6",
+      "type": "numeric",
+      "notion": "Nombre de parties",
+      "difficulty": "facile",
+      "prompt": "Combien de sous-ensembles (parties) possède un ensemble à 6 éléments (en incluant l'ensemble vide et l'ensemble lui-même) ?",
+      "expectedNumeric": 64,
+      "expectedLatex": "64",
+      "expectedDisplay": "$2^6 = 64$",
+      "explanation": "Un ensemble à $n$ éléments possède $2^n$ parties, donc ici $2^6 = 64$."
+    },
+    {
+      "id": "den-q7",
+      "type": "numeric",
+      "notion": "Combinaisons",
+      "difficulty": "moyen",
+      "prompt": "Dans un groupe de 10 élèves, on choisit un comité de 3 délégués sans distinction de rôle. Combien de comités différents sont possibles ?",
+      "expectedNumeric": 120,
+      "expectedLatex": "120",
+      "expectedDisplay": "$\\binom{10}{3} = 120$",
+      "explanation": "L'ordre ne compte pas : $\\binom{10}{3} = \\dfrac{10 \\times 9 \\times 8}{3 \\times 2 \\times 1} = 120$."
+    },
+    {
+      "id": "den-q8",
+      "type": "mcq",
+      "notion": "Complémentaire",
+      "difficulty": "moyen",
+      "prompt": "On tire simultanément 3 boules dans une urne contenant 5 boules rouges et 4 boules bleues. Le nombre de tirages contenant **au moins une boule rouge** vaut :",
+      "choices": [
+        "$\\binom{9}{3} - \\binom{4}{3}$",
+        "$\\binom{5}{1} \\times \\binom{8}{2}$",
+        "$\\binom{9}{3} - \\binom{5}{3}$",
+        "$5 \\times 4 \\times 3$"
+      ],
+      "correctIndex": 0,
+      "explanation": "On passe par le complémentaire : total $\\binom{9}{3}$ moins le nombre de tirages sans aucune rouge (uniquement parmi les 4 bleues), soit $\\binom{9}{3} - \\binom{4}{3} = 84 - 4 = 80$."
+    },
+    {
+      "id": "den-q9",
+      "type": "mcq",
+      "notion": "Symétrie",
+      "difficulty": "facile",
+      "prompt": "Laquelle de ces égalités est toujours vraie pour $0 \\le k \\le n$ ?",
+      "choices": [
+        "$\\binom{n}{k} = \\binom{k}{n}$",
+        "$\\binom{n}{k} = \\binom{n}{n-k}$",
+        "$\\binom{n}{k} = \\frac{n!}{k!}$",
+        "$\\binom{n}{0} = 0$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Choisir $k$ éléments parmi $n$ revient à choisir les $n-k$ éléments qu'on ne prend pas : $\\binom{n}{k} = \\binom{n}{n-k}$."
+    },
+    {
+      "id": "den-q10",
+      "type": "numeric",
+      "notion": "Principe multiplicatif",
+      "difficulty": "bac",
+      "prompt": "On choisit un comité composé de 2 filles parmi 6 et 2 garçons parmi 5. Combien de comités différents peut-on former ?",
+      "expectedNumeric": 150,
+      "expectedLatex": "150",
+      "expectedDisplay": "$\\binom{6}{2} \\times \\binom{5}{2} = 15 \\times 10 = 150$",
+      "explanation": "Par principe multiplicatif : $\\binom{6}{2} = 15$ choix pour les filles et $\\binom{5}{2} = 10$ choix pour les garçons, soit $15 \\times 10 = 150$ comités."
+    }
+  ]
+}

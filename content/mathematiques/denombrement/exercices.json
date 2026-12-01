@@ -1,0 +1,189 @@
+{
+  "subject": "mathematiques",
+  "chapterSlug": "denombrement",
+  "exercices": [
+    {
+      "id": "den-ex-1",
+      "title": "Codes d'accès : avec ou sans répétition",
+      "notion": "k-uplets et arrangements",
+      "difficulty": "facile",
+      "estimatedMinutes": 10,
+      "isAnnale": false,
+      "reflexeCle": "Pour un code, l'ordre compte toujours. Vérifie ensuite si les caractères peuvent se répéter ($n^k$) ou doivent être distincts ($A_n^k$).",
+      "context": "Un digicode possède 5 lettres ($A, B, C, D, E$) et on compose un mot de passe de 3 lettres.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Avec répétition",
+          "prompt": "Combien de mots de passe de 3 lettres peut-on former si une lettre peut être utilisée plusieurs fois ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "125",
+          "expectedNumeric": 125,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Il y a 5 choix pour chacune des 3 positions."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Nombre de 3-uplets",
+              "content": "Par principe multiplicatif, il y a $5^3 = 125$ mots de passe possibles."
+            }
+          ],
+          "expectedDisplay": "$5^3 = 125$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Lettres toutes distinctes",
+          "prompt": "Combien de mots de passe de 3 lettres **toutes distinctes** peut-on former ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "60",
+          "expectedNumeric": 60,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "5 choix pour la 1re lettre, 4 pour la 2e, 3 pour la 3e."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Arrangements sans répétition",
+              "content": "$A_5^3 = 5 \\times 4 \\times 3 = 60$ mots de passe."
+            }
+          ],
+          "expectedDisplay": "$60$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Au moins une répétition",
+          "prompt": "En déduire le nombre de mots de passe comportant **au moins deux lettres identiques**.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "65",
+          "expectedNumeric": 65,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Utilise le complémentaire : total moins ceux à lettres toutes distinctes."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Passage au complémentaire",
+              "content": "$125 - 60 = 65$ mots de passe comportent au moins une répétition."
+            }
+          ],
+          "expectedDisplay": "$125 - 60 = 65$"
+        }
+      ]
+    },
+    {
+      "id": "den-ex-2",
+      "title": "Tirages simultanés dans un jeu de 32 cartes (Type Bac original)",
+      "notion": "Combinaisons et complémentaire",
+      "difficulty": "bac",
+      "estimatedMinutes": 15,
+      "isAnnale": false,
+      "reflexeCle": "Un tirage simultané (une main de cartes) relève des combinaisons $\\binom{n}{k}$. Utilise le principe multiplicatif pour imposer une composition exacte, et le complémentaire pour « au moins un ».",
+      "context": "On tire simultanément 4 cartes dans un jeu classique de 32 cartes (qui contient 4 As et 8 Cœurs, dont 1 As de Cœur).",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Nombre total de mains",
+          "prompt": "Combien de mains différentes de 4 cartes existe-t-il au total ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "35960",
+          "expectedNumeric": 35960,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Calcule $\\binom{32}{4} = \\dfrac{32 \\times 31 \\times 30 \\times 29}{4 \\times 3 \\times 2 \\times 1}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Combinaisons",
+              "content": "$\\binom{32}{4} = \\dfrac{32 \\times 31 \\times 30 \\times 29}{24} = 35\\,960$ mains."
+            }
+          ],
+          "expectedDisplay": "$\\binom{32}{4} = 35\\,960$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Exactement 2 As",
+          "prompt": "Combien de mains contiennent **exactement 2 As** ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2268",
+          "expectedNumeric": 2268,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Choisis 2 As parmi 4 ET 2 autres cartes parmi les 28 cartes qui ne sont pas des As.",
+            "$\\binom{4}{2} = 6$ et $\\binom{28}{2} = 378$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Principe multiplicatif",
+              "content": "On choisit 2 As parmi 4 ($\\binom{4}{2} = 6$) et 2 non-As parmi 28 ($\\binom{28}{2} = \\frac{28 \\times 27}{2} = 378$). Total : $6 \\times 378 = 2\\,268$."
+            }
+          ],
+          "expectedDisplay": "$\\binom{4}{2} \\times \\binom{28}{2} = 2\\,268$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Au moins un As",
+          "prompt": "Combien de mains contiennent **au moins un As** ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "15485",
+          "expectedNumeric": 15485,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Calcule d'abord le nombre de mains sans aucun As : $\\binom{28}{4} = 20\\,475$.",
+            "Soustrais du total $35\\,960$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Mains sans aucun As",
+              "content": "$\\binom{28}{4} = \\dfrac{28 \\times 27 \\times 26 \\times 25}{24} = 20\\,475$."
+            },
+            {
+              "title": "Complémentaire",
+              "content": "$35\\,960 - 20\\,475 = 15\\,485$ mains contiennent au moins un As."
+            }
+          ],
+          "expectedDisplay": "$35\\,960 - 20\\,475 = 15\\,485$"
+        }
+      ]
+    },
+    {
+      "id": "den-ex-3",
+      "title": "Chemins dans une grille et relation de Pascal",
+      "notion": "Combinaisons et triangle de Pascal",
+      "difficulty": "moyen",
+      "estimatedMinutes": 10,
+      "isAnnale": false,
+      "reflexeCle": "Un chemin le plus court dans une grille de taille $p \\times q$ est une suite de $p+q$ pas dont exactement $p$ vers la droite : il y en a $\\binom{p+q}{p}$.",
+      "context": "Un robot part du point $O(0 ; 0)$ d'une grille et doit rejoindre le point $B(5 ; 3)$ en se déplaçant uniquement d'une unité vers la droite ($D$) ou vers le haut ($H$).",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1",
+          "prompt": "Combien de chemins différents mènent de $O(0;0)$ à $B(5;3)$ ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "56",
+          "expectedNumeric": 56,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Tout chemin comporte $5 + 3 = 8$ déplacements, dont exactement $3$ vers le haut.",
+            "Calcule $\\binom{8}{3}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Modélisation par une combinaison",
+              "content": "Chaque chemin correspond au choix des $3$ étapes « Haut » parmi les $8$ déplacements, soit $\\binom{8}{3} = \\dfrac{8 \\times 7 \\times 6}{6} = 56$ chemins."
+            }
+          ],
+          "expectedDisplay": "$\\binom{8}{3} = 56$"
+        }
+      ]
+    }
+  ]
+}

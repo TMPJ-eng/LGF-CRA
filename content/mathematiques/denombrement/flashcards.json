@@ -1,0 +1,111 @@
+{
+  "subject": "mathematiques",
+  "chapterSlug": "denombrement",
+  "cards": [
+    {
+      "id": "den-fc-1",
+      "notion": "Principe additif",
+      "category": "definition",
+      "front": "Que dit le principe additif pour deux ensembles finis disjoints $A$ et $B$ ?",
+      "back": "Si $A \\cap B = \\emptyset$, alors $\\mathrm{Card}(A \\cup B) = \\mathrm{Card}(A) + \\mathrm{Card}(B)$."
+    },
+    {
+      "id": "den-fc-2",
+      "notion": "Principe multiplicatif",
+      "category": "formule",
+      "front": "Que vaut $\\mathrm{Card}(A \\times B)$ pour deux ensembles finis $A$ et $B$ ?",
+      "back": "$\\mathrm{Card}(A \\times B) = \\mathrm{Card}(A) \\times \\mathrm{Card}(B)$."
+    },
+    {
+      "id": "den-fc-3",
+      "notion": "k-uplets",
+      "category": "formule",
+      "front": "Nombre de $k$-uplets (ordre important, répétitions autorisées) dans un ensemble à $n$ éléments ?",
+      "back": "$n^k$."
+    },
+    {
+      "id": "den-fc-4",
+      "notion": "Arrangements",
+      "category": "formule",
+      "front": "Nombre de $k$-uplets d'éléments distincts (ordre important, sans répétition) parmi $n$ ?",
+      "back": "$A_n^k = \\dfrac{n!}{(n-k)!} = n(n-1)\\cdots(n-k+1)$."
+    },
+    {
+      "id": "den-fc-5",
+      "notion": "Permutations",
+      "category": "formule",
+      "front": "Nombre de permutations d'un ensemble à $n$ éléments ?",
+      "back": "$n!$ (avec par convention $0! = 1$)."
+    },
+    {
+      "id": "den-fc-6",
+      "notion": "Combinaisons",
+      "category": "formule",
+      "front": "Formule du nombre de combinaisons de $k$ éléments parmi $n$ ?",
+      "back": "$\\binom{n}{k} = \\dfrac{n!}{k!(n-k)!}$."
+    },
+    {
+      "id": "den-fc-7",
+      "notion": "Symétrie",
+      "category": "formule",
+      "front": "Propriété de symétrie des coefficients binomiaux ?",
+      "back": "$\\binom{n}{k} = \\binom{n}{n-k}$ pour tout $0 \\le k \\le n$."
+    },
+    {
+      "id": "den-fc-8",
+      "notion": "Relation de Pascal",
+      "category": "formule",
+      "front": "Écrire la relation de Pascal reliant deux coefficients de la ligne $n-1$ à un coefficient de la ligne $n$.",
+      "back": "$\\binom{n}{k} = \\binom{n-1}{k-1} + \\binom{n-1}{k}$ (pour $1 \\le k \\le n-1$)."
+    },
+    {
+      "id": "den-fc-9",
+      "notion": "Nombre de parties",
+      "category": "formule",
+      "front": "Que vaut la somme $\\sum_{k=0}^{n} \\binom{n}{k}$ et que représente-t-elle ?",
+      "back": "Elle vaut $2^n$ : c'est le nombre total de parties (sous-ensembles) d'un ensemble à $n$ éléments."
+    },
+    {
+      "id": "den-fc-10",
+      "notion": "Choix de l'outil",
+      "category": "methode",
+      "front": "Tirage simultané de $k$ cartes dans un jeu de $n$ cartes : quel outil utiliser ?",
+      "back": "Les **combinaisons** $\\binom{n}{k}$ (l'ordre ne compte pas, pas de répétition)."
+    },
+    {
+      "id": "den-fc-11",
+      "notion": "Choix de l'outil",
+      "category": "methode",
+      "front": "Code secret de $k$ symboles distincts choisis parmi $n$ : quel outil utiliser ?",
+      "back": "Les **arrangements** $A_n^k = \\dfrac{n!}{(n-k)!}$ (l'ordre compte, sans répétition)."
+    },
+    {
+      "id": "den-fc-12",
+      "notion": "Complémentaire",
+      "category": "methode",
+      "front": "Quel réflexe adopter face à « au moins un… » en dénombrement ?",
+      "back": "Passer au complémentaire : $\\mathrm{Card}(\\text{au moins un}) = \\mathrm{Card}(\\text{total}) - \\mathrm{Card}(\\text{aucun})$."
+    },
+    {
+      "id": "den-fc-13",
+      "notion": "Piège classique",
+      "category": "piege",
+      "front": "Pourquoi $\\binom{5}{1} \\times \\binom{8}{2}$ est-il FAUX pour compter les mains de 3 boules avec au moins 1 rouge (parmi 5 rouges, 4 bleues) ?",
+      "back": "Parce qu'il compte plusieurs fois les mains ayant 2 ou 3 boules rouges ! Il faut utiliser le complémentaire $\\binom{9}{3} - \\binom{4}{3}$."
+    },
+    {
+      "id": "den-fc-14",
+      "notion": "Valeurs remarquables",
+      "category": "formule",
+      "front": "Que valent $\\binom{n}{0}$, $\\binom{n}{1}$ et $\\binom{n}{2}$ ?",
+      "back": "$\\binom{n}{0} = 1$, $\\binom{n}{1} = n$ et $\\binom{n}{2} = \\dfrac{n(n-1)}{2}$."
+    },
+    {
+      "id": "den-fc-15",
+      "notion": "Chemins dans un arbre",
+      "category": "definition",
+      "front": "Dans un arbre binaire de profondeur $n$, combien de chemins mènent à exactement $k$ succès ?",
+      "back": "$\\binom{n}{k}$ chemins (on choisit les $k$ positions des succès parmi les $n$ étapes)."
+    }
+  ]
+}
