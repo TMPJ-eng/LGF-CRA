@@ -1,0 +1,146 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "methodes-physiques-analyse",
+  "questions": [
+    {
+      "id": "mpa-q1",
+      "type": "mcq",
+      "notion": "Beer-Lambert",
+      "difficulty": "facile",
+      "prompt": "Dans la loi de Beer-Lambert $A = \\varepsilon \\cdot \\ell \\cdot c$, quelle est l'unité de l'absorbance $A$ ?",
+      "choices": [
+        "$\\mathrm{mol\\cdot L^{-1}}$",
+        "Sans unité",
+        "$\\mathrm{S\\cdot m^{-1}}$",
+        "$\\mathrm{nm}$"
+      ],
+      "correctIndex": 1,
+      "explanation": "L'absorbance $A$ est une grandeur sans unité (c'est le logarithme d'un rapport d'intensités lumineuses)."
+    },
+    {
+      "id": "mpa-q2",
+      "type": "mcq",
+      "notion": "Longueur d'onde de travail",
+      "difficulty": "facile",
+      "prompt": "Pour un dosage spectrophotométrique, à quelle longueur d'onde règle-t-on le spectrophotomètre ?",
+      "choices": [
+        "À la longueur d'onde où l'absorbance est minimale",
+        "À la longueur d'onde $\\lambda_{\\max}$ correspondant au maximum d'absorption de l'espèce dosée",
+        "Toujours à $500\\ \\mathrm{nm}$",
+        "À la longueur d'onde de la couleur de la solution"
+      ],
+      "correctIndex": 1,
+      "explanation": "Se placer à $\\lambda_{\\max}$ maximise la pente $k = \\varepsilon_{\\lambda}\\ell$, ce qui assure la meilleure sensibilité et précision de mesure."
+    },
+    {
+      "id": "mpa-q3",
+      "type": "mcq",
+      "notion": "Loi de Kohlrausch",
+      "difficulty": "moyen",
+      "prompt": "Dans la loi de Kohlrausch $\\sigma = \\sum \\lambda_i [X_i]$ avec $\\lambda_i$ en $\\mathrm{S\\cdot m^2\\cdot mol^{-1}}$ et $\\sigma$ en $\\mathrm{S\\cdot m^{-1}}$, quelle doit être l'unité des concentrations $[X_i]$ ?",
+      "choices": [
+        "$\\mathrm{mol\\cdot L^{-1}}$",
+        "$\\mathrm{g\\cdot L^{-1}}$",
+        "$\\mathrm{mol\\cdot m^{-3}}$",
+        "$\\mathrm{mmol\\cdot L^{-1}}$"
+      ],
+      "correctIndex": 2,
+      "explanation": "Par analyse dimensionnelle : $(\\mathrm{S\\cdot m^2\\cdot mol^{-1}}) \\times (\\mathrm{mol\\cdot m^{-3}}) = \\mathrm{S\\cdot m^{-1}}$. Il faut multiplier la concentration en $\\mathrm{mol\\cdot L^{-1}}$ par $10^3$ !"
+    },
+    {
+      "id": "mpa-q4",
+      "type": "numeric",
+      "notion": "Conversion mol/L vers mol/m3",
+      "difficulty": "facile",
+      "prompt": "Convertir une concentration $c = 2{,}5 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$ en $\\mathrm{mol\\cdot m^{-3}}$.",
+      "expectedNumeric": 2.5,
+      "expectedLatex": "2.5",
+      "expectedDisplay": "$2{,}5\\ \\mathrm{mol\\cdot m^{-3}}$",
+      "explanation": "$1\\ \\mathrm{m^3} = 1000\\ \\mathrm{L}$, donc $c = 2{,}5 \\times 10^{-3} \\times 10^3 = 2{,}5\\ \\mathrm{mol\\cdot m^{-3}}$."
+    },
+    {
+      "id": "mpa-q5",
+      "type": "numeric",
+      "notion": "Beer-Lambert",
+      "difficulty": "moyen",
+      "prompt": "Une droite d'étalonnage donne $A = 250 \\times c$ (avec $c$ en $\\mathrm{mol\\cdot L^{-1}}$). On mesure $A = 0{,}60$ pour une solution inconnue. Calculer $c$ en $\\mathrm{mol\\cdot L^{-1}}$ (ex. `0.0024`).",
+      "expectedNumeric": 0.0024,
+      "expectedLatex": "2.4 \\times 10^{-3}",
+      "tolerance": 0.0001,
+      "expectedDisplay": "$2{,}4 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "explanation": "$c = \\dfrac{A}{250} = \\dfrac{0{,}60}{250} = 2{,}4 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$."
+    },
+    {
+      "id": "mpa-q6",
+      "type": "mcq",
+      "notion": "Spectroscopie IR",
+      "difficulty": "moyen",
+      "prompt": "Sur un spectre infrarouge, une bande fine et intense vers $1720\\ \\mathrm{cm^{-1}}$ est caractéristique de la liaison :",
+      "choices": [
+        "$\\mathrm{O{-}H}$ d'un alcool",
+        "$\\mathrm{C=O}$ (groupe carbonyle)",
+        "$\\mathrm{C{-}H}$ d'un alcane",
+        "$\\mathrm{N{-}H}$ d'une amine"
+      ],
+      "correctIndex": 1,
+      "explanation": "La liaison $\\mathrm{C=O}$ absorbe fortement autour de $1700\\text{–}1740\\ \\mathrm{cm^{-1}}$ sous forme d'une bande fine et intense."
+    },
+    {
+      "id": "mpa-q7",
+      "type": "mcq",
+      "notion": "Gaz parfaits",
+      "difficulty": "facile",
+      "prompt": "Dans la loi des gaz parfaits $PV = nRT$ avec $R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$, quelles sont les unités SI obligatoires de $P$, $V$ et $T$ ?",
+      "choices": [
+        "$\\mathrm{bar}$, $\\mathrm{L}$, $^\\circ\\mathrm{C}$",
+        "$\\mathrm{Pa}$, $\\mathrm{m^3}$, $\\mathrm{K}$",
+        "$\\mathrm{hPa}$, $\\mathrm{mL}$, $\\mathrm{K}$",
+        "$\\mathrm{Pa}$, $\\mathrm{L}$, $\\mathrm{K}$"
+      ],
+      "correctIndex": 1,
+      "explanation": "En unités SI : $P$ en pascals ($\\mathrm{Pa}$), $V$ en mètres cubes ($\\mathrm{m^3}$) et $T$ en kelvins ($\\mathrm{K}$)."
+    },
+    {
+      "id": "mpa-q8",
+      "type": "numeric",
+      "notion": "Conductimétrie",
+      "difficulty": "moyen",
+      "prompt": "Une solution de $\\mathrm{NaCl}$ de concentration $c = 1{,}0 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$ contient $\\mathrm{Na^+}$ ($\\lambda = 5{,}0\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$) et $\\mathrm{Cl^-}$ ($\\lambda = 7{,}6\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$). Calculer $\\sigma$ en $\\mathrm{mS\\cdot m^{-1}}$.",
+      "expectedNumeric": 12.6,
+      "expectedLatex": "12.6",
+      "tolerance": 0.2,
+      "expectedDisplay": "$12{,}6\\ \\mathrm{mS\\cdot m^{-1}}$",
+      "explanation": "$c = 1{,}0\\ \\mathrm{mol\\cdot m^{-3}}$, donc $\\sigma = (5{,}0 + 7{,}6) \\times 1{,}0 = 12{,}6\\ \\mathrm{mS\\cdot m^{-1}}$."
+    },
+    {
+      "id": "mpa-q9",
+      "type": "mcq",
+      "notion": "Couleur d'une solution",
+      "difficulty": "facile",
+      "prompt": "Une solution absorbe principalement dans le rouge ($\\lambda \\approx 630\\ \\mathrm{nm}$). De quelle couleur apparaît-elle à l'œil ?",
+      "choices": [
+        "Rouge",
+        "Cyan / bleu-vert (couleur complémentaire du rouge)",
+        "Incolore",
+        "Jaune"
+      ],
+      "correctIndex": 1,
+      "explanation": "Une solution colorée présente la couleur **complémentaire** de la radiation qu'elle absorbe : le complémentaire du rouge est le cyan (bleu-vert)."
+    },
+    {
+      "id": "mpa-q10",
+      "type": "mcq",
+      "notion": "Dosage non destructif",
+      "difficulty": "facile",
+      "prompt": "Quel est l'avantage principal d'un dosage par étalonnage (spectrophotométrie ou conductimétrie) par rapport à un titrage ?",
+      "choices": [
+        "Il ne nécessite aucune solution étalon",
+        "Il est non destructif pour l'échantillon mesuré",
+        "Il fonctionne même à très haute concentration",
+        "Il ne dépend jamais de la température"
+      ],
+      "correctIndex": 1,
+      "explanation": "Les méthodes physiques d'analyse sont **non destructives** : aucune réaction chimique ne consomme l'espèce dosée."
+    }
+  ]
+}

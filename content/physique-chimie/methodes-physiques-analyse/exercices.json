@@ -1,0 +1,131 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "methodes-physiques-analyse",
+  "exercices": [
+    {
+      "id": "mpa-ex-1",
+      "title": "Dosage spectrophotométrique d'une solution de diiode (Bac Liban / Groupe 1 2024 — inspiré Certification d'un vin)",
+      "notion": "Loi de Beer-Lambert et étalonnage",
+      "difficulty": "bac",
+      "estimatedMinutes": 15,
+      "isAnnale": true,
+      "annale": {
+        "session": "Groupe 1 / Liban (Certification d'un vin)",
+        "annee": 2024,
+        "centre": "Liban",
+        "titre": "Dosage par étalonnage spectrophotométrique du diiode",
+        "sourceName": "Labolycée — Annales Physique-Chimie",
+        "sourceUrl": "https://www.labolycee.org"
+      },
+      "reflexeCle": "Vérifier que la courbe $A = f(c)$ est une droite passant par l'origine (Beer-Lambert). Ne jamais oublier le facteur de dilution $F$ à la fin du calcul !",
+      "context": "Pour contrôler une solution commerciale de diiode $\\mathrm{I_2}$ de concentration $c_0$, on la dilue $10$ fois pour obtenir une solution $S_1$. À la longueur d'onde maximale d'absorption $\\lambda_{\\max} = 460\\ \\mathrm{nm}$, la droite d'étalonnage tracée avec des solutions étalons a pour équation $A = 740 \\times c$ (avec $c$ en $\\mathrm{mol\\cdot L^{-1}}$). On mesure pour la solution diluée $S_1$ une absorbance $A_1 = 0{,}555$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Concentration de la solution diluée",
+          "prompt": "Calculer la concentration $c_1$ de la solution diluée $S_1$ en $\\mathrm{mol\\cdot L^{-1}}$ (ex. `7.5e-4`).",
+          "inputMode": "mathlive",
+          "evalMode": "scientific",
+          "expectedLatex": "7.5 \\times 10^{-4}",
+          "expectedNumeric": 0.00075,
+          "tolerance": 0.00002,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Utilise l'équation de la droite d'étalonnage : $c_1 = \\dfrac{A_1}{740}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Exploitation de la droite d'étalonnage",
+              "content": "$c_1 = \\dfrac{A_1}{740} = \\dfrac{0{,}555}{740} = 7{,}50 \\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$c_1 = 7{,}50 \\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Concentration de la solution commerciale",
+          "prompt": "En déduire la concentration $c_0$ de la solution commerciale en $\\mathrm{mol\\cdot L^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "scientific",
+          "expectedLatex": "7.5 \\times 10^{-3}",
+          "expectedNumeric": 0.0075,
+          "tolerance": 0.0002,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "La solution a été diluée $F = 10$ fois, donc $c_0 = 10 \\times c_1$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Facteur de dilution",
+              "content": "$c_0 = F \\times c_1 = 10 \\times 7{,}50 \\times 10^{-4} = 7{,}50 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$c_0 = 7{,}50 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$"
+        }
+      ]
+    },
+    {
+      "id": "mpa-ex-2",
+      "title": "Dosage conductimétrique d'un sérum physiologique (Type Bac original)",
+      "notion": "Loi de Kohlrausch",
+      "difficulty": "moyen",
+      "estimatedMinutes": 12,
+      "isAnnale": false,
+      "reflexeCle": "Pour la loi de Kohlrausch, toujours convertir $[X_i]$ en $\\mathrm{mol\\cdot m^{-3}}$ ($\\times 10^3$ depuis $\\mathrm{mol\\cdot L^{-1}}$), et ne pas oublier de multiplier par la masse molaire $M$ pour passer en concentration massique.",
+      "context": "On mesure la conductivité d'une solution de chlorure de sodium ($\\mathrm{Na^+ + Cl^-}$) diluée $50$ fois : $\\sigma = 38{,}8\\ \\mathrm{mS\\cdot m^{-1}}$.\nDonnées : $\\lambda(\\mathrm{Na^+}) = 5{,}01\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$, $\\lambda(\\mathrm{Cl^-}) = 7{,}63\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$, $M(\\mathrm{NaCl}) = 58{,}5\\ \\mathrm{g\\cdot mol^{-1}}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Concentration de la solution diluée",
+          "prompt": "Calculer la concentration molaire $c_{\\text{dil}}$ en $\\mathrm{mol\\cdot m^{-3}}$ (arrondie à $0{,}01$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "3.07",
+          "expectedNumeric": 3.07,
+          "tolerance": 0.05,
+          "unit": "mol/m³",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$\\sigma = (\\lambda_{\\mathrm{Na^+}} + \\lambda_{\\mathrm{Cl^-}}) \\times c_{\\text{dil}}$.",
+            "$5{,}01 + 7{,}63 = 12{,}64\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application de Kohlrausch",
+              "content": "$c_{\\text{dil}} = \\dfrac{\\sigma}{\\lambda_{\\mathrm{Na^+}} + \\lambda_{\\mathrm{Cl^-}}} = \\dfrac{38{,}8}{12{,}64} \\approx 3{,}07\\ \\mathrm{mol\\cdot m^{-3}}$ (soit $3{,}07 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$)."
+            }
+          ],
+          "expectedDisplay": "$c_{\\text{dil}} \\approx 3{,}07\\ \\mathrm{mol\\cdot m^{-3}}$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Concentration massique du sérum",
+          "prompt": "En déduire la concentration massique $C_m$ en $\\mathrm{NaCl}$ du sérum non dilué, en $\\mathrm{g\\cdot L^{-1}}$ (arrondie à $0{,}1$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "9.0",
+          "expectedNumeric": 8.98,
+          "tolerance": 0.15,
+          "unit": "g/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Convertis $c_{\\text{dil}}$ en $\\mathrm{mol\\cdot L^{-1}}$ ($3{,}07 \\times 10^{-3}$), multiplie par le facteur de dilution $50$, puis par $M = 58{,}5\\ \\mathrm{g\\cdot mol^{-1}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Concentration molaire du sérum",
+              "content": "$c_0 = 50 \\times 3{,}07 \\times 10^{-3} \\approx 0{,}1535\\ \\mathrm{mol\\cdot L^{-1}}$."
+            },
+            {
+              "title": "Concentration massique",
+              "content": "$C_m = c_0 \\times M = 0{,}1535 \\times 58{,}5 \\approx 9{,}0\\ \\mathrm{g\\cdot L^{-1}}$ (conforme au sérum physiologique à $0{,}9\\,\\%$ !)."
+            }
+          ],
+          "expectedDisplay": "$C_m \\approx 9{,}0\\ \\mathrm{g\\cdot L^{-1}}$"
+        }
+      ]
+    }
+  ]
+}

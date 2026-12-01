@@ -1,0 +1,111 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "methodes-physiques-analyse",
+  "cards": [
+    {
+      "id": "mpa-fc-1",
+      "notion": "Loi de Beer-Lambert",
+      "category": "formule",
+      "front": "Énoncer la loi de Beer-Lambert et préciser l'unité de chaque grandeur.",
+      "back": "$A = \\varepsilon_\\lambda \\cdot \\ell \\cdot c$ ($A$ sans unité, $\\varepsilon_\\lambda$ en $\\mathrm{L\\cdot mol^{-1}\\cdot cm^{-1}}$, $\\ell$ en $\\mathrm{cm}$, $c$ en $\\mathrm{mol\\cdot L^{-1}}$)."
+    },
+    {
+      "id": "mpa-fc-2",
+      "notion": "Domaine de validité Beer-Lambert",
+      "category": "piege",
+      "front": "Quelles sont les conditions de validité de la loi de Beer-Lambert ?",
+      "back": "Solution suffisamment **diluée** ($A < 1{,}5$ à $2$), lumière **monochromatique** et solution homogène."
+    },
+    {
+      "id": "mpa-fc-3",
+      "notion": "Loi de Kohlrausch",
+      "category": "formule",
+      "front": "Écrire la loi de Kohlrausch pour la conductivité $\\sigma$ d'une solution ionique diluée.",
+      "back": "$\\sigma = \\sum_i \\lambda_i [X_i]$ avec $\\sigma$ en $\\mathrm{S\\cdot m^{-1}}$, $\\lambda_i$ en $\\mathrm{S\\cdot m^2\\cdot mol^{-1}}$ et $[X_i]$ en $\\mathrm{mol\\cdot m^{-3}}$."
+    },
+    {
+      "id": "mpa-fc-4",
+      "notion": "Piège d'unité Kohlrausch",
+      "category": "piege",
+      "front": "Comment convertir une concentration de $\\mathrm{mol\\cdot L^{-1}}$ en $\\mathrm{mol\\cdot m^{-3}}$ ?",
+      "back": "On multiplie par $10^3$ ($1\\ \\mathrm{mol\\cdot L^{-1}} = 1000\\ \\mathrm{mol\\cdot m^{-3}}$)."
+    },
+    {
+      "id": "mpa-fc-5",
+      "notion": "Gaz parfaits",
+      "category": "formule",
+      "front": "Équation d'état des gaz parfaits et valeur de $R$ ?",
+      "back": "$P V = n R T$ avec $P$ en $\\mathrm{Pa}$, $V$ en $\\mathrm{m^3}$, $T$ en $\\mathrm{K}$ et $R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$."
+    },
+    {
+      "id": "mpa-fc-6",
+      "notion": "Conversion °C -> K",
+      "category": "formule",
+      "front": "Comment convertir une température $\\theta$ en $^\\circ\\mathrm{C}$ en température absolue $T$ en kelvins ?",
+      "back": "$T(\\mathrm{K}) = \\theta(^\\circ\\mathrm{C}) + 273{,}15$."
+    },
+    {
+      "id": "mpa-fc-7",
+      "notion": "Conversion L -> m3",
+      "category": "formule",
+      "front": "Combien vaut $1\\ \\mathrm{L}$ en $\\mathrm{m^3}$ ?",
+      "back": "$1\\ \\mathrm{L} = 10^{-3}\\ \\mathrm{m^3}$ (et $1\\ \\mathrm{mL} = 10^{-6}\\ \\mathrm{m^3}$)."
+    },
+    {
+      "id": "mpa-fc-8",
+      "notion": "Choix de lambda_max",
+      "category": "methode",
+      "front": "Pourquoi réalise-t-on les mesures d'absorbance à $\\lambda_{\\max}$ ?",
+      "back": "Pour obtenir la plus grande sensibilité (pente $\\varepsilon \\ell$ maximale) et minimiser les erreurs liées à la largeur spectrale."
+    },
+    {
+      "id": "mpa-fc-9",
+      "notion": "Le blanc",
+      "category": "methode",
+      "front": "À quoi sert de « faire le blanc » avant une mesure au spectrophotomètre ?",
+      "back": "À soustraire l'absorbance propre de la cuve et du solvant (on règle $A = 0$ avec une cuve remplie du solvant seul)."
+    },
+    {
+      "id": "mpa-fc-10",
+      "notion": "Spectre IR — O-H",
+      "category": "repere",
+      "front": "À quoi ressemble la bande $\\mathrm{O{-}H}$ d'un alcool sur un spectre IR ?",
+      "back": "Une bande **large et forte** vers $3200\\text{–}3400\\ \\mathrm{cm^{-1}}$ (liaisons hydrogène)."
+    },
+    {
+      "id": "mpa-fc-11",
+      "notion": "Spectre IR — C=O",
+      "category": "repere",
+      "front": "À quoi ressemble la bande $\\mathrm{C=O}$ (carbonyle) sur un spectre IR ?",
+      "back": "Une bande **fine et intense** autour de $1700\\text{–}1740\\ \\mathrm{cm^{-1}}$."
+    },
+    {
+      "id": "mpa-fc-12",
+      "notion": "Couleur complémentaire",
+      "category": "definition",
+      "front": "Lien entre le spectre d'absorption d'une solution et sa couleur perçue ?",
+      "back": "La couleur perçue est la couleur **complémentaire** (opposée sur le cercle chromatique) de la radiation majoritairement absorbée."
+    },
+    {
+      "id": "mpa-fc-13",
+      "notion": "Conductivité ionique de H3O+ et HO-",
+      "category": "repere",
+      "front": "Quels deux ions ont une conductivité molaire ionique $\\lambda_i$ exceptionnellement élevée dans l'eau ?",
+      "back": "$\\mathrm{H_3O^+}$ ($\\approx 35{,}0\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$) et $\\mathrm{HO^-}$ ($\\approx 19{,}9\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$)."
+    },
+    {
+      "id": "mpa-fc-14",
+      "notion": "Facteur de dilution",
+      "category": "methode",
+      "front": "Si l'absorbance d'une solution mère est trop élevée ($A > 2$), que faut-il faire ?",
+      "back": "La **diluer** d'un facteur connu $F = V_{\\text{fiole}}/V_{\\text{pipette}}$, mesurer $c_{\\text{dil}}$, puis remonter à $c_{\\text{mère}} = F \\times c_{\\text{dil}}$."
+    },
+    {
+      "id": "mpa-fc-15",
+      "notion": "Volume molaire",
+      "category": "formule",
+      "front": "Relation entre le volume $V$ d'un gaz, sa quantité de matière $n$ et le volume molaire $V_m$ ?",
+      "back": "$n = \\dfrac{V}{V_m}$ avec $V_m = \\dfrac{RT}{P}$ (environ $24{,}0\\ \\mathrm{L\\cdot mol^{-1}}$ à $20\\,^\\circ\\mathrm{C}$ et $1{,}013\\ \\mathrm{bar}$)."
+    }
+  ]
+}
