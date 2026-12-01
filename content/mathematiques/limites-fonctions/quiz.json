@@ -1,0 +1,140 @@
+{
+  "subject": "mathematiques",
+  "chapterSlug": "limites-fonctions",
+  "questions": [
+    {
+      "id": "lim-q1",
+      "type": "mcq",
+      "notion": "Asymptote horizontale",
+      "difficulty": "facile",
+      "prompt": "Si $\\lim_{x \\to +\\infty} f(x) = -3$, que peut-on conclure pour la courbe $\\mathcal{C}_f$ ?",
+      "choices": [
+        "La droite $x = -3$ est asymptote verticale",
+        "La droite $y = -3$ est asymptote horizontale en $+\\infty$",
+        "La droite $y = 3$ est asymptote horizontale en $+\\infty$",
+        "La fonction est constante égale à $-3$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Une limite finie $\\ell = -3$ en $+\\infty$ donne une asymptote horizontale d'équation $y = -3$."
+    },
+    {
+      "id": "lim-q2",
+      "type": "numeric",
+      "notion": "Fraction rationnelle",
+      "difficulty": "facile",
+      "prompt": "Calculer $\\lim_{x \\to +\\infty} \\dfrac{4x^2 - 7x + 1}{2x^2 + 5}$.",
+      "expectedNumeric": 2,
+      "expectedLatex": "2",
+      "expectedDisplay": "$2$",
+      "explanation": "En factorisant par $x^2$, on obtient $\\dfrac{4 - 7/x + 1/x^2}{2 + 5/x^2} \\to \\dfrac{4}{2} = 2$."
+    },
+    {
+      "id": "lim-q3",
+      "type": "mcq",
+      "notion": "Asymptote verticale",
+      "difficulty": "facile",
+      "prompt": "Quelle est la limite $\\lim_{x \\to 2^+} \\dfrac{-3}{x - 2}$ ?",
+      "choices": [
+        "$+\\infty$",
+        "$-\\infty$",
+        "$0$",
+        "$-3$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Quand $x \\to 2^+$, $x - 2 \\to 0^+$. Comme le numérateur vaut $-3 < 0$, le quotient tend vers $-\\infty$."
+    },
+    {
+      "id": "lim-q4",
+      "type": "mcq",
+      "notion": "Croissances comparées",
+      "difficulty": "facile",
+      "prompt": "Que vaut $\\lim_{x \\to +\\infty} \\dfrac{\\mathrm{e}^x}{x^3}$ ?",
+      "choices": [
+        "$0$",
+        "$1$",
+        "$+\\infty$",
+        "$-\\infty$"
+      ],
+      "correctIndex": 2,
+      "explanation": "Par croissance comparée, l'exponentielle l'emporte sur toute puissance $x^n$ en $+\\infty$ : $\\lim_{x \\to +\\infty} \\dfrac{\\mathrm{e}^x}{x^3} = +\\infty$."
+    },
+    {
+      "id": "lim-q5",
+      "type": "numeric",
+      "notion": "Croissances comparées",
+      "difficulty": "moyen",
+      "prompt": "Calculer $\\lim_{x \\to -\\infty} (x^2 \\mathrm{e}^x + 4)$.",
+      "expectedNumeric": 4,
+      "expectedLatex": "4",
+      "expectedDisplay": "$4$",
+      "explanation": "Par croissance comparée, $\\lim_{x \\to -\\infty} x^2 \\mathrm{e}^x = 0$, donc $\\lim_{x \\to -\\infty} (x^2 \\mathrm{e}^x + 4) = 4$."
+    },
+    {
+      "id": "lim-q6",
+      "type": "mcq",
+      "notion": "Formes indéterminées",
+      "difficulty": "facile",
+      "prompt": "Laquelle de ces expressions n'est **PAS** une forme indéterminée ?",
+      "choices": [
+        "$+\\infty - \\infty$",
+        "$0 \\times (+\\infty)$",
+        "$\\dfrac{+\\infty}{0^+}$",
+        "$\\dfrac{0}{0}$"
+      ],
+      "correctIndex": 2,
+      "explanation": "Diviser un nombre très grand ($+\\infty$) par un nombre très petit positif ($0^+$) donne sans ambiguïté $+\\infty$."
+    },
+    {
+      "id": "lim-q7",
+      "type": "mcq",
+      "notion": "Limite composée",
+      "difficulty": "moyen",
+      "prompt": "Quelle est la limite $\\lim_{x \\to +\\infty} \\mathrm{e}^{-2x + 5}$ ?",
+      "choices": [
+        "$+\\infty$",
+        "$0$",
+        "$\\mathrm{e}^5$",
+        "$1$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Quand $x \\to +\\infty$, $-2x + 5 \\to -\\infty$. Or $\\lim_{X \\to -\\infty} \\mathrm{e}^X = 0$, donc par composition la limite vaut $0$."
+    },
+    {
+      "id": "lim-q8",
+      "type": "numeric",
+      "notion": "Taux d'accroissement",
+      "difficulty": "moyen",
+      "prompt": "Calculer $\\lim_{x \\to 0} \\dfrac{\\mathrm{e}^x - 1}{x}$.",
+      "expectedNumeric": 1,
+      "expectedLatex": "1",
+      "expectedDisplay": "$1$",
+      "explanation": "On reconnaît le taux d'accroissement de $g(x) = \\mathrm{e}^x$ en $0$ : $\\lim_{x \\to 0} \\dfrac{\\mathrm{e}^x - \\mathrm{e}^0}{x - 0} = g'(0) = \\mathrm{e}^0 = 1$."
+    },
+    {
+      "id": "lim-q9",
+      "type": "numeric",
+      "notion": "Théorème des gendarmes",
+      "difficulty": "moyen",
+      "prompt": "Calculer $\\lim_{x \\to +\\infty} \\dfrac{3x + \\cos(x)}{x}$.",
+      "expectedNumeric": 3,
+      "expectedLatex": "3",
+      "expectedDisplay": "$3$",
+      "explanation": "Pour tout $x > 0$, $3 - \\frac{1}{x} \\le 3 + \\frac{\\cos(x)}{x} \\le 3 + \\frac{1}{x}$. Par le théorème des gendarmes, la limite vaut $3$."
+    },
+    {
+      "id": "lim-q10",
+      "type": "mcq",
+      "notion": "Factorisation avec exp",
+      "difficulty": "bac",
+      "prompt": "Quelle est la limite $\\lim_{x \\to +\\infty} (\\mathrm{e}^x - 5x)$ ?",
+      "choices": [
+        "$0$",
+        "$-\\infty$",
+        "$+\\infty$",
+        "$-5$"
+      ],
+      "correctIndex": 2,
+      "explanation": "On factorise par $x$ : $\\mathrm{e}^x - 5x = x\\left(\\dfrac{\\mathrm{e}^x}{x} - 5\\right)$. Par croissance comparée, $\\dfrac{\\mathrm{e}^x}{x} \\to +\\infty$, donc par produit la limite est $+\\infty$."
+    }
+  ]
+}

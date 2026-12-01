@@ -1,0 +1,183 @@
+{
+  "subject": "mathematiques",
+  "chapterSlug": "limites-fonctions",
+  "exercices": [
+    {
+      "id": "lim-ex-1",
+      "title": "Asymptote horizontale et croissance comparée (Bac Métropole 2024, Sujet 1)",
+      "notion": "Croissances comparées et asymptotes",
+      "difficulty": "bac",
+      "estimatedMinutes": 10,
+      "isAnnale": true,
+      "annale": {
+        "session": "Métropole — Antilles-Guyane (Sujet 1, Exercice 1)",
+        "annee": 2024,
+        "centre": "Métropole",
+        "titre": "Affirmation 1 — Asymptote horizontale de f(x) = 5x e^(-x)",
+        "sourceName": "APMEP — Annales Terminale Générale",
+        "sourceUrl": "https://www.apmep.fr/Annales-Terminale-Generale"
+      },
+      "reflexeCle": "Pour $x\\mathrm{e}^{-x}$ en $+\\infty$, réécrire sous la forme $\\dfrac{x}{\\mathrm{e}^x}$ afin d'invoquer directement la limite de référence $\\lim_{x \\to +\\infty} \\dfrac{\\mathrm{e}^x}{x} = +\\infty$.",
+      "context": "On considère la fonction $f$ définie sur $\\mathbb{R}$ par $f(x) = 5x\\mathrm{e}^{-x}$, et on note $\\mathcal{C}_f$ sa courbe représentative.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Limite en $+\\infty$",
+          "prompt": "Déterminer $\\lim_{x \\to +\\infty} f(x)$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0",
+          "expectedNumeric": 0,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Réécris $f(x) = 5 \\times \\dfrac{x}{\\mathrm{e}^x} = \\dfrac{5}{\\mathrm{e}^x / x}$.",
+            "Applique la croissance comparée en $+\\infty$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Réécriture",
+              "content": "Pour tout $x \\in \\mathbb{R}$, $f(x) = \\dfrac{5x}{\\mathrm{e}^x}$."
+            },
+            {
+              "title": "Croissance comparée",
+              "content": "Par croissance comparée, $\\lim_{x \\to +\\infty} \\dfrac{\\mathrm{e}^x}{x} = +\\infty$, donc par inverse $\\lim_{x \\to +\\infty} \\dfrac{x}{\\mathrm{e}^x} = 0$, d'où $\\lim_{x \\to +\\infty} f(x) = 0$."
+            }
+          ],
+          "expectedDisplay": "$\\lim_{x \\to +\\infty} f(x) = 0$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Affirmation 1 (Bac 2024)",
+          "prompt": "Affirmation : « L'axe des abscisses est une asymptote horizontale à la courbe $\\mathcal{C}_f$. »",
+          "inputMode": "mcq",
+          "choices": [
+            "Vraie : car $\\lim_{x \\to +\\infty} f(x) = 0$, donc la droite $y = 0$ (axe des abscisses) est asymptote horizontale en $+\\infty$.",
+            "Fausse : car $\\lim_{x \\to -\\infty} f(x) = -\\infty$.",
+            "Fausse : l'asymptote est la droite $y = 5$.",
+            "Vraie uniquement parce que $f(0) = 0$."
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Une asymptote horizontale au voisinage d'une seule borne infinie ($+\\infty$ ici) suffit !"
+          ],
+          "solutionSteps": [
+            {
+              "title": "Interprétation géométrique",
+              "content": "Comme $\\lim_{x \\to +\\infty} f(x) = 0$, la droite d'équation $y = 0$ (l'axe des abscisses) est asymptote horizontale à $\\mathcal{C}_f$ au voisinage de $+\\infty$. L'affirmation est donc **VRAIE**."
+            }
+          ],
+          "expectedDisplay": "**Vraie** (asymptote horizontale $y = 0$ en $+\\infty$)."
+        }
+      ]
+    },
+    {
+      "id": "lim-ex-2",
+      "title": "Levée de formes indéterminées : fraction rationnelle et conjuguée",
+      "notion": "Formes indéterminées",
+      "difficulty": "moyen",
+      "estimatedMinutes": 12,
+      "isAnnale": false,
+      "reflexeCle": "Factorise par le terme prépondérant pour une fraction rationnelle ; utilise l'expression conjuguée pour $\\sqrt{A} - \\sqrt{B}$.",
+      "context": "On étudie deux fonctions :\n- $g(x) = \\dfrac{5x^3 - 2x + 1}{2x^3 + x^2 - 4}$\n- $h(x) = \\sqrt{x^2 + 6x} - x$ pour $x > 0$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1",
+          "prompt": "Déterminer $\\lim_{x \\to +\\infty} g(x)$ (valeur exacte).",
+          "inputMode": "mathlive",
+          "evalMode": "exact-fraction",
+          "expectedLatex": "\\frac{5}{2}",
+          "expectedNumeric": 2.5,
+          "keyboardPreset": "maths",
+          "hints": [
+            "Factorise le numérateur et le dénominateur par $x^3$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Factorisation par $x^3$",
+              "content": "$g(x) = \\dfrac{5 - \\frac{2}{x^2} + \\frac{1}{x^3}}{2 + \\frac{1}{x} - \\frac{4}{x^3}} \\xrightarrow[x\\to+\\infty]{} \\dfrac{5}{2}$."
+            }
+          ],
+          "expectedDisplay": "$\\dfrac{5}{2}$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2",
+          "prompt": "Déterminer $\\lim_{x \\to +\\infty} h(x)$ en utilisant l'expression conjuguée.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "3",
+          "expectedNumeric": 3,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Multiplie et divise par $\\sqrt{x^2 + 6x} + x$ : le numérateur devient $(x^2+6x) - x^2 = 6x$.",
+            "Factorise ensuite le dénominateur par $x$ (avec $\\sqrt{x^2} = x$ car $x > 0$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Expression conjuguée",
+              "content": "$h(x) = \\dfrac{(x^2 + 6x) - x^2}{\\sqrt{x^2 + 6x} + x} = \\dfrac{6x}{x\\left(\\sqrt{1 + \\frac{6}{x}} + 1\\right)} = \\dfrac{6}{\\sqrt{1 + \\frac{6}{x}} + 1}$."
+            },
+            {
+              "title": "Limite en $+\\infty$",
+              "content": "Quand $x \\to +\\infty$, $\\sqrt{1 + \\frac{6}{x}} + 1 \\to 2$, donc $\\lim_{x \\to +\\infty} h(x) = \\dfrac{6}{2} = 3$."
+            }
+          ],
+          "expectedDisplay": "$\\lim_{x \\to +\\infty} h(x) = 3$"
+        }
+      ]
+    },
+    {
+      "id": "lim-ex-3",
+      "title": "Asymptotes d'une fonction avec exponentielle",
+      "notion": "Asymptotes et composition",
+      "difficulty": "moyen",
+      "estimatedMinutes": 10,
+      "isAnnale": false,
+      "reflexeCle": "Pour $\\dfrac{a\\mathrm{e}^x + b}{c\\mathrm{e}^x + d}$ en $+\\infty$, factoriser par $\\mathrm{e}^x$ ; en $-\\infty$, utiliser directement $\\mathrm{e}^x \\to 0$.",
+      "context": "Soit $f(x) = \\dfrac{4\\mathrm{e}^x - 6}{\\mathrm{e}^x + 2}$ définie sur $\\mathbb{R}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Limite en $-\\infty$",
+          "prompt": "Calculer $\\lim_{x \\to -\\infty} f(x)$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "-3",
+          "expectedNumeric": -3,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "En $-\\infty$, $\\mathrm{e}^x \\to 0$ : il n'y a pas de forme indéterminée !"
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul direct",
+              "content": "Comme $\\lim_{x \\to -\\infty} \\mathrm{e}^x = 0$, on a $\\lim_{x \\to -\\infty} f(x) = \\dfrac{0 - 6}{0 + 2} = -3$."
+            }
+          ],
+          "expectedDisplay": "$-3$ (asymptote horizontale $y = -3$ en $-\\infty$)."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Limite en $+\\infty$",
+          "prompt": "Calculer $\\lim_{x \\to +\\infty} f(x)$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "4",
+          "expectedNumeric": 4,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Factorise numérateur et dénominateur par $\\mathrm{e}^x$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Factorisation par $\\mathrm{e}^x$",
+              "content": "$f(x) = \\dfrac{\\mathrm{e}^x(4 - 6\\mathrm{e}^{-x})}{\\mathrm{e}^x(1 + 2\\mathrm{e}^{-x})} = \\dfrac{4 - 6\\mathrm{e}^{-x}}{1 + 2\\mathrm{e}^{-x}} \\xrightarrow[x\\to+\\infty]{} \\dfrac{4}{1} = 4$."
+            }
+          ],
+          "expectedDisplay": "$4$ (asymptote horizontale $y = 4$ en $+\\infty$)."
+        }
+      ]
+    }
+  ]
+}

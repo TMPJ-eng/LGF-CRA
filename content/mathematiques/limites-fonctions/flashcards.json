@@ -1,0 +1,111 @@
+{
+  "subject": "mathematiques",
+  "chapterSlug": "limites-fonctions",
+  "cards": [
+    {
+      "id": "lim-fc-1",
+      "notion": "Asymptote horizontale",
+      "category": "definition",
+      "front": "Quand la droite $y = \\ell$ est-elle asymptote horizontale à $\\mathcal{C}_f$ ?",
+      "back": "Lorsque $\\lim_{x \\to +\\infty} f(x) = \\ell$ ou $\\lim_{x \\to -\\infty} f(x) = \\ell$."
+    },
+    {
+      "id": "lim-fc-2",
+      "notion": "Asymptote verticale",
+      "category": "definition",
+      "front": "Quand la droite $x = a$ est-elle asymptote verticale à $\\mathcal{C}_f$ ?",
+      "back": "Lorsque $\\lim_{x \\to a^+} f(x) = \\pm\\infty$ ou $\\lim_{x \\to a^-} f(x) = \\pm\\infty$."
+    },
+    {
+      "id": "lim-fc-3",
+      "notion": "Formes indéterminées",
+      "category": "piege",
+      "front": "Quelles sont les 4 formes indéterminées classiques ?",
+      "back": "$\\infty - \\infty$, $0 \\times \\infty$, $\\dfrac{\\infty}{\\infty}$ et $\\dfrac{0}{0}$."
+    },
+    {
+      "id": "lim-fc-4",
+      "notion": "Exponentielle en infini",
+      "category": "formule",
+      "front": "Limites de $\\mathrm{e}^x$ en $+\\infty$ et en $-\\infty$ ?",
+      "back": "$\\lim_{x \\to +\\infty} \\mathrm{e}^x = +\\infty$ et $\\lim_{x \\to -\\infty} \\mathrm{e}^x = 0$."
+    },
+    {
+      "id": "lim-fc-5",
+      "notion": "Croissance comparée en +infini",
+      "category": "formule",
+      "front": "Que valent $\\lim_{x \\to +\\infty} \\dfrac{\\mathrm{e}^x}{x^n}$ et $\\lim_{x \\to +\\infty} x^n \\mathrm{e}^{-x}$ ($n \\ge 1$) ?",
+      "back": "$\\lim_{x \\to +\\infty} \\dfrac{\\mathrm{e}^x}{x^n} = +\\infty$ et $\\lim_{x \\to +\\infty} x^n \\mathrm{e}^{-x} = 0$."
+    },
+    {
+      "id": "lim-fc-6",
+      "notion": "Croissance comparée en -infini",
+      "category": "formule",
+      "front": "Que vaut $\\lim_{x \\to -\\infty} x^n \\mathrm{e}^x$ pour tout entier $n \\ge 1$ ?",
+      "back": "$0$ (l'exponentielle tend plus vite vers $0$ que $x^n$ ne tend vers $\\pm\\infty$)."
+    },
+    {
+      "id": "lim-fc-7",
+      "notion": "Taux d'accroissement",
+      "category": "formule",
+      "front": "Que vaut $\\lim_{x \\to 0} \\dfrac{\\mathrm{e}^x - 1}{x}$ et comment le justifier ?",
+      "back": "$1$, car c'est le taux d'accroissement de $x \\mapsto \\mathrm{e}^x$ en $0$ (dérivée $\\mathrm{e}^0 = 1$)."
+    },
+    {
+      "id": "lim-fc-8",
+      "notion": "Polynôme en infini",
+      "category": "methode",
+      "front": "Comment déterminer la limite d'un polynôme en $\\pm\\infty$ ?",
+      "back": "Factoriser par le terme de plus haut degré : sa limite est celle de son monôme dominant."
+    },
+    {
+      "id": "lim-fc-9",
+      "notion": "Fraction rationnelle",
+      "category": "methode",
+      "front": "Comment lever la FI $\\frac{\\infty}{\\infty}$ d'une fraction rationnelle en $\\pm\\infty$ ?",
+      "back": "Factoriser le numérateur et le dénominateur par leurs termes de plus haut degré respectifs, puis simplifier."
+    },
+    {
+      "id": "lim-fc-10",
+      "notion": "Expression conjuguée",
+      "category": "methode",
+      "front": "Comment lever une FI du type $\\sqrt{x+1} - \\sqrt{x}$ en $+\\infty$ ?",
+      "back": "Multiplier et diviser par l'expression conjuguée $\\sqrt{x+1} + \\sqrt{x}$ pour obtenir $\\dfrac{1}{\\sqrt{x+1}+\\sqrt{x}} \\to 0$."
+    },
+    {
+      "id": "lim-fc-11",
+      "notion": "Composition",
+      "category": "definition",
+      "front": "Comment rédiger la limite de $f(x) = v(u(x))$ par composition ?",
+      "back": "1) Calculer $\\lim_{x \\to a} u(x) = b$ ; 2) Donner $\\lim_{X \\to b} v(X) = c$ ; 3) Conclure par composition que $\\lim_{x \\to a} v(u(x)) = c$."
+    },
+    {
+      "id": "lim-fc-12",
+      "notion": "Théorème des gendarmes",
+      "category": "formule",
+      "front": "Hypothèses du théorème des gendarmes pour une fonction $f$ en $+\\infty$ ?",
+      "back": "Pour $x$ assez grand, $g(x) \\le f(x) \\le h(x)$ et $\\lim_{+\\infty} g = \\lim_{+\\infty} h = \\ell \\in \\mathbb{R}$."
+    },
+    {
+      "id": "lim-fc-13",
+      "notion": "Comparaison infinie",
+      "category": "formule",
+      "front": "Si $f(x) \\ge g(x)$ pour $x$ assez grand et $\\lim_{+\\infty} g(x) = +\\infty$, que vaut $\\lim_{+\\infty} f(x)$ ?",
+      "back": "$\\lim_{x \\to +\\infty} f(x) = +\\infty$ (théorème de comparaison)."
+    },
+    {
+      "id": "lim-fc-14",
+      "notion": "Quotient par 0",
+      "category": "piege",
+      "front": "Pourquoi faut-il étudier le signe du dénominateur quand $f(x) = \\frac{N(x)}{D(x)}$ avec $N(a) \\ne 0$ et $D(a) = 0$ ?",
+      "back": "Pour distinguer $0^+$ et $0^-$ et connaître le signe de l'infini ($+\\infty$ ou $-\\infty$) à gauche et à droite de $a$."
+    },
+    {
+      "id": "lim-fc-15",
+      "notion": "Position par rapport à l'asymptote",
+      "category": "methode",
+      "front": "Comment étudier la position de $\\mathcal{C}_f$ par rapport à son asymptote horizontale $y = \\ell$ ?",
+      "back": "Étudier le signe de la différence $f(x) - \\ell$ : si $f(x) - \\ell > 0$, $\\mathcal{C}_f$ est au-dessus de l'asymptote."
+    }
+  ]
+}
