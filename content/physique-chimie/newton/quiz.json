@@ -1,0 +1,148 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "newton",
+  "questions": [
+    {
+      "id": "new-q1",
+      "type": "mcq",
+      "notion": "Repère de Frenet",
+      "difficulty": "facile",
+      "prompt": "Pour un mouvement circulaire **uniforme** de rayon $r$ et de vitesse $v$, quelle est l'expression du vecteur accélération dans le repère de Frenet $(\\vec{u}_T, \\vec{u}_N)$ ?",
+      "choices": [
+        "$\\vec{a} = \\vec{0}$",
+        "$\\vec{a} = \\dfrac{v^2}{r}\\vec{u}_N$",
+        "$\\vec{a} = \\dfrac{v^2}{r}\\vec{u}_T$",
+        "$\\vec{a} = \\dfrac{v}{r^2}\\vec{u}_N$"
+      ],
+      "correctIndex": 1,
+      "explanation": "La vitesse est constante donc $a_T = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$. Il ne reste que la composante normale centripète : $\\vec{a} = \\dfrac{v^2}{r}\\vec{u}_N$."
+    },
+    {
+      "id": "new-q2",
+      "type": "mcq",
+      "notion": "Vitesse d'un satellite",
+      "difficulty": "facile",
+      "prompt": "La vitesse $v$ d'un satellite en orbite circulaire de rayon $r$ autour d'une planète de masse $M$ dépend-elle de la masse $m$ du satellite ?",
+      "choices": [
+        "Oui, elle est proportionnelle à $m$",
+        "Oui, elle est proportionnelle à $\\sqrt{m}$",
+        "Non, car $m$ se simplifie dans la deuxième loi de Newton : $v = \\sqrt{\\dfrac{GM}{r}}$",
+        "Oui, elle est inversement proportionnelle à $m$"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dans $m\\frac{v^2}{r} = G\\frac{Mm}{r^2}$, la masse $m$ du satellite se simplifie : $v = \\sqrt{\\frac{GM}{r}}$."
+    },
+    {
+      "id": "new-q3",
+      "type": "mcq",
+      "notion": "Référentiel",
+      "difficulty": "facile",
+      "prompt": "Quel référentiel galiléen choisit-on pour étudier le mouvement d'un satellite artificiel (comme Galileo) autour de la Terre ?",
+      "choices": [
+        "Le référentiel terrestre",
+        "Le référentiel géocentrique",
+        "Le référentiel héliocentrique",
+        "Le référentiel du satellite"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pour tout satellite en orbite autour de la Terre, le référentiel adapté est le **référentiel géocentrique** (origine au centre de la Terre, axes vers des étoiles lointaines)."
+    },
+    {
+      "id": "new-q4",
+      "type": "mcq",
+      "notion": "Troisième loi de Kepler",
+      "difficulty": "moyen",
+      "prompt": "D'après la troisième loi de Kepler pour une orbite circulaire de rayon $r$ et de période $T$ autour d'un astre de masse $M$, le rapport $\\dfrac{T^2}{r^3}$ vaut :",
+      "choices": [
+        "$\\dfrac{G M}{4\\pi^2}$",
+        "$\\dfrac{4\\pi^2}{G M}$",
+        "$\\dfrac{2\\pi}{G M}$",
+        "$4\\pi^2 G M$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Comme $T = \\dfrac{2\\pi r}{v}$ et $v^2 = \\dfrac{GM}{r}$, on a $T^2 = \\dfrac{4\\pi^2 r^3}{GM}$, donc $\\dfrac{T^2}{r^3} = \\dfrac{4\\pi^2}{GM}$."
+    },
+    {
+      "id": "new-q5",
+      "type": "mcq",
+      "notion": "Rayon orbital",
+      "difficulty": "facile",
+      "prompt": "Un satellite évolue à une altitude $h = 23\\,222\\ \\mathrm{km}$ au-dessus de la Terre (rayon $R_T = 6\\,378\\ \\mathrm{km}$). Que vaut le rayon $r$ de sa trajectoire circulaire ?",
+      "choices": [
+        "$23\\,222\\ \\mathrm{km}$",
+        "$16\\,844\\ \\mathrm{km}$",
+        "$29\\,600\\ \\mathrm{km}$",
+        "$6\\,378\\ \\mathrm{km}$"
+      ],
+      "correctIndex": 2,
+      "explanation": "Le rayon orbital se mesure depuis le **centre** de la Terre : $r = R_T + h = 6\\,378 + 23\\,222 = 29\\,600\\ \\mathrm{km}$."
+    },
+    {
+      "id": "new-q6",
+      "type": "numeric",
+      "notion": "Deuxième loi de Newton",
+      "difficulty": "facile",
+      "prompt": "Un solide de masse $m = 4{,}0\\ \\mathrm{kg}$ subit une résultante des forces de norme $F = 10\\ \\mathrm{N}$. Calculer la norme de son accélération $a$ en $\\mathrm{m\\cdot s^{-2}}$.",
+      "expectedNumeric": 2.5,
+      "expectedLatex": "2.5",
+      "expectedDisplay": "$a = 2{,}5\\ \\mathrm{m\\cdot s^{-2}}$",
+      "explanation": "D'après la 2e loi de Newton, $a = \\dfrac{F}{m} = \\dfrac{10}{4{,}0} = 2{,}5\\ \\mathrm{m\\cdot s^{-2}}$."
+    },
+    {
+      "id": "new-q7",
+      "type": "numeric",
+      "notion": "Accélération centripète",
+      "difficulty": "moyen",
+      "prompt": "Un mobile décrit un cercle de rayon $r = 50\\ \\mathrm{m}$ à vitesse constante $v = 10\\ \\mathrm{m\\cdot s^{-1}}$. Calculer son accélération normale $a_N$ en $\\mathrm{m\\cdot s^{-2}}$.",
+      "expectedNumeric": 2,
+      "expectedLatex": "2",
+      "expectedDisplay": "$a_N = 2{,}0\\ \\mathrm{m\\cdot s^{-2}}$",
+      "explanation": "$a_N = \\dfrac{v^2}{r} = \\dfrac{10^2}{50} = 2{,}0\\ \\mathrm{m\\cdot s^{-2}}$."
+    },
+    {
+      "id": "new-q8",
+      "type": "mcq",
+      "notion": "Satellite géostationnaire",
+      "difficulty": "moyen",
+      "prompt": "Laquelle de ces affirmations est **FAUSSE** pour un satellite géostationnaire ?",
+      "choices": [
+        "Son orbite est dans le plan équatorial",
+        "Il tourne dans le même sens que la Terre",
+        "On peut le placer à n'importe quelle altitude",
+        "Sa période de révolution vaut environ $23\\ \\mathrm{h}\\ 56\\ \\mathrm{min}$"
+      ],
+      "correctIndex": 2,
+      "explanation": "La 3e loi de Kepler impose une **unique** valeur de $r$ (donc d'altitude $h \\approx 35\\,800\\ \\mathrm{km}$) pour $T = T_{\\text{Terre}}$."
+    },
+    {
+      "id": "new-q9",
+      "type": "mcq",
+      "notion": "Direction de l'accélération",
+      "difficulty": "moyen",
+      "prompt": "Un mobile parcourt une trajectoire rectiligne en **freinant** ($v$ diminue). Comment est orienté le vecteur accélération $\\vec{a}$ par rapport à $\\vec{v}$ ?",
+      "choices": [
+        "Dans le même sens que $\\vec{v}$",
+        "De sens opposé à $\\vec{v}$",
+        "Perpendiculaire à $\\vec{v}$",
+        "Nul"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lorsque le mouvement est rectiligne décéléré, $\\frac{\\mathrm{d}v}{\\mathrm{d}t} < 0$, donc $\\vec{a}$ est colinéaire à $\\vec{v}$ et de sens **opposé**."
+    },
+    {
+      "id": "new-q10",
+      "type": "mcq",
+      "notion": "Variation de vitesse avec l'altitude",
+      "difficulty": "bac",
+      "prompt": "Plus l'altitude $h$ d'un satellite en orbite circulaire autour de la Terre est grande :",
+      "choices": [
+        "Plus sa vitesse $v$ est grande et plus sa période $T$ est petite",
+        "Plus sa vitesse $v$ est petite et plus sa période $T$ est grande",
+        "Sa vitesse reste constante quelle que soit l'altitude",
+        "Sa période diminue"
+      ],
+      "correctIndex": 1,
+      "explanation": "Comme $v = \\sqrt{GM/r}$ décroît avec $r$ et $T = 2\\pi\\sqrt{r^3/(GM)}$ croît avec $r$, un satellite plus haut va moins vite et met plus de temps à faire un tour."
+    }
+  ]
+}

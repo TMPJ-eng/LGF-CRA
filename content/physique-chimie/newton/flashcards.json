@@ -1,0 +1,111 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "newton",
+  "cards": [
+    {
+      "id": "new-fc-1",
+      "notion": "Vecteur vitesse",
+      "category": "formule",
+      "front": "Relation entre le vecteur position $\\overrightarrow{OM}(t)$ et le vecteur vitesse $\\vec{v}(t)$ ?",
+      "back": "$\\vec{v}(t) = \\dfrac{\\mathrm{d}\\overrightarrow{OM}}{\\mathrm{d}t}$ (en $\\mathrm{m\\cdot s^{-1}}$)."
+    },
+    {
+      "id": "new-fc-2",
+      "notion": "Vecteur accélération",
+      "category": "formule",
+      "front": "Relation entre $\\vec{v}(t)$ et le vecteur accélération $\\vec{a}(t)$ ?",
+      "back": "$\\vec{a}(t) = \\dfrac{\\mathrm{d}\\vec{v}}{\\mathrm{d}t}$ (en $\\mathrm{m\\cdot s^{-2}}$)."
+    },
+    {
+      "id": "new-fc-3",
+      "notion": "Repère de Frenet",
+      "category": "formule",
+      "front": "Expression du vecteur accélération dans le repère de Frenet $(\\vec{u}_T, \\vec{u}_N)$ ?",
+      "back": "$\\vec{a} = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t}\\vec{u}_T + \\dfrac{v^2}{r}\\vec{u}_N$."
+    },
+    {
+      "id": "new-fc-4",
+      "notion": "Sens de u_N",
+      "category": "definition",
+      "front": "Comment sont orientés les vecteurs unitaires $\\vec{u}_T$ et $\\vec{u}_N$ du repère de Frenet ?",
+      "back": "$\\vec{u}_T$ est tangent à la trajectoire dans le sens du mouvement ; $\\vec{u}_N$ lui est orthogonal et dirigé vers le **centre de courbure** (intérieur)."
+    },
+    {
+      "id": "new-fc-5",
+      "notion": "Deuxième loi de Newton",
+      "category": "formule",
+      "front": "Énoncer la deuxième loi de Newton pour un système de masse constante $m$.",
+      "back": "Dans un référentiel galiléen : $\\sum \\vec{F}_{\\text{ext}} = m\\,\\vec{a}$."
+    },
+    {
+      "id": "new-fc-6",
+      "notion": "Force gravitationnelle",
+      "category": "formule",
+      "front": "Expression vectorielle de la force gravitationnelle exercée par un astre $M$ sur un satellite $m$ à distance $r$ ?",
+      "back": "$\\vec{F}_{A/S} = G\\dfrac{M m}{r^2}\\vec{u}_N$ (dirigée vers le centre de l'astre)."
+    },
+    {
+      "id": "new-fc-7",
+      "notion": "Vitesse orbitale",
+      "category": "formule",
+      "front": "Expression de la vitesse $v$ d'un satellite en orbite circulaire de rayon $r$ autour d'un astre de masse $M$ ?",
+      "back": "$v = \\sqrt{\\dfrac{G M}{r}}$."
+    },
+    {
+      "id": "new-fc-8",
+      "notion": "Période de révolution",
+      "category": "formule",
+      "front": "Lien entre période $T$, rayon $r$ et vitesse $v$ d'un satellite en orbite circulaire ?",
+      "back": "$T = \\dfrac{2\\pi r}{v} = 2\\pi\\sqrt{\\dfrac{r^3}{G M}}$."
+    },
+    {
+      "id": "new-fc-9",
+      "notion": "3e loi de Kepler",
+      "category": "formule",
+      "front": "Écrire la 3e loi de Kepler pour une orbite circulaire de rayon $r$ et de période $T$.",
+      "back": "$\\dfrac{T^2}{r^3} = \\dfrac{4\\pi^2}{G M}$ (constante ne dépendant que de la masse $M$ de l'astre attracteur)."
+    },
+    {
+      "id": "new-fc-10",
+      "notion": "Piège r = R + h",
+      "category": "piege",
+      "front": "Quelle erreur fréquente faut-il éviter dans les calculs de satellites avec l'altitude $h$ ?",
+      "back": "Confondre le rayon orbital $r$ avec l'altitude $h$ : on a toujours **$r = R_{\\text{astre}} + h$** (converti en mètres !)."
+    },
+    {
+      "id": "new-fc-11",
+      "notion": "Satellite géostationnaire",
+      "category": "definition",
+      "front": "Quelles sont les 3 conditions pour qu'un satellite soit géostationnaire ?",
+      "back": "1) Orbite dans le plan équatorial ; 2) Même sens de rotation que la Terre ; 3) Période $T = T_{\\text{Terre}} \\approx 23\\ \\mathrm{h}\\ 56\\ \\mathrm{min}$."
+    },
+    {
+      "id": "new-fc-12",
+      "notion": "Mouvement circulaire uniforme",
+      "category": "methode",
+      "front": "Comment prouver qu'un satellite en orbite circulaire a un mouvement **uniforme** ?",
+      "back": "La 2e loi de Newton donne $\\vec{a} = G\\frac{M}{r^2}\\vec{u}_N$, donc $a_T = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$, d'où $v = \\text{cte}$."
+    },
+    {
+      "id": "new-fc-13",
+      "notion": "Référentiels usuels",
+      "category": "repere",
+      "front": "Quand utilise-t-on le référentiel terrestre, géocentrique ou héliocentrique ?",
+      "back": "Terrestre : mouvements sur Terre ; Géocentrique : satellites autour de la Terre ; Héliocentrique : planètes autour du Soleil."
+    },
+    {
+      "id": "new-fc-14",
+      "notion": "1re loi de Kepler",
+      "category": "definition",
+      "front": "Que dit la 1re loi de Kepler (loi des orbites) ?",
+      "back": "Dans le référentiel héliocentrique, la trajectoire du centre d'une planète est une **ellipse** dont le centre du Soleil occupe l'un des foyers."
+    },
+    {
+      "id": "new-fc-15",
+      "notion": "2e loi de Kepler",
+      "category": "definition",
+      "front": "Que dit la 2e loi de Kepler (loi des aires) ?",
+      "back": "Le segment Soleil-planète balaie des **aires égales pendant des durées égales** (donc la planète va plus vite au périhélie qu'à l'aphélie)."
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "newton",
+  "exercices": [
+    {
+      "id": "new-ex-1",
+      "title": "Lunes glacées de Jupiter : 2e loi de Newton et 3e loi de Kepler (Bac Centres Étrangers 2024, J2)",
+      "notion": "Satellites et 3e loi de Kepler",
+      "difficulty": "bac",
+      "estimatedMinutes": 15,
+      "isAnnale": true,
+      "annale": {
+        "session": "Centres Étrangers (Jour 2 — À la découverte des lunes glacées de Jupiter)",
+        "annee": 2024,
+        "centre": "Centres Étrangers",
+        "titre": "Mouvement circulaire d'Europe autour de Jupiter",
+        "sourceName": "Labolycée — À la découverte des lunes glacées de Jupiter",
+        "sourceUrl": "https://www.labolycee.org/la-decouverte-des-lunes-glacees-de-jupiter"
+      },
+      "reflexeCle": "Toujours dérouler la rédaction standard : Système, Référentiel jovicentrique galiléen, Force gravitationnelle, 2e loi de Newton projetée dans Frenet, puis $T = 2\\pi r/v$ pour la 3e loi de Kepler.",
+      "context": "On étudie le mouvement de la lune Europe autour de Jupiter, assimilé à un mouvement circulaire de rayon $r = 6{,}71 \\times 10^8\\ \\mathrm{m}$ dans le référentiel jovicentrique supposé galiléen.\nDonnées : $G = 6{,}67 \\times 10^{-11}\\ \\mathrm{m^3\\cdot kg^{-1}\\cdot s^{-2}}$, masse de Jupiter $M_J = 1{,}90 \\times 10^{27}\\ \\mathrm{kg}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Vitesse orbitale d'Europe",
+          "prompt": "À l'aide de la deuxième loi de Newton dans le repère de Frenet, calculer la vitesse orbitale $v$ d'Europe en $\\mathrm{km\\cdot s^{-1}}$ (arrondie à $0{,}1\\ \\mathrm{km\\cdot s^{-1}}$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "13.7",
+          "expectedNumeric": 13.74,
+          "tolerance": 0.15,
+          "unit": "km/s",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Applique $v = \\sqrt{\\dfrac{G M_J}{r}}$ en unités SI ($\\mathrm{m\\cdot s^{-1}}$).",
+            "Convertis ensuite en $\\mathrm{km\\cdot s^{-1}}$ en divisant par $1000$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application de la 2e loi de Newton dans Frenet",
+              "content": "Sur $\\vec{u}_N$ : $\\dfrac{v^2}{r} = G\\dfrac{M_J}{r^2} \\implies v = \\sqrt{\\dfrac{G M_J}{r}}$."
+            },
+            {
+              "title": "Application numérique",
+              "content": "$v = \\sqrt{\\dfrac{6{,}67 \\times 10^{-11} \\times 1{,}90 \\times 10^{27}}{6{,}71 \\times 10^8}} \\approx 1{,}374 \\times 10^4\\ \\mathrm{m\\cdot s^{-1}} \\approx 13{,}7\\ \\mathrm{km\\cdot s^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$v \\approx 13{,}7\\ \\mathrm{km\\cdot s^{-1}}$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Période de révolution en jours",
+          "prompt": "En déduire la période de révolution $T$ d'Europe autour de Jupiter en **jours terrestres** ($1\\ \\mathrm{jour} = 86\\,400\\ \\mathrm{s}$), arrondie à $0{,}05$ jour près.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "3.55",
+          "expectedNumeric": 3.55,
+          "tolerance": 0.08,
+          "unit": "jours",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule d'abord $T = \\dfrac{2\\pi r}{v}$ en secondes (avec $v = 1{,}374 \\times 10^4\\ \\mathrm{m\\cdot s^{-1}}$).",
+            "Divise le résultat en secondes par $86\\,400$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Période en secondes",
+              "content": "$T = \\dfrac{2\\pi \\times 6{,}71 \\times 10^8}{1{,}374 \\times 10^4} \\approx 3{,}068 \\times 10^5\\ \\mathrm{s}$."
+            },
+            {
+              "title": "Conversion en jours",
+              "content": "$T = \\dfrac{3{,}068 \\times 10^5}{86\\,400} \\approx 3{,}55\\ \\mathrm{jours}$."
+            }
+          ],
+          "expectedDisplay": "$T \\approx 3{,}55\\ \\mathrm{jours}$"
+        }
+      ]
+    },
+    {
+      "id": "new-ex-2",
+      "title": "Satellite de navigation Galileo (inspiré TP LGF)",
+      "notion": "Orbite circulaire et altitude",
+      "difficulty": "moyen",
+      "estimatedMinutes": 12,
+      "isAnnale": false,
+      "reflexeCle": "Ne pas oublier $r = R_T + h$ en mètres !",
+      "context": "Les satellites européens Galileo décrivent une orbite circulaire autour de la Terre à l'altitude $h = 23\\,222\\ \\mathrm{km}$.\nDonnées : $R_T = 6\\,378\\ \\mathrm{km}$, $G = 6{,}67 \\times 10^{-11}\\ \\mathrm{SI}$, $M_T = 5{,}97 \\times 10^{24}\\ \\mathrm{kg}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Vitesse d'un satellite Galileo",
+          "prompt": "Calculer la vitesse $v$ d'un satellite Galileo en $\\mathrm{km\\cdot s^{-1}}$ (arrondie à $0{,}05\\ \\mathrm{km\\cdot s^{-1}}$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "3.67",
+          "expectedNumeric": 3.67,
+          "tolerance": 0.06,
+          "unit": "km/s",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Rayon orbital : $r = R_T + h = 29\\,600\\ \\mathrm{km} = 2{,}96 \\times 10^7\\ \\mathrm{m}$.",
+            "Calcule $v = \\sqrt{\\dfrac{G M_T}{r}}$ puis convertis en $\\mathrm{km\\cdot s^{-1}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Rayon orbital en mètres",
+              "content": "$r = 6\\,378 + 23\\,222 = 29\\,600\\ \\mathrm{km} = 2{,}960 \\times 10^7\\ \\mathrm{m}$."
+            },
+            {
+              "title": "Calcul de $v$",
+              "content": "$v = \\sqrt{\\dfrac{6{,}67 \\times 10^{-11} \\times 5{,}97 \\times 10^{24}}{2{,}960 \\times 10^7}} \\approx 3{,}67 \\times 10^3\\ \\mathrm{m\\cdot s^{-1}} = 3{,}67\\ \\mathrm{km\\cdot s^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$v \\approx 3{,}67\\ \\mathrm{km\\cdot s^{-1}}$"
+        }
+      ]
+    }
+  ]
+}
