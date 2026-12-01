@@ -1,0 +1,111 @@
+{
+  "subject": "mathematiques",
+  "chapterSlug": "schema-bernoulli",
+  "cards": [
+    {
+      "id": "ber-fc-1",
+      "notion": "Épreuve de Bernoulli",
+      "category": "definition",
+      "front": "Qu'est-ce qu'une épreuve de Bernoulli de paramètre $p$ ?",
+      "back": "Une expérience aléatoire à exactement **2 issues** : succès ($S$, proba $p$) et échec ($\\overline{S}$, proba $1-p$)."
+    },
+    {
+      "id": "ber-fc-2",
+      "notion": "Schéma de Bernoulli",
+      "category": "definition",
+      "front": "Qu'est-ce qu'un schéma de Bernoulli de paramètres $n$ et $p$ ?",
+      "back": "La répétition de $n$ épreuves de Bernoulli **identiques et indépendantes**."
+    },
+    {
+      "id": "ber-fc-3",
+      "notion": "Loi binomiale",
+      "category": "formule",
+      "front": "Formule de $P(X = k)$ pour $X \\sim \\mathcal{B}(n ; p)$ ?",
+      "back": "$P(X = k) = \\binom{n}{k} p^k (1 - p)^{n - k}$ pour $k \\in \\{0, 1, \\dots, n\\}$."
+    },
+    {
+      "id": "ber-fc-4",
+      "notion": "Espérance",
+      "category": "formule",
+      "front": "Espérance $E(X)$ d'une loi binomiale $\\mathcal{B}(n ; p)$ ?",
+      "back": "$E(X) = n \\times p$."
+    },
+    {
+      "id": "ber-fc-5",
+      "notion": "Variance",
+      "category": "formule",
+      "front": "Variance $V(X)$ d'une loi binomiale $\\mathcal{B}(n ; p)$ ?",
+      "back": "$V(X) = np(1 - p)$."
+    },
+    {
+      "id": "ber-fc-6",
+      "notion": "Écart-type",
+      "category": "formule",
+      "front": "Écart-type $\\sigma(X)$ d'une loi binomiale $\\mathcal{B}(n ; p)$ ?",
+      "back": "$\\sigma(X) = \\sqrt{np(1 - p)}$."
+    },
+    {
+      "id": "ber-fc-7",
+      "notion": "Rédaction Bac",
+      "category": "methode",
+      "front": "Quels sont les 4 mots-clés obligatoires pour justifier que $X \\sim \\mathcal{B}(n;p)$ au Bac ?",
+      "back": "1) $n$ épreuves de Bernoulli (succès $p$) ; 2) **identiques** ; 3) **indépendantes** ; 4) $X$ compte le **nombre de succès**."
+    },
+    {
+      "id": "ber-fc-8",
+      "notion": "Au moins un succès",
+      "category": "formule",
+      "front": "Expression directe de $P(X \\ge 1)$ pour $X \\sim \\mathcal{B}(n;p)$ ?",
+      "back": "$P(X \\ge 1) = 1 - P(X = 0) = 1 - (1 - p)^n$."
+    },
+    {
+      "id": "ber-fc-9",
+      "notion": "Inégalité large",
+      "category": "piege",
+      "front": "Comment calculer $P(X \\ge k)$ avec la fonction de répartition $P(X \\le \\dots)$ ?",
+      "back": "$P(X \\ge k) = 1 - P(X \\le k - 1)$ (attention au $k-1$, pas $k$ !)."
+    },
+    {
+      "id": "ber-fc-10",
+      "notion": "Inégalité stricte",
+      "category": "piege",
+      "front": "Comment calculer $P(X > k)$ et $P(X < k)$ pour une loi discrète ?",
+      "back": "$P(X > k) = 1 - P(X \\le k)$ et $P(X < k) = P(X \\le k - 1)$."
+    },
+    {
+      "id": "ber-fc-11",
+      "notion": "Intervalle discret",
+      "category": "formule",
+      "front": "Comment exprimer $P(a \\le X \\le b)$ avec la fonction de répartition ?",
+      "back": "$P(a \\le X \\le b) = P(X \\le b) - P(X \\le a - 1)$."
+    },
+    {
+      "id": "ber-fc-12",
+      "notion": "Recherche de seuil",
+      "category": "piege",
+      "front": "Quel est le piège de signe quand on résout $(1-p)^n \\le \\alpha$ avec $\\ln$ ?",
+      "back": "Comme $0 < 1-p < 1$, on a $\\ln(1-p) < 0$ : diviser par $\\ln(1-p)$ **change le sens de l'inégalité** !"
+    },
+    {
+      "id": "ber-fc-13",
+      "notion": "Coefficient binomial",
+      "category": "definition",
+      "front": "Que représente $\\binom{n}{k}$ dans $P(X=k) = \\binom{n}{k} p^k(1-p)^{n-k}$ ?",
+      "back": "Le nombre de chemins de l'arbre pondéré contenant exactement $k$ succès et $n-k$ échecs (chacun ayant pour probabilité $p^k(1-p)^{n-k}$)."
+    },
+    {
+      "id": "ber-fc-14",
+      "notion": "Tirage assimilé avec remise",
+      "category": "methode",
+      "front": "Quand peut-on modéliser un tirage sans remise dans une population par une loi binomiale ?",
+      "back": "Lorsque l'effectif de la population est très grand devant la taille $n$ de l'échantillon (le tirage est assimilé à un tirage avec remise, donc indépendant)."
+    },
+    {
+      "id": "ber-fc-15",
+      "notion": "Sens de E(X)",
+      "category": "definition",
+      "front": "Comment interpréter $E(X) = np$ dans un contexte concret du Bac ?",
+      "back": "Sur un grand nombre d'échantillons de taille $n$, on obtient **en moyenne** $np$ succès."
+    }
+  ]
+}

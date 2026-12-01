@@ -45,7 +45,8 @@ Utiliser uniquement de **vraies annales** (APMEP pour les maths, Labolycée pour
   - `/controle` : configuration multi-chapitres, chronomètre en direct, navigation libre, bilan `/20`, historique localStorage.
   - `/outils` : 6 onglets complets (Chiffres significatifs, Unités SI & pièges, SOS Première, 31 Repères Philo, Frise Histoire, Simulateur Bac 2026/2027).
 - **Chapitres livrés & validés** :
-  - Maths 1 : `suites` (cours, quiz, flashcards, exercices + annale Bac Métropole 2024).
+  - Maths (5/5 complets) : `suites`, `geometrie-espace`, `denombrement`, `limites-fonctions`, `schema-bernoulli`.
+  - Physique-Chimie : en cours.
 - **Fondations M1** : Config Next.js 16 export statique, Tailwind, KaTeX, MathLive, `src/lib/*`, `scripts/validate-content.mjs`, 25 tests unitaires verts.
 
 ## 3. 🟡 Presque fini (squelettes à compléter)

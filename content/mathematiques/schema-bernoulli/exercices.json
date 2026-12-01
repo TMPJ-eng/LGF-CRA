@@ -1,0 +1,150 @@
+{
+  "subject": "mathematiques",
+  "chapterSlug": "schema-bernoulli",
+  "exercices": [
+    {
+      "id": "ber-ex-1",
+      "title": "Contrôle qualité : loi binomiale et recherche de seuil (Bac Métropole 2024, inspiré Sujet 2)",
+      "notion": "Loi binomiale et seuil",
+      "difficulty": "bac",
+      "estimatedMinutes": 15,
+      "isAnnale": true,
+      "annale": {
+        "session": "Métropole — Antilles-Guyane (Sujet 2)",
+        "annee": 2024,
+        "centre": "Métropole",
+        "titre": "Probabilités — Schéma de Bernoulli et loi binomiale",
+        "sourceName": "APMEP — Annales Terminale Générale",
+        "sourceUrl": "https://www.apmep.fr/Annales-Terminale-Generale"
+      },
+      "reflexeCle": "Toujours justifier les 4 critères de la loi binomiale. Pour la recherche de seuil sur $P(X \\ge 1)$, passer à $1 - (1-p)^n$ puis résoudre avec $\\ln$ en inversant l'inégalité.",
+      "context": "Dans une grande production industrielle, la probabilité qu'un composant soit défectueux est $p = 0{,}05$. On prélève au hasard un échantillon de $n = 20$ composants (prélèvement assimilé à un tirage avec remise). On note $X$ le nombre de composants défectueux dans l'échantillon.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Espérance",
+          "prompt": "Justifier que $X$ suit la loi binomiale $\\mathcal{B}(20 ; 0{,}05)$, puis calculer son espérance $E(X)$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1",
+          "expectedNumeric": 1,
+          "keyboardPreset": "proba",
+          "hints": [
+            "$E(X) = n \\times p = 20 \\times 0{,}05$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Justification de la loi",
+              "content": "On répète $20$ fois de manière identique et indépendante une épreuve de Bernoulli de succès « le composant est défectueux » de probabilité $p = 0{,}05$. $X$ compte le nombre de succès, donc $X \\sim \\mathcal{B}(20 ; 0{,}05)$."
+            },
+            {
+              "title": "Calcul de l'espérance",
+              "content": "$E(X) = 20 \\times 0{,}05 = 1$. En moyenne, on trouve 1 composant défectueux par lot de 20."
+            }
+          ],
+          "expectedDisplay": "$E(X) = 1$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Probabilité exacte",
+          "prompt": "Calculer $P(X = 0)$ arrondi à $10^{-3}$ près.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.358",
+          "expectedNumeric": 0.3585,
+          "tolerance": 0.002,
+          "keyboardPreset": "proba",
+          "hints": [
+            "$P(X = 0) = (1 - 0{,}05)^{20} = 0{,}95^{20}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $P(X = 0)$",
+              "content": "$P(X = 0) = \\binom{20}{0} 0{,}05^0 \\times 0{,}95^{20} = 0{,}95^{20} \\approx 0{,}3585 \\approx 0{,}358$."
+            }
+          ],
+          "expectedDisplay": "$P(X = 0) = 0{,}95^{20} \\approx 0{,}358$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Recherche de seuil",
+          "prompt": "On prélève désormais un échantillon de taille $n$ quelconque. Quel est le plus petit entier $n$ tel que la probabilité d'avoir **au moins un** composant défectueux soit supérieure ou égale à $0{,}9$ ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "45",
+          "expectedNumeric": 45,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Écris $1 - 0{,}95^n \\ge 0{,}9 \\iff 0{,}95^n \\le 0{,}1$.",
+            "Applique $\\ln$ : $n \\ge \\dfrac{\\ln(0{,}1)}{\\ln(0{,}95)} \\approx 44{,}89$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Mise en inéquation",
+              "content": "$P(X \\ge 1) \\ge 0{,}9 \\iff 1 - 0{,}95^n \\ge 0{,}9 \\iff 0{,}95^n \\le 0{,}1$."
+            },
+            {
+              "title": "Résolution par $\\ln$",
+              "content": "$n \\ln(0{,}95) \\le \\ln(0{,}1) \\iff n \\ge \\dfrac{\\ln(0{,}1)}{\\ln(0{,}95)} \\approx 44{,}89$ (sens inversé car $\\ln(0{,}95) < 0$). Le plus petit entier est $n = 45$."
+            }
+          ],
+          "expectedDisplay": "$n = 45$"
+        }
+      ]
+    },
+    {
+      "id": "ber-ex-2",
+      "title": "QCM au hasard : calculs exacts de loi binomiale",
+      "notion": "Loi binomiale",
+      "difficulty": "facile",
+      "estimatedMinutes": 10,
+      "isAnnale": false,
+      "reflexeCle": "Dans un QCM à 4 réponses (1 seule bonne) répondu au hasard, chaque question est une épreuve de Bernoulli de paramètre $p = \\frac{1}{4} = 0{,}25$.",
+      "context": "Un élève répond totalement au hasard à un QCM de 4 questions indépendantes comportant chacune 4 propositions (dont une seule est exacte). On note $X$ le nombre de bonnes réponses.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Exactement 2 bonnes réponses",
+          "prompt": "Calculer la probabilité exacte $P(X = 2)$ sous forme de fraction irréductible ou de décimal (à $10^{-3}$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "exact-fraction",
+          "expectedLatex": "\\frac{27}{128}",
+          "expectedNumeric": 0.2109375,
+          "tolerance": 0.001,
+          "keyboardPreset": "proba",
+          "hints": [
+            "$X \\sim \\mathcal{B}(4 ; \\frac{1}{4})$.",
+            "$P(X = 2) = \\binom{4}{2} \\left(\\frac{1}{4}\\right)^2 \\left(\\frac{3}{4}\\right)^2 = 6 \\times \\frac{9}{256}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application de la formule",
+              "content": "$P(X = 2) = \\binom{4}{2} \\left(\\dfrac{1}{4}\\right)^2 \\left(\\dfrac{3}{4}\\right)^2 = 6 \\times \\dfrac{1}{16} \\times \\dfrac{9}{16} = \\dfrac{54}{256} = \\dfrac{27}{128} \\approx 0{,}211$."
+            }
+          ],
+          "expectedDisplay": "$\\dfrac{27}{128} \\approx 0{,}211$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Espérance et variance",
+          "prompt": "Calculer la variance $V(X)$ (fraction ou décimal exact).",
+          "inputMode": "mathlive",
+          "evalMode": "exact-fraction",
+          "expectedLatex": "\\frac{3}{4}",
+          "expectedNumeric": 0.75,
+          "keyboardPreset": "proba",
+          "hints": [
+            "$V(X) = n p (1 - p) = 4 \\times \\frac{1}{4} \\times \\frac{3}{4}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de la variance",
+              "content": "$V(X) = 4 \\times \\dfrac{1}{4} \\times \\dfrac{3}{4} = \\dfrac{3}{4} = 0{,}75$."
+            }
+          ],
+          "expectedDisplay": "$V(X) = \\dfrac{3}{4} = 0{,}75$"
+        }
+      ]
+    }
+  ]
+}
