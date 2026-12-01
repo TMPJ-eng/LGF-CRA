@@ -1,0 +1,25 @@
+{
+  "subject": "mathematiques",
+  "chapterSlug": "suites",
+  "cards": [
+    {"id":"suites-f01","notion":"Récurrence","category":"definition","front":"Principe du raisonnement par récurrence","back":"Si $P(n_0)$ est vraie (**initialisation**) et si $P(k)\\Rightarrow P(k+1)$ pour tout $k\\ge n_0$ (**hérédité**), alors $P(n)$ est vraie pour tout $n\\ge n_0$."},
+    {"id":"suites-f02","notion":"Récurrence","category":"piege","front":"Pourquoi l'initialisation est-elle indispensable ?","back":"Sans elle on « prouve » des propriétés fausses : « $2^n$ divisible par 3 » est héréditaire mais jamais vraie."},
+    {"id":"suites-f03","notion":"Récurrence","category":"methode","front":"Les 4 étapes de rédaction d'une récurrence","back":"1) Énoncer $P(n)$ 2) Initialisation 3) Hérédité (hypothèse de récurrence, montrer $P(k+1)$) 4) Conclusion."},
+    {"id":"suites-f04","notion":"Bernoulli","category":"formule","front":"Inégalité de Bernoulli","back":"$(1+a)^n\\ge1+na$ pour $a\\ge0$ et $n\\in\\mathbb N$. Prouvée par récurrence."},
+    {"id":"suites-f05","notion":"Limites","category":"definition","front":"$\\lim u_n=+\\infty$","back":"$u_n$ est aussi grand que l'on veut à partir d'un certain rang : $\\forall A,\\ \\exists n_0,\\ n\\ge n_0\\Rightarrow u_n>A$."},
+    {"id":"suites-f06","notion":"Limites","category":"definition","front":"$\\lim u_n=L$","back":"Tout intervalle ouvert contenant $L$ contient tous les termes à partir d'un certain rang. La suite est dite convergente."},
+    {"id":"suites-f07","notion":"Limites","category":"piege","front":"Divergente $\\Rightarrow$ limite infinie ?","back":"**Non.** $((-1)^n)$ est divergente sans aucune limite."},
+    {"id":"suites-f08","notion":"Limites","category":"formule","front":"Limites usuelles","back":"$n,\\ n^2,\\ \\sqrt n\\to+\\infty$ ; $\\dfrac1n,\\ \\dfrac1{n^2},\\ \\dfrac1{\\sqrt n}\\to0$."},
+    {"id":"suites-f09","notion":"Formes indéterminées","category":"definition","front":"Les 4 formes indéterminées","back":"$\\infty-\\infty$, $\\ 0\\times\\infty$, $\\ \\dfrac\\infty\\infty$, $\\ \\dfrac00$."},
+    {"id":"suites-f10","notion":"Formes indéterminées","category":"methode","front":"Lever une F.I. avec un polynôme","back":"Factoriser par le terme de plus haut degré, puis utiliser $\\dfrac1n\\to0$."},
+    {"id":"suites-f11","notion":"Comparaison","category":"definition","front":"Théorème de comparaison","back":"$u_n\\le v_n$ à partir d'un rang et $\\lim u_n=+\\infty\\Rightarrow\\lim v_n=+\\infty$."},
+    {"id":"suites-f12","notion":"Gendarmes","category":"definition","front":"Théorème des gendarmes","back":"$u_n\\le v_n\\le w_n$ et $\\lim u_n=\\lim w_n=L\\Rightarrow\\lim v_n=L$."},
+    {"id":"suites-f13","notion":"Gendarmes","category":"methode","front":"Comparaison ou encadrement ?","back":"Comparaison : limite **infinie**. Encadrement : limite **finie**."},
+    {"id":"suites-f14","notion":"Convergence monotone","category":"definition","front":"Théorème de convergence monotone","back":"Croissante et majorée $\\Rightarrow$ convergente. Décroissante et minorée $\\Rightarrow$ convergente. (Admis)"},
+    {"id":"suites-f15","notion":"Convergence monotone","category":"piege","front":"Que ne donne PAS la convergence monotone ?","back":"La **valeur** de la limite. Décroissante minorée par $2$ : limite $\\ge2$, pas forcément $2$."},
+    {"id":"suites-f16","notion":"Convergence monotone","category":"definition","front":"Corollaire (non majorée)","back":"Croissante non majorée $\\Rightarrow\\lim u_n=+\\infty$ ; décroissante non minorée $\\Rightarrow\\lim u_n=-\\infty$."},
+    {"id":"suites-f17","notion":"Suite géométrique","category":"formule","front":"Limite de $q^n$","back":"$q\\le-1$ : pas de limite ; $-1<q<1$ : $0$ ; $q=1$ : $1$ ; $q>1$ : $+\\infty$."},
+    {"id":"suites-f18","notion":"Suite géométrique","category":"formule","front":"Somme $1+q+\\dots+q^n$","back":"$\\dfrac{1-q^{n+1}}{1-q}$ pour $q\\ne1$ ($n+1$ termes)."},
+    {"id":"suites-f19","notion":"Suite récurrente","category":"methode","front":"Trouver la limite de $u_{n+1}=f(u_n)$ convergente","back":"Si $f$ est continue, la limite $L$ vérifie $L=f(L)$ : résoudre cette équation."}
+  ]
+}

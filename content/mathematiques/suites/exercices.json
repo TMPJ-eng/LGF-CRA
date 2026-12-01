@@ -1,0 +1,339 @@
+{
+  "subject": "mathematiques",
+  "chapterSlug": "suites",
+  "exercices": [
+    {
+      "id": "suites-ex-1",
+      "title": "Limites de suites : factorisation et théorème des gendarmes",
+      "notion": "Formes indéterminées et théorème des gendarmes",
+      "difficulty": "facile",
+      "estimatedMinutes": 10,
+      "isAnnale": false,
+      "reflexeCle": "Face à une forme indéterminée $\\frac{\\infty}{\\infty}$, factoriser par le terme prépondérant au numérateur et au dénominateur. Face à $(-1)^n$ ou $\\sin(n)$, encadrer entre $-1$ et $1$ puis appliquer le théorème des gendarmes.",
+      "context": "On étudie la convergence de trois suites définies pour tout entier naturel $n \\ge 1$ :\n- $u_n = \\dfrac{3n^2 - 5n + 1}{2n^2 + 7}$\n- $v_n = \\dfrac{2n + (-1)^n}{n}$\n- $w_n = 5 - 3 \\times \\left(\\dfrac{2}{5}\\right)^n$",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1",
+          "prompt": "Déterminer la limite de la suite $(u_n)$ lorsque $n \\to +\\infty$. Donner la valeur exacte (fraction irréductible ou décimal).",
+          "inputMode": "mathlive",
+          "evalMode": "exact-fraction",
+          "expectedLatex": "\\frac{3}{2}",
+          "expectedNumeric": 1.5,
+          "keyboardPreset": "maths",
+          "hints": [
+            "C'est une forme indéterminée $\\frac{+\\infty}{+\\infty}$. Factorise le numérateur et le dénominateur par $n^2$.",
+            "On obtient $u_n = \\dfrac{3 - \\frac{5}{n} + \\frac{1}{n^2}}{2 + \\frac{7}{n^2}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Factorisation par le terme prépondérant $n^2$",
+              "content": "Pour tout $n \\ge 1$, $u_n = \\dfrac{n^2\\left(3 - \\frac{5}{n} + \\frac{1}{n^2}\\right)}{n^2\\left(2 + \\frac{7}{n^2}\\right)} = \\dfrac{3 - \\frac{5}{n} + \\frac{1}{n^2}}{2 + \\frac{7}{n^2}}$."
+            },
+            {
+              "title": "Passage à la limite",
+              "content": "Comme $\\lim_{n \\to +\\infty} \\frac{1}{n} = 0$ et $\\lim_{n \\to +\\infty} \\frac{1}{n^2} = 0$, par quotient : $\\lim_{n \\to +\\infty} u_n = \\dfrac{3}{2}$."
+            }
+          ],
+          "expectedDisplay": "$\\lim_{n \\to +\\infty} u_n = \\dfrac{3}{2}$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2",
+          "prompt": "À l'aide du théorème des gendarmes, déterminer $\\lim_{n \\to +\\infty} v_n$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2",
+          "expectedNumeric": 2,
+          "keyboardPreset": "maths",
+          "hints": [
+            "Encadre $(-1)^n$ pour tout entier naturel $n \\ge 1$ : $-1 \\le (-1)^n \\le 1$.",
+            "Divise ensuite par $n > 0$ après avoir ajouté $2n$, ou écris $v_n = 2 + \\dfrac{(-1)^n}{n}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Encadrement de $v_n$",
+              "content": "Pour tout $n \\ge 1$, $-1 \\le (-1)^n \\le 1$, donc $2 - \\dfrac{1}{n} \\le 2 + \\dfrac{(-1)^n}{n} \\le 2 + \\dfrac{1}{n}$, soit $2 - \\dfrac{1}{n} \\le v_n \\le 2 + \\dfrac{1}{n}$."
+            },
+            {
+              "title": "Application du théorème des gendarmes",
+              "content": "Or $\\lim_{n \\to +\\infty} \\left(2 - \\frac{1}{n}\\right) = 2$ et $\\lim_{n \\to +\\infty} \\left(2 + \\frac{1}{n}\\right) = 2$. D'après le théorème des gendarmes, $\\lim_{n \\to +\\infty} v_n = 2$."
+            }
+          ],
+          "expectedDisplay": "$\\lim_{n \\to +\\infty} v_n = 2$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3",
+          "prompt": "Déterminer $\\lim_{n \\to +\\infty} w_n$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "5",
+          "expectedNumeric": 5,
+          "keyboardPreset": "maths",
+          "hints": [
+            "Compare la raison $q = \\frac{2}{5}$ à $-1$ et $1$.",
+            "Comme $-1 < \\frac{2}{5} < 1$, on a $\\lim_{n \\to +\\infty} \\left(\\frac{2}{5}\\right)^n = 0$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Limite de la suite géométrique",
+              "content": "Comme $-1 < \\dfrac{2}{5} < 1$, on a $\\lim_{n \\to +\\infty} \\left(\\dfrac{2}{5}\\right)^n = 0$."
+            },
+            {
+              "title": "Conclusion par opérations sur les limites",
+              "content": "Par produit et somme, $\\lim_{n \\to +\\infty} w_n = 5 - 3 \\times 0 = 5$."
+            }
+          ],
+          "expectedDisplay": "$\\lim_{n \\to +\\infty} w_n = 5$"
+        }
+      ]
+    },
+    {
+      "id": "suites-ex-2",
+      "title": "Suite arithmético-géométrique et suite auxiliaire",
+      "notion": "Suite géométrique",
+      "difficulty": "moyen",
+      "estimatedMinutes": 15,
+      "isAnnale": false,
+      "reflexeCle": "Pour $u_{n+1} = a u_n + b$ ($a \\ne 1$), résoudre l'équation du point fixe $\\ell = a\\ell + b$, puis montrer que $v_n = u_n - \\ell$ est géométrique de raison $a$.",
+      "context": "On considère la suite $(u_n)$ définie par $u_0 = 20$ et, pour tout entier naturel $n$, $u_{n+1} = 0{,}8 u_n + 12$.\nOn définit la suite auxiliaire $(v_n)$ par $v_n = u_n - 60$ pour tout $n \\in \\mathbb{N}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1",
+          "prompt": "Calculer $u_1$ puis $v_0$. Indiquer la valeur de $u_1$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "28",
+          "expectedNumeric": 28,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Remplace $n = 0$ dans la relation de récurrence : $u_1 = 0{,}8 u_0 + 12$.",
+            "$0{,}8 \\times 20 = 16$, puis ajoute $12$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $u_1$",
+              "content": "$u_1 = 0{,}8 \\times 20 + 12 = 16 + 12 = 28$."
+            },
+            {
+              "title": "Calcul de $v_0$",
+              "content": "$v_0 = u_0 - 60 = 20 - 60 = -40$."
+            }
+          ],
+          "expectedDisplay": "$u_1 = 28$ (et $v_0 = -40$)"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2",
+          "prompt": "La suite $(v_n)$ est géométrique. Quelle est sa raison $q$ ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.8",
+          "expectedNumeric": 0.8,
+          "acceptedVariants": ["4/5", "\\frac{4}{5}"],
+          "keyboardPreset": "maths",
+          "hints": [
+            "Exprime $v_{n+1}$ en fonction de $u_{n+1}$, puis remplace $u_{n+1}$ par $0{,}8 u_n + 12$.",
+            "Factorise par $0{,}8$ pour faire apparaître $u_n - 60 = v_n$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $v_{n+1}$",
+              "content": "Pour tout $n \\in \\mathbb{N}$, $v_{n+1} = u_{n+1} - 60 = 0{,}8 u_n + 12 - 60 = 0{,}8 u_n - 48$."
+            },
+            {
+              "title": "Factorisation",
+              "content": "$v_{n+1} = 0{,}8(u_n - 60) = 0{,}8 v_n$. Donc $(v_n)$ est géométrique de raison $q = 0{,}8$ et de premier terme $v_0 = -40$."
+            }
+          ],
+          "expectedDisplay": "$q = 0{,}8 = \\dfrac{4}{5}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3",
+          "prompt": "Exprimer $u_n$ en fonction de $n$.",
+          "inputMode": "mathlive",
+          "evalMode": "symbolic",
+          "expectedLatex": "60 - 40 \\times 0.8^n",
+          "symbolicVariables": ["n"],
+          "keyboardPreset": "maths",
+          "hints": [
+            "Écris d'abord le terme général de la suite géométrique : $v_n = v_0 \\times q^n$.",
+            "Utilise ensuite $u_n = v_n + 60$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Terme général de $(v_n)$",
+              "content": "Pour tout $n \\in \\mathbb{N}$, $v_n = v_0 \\times q^n = -40 \\times 0{,}8^n$."
+            },
+            {
+              "title": "Expression explicite de $(u_n)$",
+              "content": "Comme $v_n = u_n - 60$, on obtient $u_n = 60 - 40 \\times 0{,}8^n$."
+            }
+          ],
+          "expectedDisplay": "$u_n = 60 - 40 \\times 0{,}8^n$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4",
+          "prompt": "En déduire $\\lim_{n \\to +\\infty} u_n$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "60",
+          "expectedNumeric": 60,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Comme $-1 < 0{,}8 < 1$, que vaut $\\lim_{n \\to +\\infty} 0{,}8^n$ ?"
+          ],
+          "solutionSteps": [
+            {
+              "title": "Limite de $u_n$",
+              "content": "Comme $-1 < 0{,}8 < 1$, $\\lim_{n \\to +\\infty} 0{,}8^n = 0$. Donc $\\lim_{n \\to +\\infty} u_n = 60 - 40 \\times 0 = 60$."
+            }
+          ],
+          "expectedDisplay": "$\\lim_{n \\to +\\infty} u_n = 60$"
+        }
+      ]
+    },
+    {
+      "id": "suites-ex-3",
+      "title": "Vrai / Faux — Encadrement et monotonie (Bac Métropole 2024)",
+      "notion": "Théorème des gendarmes et monotonie",
+      "difficulty": "bac",
+      "estimatedMinutes": 10,
+      "isAnnale": true,
+      "annale": {
+        "session": "Métropole — Antilles-Guyane (Sujet 1, Exercice 1)",
+        "annee": 2024,
+        "centre": "Métropole",
+        "titre": "Affirmations 3 et 4 sur les suites encadrées",
+        "sourceName": "APMEP — Annales Terminale Générale",
+        "sourceUrl": "https://www.apmep.fr/Annales-Terminale-Generale"
+      },
+      "reflexeCle": "Pour un Vrai/Faux sur les suites : pour prouver qu'une affirmation est FAUSSE, un contre-exemple simple comme $v_n = (-1)^n$ suffit. Attention : le théorème des gendarmes exige que les deux suites encadrantes aient la MÊME limite !",
+      "context": "On considère trois suites $(u_n)$, $(v_n)$ et $(w_n)$ telles que, pour tout entier naturel $n$ :\n$$u_n \\le v_n \\le w_n$$\nDe plus, la suite $(u_n)$ converge vers $-1$ et la suite $(w_n)$ converge vers $1$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Affirmation 3 (Bac 2024)",
+          "prompt": "« La suite $(v_n)$ converge vers un nombre réel $\\ell$ appartenant à l'intervalle $[-1 ; 1]$. » Cette affirmation est-elle vraie ou fausse ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Vraie : d'après le théorème des gendarmes, $(v_n)$ converge entre $-1$ et $1$.",
+            "Fausse : les deux suites encadrantes n'ont pas la même limite, donc $(v_n)$ peut diverger (ex. $v_n = (-1)^n$).",
+            "Vraie : toute suite bornée est convergente.",
+            "Fausse : la limite pourrait être strictement supérieure à $1$."
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Vérifie les hypothèses du théorème des gendarmes : ici $\\lim u_n = -1 \\ne 1 = \\lim w_n$.",
+            "Teste avec $u_n = -1 - \\frac{1}{n+1}$, $w_n = 1 + \\frac{1}{n+1}$ et $v_n = (-1)^n$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Analyse des hypothèses",
+              "content": "La suite $(v_n)$ est bornée, mais une suite bornée ne converge pas nécessairement (il faudrait en plus qu'elle soit monotone, ou que les deux suites encadrantes aient la même limite)."
+            },
+            {
+              "title": "Contre-exemple rigoureux",
+              "content": "Posons $u_n = -1 - \\frac{1}{n+1}$, $v_n = (-1)^n$ et $w_n = 1 + \\frac{1}{n+1}$. Pour tout $n$, $u_n \\le -1 \\le v_n \\le 1 \\le w_n$, $\\lim u_n = -1$, $\\lim w_n = 1$, mais $(v_n)$ diverge. L'affirmation est donc **FAUSSE**."
+            }
+          ],
+          "expectedDisplay": "**Fausse** (contre-exemple : $v_n = (-1)^n$)."
+        },
+        {
+          "id": "p2",
+          "label": "Affirmation 4 (Bac 2024)",
+          "prompt": "On suppose de plus que $(u_n)$ est **croissante** et que $(w_n)$ est **décroissante**. Affirmation : « Pour tout entier naturel $n$, $u_0 \\le v_n \\le w_0$. »",
+          "inputMode": "mcq",
+          "choices": [
+            "Vraie : pour tout $n \\ge 0$, $u_0 \\le u_n \\le v_n \\le w_n \\le w_0$.",
+            "Fausse : on ne connaît pas le sens de variation de $(v_n)$.",
+            "Fausse : l'inégalité n'est vraie qu'à partir d'un certain rang $n_0$.",
+            "Vraie uniquement si $(v_n)$ est convergente."
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Que dit la croissance de $(u_n)$ sur la comparaison entre $u_0$ et $u_n$ ?",
+            "Enchaîne les inégalités : $u_0 \\le u_n$, $u_n \\le v_n \\le w_n$, et $w_n \\le w_0$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Utilisation de la monotonie",
+              "content": "Comme $(u_n)$ est croissante, pour tout $n \\ge 0$, $u_0 \\le u_n$. Comme $(w_n)$ est décroissante, pour tout $n \\ge 0$, $w_n \\le w_0$."
+            },
+            {
+              "title": "Transitivité des inégalités",
+              "content": "En combinant avec $u_n \\le v_n \\le w_n$, on obtient pour tout $n \\in \\mathbb{N}$ : $u_0 \\le u_n \\le v_n \\le w_n \\le w_0$. L'affirmation est donc **VRAIE**."
+            }
+          ],
+          "expectedDisplay": "**Vraie** ($u_0 \\le u_n \\le v_n \\le w_n \\le w_0$)."
+        }
+      ]
+    },
+    {
+      "id": "suites-ex-4",
+      "title": "Récurrence et théorème de convergence monotone",
+      "notion": "Récurrence et convergence monotone",
+      "difficulty": "bac",
+      "estimatedMinutes": 15,
+      "isAnnale": false,
+      "reflexeCle": "Pour montrer qu'une suite récurrente $u_{n+1} = f(u_n)$ converge sans forme explicite : 1) prouver par récurrence qu'elle est bornée et monotone (en utilisant la croissance de $f$), 2) invoquer le théorème de convergence monotone, 3) passer à la limite dans $u_{n+1} = f(u_n)$.",
+      "context": "On définit la suite $(u_n)$ par $u_0 = 1$ et, pour tout entier naturel $n$, $u_{n+1} = \\dfrac{1}{2}u_n + 3$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Récurrence",
+          "prompt": "Démontrer par récurrence que, pour tout entier naturel $n$, $1 \\le u_n \\le u_{n+1} \\le 6$. Rédiger la démonstration au brouillon puis vérifier les étapes.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Initialisation ($n=0$) : calcule $u_1 = \\frac{1}{2} \\times 1 + 3 = 3{,}5$ et vérifie $1 \\le 1 \\le 3{,}5 \\le 6$.",
+            "Hérédité : pars de $1 \\le u_k \\le u_{k+1} \\le 6$, multiplie par $\\frac{1}{2} > 0$, puis ajoute $3$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Initialisation ($n = 0$)",
+              "content": "$u_0 = 1$ et $u_1 = \\frac{1}{2} \\times 1 + 3 = 3{,}5$. On a bien $1 \\le u_0 \\le u_1 \\le 6$, donc $P(0)$ est vraie."
+            },
+            {
+              "title": "Hérédité",
+              "content": "Supposons $P(k)$ vraie pour un entier $k \\ge 0$ : $1 \\le u_k \\le u_{k+1} \\le 6$. En multipliant par $\\frac{1}{2} > 0$ puis en ajoutant $3$ : $\\frac{7}{2} \\le \\frac{1}{2}u_k + 3 \\le \\frac{1}{2}u_{k+1} + 3 \\le 6$. Comme $1 \\le \\frac{7}{2}$, on obtient $1 \\le u_{k+1} \\le u_{k+2} \\le 6$, donc $P(k+1)$ est vraie."
+            },
+            {
+              "title": "Conclusion",
+              "content": "Par principe de récurrence, pour tout $n \\in \\mathbb{N}$, $1 \\le u_n \\le u_{n+1} \\le 6$."
+            }
+          ],
+          "expectedDisplay": "Pour tout $n \\in \\mathbb{N}$, $1 \\le u_n \\le u_{n+1} \\le 6$ (suite croissante et majorée par $6$)."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Limite",
+          "prompt": "Justifier que $(u_n)$ converge vers un réel $\\ell$, puis déterminer la valeur exacte de $\\ell$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "6",
+          "expectedNumeric": 6,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Une suite croissante et majorée converge vers un réel $\\ell$.",
+            "En passant à la limite dans $u_{n+1} = \\frac{1}{2}u_n + 3$, on obtient $\\ell = \\frac{1}{2}\\ell + 3$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Convergence",
+              "content": "La suite $(u_n)$ est croissante et majorée par $6$. D'après le théorème de convergence monotone, elle converge vers une limite finie $\\ell$."
+            },
+            {
+              "title": "Calcul de $\\ell$",
+              "content": "La fonction $f(x) = \\frac{1}{2}x + 3$ est continue, donc $\\ell$ vérifie $\\ell = \\frac{1}{2}\\ell + 3 \\iff \\frac{1}{2}\\ell = 3 \\iff \\ell = 6$."
+            }
+          ],
+          "expectedDisplay": "$\\ell = 6$"
+        }
+      ]
+    }
+  ]
+}
