@@ -1,0 +1,111 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "acides-bases",
+  "cards": [
+    {
+      "id": "ab-fc-1",
+      "notion": "Acide de Brønsted",
+      "category": "definition",
+      "front": "Définition d'un acide au sens de Brønsted ?",
+      "back": "Espèce chimique capable de **céder un proton $\\mathrm{H^+}$** : $\\mathrm{AH} = \\mathrm{A^-} + \\mathrm{H^+}$."
+    },
+    {
+      "id": "ab-fc-2",
+      "notion": "Base de Brønsted",
+      "category": "definition",
+      "front": "Définition d'une base au sens de Brønsted ?",
+      "back": "Espèce chimique capable de **capter un proton $\\mathrm{H^+}$** : $\\mathrm{A^-} + \\mathrm{H^+} = \\mathrm{AH}$."
+    },
+    {
+      "id": "ab-fc-3",
+      "notion": "Formule du pH",
+      "category": "formule",
+      "front": "Relation définissant le $\\mathrm{pH}$ en fonction de $[\\mathrm{H_3O^+}]$ ?",
+      "back": "$\\mathrm{pH} = -\\log\\!\\left(\\dfrac{[\\mathrm{H_3O^+}]}{c^\\circ}\\right)$ avec $c^\\circ = 1{,}0\\ \\mathrm{mol\\cdot L^{-1}}$."
+    },
+    {
+      "id": "ab-fc-4",
+      "notion": "Relation inverse du pH",
+      "category": "formule",
+      "front": "Comment exprimer $[\\mathrm{H_3O^+}]$ à partir du $\\mathrm{pH}$ ?",
+      "back": "$[\\mathrm{H_3O^+}] = c^\\circ \\times 10^{-\\mathrm{pH}}$ (en $\\mathrm{mol\\cdot L^{-1}}$)."
+    },
+    {
+      "id": "ab-fc-5",
+      "notion": "Couples de l'eau",
+      "category": "repere",
+      "front": "Citer les deux couples acide/base de l'eau.",
+      "back": "$\\mathrm{H_3O^+}/\\mathrm{H_2O}$ (eau = base) et $\\mathrm{H_2O}/\\mathrm{HO^-}$ (eau = acide)."
+    },
+    {
+      "id": "ab-fc-6",
+      "notion": "Ampholyte",
+      "category": "definition",
+      "front": "Qu'est-ce qu'une espèce amphotère (ou ampholyte) ?",
+      "back": "Une espèce qui peut jouer le rôle d'acide dans un couple et de base dans un autre (ex. $\\mathrm{H_2O}$, $\\mathrm{HCO_3^-}$)."
+    },
+    {
+      "id": "ab-fc-7",
+      "notion": "Couple acide carboxylique",
+      "category": "repere",
+      "front": "Écrire le couple acide/base d'un acide carboxylique $\\mathrm{R{-}COOH}$.",
+      "back": "$\\mathrm{R{-}COOH} / \\mathrm{R{-}COO^-}$ (acide carboxylique / ion carboxylate)."
+    },
+    {
+      "id": "ab-fc-8",
+      "notion": "Couple amine",
+      "category": "repere",
+      "front": "Écrire le couple acide/base de l'ammoniac $\\mathrm{NH_3}$ et d'une amine $\\mathrm{R{-}NH_2}$.",
+      "back": "$\\mathrm{NH_4^+} / \\mathrm{NH_3}$ et $\\mathrm{R{-}NH_3^+} / \\mathrm{R{-}NH_2}$."
+    },
+    {
+      "id": "ab-fc-9",
+      "notion": "Couple CO2 dissous",
+      "category": "repere",
+      "front": "Quels sont les deux couples associés à l'ion hydrogénocarbonate $\\mathrm{HCO_3^-}$ ?",
+      "back": "$\\mathrm{CO_2,H_2O} / \\mathrm{HCO_3^-}$ et $\\mathrm{HCO_3^-} / \\mathrm{CO_3^{2-}}$."
+    },
+    {
+      "id": "ab-fc-10",
+      "notion": "Piège log vs ln",
+      "category": "piege",
+      "front": "Quelle erreur de calculatrice est la plus fréquente dans les calculs de pH ?",
+      "back": "Utiliser $\\ln$ (logarithme népérien) au lieu de $\\log$ (logarithme décimal en base 10) !"
+    },
+    {
+      "id": "ab-fc-11",
+      "notion": "Dilution par 10",
+      "category": "methode",
+      "front": "Comment varie le $\\mathrm{pH}$ d'un acide fort lorsqu'on le dilue $10$ fois ?",
+      "back": "Le $\\mathrm{pH}$ augmente de $1$ unité (car $[\\mathrm{H_3O^+}]$ est divisée par $10$)."
+    },
+    {
+      "id": "ab-fc-12",
+      "notion": "Équation bilan",
+      "category": "piege",
+      "front": "Le proton $\\mathrm{H^+}$ peut-il apparaître dans une équation bilan acide-base ?",
+      "back": "Non ! Il n'apparaît que dans les demi-équations protoniques ; il se simplifie dans l'équation bilan."
+    },
+    {
+      "id": "ab-fc-13",
+      "notion": "pH-mètre",
+      "category": "methode",
+      "front": "Quelle étape expérimentale est obligatoire avant toute mesure au pH-mètre ?",
+      "back": "L'**étalonnage** du pH-mètre à l'aide de deux solutions tampons de pH connus (ex. pH 7 et pH 4), en rinçant la sonde à l'eau distillée entre chaque immersion."
+    },
+    {
+      "id": "ab-fc-14",
+      "notion": "Sens du pH",
+      "category": "definition",
+      "front": "Comment évolue le pH lorsque $[\\mathrm{H_3O^+}]$ augmente ?",
+      "back": "Le pH **diminue** (la fonction $x \\mapsto -\\log(x)$ est strictement décroissante)."
+    },
+    {
+      "id": "ab-fc-15",
+      "notion": "Polarité O-H",
+      "category": "definition",
+      "front": "Pourquoi un acide carboxylique cède-t-il facilement son proton $\\mathrm{H^+}$ ?",
+      "back": "La liaison $\\mathrm{O{-}H}$ est fortement polarisée (l'oxygène est très électronégatif) et l'effet attracteur du groupe $\\mathrm{C=O}$ fragilise encore cette liaison."
+    }
+  ]
+}

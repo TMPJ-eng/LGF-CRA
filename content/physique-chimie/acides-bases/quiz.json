@@ -1,0 +1,147 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "acides-bases",
+  "questions": [
+    {
+      "id": "ab-q1",
+      "type": "mcq",
+      "notion": "Acide de Brønsted",
+      "difficulty": "facile",
+      "prompt": "Selon la théorie de Brønsted, un acide est une espèce chimique capable de :",
+      "choices": [
+        "Capter un électron",
+        "Céder au moins un proton $\\mathrm{H^+}$",
+        "Capter au moins un proton $\\mathrm{H^+}$",
+        "Céder un ion hydroxyde $\\mathrm{HO^-}$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Un acide de Brønsted cède un proton $\\mathrm{H^+}$ ; une base capte un proton $\\mathrm{H^+}$."
+    },
+    {
+      "id": "ab-q2",
+      "type": "mcq",
+      "notion": "Couple acide/base",
+      "difficulty": "facile",
+      "prompt": "Quelle est la base conjuguée de l'acide éthanoïque $\\mathrm{CH_3COOH}$ ?",
+      "choices": [
+        "$\\mathrm{CH_3COOH_2^+}$",
+        "$\\mathrm{CH_3COO^-}$",
+        "$\\mathrm{CH_2COOH^-}$",
+        "$\\mathrm{HO^-}$"
+      ],
+      "correctIndex": 1,
+      "explanation": "En cédant le proton $\\mathrm{H^+}$ du groupe carboxyle, $\\mathrm{CH_3COOH}$ devient l'ion éthanoate $\\mathrm{CH_3COO^-}$."
+    },
+    {
+      "id": "ab-q3",
+      "type": "numeric",
+      "notion": "Calcul de pH",
+      "difficulty": "facile",
+      "prompt": "Une solution aqueuse a une concentration en ions oxonium $[\\mathrm{H_3O^+}] = 1{,}0 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$. Quelle est la valeur de son $\\mathrm{pH}$ ?",
+      "expectedNumeric": 3,
+      "expectedLatex": "3",
+      "expectedDisplay": "$\\mathrm{pH} = 3{,}0$",
+      "explanation": "$\\mathrm{pH} = -\\log(1{,}0 \\times 10^{-3}) = 3{,}0$."
+    },
+    {
+      "id": "ab-q4",
+      "type": "numeric",
+      "notion": "Concentration en H3O+",
+      "difficulty": "moyen",
+      "prompt": "Une solution a un $\\mathrm{pH} = 2{,}5$. Calculer $[\\mathrm{H_3O^+}]$ en $\\mathrm{mol\\cdot L^{-1}}$ (à $10^{-4}$ près, ex. `3.16e-3`).",
+      "expectedNumeric": 0.003162,
+      "expectedLatex": "3.16 \\times 10^{-3}",
+      "evalMode": "scientific",
+      "tolerance": 0.0001,
+      "expectedDisplay": "$3{,}2 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "explanation": "$[\\mathrm{H_3O^+}] = 10^{-2{,}5} \\approx 3{,}16 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$."
+    },
+    {
+      "id": "ab-q5",
+      "type": "mcq",
+      "notion": "Ampholyte",
+      "difficulty": "facile",
+      "prompt": "Pourquoi dit-on que l'ion hydrogénocarbonate $\\mathrm{HCO_3^-}$ est une espèce amphotère ?",
+      "choices": [
+        "Parce qu'il est neutre électriquement",
+        "Parce qu'il est acide dans $\\mathrm{HCO_3^-}/\\mathrm{CO_3^{2-}}$ et base dans $\\mathrm{CO_2,H_2O}/\\mathrm{HCO_3^-}$",
+        "Parce qu'il réagit avec les métaux",
+        "Parce que son $\\mathrm{pH}$ vaut toujours $7$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Un ampholyte appartient à deux couples acide/base : il peut céder un proton (acide) ou en capter un (base)."
+    },
+    {
+      "id": "ab-q6",
+      "type": "mcq",
+      "notion": "Dilution et pH",
+      "difficulty": "moyen",
+      "prompt": "On dilue $10$ fois une solution d'acide chlorhydrique (acide fort) de $\\mathrm{pH} = 2{,}0$. Quel est le nouveau $\\mathrm{pH}$ ?",
+      "choices": [
+        "$1{,}0$",
+        "$3{,}0$",
+        "$20$",
+        "$2{,}0$"
+      ],
+      "correctIndex": 1,
+      "explanation": "La concentration $[\\mathrm{H_3O^+}]$ est divisée par $10$, donc $\\mathrm{pH}' = -\\log([\\mathrm{H_3O^+}]/10) = \\mathrm{pH} + \\log(10) = 2{,}0 + 1 = 3{,}0$."
+    },
+    {
+      "id": "ab-q7",
+      "type": "mcq",
+      "notion": "Équation acide-base",
+      "difficulty": "moyen",
+      "prompt": "Quelle est l'équation de la réaction entre l'acide méthanoïque $\\mathrm{HCOOH}$ et l'ammoniac $\\mathrm{NH_3}$ ?",
+      "choices": [
+        "$\\mathrm{HCOOH} + \\mathrm{NH_3} \\rightleftharpoons \\mathrm{HCOO^-} + \\mathrm{NH_4^+}$",
+        "$\\mathrm{HCOOH} + \\mathrm{NH_3} \\rightleftharpoons \\mathrm{HCOOH_2^+} + \\mathrm{NH_2^-}$",
+        "$\\mathrm{HCOOH} + \\mathrm{NH_4^+} \\rightleftharpoons \\mathrm{HCOO^-} + \\mathrm{NH_3}$",
+        "$\\mathrm{HCOOH} \\rightleftharpoons \\mathrm{HCOO^-} + \\mathrm{H^+}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "L'acide $\\mathrm{HCOOH}$ cède $\\mathrm{H^+}$ à la base $\\mathrm{NH_3}$ pour former $\\mathrm{HCOO^-}$ et $\\mathrm{NH_4^+}$."
+    },
+    {
+      "id": "ab-q8",
+      "type": "mcq",
+      "notion": "Structure de Lewis",
+      "difficulty": "moyen",
+      "prompt": "Quelle caractéristique structurale permet à une amine $\\mathrm{R{-}NH_2}$ de jouer le rôle de base de Brønsted ?",
+      "choices": [
+        "La présence d'une liaison double $\\mathrm{C=O}$",
+        "La présence d'un doublet non liant sur l'atome d'azote $\\mathrm{N}$",
+        "La charge négative de l'atome de carbone",
+        "La faible électronégativité de l'hydrogène"
+      ],
+      "correctIndex": 1,
+      "explanation": "Le doublet non liant de l'atome d'azote permet de former une liaison covalente avec un proton $\\mathrm{H^+}$ pour donner l'ion $\\mathrm{R{-}NH_3^+}$."
+    },
+    {
+      "id": "ab-q9",
+      "type": "numeric",
+      "notion": "pH et concentration",
+      "difficulty": "moyen",
+      "prompt": "Une solution d'acide fort contient $[\\mathrm{H_3O^+}] = 2{,}0 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$. Calculer son $\\mathrm{pH}$ arrondi au dixième.",
+      "expectedNumeric": 1.7,
+      "expectedLatex": "1.7",
+      "tolerance": 0.05,
+      "expectedDisplay": "$\\mathrm{pH} = 1{,}7$",
+      "explanation": "$\\mathrm{pH} = -\\log(2{,}0 \\times 10^{-2}) = 2 - \\log(2) \\approx 2 - 0{,}30 = 1{,}7$."
+    },
+    {
+      "id": "ab-q10",
+      "type": "mcq",
+      "notion": "Couples de l'eau",
+      "difficulty": "facile",
+      "prompt": "Quels sont les deux couples acide/base auxquels appartient l'eau $\\mathrm{H_2O}$ ?",
+      "choices": [
+        "$\\mathrm{H_2O}/\\mathrm{H_3O^+}$ et $\\mathrm{HO^-}/\\mathrm{H_2O}$",
+        "$\\mathrm{H_3O^+}/\\mathrm{H_2O}$ et $\\mathrm{H_2O}/\\mathrm{HO^-}$",
+        "$\\mathrm{H^+}/\\mathrm{H_2O}$ et $\\mathrm{H_2O}/\\mathrm{O^{2-}}$",
+        "$\\mathrm{H_3O^+}/\\mathrm{HO^-}$ uniquement"
+      ],
+      "correctIndex": 1,
+      "explanation": "On écrit toujours l'acide en premier : $\\mathrm{H_3O^+}/\\mathrm{H_2O}$ et $\\mathrm{H_2O}/\\mathrm{HO^-}$."
+    }
+  ]
+}

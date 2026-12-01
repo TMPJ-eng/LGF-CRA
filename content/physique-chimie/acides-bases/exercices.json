@@ -1,0 +1,119 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "acides-bases",
+  "exercices": [
+    {
+      "id": "ab-ex-1",
+      "title": "Préparation et mesure de pH d'une solution d'acide nitrique (Type Bac original)",
+      "notion": "pH et dilution",
+      "difficulty": "moyen",
+      "estimatedMinutes": 12,
+      "isAnnale": false,
+      "reflexeCle": "Pour un acide fort totalement dissocié dans l'eau ($\\mathrm{HNO_3} + \\mathrm{H_2O} \\to \\mathrm{NO_3^-} + \\mathrm{H_3O^+}$), $[\\mathrm{H_3O^+}] = c$. Pense toujours à la conservation de la matière lors d'une dilution : $c_0 V_0 = c_1 V_1$.",
+      "context": "On dispose d'une solution commerciale $S_0$ d'acide nitrique $\\mathrm{HNO_3}$ de concentration $c_0 = 0{,}20\\ \\mathrm{mol\\cdot L^{-1}}$. On prélève $V_0 = 5{,}0\\ \\mathrm{mL}$ de $S_0$ que l'on introduit dans une fiole jaugée de $V_1 = 200{,}0\\ \\mathrm{mL}$ complétée à l'eau distillée pour obtenir la solution $S_1$. L'acide nitrique réagit totalement avec l'eau.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Concentration après dilution",
+          "prompt": "Calculer la concentration molaire $c_1$ de la solution $S_1$ (en $\\mathrm{mol\\cdot L^{-1}}$).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.005",
+          "expectedNumeric": 0.005,
+          "tolerance": 0.0002,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Utilise $c_1 = c_0 \\times \\dfrac{V_0}{V_1}$.",
+            "Le facteur de dilution vaut $\\dfrac{200{,}0}{5{,}0} = 40$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Relation de dilution",
+              "content": "Au cours de la dilution, $n_0 = n_1 \\iff c_0 V_0 = c_1 V_1$, donc $c_1 = 0{,}20 \\times \\dfrac{5{,}0}{200{,}0} = 5{,}0 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$c_1 = 5{,}0 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — pH théorique de $S_1$",
+          "prompt": "En supposant la réaction avec l'eau totale ($[\\mathrm{H_3O^+}] = c_1$), calculer le $\\mathrm{pH}$ attendu de la solution $S_1$ (arrondi à $0{,}1$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2.3",
+          "expectedNumeric": 2.3,
+          "tolerance": 0.05,
+          "keyboardPreset": "physique",
+          "hints": [
+            "Applique $\\mathrm{pH} = -\\log(5{,}0 \\times 10^{-3})$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul du pH",
+              "content": "$\\mathrm{pH} = -\\log(5{,}0 \\times 10^{-3}) \\approx 2{,}30 \\approx 2{,}3$."
+            }
+          ],
+          "expectedDisplay": "$\\mathrm{pH} = 2{,}3$"
+        }
+      ]
+    },
+    {
+      "id": "ab-ex-2",
+      "title": "Contrôle de l'acidité d'un détartrant (Type Bac original)",
+      "notion": "Réaction acide-base et mesure de pH",
+      "difficulty": "bac",
+      "estimatedMinutes": 12,
+      "isAnnale": false,
+      "reflexeCle": "Pour vérifier si un acide est totalement dissocié ou non : compare $[\\mathrm{H_3O^+}] = 10^{-\\mathrm{pH}}$ avec la concentration apportée $c$. Si $[\\mathrm{H_3O^+}] < c$, la transformation est non totale (acide faible).",
+      "context": "On mesure le pH d'une solution d'acide lactique $\\mathrm{C_3H_6O_3}$ de concentration apportée $c = 1{,}0 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$. Le pH-mètre indique $\\mathrm{pH} = 2{,}95$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Concentration en ions oxonium",
+          "prompt": "Calculer la concentration $[\\mathrm{H_3O^+}]$ en $\\mathrm{mol\\cdot L^{-1}}$ (arrondie à $10^{-4}$ près, ex. `1.12e-3`).",
+          "inputMode": "mathlive",
+          "evalMode": "scientific",
+          "expectedLatex": "1.12 \\times 10^{-3}",
+          "expectedNumeric": 0.001122,
+          "tolerance": 0.0001,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule $10^{-2{,}95}$ à la calculatrice."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $[\\mathrm{H_3O^+}]$",
+              "content": "$[\\mathrm{H_3O^+}] = c^\\circ \\times 10^{-\\mathrm{pH}} = 10^{-2{,}95} \\approx 1{,}12 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$[\\mathrm{H_3O^+}] \\approx 1{,}1 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Caractère total ou non total",
+          "prompt": "Que peut-on conclure sur la réaction de l'acide lactique avec l'eau ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Elle est totale car $[\\mathrm{H_3O^+}] = c$",
+            "Elle est non totale (acide faible) car $[\\mathrm{H_3O^+}] < c$ (environ $11\\,\\%$ d'acide dissocié)",
+            "Il n'y a aucune réaction avec l'eau",
+            "L'acide lactique est une base forte"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Compare $1{,}12 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$ et $c = 1{,}0 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Comparaison avec $c$",
+              "content": "On observe $[\\mathrm{H_3O^+}] = 1{,}12 \\times 10^{-3} < 1{,}0 \\times 10^{-2} = c$. Le taux d'avancement final vaut $\\tau = \\dfrac{[\\mathrm{H_3O^+}]}{c} \\approx 0{,}11 < 1$ : la transformation est **non totale** (acide faible)."
+            }
+          ],
+          "expectedDisplay": "Transformation **non totale** ($\\tau \\approx 11\\,\\% < 1$)."
+        }
+      ]
+    }
+  ]
+}
