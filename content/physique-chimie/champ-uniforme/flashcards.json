@@ -1,0 +1,111 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "champ-uniforme",
+  "cards": [
+    {
+      "id": "cu-fc-1",
+      "notion": "Accélération en chute libre",
+      "category": "formule",
+      "front": "Que vaut le vecteur accélération $\\vec{a}$ d'un projectile en chute libre ?",
+      "back": "$\\vec{a} = \\vec{g}$ (constant, vertical vers le bas, indépendant de la masse $m$)."
+    },
+    {
+      "id": "cu-fc-2",
+      "notion": "Équations horaires de vitesse",
+      "category": "formule",
+      "front": "Équations horaires $v_x(t)$ et $v_z(t)$ d'un projectile lancé avec $(v_0, \\alpha)$ ?",
+      "back": "$v_x(t) = v_0\\cos\\alpha$ et $v_z(t) = -gt + v_0\\sin\\alpha$ (axe $Oz$ ascendant)."
+    },
+    {
+      "id": "cu-fc-3",
+      "notion": "Équations horaires de position",
+      "category": "formule",
+      "front": "Équations horaires $x(t)$ et $z(t)$ d'un projectile lancé depuis $(x_0, z_0)$ ?",
+      "back": "$x(t) = (v_0\\cos\\alpha)t + x_0$ et $z(t) = -\\dfrac{1}{2}gt^2 + (v_0\\sin\\alpha)t + z_0$."
+    },
+    {
+      "id": "cu-fc-4",
+      "notion": "Équation de trajectoire",
+      "category": "formule",
+      "front": "Comment obtient-on l'équation de la trajectoire $z(x)$ ?",
+      "back": "On isole $t = \\dfrac{x - x_0}{v_0\\cos\\alpha}$ dans $x(t)$ puis on substitue dans $z(t)$."
+    },
+    {
+      "id": "cu-fc-5",
+      "notion": "Condition au sommet (flèche)",
+      "category": "methode",
+      "front": "Quelle équation résout-on pour trouver l'instant $t_S$ du sommet (flèche) ?",
+      "back": "$v_z(t_S) = 0 \\iff t_S = \\dfrac{v_0\\sin\\alpha}{g}$, puis on calcule $z_S = z(t_S)$."
+    },
+    {
+      "id": "cu-fc-6",
+      "notion": "Piège vitesse au sommet",
+      "category": "piege",
+      "front": "La vitesse d'un projectile est-elle nulle au sommet de sa parabole ?",
+      "back": "**NON** (sauf tir vertical $\\alpha = 90^\\circ$) ! Seule $v_z = 0$ ; la vitesse vaut $v_S = v_0\\cos\\alpha$."
+    },
+    {
+      "id": "cu-fc-7",
+      "notion": "Portée horizontale",
+      "category": "methode",
+      "front": "Comment déterminer la portée $x_P$ (point d'impact au sol $z = 0$) ?",
+      "back": "Résoudre $z(t_P) = 0$ (avec $t_P > 0$) puis calculer $x_P = x(t_P)$, ou résoudre directement $z(x_P) = 0$."
+    },
+    {
+      "id": "cu-fc-8",
+      "notion": "Force électrostatique",
+      "category": "formule",
+      "front": "Expression de la force électrostatique $\\vec{F}_e$ subie par une charge $q$ dans un champ $\\vec{E}$ ?",
+      "back": "$\\vec{F}_e = q\\vec{E}$ (avec $F_e$ en $\\mathrm{N}$, $q$ en $\\mathrm{C}$, $E$ en $\\mathrm{V\\cdot m^{-1}}$)."
+    },
+    {
+      "id": "cu-fc-9",
+      "notion": "Norme du champ E",
+      "category": "formule",
+      "front": "Relation entre le champ uniforme $E$, la tension $U$ et la distance $d$ entre deux plaques ?",
+      "back": "$E = \\dfrac{|U|}{d}$ (convertir $d$ en mètres !)."
+    },
+    {
+      "id": "cu-fc-10",
+      "notion": "Sens du champ E",
+      "category": "repere",
+      "front": "Dans quel sens est orienté le vecteur champ électrique $\\vec{E}$ dans un condensateur plan ?",
+      "back": "Perpendiculaire aux plaques, dirigé de la plaque **positive (+)** vers la plaque **négative (−)** (potentiels décroissants)."
+    },
+    {
+      "id": "cu-fc-11",
+      "notion": "Accélération électrique",
+      "category": "formule",
+      "front": "Accélération $\\vec{a}$ d'une particule de charge $q$ et masse $m$ dans un champ $\\vec{E}$ uniforme (poids négligé) ?",
+      "back": "$\\vec{a} = \\dfrac{q}{m}\\vec{E}$ (vecteur constant $\\implies$ trajectoire parabolique ou rectiligne uniformément variée)."
+    },
+    {
+      "id": "cu-fc-12",
+      "notion": "Conservation énergie mécanique",
+      "category": "formule",
+      "front": "Comment calculer la vitesse finale d'un projectile sans passer par les équations horaires ?",
+      "back": "Par conservation de l'énergie mécanique : $\\dfrac{1}{2}mv_B^2 + mgz_B = \\dfrac{1}{2}mv_A^2 + mgz_A$."
+    },
+    {
+      "id": "cu-fc-13",
+      "notion": "Théorème de l'énergie cinétique (champ E)",
+      "category": "formule",
+      "front": "Variation d'énergie cinétique d'une particule de charge $q$ accélérée sous une tension $U_{AB}$ ?",
+      "back": "$\\Delta E_c = \\dfrac{1}{2}mv_B^2 - \\dfrac{1}{2}mv_A^2 = q U_{AB}$."
+    },
+    {
+      "id": "cu-fc-14",
+      "notion": "Conversion eV -> J",
+      "category": "formule",
+      "front": "Combien vaut $1\\ \\mathrm{eV}$ en joules ?",
+      "back": "$1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\ \\mathrm{J}$."
+    },
+    {
+      "id": "cu-fc-15",
+      "notion": "Mouvement hors champ",
+      "category": "methode",
+      "front": "Quelle est la nature du mouvement d'un électron dès qu'il sort d'un condensateur (poids négligé) ?",
+      "back": "D'après la 1re loi de Newton ($\\sum\\vec{F} = \\vec{0}$), le mouvement devient **rectiligne uniforme** (tangente à la parabole au point de sortie)."
+    }
+  ]
+}

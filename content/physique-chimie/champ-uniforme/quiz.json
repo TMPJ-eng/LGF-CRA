@@ -1,0 +1,146 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "champ-uniforme",
+  "questions": [
+    {
+      "id": "cu-q1",
+      "type": "mcq",
+      "notion": "Sommet de la trajectoire",
+      "difficulty": "facile",
+      "prompt": "Au sommet $S$ de la trajectoire parabolique d'un ballon lancé avec un angle $\\alpha \\in ]0 ; 90^\\circ[$ :",
+      "choices": [
+        "Le vecteur vitesse $\\vec{v}$ est nul",
+        "La composante verticale $v_z$ est nulle, mais $v_x = v_0\\cos\\alpha \\ne 0$",
+        "L'accélération $\\vec{a}$ est nulle",
+        "La composante horizontale $v_x$ est nulle"
+      ],
+      "correctIndex": 1,
+      "explanation": "Au sommet, le projectile ne monte plus et ne descend pas encore : $v_z(t_S) = 0$, mais il continue d'avancer horizontalement à vitesse $v_x = v_0\\cos\\alpha$."
+    },
+    {
+      "id": "cu-q2",
+      "type": "mcq",
+      "notion": "Mouvement horizontal",
+      "difficulty": "facile",
+      "prompt": "Lors d'une chute libre sans frottements, la projection du mouvement sur l'axe horizontal $(Ox)$ est :",
+      "choices": [
+        "Rectiligne uniformément accélérée",
+        "Rectiligne uniforme ($v_x = \\text{cte}$)",
+        "Circulaire uniforme",
+        "Immobile"
+      ],
+      "correctIndex": 1,
+      "explanation": "Comme $a_x = 0$, la vitesse horizontale $v_x(t) = v_0\\cos\\alpha$ est constante : le mouvement projeté sur $(Ox)$ est rectiligne uniforme."
+    },
+    {
+      "id": "cu-q3",
+      "type": "mcq",
+      "notion": "Indépendance de la masse",
+      "difficulty": "facile",
+      "prompt": "En chute libre (sans frottements), la trajectoire d'un projectile dépend-elle de sa masse $m$ ?",
+      "choices": [
+        "Oui, un objet plus lourd tombe plus vite",
+        "Non, car $m$ se simplifie dans $m\\vec{a} = m\\vec{g} \\implies \\vec{a} = \\vec{g}$",
+        "Oui, la portée est proportionnelle à $m$",
+        "Seulement si $\\alpha = 45^\\circ$"
+      ],
+      "correctIndex": 1,
+      "explanation": "L'accélération $\\vec{a} = \\vec{g}$ est indépendante de la masse $m$ du projectile."
+    },
+    {
+      "id": "cu-q4",
+      "type": "numeric",
+      "notion": "Temps d'atteinte du sommet",
+      "difficulty": "moyen",
+      "prompt": "Une balle est lancée verticalement vers le haut avec $v_0 = 19{,}6\\ \\mathrm{m\\cdot s^{-1}}$ ($g = 9{,}8\\ \\mathrm{m\\cdot s^{-2}}$). Au bout de combien de secondes atteint-elle son sommet ?",
+      "expectedNumeric": 2,
+      "expectedLatex": "2",
+      "tolerance": 0.05,
+      "expectedDisplay": "$t_S = 2{,}0\\ \\mathrm{s}$",
+      "explanation": "$v_z(t_S) = -g t_S + v_0 = 0 \\implies t_S = \\dfrac{v_0}{g} = \\dfrac{19{,}6}{9{,}8} = 2{,}0\\ \\mathrm{s}$."
+    },
+    {
+      "id": "cu-q5",
+      "type": "mcq",
+      "notion": "Angle de portée maximale",
+      "difficulty": "facile",
+      "prompt": "Pour un tir depuis le sol ($z_0 = 0$) sans frottements, quel angle de tir $\\alpha$ maximise la portée horizontale ?",
+      "choices": [
+        "$30^\\circ$",
+        "$45^\\circ$",
+        "$60^\\circ$",
+        "$90^\\circ$"
+      ],
+      "correctIndex": 1,
+      "explanation": "La portée vaut $x_P = \\dfrac{v_0^2 \\sin(2\\alpha)}{g}$, maximale lorsque $\\sin(2\\alpha) = 1$, soit $2\\alpha = 90^\\circ \\iff \\alpha = 45^\\circ$."
+    },
+    {
+      "id": "cu-q6",
+      "type": "mcq",
+      "notion": "Champ électrique uniforme",
+      "difficulty": "facile",
+      "prompt": "Entre deux plaques planes parallèles distantes de $d$ soumises à une tension $U > 0$, la norme du champ électrostatique uniforme vaut :",
+      "choices": [
+        "$E = U \\times d$",
+        "$E = \\dfrac{U}{d}$",
+        "$E = \\dfrac{d}{U}$",
+        "$E = \\dfrac{U}{d^2}$"
+      ],
+      "correctIndex": 1,
+      "explanation": "$E = \\dfrac{|U|}{d}$ (en $\\mathrm{V\\cdot m^{-1}}$)."
+    },
+    {
+      "id": "cu-q7",
+      "type": "mcq",
+      "notion": "Sens de la force électrique",
+      "difficulty": "moyen",
+      "prompt": "Un électron (charge $q = -e < 0$) pénètre dans un champ électrique uniforme $\\vec{E}$ dirigé vers le bas. Vers où est-il dévié ?",
+      "choices": [
+        "Vers le bas (sens de $\\vec{E}$)",
+        "Vers le haut (sens opposé à $\\vec{E}$, vers la plaque positive)",
+        "Il n'est pas dévié",
+        "En cercle"
+      ],
+      "correctIndex": 1,
+      "explanation": "Comme $q = -e < 0$, $\\vec{F}_e = q\\vec{E} = -e\\vec{E}$ est de sens opposé à $\\vec{E}$, donc dirigée vers le haut (attirée par la plaque positive)."
+    },
+    {
+      "id": "cu-q8",
+      "type": "numeric",
+      "notion": "Énergie mécanique",
+      "difficulty": "moyen",
+      "prompt": "Un objet est lâché sans vitesse initiale d'une hauteur $h = 5{,}0\\ \\mathrm{m}$ ($g = 9{,}8\\ \\mathrm{m\\cdot s^{-2}}$, sans frottements). Calculer sa vitesse $v$ à l'arrivée au sol en $\\mathrm{m\\cdot s^{-1}}$ (arrondie à $0{,}1$ près).",
+      "expectedNumeric": 9.9,
+      "expectedLatex": "9.9",
+      "tolerance": 0.15,
+      "expectedDisplay": "$v = \\sqrt{2gh} \\approx 9{,}9\\ \\mathrm{m\\cdot s^{-1}}$",
+      "explanation": "Par conservation de $E_m$ : $\\frac{1}{2}mv^2 = mgh \\implies v = \\sqrt{2gh} = \\sqrt{2 \\times 9{,}8 \\times 5{,}0} = \\sqrt{98} \\approx 9{,}9\\ \\mathrm{m\\cdot s^{-1}}$."
+    },
+    {
+      "id": "cu-q9",
+      "type": "numeric",
+      "notion": "Champ électrique E=U/d",
+      "difficulty": "facile",
+      "prompt": "Deux plaques parallèles sont distantes de $d = 4{,}0\\ \\mathrm{cm}$ et soumises à $U = 200\\ \\mathrm{V}$. Calculer $E$ en $\\mathrm{V\\cdot m^{-1}}$.",
+      "expectedNumeric": 5000,
+      "expectedLatex": "5000",
+      "expectedDisplay": "$E = 5{,}0 \\times 10^3\\ \\mathrm{V\\cdot m^{-1}}$",
+      "explanation": "$d = 4{,}0 \\times 10^{-2}\\ \\mathrm{m}$, donc $E = \\dfrac{200}{0{,}040} = 5\\,000\\ \\mathrm{V\\cdot m^{-1}}$."
+    },
+    {
+      "id": "cu-q10",
+      "type": "mcq",
+      "notion": "Équation horaire z(t)",
+      "difficulty": "facile",
+      "prompt": "Si $a_z(t) = -g$ et à $t = 0$, $v_{0z} = 0$ et $z_0 = h$, quelle est l'équation horaire $z(t)$ ?",
+      "choices": [
+        "$z(t) = -gt + h$",
+        "$z(t) = -\\dfrac{1}{2}gt^2 + h$",
+        "$z(t) = \\dfrac{1}{2}gt^2 + h$",
+        "$z(t) = -gt^2 + h$"
+      ],
+      "correctIndex": 1,
+      "explanation": "On intègre deux fois : $v_z(t) = -gt$, puis $z(t) = -\\dfrac{1}{2}gt^2 + h$."
+    }
+  ]
+}

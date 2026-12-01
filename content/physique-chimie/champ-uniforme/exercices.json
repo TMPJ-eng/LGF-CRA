@@ -1,0 +1,100 @@
+{
+  "subject": "physique-chimie",
+  "chapterSlug": "champ-uniforme",
+  "exercices": [
+    {
+      "id": "cu-ex-1",
+      "title": "Service au tennis : trajectoire parabolique et passage du filet (Type Bac original)",
+      "notion": "Trajectoire parabolique",
+      "difficulty": "bac",
+      "estimatedMinutes": 15,
+      "isAnnale": false,
+      "reflexeCle": "Pour vérifier si un projectile passe au-dessus d'un obstacle situé à l'abscisse $x_F$, calculer $z(x_F)$ grâce à l'équation de la trajectoire (ou trouver $t_F = x_F/(v_0\\cos\\alpha)$ puis $z(t_F)$) et comparer à la hauteur de l'obstacle.",
+      "context": "Lors d'un service au tennis, la balle est frappée à une altitude $z_0 = 2{,}40\\ \\mathrm{m}$ avec une vitesse horizontale ($\\alpha = 0^\\circ$) de valeur $v_0 = 40{,}0\\ \\mathrm{m\\cdot s^{-1}}$. Le filet, de hauteur $h_F = 0{,}91\\ \\mathrm{m}$, se situe à la distance horizontale $x_F = 12{,}0\\ \\mathrm{m}$. On néglige les frottements de l'air et on prend $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Temps de passage au filet",
+          "prompt": "Calculer l'instant $t_F$ (en secondes) auquel la balle arrive à l'abscisse $x_F = 12{,}0\\ \\mathrm{m}$ du filet.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.3",
+          "expectedNumeric": 0.3,
+          "tolerance": 0.01,
+          "unit": "s",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Comme $\\alpha = 0^\\circ$, $x(t) = v_0 t$, donc $t_F = \\dfrac{x_F}{v_0}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Équation horaire horizontale",
+              "content": "$x(t) = v_0 t \\implies t_F = \\dfrac{12{,}0}{40{,}0} = 0{,}300\\ \\mathrm{s}$."
+            }
+          ],
+          "expectedDisplay": "$t_F = 0{,}300\\ \\mathrm{s}$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Altitude au niveau du filet",
+          "prompt": "Calculer l'altitude $z(t_F)$ de la balle au niveau du filet en mètres (arrondie à $0{,}01\\ \\mathrm{m}$ près). La balle passe-t-elle au-dessus du filet ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1.96",
+          "expectedNumeric": 1.96,
+          "tolerance": 0.03,
+          "unit": "m",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Utilise $z(t) = -\\dfrac{1}{2}g t^2 + z_0$ avec $t_F = 0{,}300\\ \\mathrm{s}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $z(t_F)$",
+              "content": "$z(t_F) = -\\dfrac{1}{2} \\times 9{,}81 \\times 0{,}300^2 + 2{,}40 = -0{,}441 + 2{,}40 \\approx 1{,}96\\ \\mathrm{m}$."
+            },
+            {
+              "title": "Conclusion",
+              "content": "Comme $1{,}96\\ \\mathrm{m} > 0{,}91\\ \\mathrm{m}$, la balle passe largement au-dessus du filet !"
+            }
+          ],
+          "expectedDisplay": "$z(t_F) \\approx 1{,}96\\ \\mathrm{m} > 0{,}91\\ \\mathrm{m}$ (elle passe)."
+        }
+      ]
+    },
+    {
+      "id": "cu-ex-2",
+      "title": "Accélération d'un électron dans un canon à électrons (Type Bac original)",
+      "notion": "Champ électrique uniforme",
+      "difficulty": "moyen",
+      "estimatedMinutes": 10,
+      "isAnnale": false,
+      "reflexeCle": "Pour trouver la vitesse acquise par une particule accélérée depuis le repos sous une tension $U$, le théorème de l'énergie cinétique $\\frac{1}{2}mv^2 = |q|U$ est la voie la plus rapide.",
+      "context": "Un électron (masse $m = 9{,}11 \\times 10^{-31}\\ \\mathrm{kg}$, charge $q = -1{,}60 \\times 10^{-19}\\ \\mathrm{C}$) est accéléré sans vitesse initiale entre deux plaques distantes de $d = 2{,}0\\ \\mathrm{cm}$ soumises à une tension $U = 500\\ \\mathrm{V}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Vitesse de sortie",
+          "prompt": "Calculer la vitesse $v$ de l'électron à la sortie du canon en $10^7\\ \\mathrm{m\\cdot s^{-1}}$ (arrondie à $0{,}05$ près, ex. si $v = 1{,}33 \\times 10^7\\ \\mathrm{m\\cdot s^{-1}}$, saisir `1.33`).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1.33",
+          "expectedNumeric": 1.325,
+          "tolerance": 0.05,
+          "unit": "×10⁷ m/s",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Applique $\\dfrac{1}{2} m v^2 = e U \\implies v = \\sqrt{\\dfrac{2 e U}{m}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Théorème de l'énergie cinétique",
+              "content": "$v = \\sqrt{\\dfrac{2 \\times 1{,}60 \\times 10^{-19} \\times 500}{9{,}11 \\times 10^{-31}}} \\approx 1{,}33 \\times 10^7\\ \\mathrm{m\\cdot s^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$v \\approx 1{,}33 \\times 10^7\\ \\mathrm{m\\cdot s^{-1}}$"
+        }
+      ]
+    }
+  ]
+}
