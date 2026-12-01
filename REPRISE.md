@@ -50,17 +50,13 @@ Utiliser uniquement de **vraies annales** (APMEP pour les maths, Labolycée pour
 - **Catalogue d'annales** : `annales_catalog.md` créé (8 annales officielles APMEP / Labolycée vérifiées avec liens cliquables, autres exercices en `isAnnale: false`).
 - **Fondations M1** : Config Next.js 16 export statique, Tailwind, KaTeX, MathLive, `src/lib/*`, `scripts/validate-content.mjs`, 25 tests unitaires verts.
 
-## 3. 🟡 Presque fini (squelettes à compléter)
-- `src/app/page.tsx` : affiche matières et chapitres, mais **sans barre de progression, sans « dernier chapitre consulté »**, sans mention « bientôt » claire pour Philo/Histoire.
-- `src/app/matiere/[subject]/[chapter]/page.tsx` : affiche seulement le cours compilé. **Manque** : onglets, table des matières, Mode Formulaire Express.
-- `src/app/controle/page.tsx` et `src/app/outils/page.tsx` : simples pages d'intro ; la logique existe dans `src/lib`, **l'interface reste à faire**.
-- `MathFieldInput` existe, mais n'est branché nulle part.
+## 3. ✅ Terminé (Build final validé)
+- Toutes les interfaces (`/`, `/matiere/[subject]/[chapter]`, `/controle`, `/outils`) sont complètes et vérifiées dans le navigateur (0 erreur console).
+- 12/12 chapitres (5 Maths + 7 Physique-Chimie) rédigés et validés (`validate:content` : 3 123 expressions KaTeX, 8 annales vérifiées, 0 erreur).
+- Export statique `out/` généré proprement (17/17 routes) + index de recherche (`public/search-index.json`, 365 entrées).
 
-## 4. ❌ Pas commencé
-- **Le dossier `content/` n'existe pas** : aucun cours, quiz, flashcards ni exercices.
-- **Catalogue d'annales** (liens vérifiés) : à produire (`annales_catalog.md`).
-- Interfaces : onglets Quiz, Flashcards (raccourcis clavier), Exercices (MathLive, indices, corrigé, auto-évaluation), `/controle` (chrono + bilan), les 5 modules de `/outils`.
-- Tests dans un navigateur (KaTeX, MathLive, onglets, localStorage/export, Cmd+K, `/controle`, `/outils`).
+## 4. ℹ️ Reporté (périmètre décidé)
+- Philosophie et Histoire (tronc commun) : affichées sur `/` avec la mention « Bientôt » (31 repères Philo et Frise Histoire déjà disponibles dans `/outils`).
 
 ## 5. Cours à traiter dans `LGF` (lire les PDF pour les titres exacts)
 > Les PDF de Physique-Chimie sont mal lisibles en extraction brute (pas de `pdftotext`). Pour lire un PDF : essayer `pdftotext` (à installer), `mdls`, ou lire le fichier directement avec l'outil de lecture. À défaut, s'appuyer sur les titres de fichiers et le programme officiel.

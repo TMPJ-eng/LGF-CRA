@@ -170,7 +170,9 @@ export function OutilsClient() {
           <div className="rounded-2xl border border-border bg-surface p-6 shadow-xs">
             <h2 className="text-base font-semibold text-ink">Calculateur de chiffres significatifs</h2>
             <p className="mt-1 text-xs text-ink-secondary">
-              Saisis deux mesures (décimal ou notation scientifique `3.0e-4`) et choisis l’opération.
+              Saisis deux mesures (décimal ou notation scientifique{' '}
+              <code className="rounded bg-subtle px-1 py-0.5 font-mono">3.0e-4</code>) et choisis
+              l’opération.
             </p>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto_1fr]">
@@ -446,7 +448,7 @@ export function OutilsClient() {
                   <MathText text={`$${fiche.exampleLatex}$`} />
                 </p>
                 <p className="mt-1.5 text-xs text-amber-700 dark:text-amber-300">
-                  <strong>Piège :</strong> {fiche.trap}
+                  <strong>Piège :</strong> <MathText text={fiche.trap} />
                 </p>
               </div>
             ))}
