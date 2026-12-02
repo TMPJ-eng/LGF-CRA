@@ -252,6 +252,150 @@
           "expectedDisplay": "$K_A \\approx 1{,}65 \\times 10^{-5}$ ($\\mathrm{pK_A} \\approx 4{,}8$)."
         }
       ]
+    },
+    {
+      "id": "ab-ex-tp1-ph-zscore",
+      "title": "Type ECE / TP1 — Dilutions en cascade d'acide chlorhydrique, z-score et domaine de validité",
+      "notion": "Protocole de dilution, pH d'un acide fort, z-score et ampholyte",
+      "difficulty": "bac",
+      "estimatedMinutes": 25,
+      "isAnnale": false,
+      "reflexeCle": "Pour un acide fort dilué par $10$, le pH augmente de $+1$ unité (et de $+2$ pour une dilution par $100$). Pour valider une mesure expérimentale face à une valeur de référence, calcule le $z\\text{-score} = \\dfrac{|x_{\\text{mes}} - x_{\\text{réf}}|}{u(x)}$ : compatible si $z < 2$.",
+      "context": "Lors du TP « Mesure de pH », un binôme dispose d'une solution mère $S_1$ d'acide chlorhydrique ($\\mathrm{H_3O^+} + \\mathrm{Cl^-}$, acide fort) de concentration $c_1 = 1{,}0 \\times 10^{-1}\\ \\mathrm{mol\\cdot L^{-1}}$. Il prépare successivement des solutions filles $S_2$, $S_3$ et $S_4$ de volume $V_{\\text{fiole}} = 50{,}0\\ \\mathrm{mL}$ chacune par dilutions successives d'un facteur $F = 10$.\nL'incertitude-type sur la mesure au pH-mètre étalonné est $u(\\mathrm{pH}) = 0{,}05$. Pour la solution $S_3$, le binôme mesure $\\mathrm{pH}_{\\text{mes}} = 3{,}08$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Volume à prélever et verrerie",
+          "prompt": "Calculer le volume $V_1$ de solution mère $S_1$ à prélever pour préparer $V_2 = 50{,}0\\ \\mathrm{mL}$ de solution $S_2$ diluée d'un facteur $F = 10$ (en $\\mathrm{mL}$).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "5.0",
+          "expectedNumeric": 5.0,
+          "tolerance": 0.1,
+          "unit": "mL",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Utilise $F = \\dfrac{V_2}{V_1} = 10 \\implies V_1 = \\dfrac{V_2}{10}$.",
+            "À l'ECE, pense toujours à préciser : pipette jaugée de $5{,}0\\ \\mathrm{mL}$ et fiole jaugée de $50{,}0\\ \\mathrm{mL}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul du volume à prélever",
+              "content": "$V_1 = \\dfrac{V_2}{F} = \\dfrac{50{,}0}{10} = 5{,}0\\ \\mathrm{mL}$, prélevés avec une **pipette jaugée de $5{,}0\\ \\mathrm{mL}$** et introduits dans une **fiole jaugée de $50{,}0\\ \\mathrm{mL}$** complétée à l'eau distillée jusqu'au trait de jauge."
+            }
+          ],
+          "expectedDisplay": "$V_1 = 5{,}0\\ \\mathrm{mL}$ (pipette jaugée $5{,}0\\ \\mathrm{mL}$ + fiole jaugée $50{,}0\\ \\mathrm{mL}$)"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Concentration et pH théorique de $S_3$",
+          "prompt": "Sachant que $S_3$ est obtenue par deux dilutions successives par $10$ depuis $S_1$ ($c_1 = 1{,}0 \\times 10^{-1}\\ \\mathrm{mol\\cdot L^{-1}}$), calculer le $\\mathrm{pH}$ théorique de $S_3$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "3.0",
+          "expectedNumeric": 3.0,
+          "tolerance": 0.05,
+          "keyboardPreset": "physique",
+          "hints": [
+            "Deux dilutions par $10$ équivalent à une dilution par $100$ : $c_3 = 1{,}0 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$.",
+            "$\\mathrm{pH}_{\\text{th}} = -\\log(1{,}0 \\times 10^{-3})$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Concentration de $S_3$",
+              "content": "$c_3 = \\dfrac{c_1}{100} = 1{,}0 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$. Comme $\\mathrm{HCl}$ est un acide fort, $[\\mathrm{H_3O^+}] = c_3$."
+            },
+            {
+              "title": "Calcul du pH théorique",
+              "content": "$\\mathrm{pH}_{\\text{th}} = -\\log\\!\\left(\\dfrac{1{,}0 \\times 10^{-3}}{1}\\right) = 3{,}00$ (soit $+2$ unités par rapport à $S_1$)."
+            }
+          ],
+          "expectedDisplay": "$\\mathrm{pH}_{\\text{th}}(S_3) = 3{,}0$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Calcul du z-score pour $S_3$",
+          "prompt": "Pour $S_3$, le binôme mesure $\\mathrm{pH}_{\\text{mes}} = 3{,}08$ avec $u(\\mathrm{pH}) = 0{,}05$. Calculer le $z\\text{-score}$ par rapport à $\\mathrm{pH}_{\\text{th}} = 3{,}00$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1.6",
+          "expectedNumeric": 1.6,
+          "tolerance": 0.05,
+          "keyboardPreset": "physique",
+          "hints": [
+            "$z = \\dfrac{|\\mathrm{pH}_{\\text{mes}} - \\mathrm{pH}_{\\text{th}}|}{u(\\mathrm{pH})} = \\dfrac{|3{,}08 - 3{,}00|}{0{,}05}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de l'écart normalisé (z-score)",
+              "content": "$z = \\dfrac{|3{,}08 - 3{,}00|}{0{,}05} = \\dfrac{0{,}08}{0{,}05} = 1{,}6$."
+            }
+          ],
+          "expectedDisplay": "$z = 1{,}6$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Conclusion sur la compatibilité de la mesure",
+          "prompt": "À partir de la valeur $z = 1{,}6$, que conclure sur la validité de la mesure effectuée par le binôme ?",
+          "inputMode": "mcq",
+          "choices": [
+            "La mesure est compatible avec le modèle théorique car $z < 2$",
+            "La mesure est incompatible car $z > 1$",
+            "La mesure est exacte sans aucune incertitude",
+            "On ne peut pas conclure sans connaître la masse molaire de HCl"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Par convention en Physique-Chimie au lycée, une mesure est compatible avec la valeur de référence lorsque $z < 2$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Critère du z-score",
+              "content": "Comme $z = 1{,}6 < 2$, le résultat $\\mathrm{pH} = 3{,}08 \\pm 0{,}05$ est **compatible** avec la valeur théorique $3{,}00$."
+            }
+          ],
+          "expectedDisplay": "Mesure **compatible** ($z = 1{,}6 < 2$)."
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Domaine de validité de la relation",
+          "prompt": "En poursuivant les dilutions jusqu'à $S_7$ ($c_7 = 1{,}0 \\times 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$) ou à l'inverse pour une solution très concentrée ($c = 0{,}5\\ \\mathrm{mol\\cdot L^{-1}}$), pourquoi la relation $\\mathrm{pH} = -\\log(c/c^\\circ)$ ne s'applique-t-elle plus ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Elle n'est valable que pour des solutions suffisamment diluées ($c \\le 5 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$) mais pas trop diluées ($c \\ge 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$), sinon l'autoprotolyse de l'eau (et le $\\mathrm{CO_2}$ dissous) empêchent le pH de dépasser $7$",
+            "Car l'acide chlorhydrique devient une base quand on le dilue",
+            "Car la fonction logarithme n'existe pas pour $10^{-7}$",
+            "Car la sonde du pH-mètre ne fonctionne qu'à $\\mathrm{pH} = 7$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Si on dilue encore un acide à $10^{-8}\\ \\mathrm{mol\\cdot L^{-1}}$, le pH ne peut pas devenir basique ($8$) : il tend vers le pH de l'eau pure ($7$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Limites haute et basse du modèle",
+              "content": "Au-delà de $5 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$, les interactions entre ions faussent la formule. En dessous de $10^{-6}\\ \\mathrm{mol\\cdot L^{-1}}$, les ions $\\mathrm{H_3O^+}$ issus de l'autoprotolyse de l'eau ne sont plus négligeables et le pH tend vers $7$."
+            }
+          ],
+          "expectedDisplay": "Domaine de validité : solutions diluées ($10^{-5} \\le c \\le 5 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$)."
+        },
+        {
+          "id": "p6",
+          "label": "Question 6 — Ouverture sur les ampholytes (fiches d'application)",
+          "prompt": "On ajoute du bicarbonate de soude (ions hydrogénocarbonate $\\mathrm{HCO_3^-}$) dans la solution acide $S_2$ ($\\mathrm{H_3O^+}$). Écrire sur feuille l'équation de la réaction acide-base et justifier le caractère amphotère de $\\mathrm{HCO_3^-}$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Couples : $\\mathrm{H_3O^+}/\\mathrm{H_2O}$ et $\\mathrm{CO_2,H_2O}/\\mathrm{HCO_3^-}$ (plus $\\mathrm{HCO_3^-}/\\mathrm{CO_3^{2-}}$ pour le caractère amphotère)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Équation et ampholyte",
+              "content": "$\\mathrm{H_3O^+}_{(aq)} + \\mathrm{HCO_3^-}_{(aq)} \\to \\mathrm{H_2O}_{(\\ell)} + \\mathrm{CO_2,H_2O}_{(aq)}$ (dégagement gazeux de $\\mathrm{CO_2}$). $\\mathrm{HCO_3^-}$ est **amphotère** car il joue le rôle de base dans $\\mathrm{CO_2,H_2O}/\\mathrm{HCO_3^-}$ et d'acide dans $\\mathrm{HCO_3^-}/\\mathrm{CO_3^{2-}}$. "
+            }
+          ],
+          "expectedDisplay": "$\\mathrm{H_3O^+} + \\mathrm{HCO_3^-} \\to \\mathrm{H_2O} + \\mathrm{CO_2,H_2O}$ ; $\\mathrm{HCO_3^-}$ est un ampholyte."
+        }
+      ]
     }
   ]
 }

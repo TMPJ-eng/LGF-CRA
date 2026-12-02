@@ -4,10 +4,10 @@ subject: physique-chimie
 chapterSlug: acides-bases
 chapterNumber: 1
 subtitle: "Couples acide/base de Brønsted, ampholytes, réaction acide-base, pH, taux d'avancement, acides forts et faibles, produit ionique Ke, constante Ka/pKa et diagramme de prédominance"
-estimatedMinutes: 50
+estimatedMinutes: 65
 sourceScope: lgf
 prerequisites:
-  - "Quantité de matière $n = m/M = cV$, concentration molaire et dilution $c_0 V_0 = c_1 V_1$ (Première)"
+  - "Quantité de matière n = m/M = cV, concentration molaire, chiffres significatifs et dilution c0 V0 = c1 V1 (Première / Chap. 0)"
   - "Schémas de Lewis, doublets non liants et polarité des liaisons (Première)"
 keyNotions:
   - "Acide et base selon Brønsted"
@@ -16,17 +16,29 @@ keyNotions:
   - "Acide fort vs acide faible (taux d'avancement)"
   - "Produit ionique de l'eau Ke"
   - "Constante d'acidité Ka, pKa et diagramme de prédominance"
+  - "Protocole de dilution en cascade, étalonnage du pH-mètre et z-score"
 sourceDocs:
-  - "LGF/document/Physique Chimie/Physique Chimie/Chapitre 1/PDF.pdf"
-  - "LGF/document/Physique Chimie/Physique Chimie/Chapitre 1/Exercice.pdf"
+  - "LGF/document/Physique Chimie/drive-download-20261202T113619Z-1-001/T°Chap0 Révisions CS et Quantités de matière.pdf"
+  - "LGF/document/Physique Chimie/drive-download-20261202T113619Z-1-001/T°Chap0 Révisions Concentration et dilution.pdf"
+  - "LGF/document/Physique Chimie/drive-download-20261202T113619Z-1-001/T°Chap1 Les transformations acide-base.pdf"
+  - "LGF/document/Physique Chimie/drive-download-20261202T113619Z-1-001/T°Chap1TP1 Mesure de pH.pdf"
+  - "LGF/document/Physique Chimie/drive-download-20261202T113619Z-1-001/Term°Chap1 Exos Echauffement.pdf"
+  - "LGF/document/Physique Chimie/drive-download-20261202T113619Z-1-001/Term°Chap1 Exos Applications.pdf"
 ---
 
 ## 1. Acides, bases, couples conjugués et ampholytes
 
-:::prerequis[Vu en Première]
-- Quantité de matière : $n = \dfrac{m}{M} = c \cdot V$ (avec $c$ en $\mathrm{mol\cdot L^{-1}}$ et $V$ en $\mathrm{L}$).
-- Lors d'une **dilution** d'un facteur $F = \dfrac{V_{\text{fiole}}}{V_{\text{pipette}}}$, la quantité de matière se conserve : $c_0 V_0 = c_1 V_1 \implies c_1 = \dfrac{c_0}{F}$.
-- Une liaison covalente $\mathrm{A{-}B}$ est **polarisée** lorsque la différence d'électronégativité entre $\mathrm{A}$ et $\mathrm{B}$ est importante (ex. $\mathrm{O{-}H}$).
+:::prerequis[Rappels indispensables (Chapitre 0 & Première)]
+- **Chiffres significatifs (CS)** : on compte tous les chiffres à partir du premier chiffre non nul en partant de la gauche (les zéros à gauche et les puissances de $10$ ne comptent pas : $0{,}040$ a $2\ \text{CS}$, $6{,}02 \times 10^{23}$ a $3\ \text{CS}$).
+  - *Multiplication / division* : le résultat garde autant de CS que la donnée la moins précise.
+  - *Addition / soustraction* : le résultat garde autant de décimales que la donnée la moins précise.
+  - **Règle d'or** : ne jamais arrondir les étapes intermédiaires ; n'arrondir que le résultat final. La concentration standard $c^\circ = 1\ \mathrm{mol\cdot L^{-1}}$ est exacte et ne compte pas dans les CS.
+- **Quantité de matière** : $n = \dfrac{m}{M}$ (tous états), $n = \dfrac{\rho \cdot V}{M}$ (liquide pur, $\rho$ en $\mathrm{g\cdot mL^{-1}}$ et $V$ en $\mathrm{mL}$), $n = \dfrac{V}{V_m}$ (gaz) et $n = c \cdot V$ (solution aqueuse).
+- **Dilution** : la quantité de matière de soluté se conserve : $c_0 V_0 = c_1 V_1$. Le **facteur de dilution** (sans unité, toujours $> 1$) vaut :
+
+$$F = \dfrac{c_0}{c_1} = \dfrac{C_{m0}}{C_{m1}} = \dfrac{V_1}{V_0} = \dfrac{\text{le plus grand}}{\text{le plus petit}}$$
+
+- **Polarisation des liaisons** : une liaison covalente $\mathrm{A{-}B}$ est **polarisée** si la différence d'électronégativité entre $\mathrm{A}$ et $\mathrm{B}$ est supérieure à $0{,}4$ (ex. $\mathrm{O^{\delta-}{-}H^{\delta+}}$, $\mathrm{N^{\delta-}{-}H^{\delta+}}$, $\mathrm{C^{\delta+}{=}O^{\delta-}}$). En revanche, la liaison $\mathrm{C{-}H}$ n'est pas polarisée : $\mathrm{CH_4}$ n'est pas un acide.
 :::
 
 :::definition[Acide, base et couple conjugué (Brønsted)]
@@ -45,13 +57,25 @@ sourceDocs:
 | **Amines / Ammoniac** | $\mathrm{R{-}NH_3^+}/\mathrm{R{-}NH_2}$ et $\mathrm{NH_4^+}/\mathrm{NH_3}$ | $\mathrm{NH_4^+} = \mathrm{NH_3} + \mathrm{H^+}$ | Doublet non liant sur l'atome d'azote $\mathrm{N}$ |
 | **Acide carbonique** | $\mathrm{CO_2,H_2O}/\mathrm{HCO_3^-}$ et $\mathrm{HCO_3^-}/\mathrm{CO_3^{2-}}$ | $\mathrm{HCO_3^-} = \mathrm{CO_3^{2-}} + \mathrm{H^+}$ | $\mathrm{HCO_3^-}$ est un ampholyte classique au Bac |
 
-:::methode[Écrire une équation de réaction acide-base sans erreur]
-1. Repérer l'acide $\mathrm{A_1H}$ et la base $\mathrm{A_2^-}$ qui réagissent, ainsi que leurs couples conjugués.
-2. Écrire les deux demi-équations protoniques en plaçant les réactifs à gauche :
-   - $\mathrm{A_1H} = \mathrm{A_1^-} + \mathrm{H^+}$
-   - $\mathrm{A_2^-} + \mathrm{H^+} = \mathrm{A_2H}$
-3. Additionner membre à membre : les protons $\mathrm{H^+}$ se simplifient et **n'apparaissent jamais** dans l'équation bilan :
+:::methode[Écrire une équation de réaction acide-base et identifier les couples]
+**1. Écrire l'équation à partir des réactifs :**
+1. Identifier les deux couples mis en jeu et repérer dans chacun le réactif présent (l'acide $\mathrm{A_1H}$ du couple 1, la base $\mathrm{A_2^-}$ du couple 2).
+2. Écrire les deux demi-équations protoniques dans le sens de la réaction :
+   - $\mathrm{A_1H} \rightleftharpoons \mathrm{A_1^-} + \mathrm{H^+}$
+   - $\mathrm{A_2^-} + \mathrm{H^+} \rightleftharpoons \mathrm{A_2H}$
+3. Additionner membre à membre : l'ion hydrogène $\mathrm{H^+}$ (qui n'existe pas à l'état libre en solution) **n'apparaît jamais** dans l'équation bilan :
+
 $$\mathrm{A_1H} + \mathrm{A_2^-} \rightleftharpoons \mathrm{A_1^-} + \mathrm{A_2H}$$
+
+*(Convention du cours : simple flèche $\to$ si la réaction est totale, double flèche $\rightleftharpoons$ si elle est non totale ou si rien n'est précisé.)*
+
+**2. Identifier les couples à partir d'une équation donnée :**
+- Le réactif qui **cède** $\mathrm{H^+}$ est l'acide du 1er couple ; celui qui **capte** $\mathrm{H^+}$ est la base du 2e couple.
+- *Exemple du cours (détartrage)* : $\mathrm{H_3O^+}_{(aq)} + \mathrm{CO_3^{2-}}_{(aq)} \to \mathrm{H_2O}_{(\ell)} + \mathrm{HCO_3^-}_{(aq)} \implies$ couples $\mathrm{H_3O^+}/\mathrm{H_2O}$ et $\mathrm{HCO_3^-}/\mathrm{CO_3^{2-}}$.
+
+**3. Justification structurale (Lewis) et nomenclature :**
+- **Acides carboxyliques** ($\mathrm{R{-}CO_2H}/\mathrm{R{-}CO_2^-}$) : l'atome d'oxygène étant plus électronégatif que l'hydrogène, la liaison $\mathrm{O{-}H}$ est fortement polarisée et fragilisée ; $\mathrm{H^+}$ se détache facilement et l'ancienne liaison devient un doublet non liant sur $\mathrm{O}$. Pour nommer la base conjuguée, on supprime « acide » et on remplace « -oïque » par « -oate » (*acide méthanoïque $\to$ ion méthanoate ; acide benzoïque $\to$ ion benzoate*).
+- **Amines** ($\mathrm{R{-}NH_3^+}/\mathrm{R{-}NH_2}$) : grâce au **doublet non liant** porté par l'atome d'azote $\mathrm{N}$, l'amine capte $\mathrm{H^+}$ pour former une nouvelle liaison covalente $\mathrm{N{-}H}$ (ion ammonium, ex. *méthanamine $\mathrm{CH_3{-}NH_2}$ / ion méthanammonium $\mathrm{CH_3{-}NH_3^+}$*).
 :::
 
 ## 2. Définition du pH, acides forts et acides faibles
@@ -88,4 +112,80 @@ D'après $\mathrm{pH} = \mathrm{pK_A} + \log\dfrac{[\mathrm{A^-}]}{[\mathrm{AH}]
 - Si **$\mathrm{pH} < \mathrm{pK_A}$** : $\log\frac{[\mathrm{A^-}]}{[\mathrm{AH}]} < 0 \implies [\mathrm{AH}] > [\mathrm{A^-}]$ (**l'acide $\mathrm{AH}$ prédomine**).
 - Si **$\mathrm{pH} > \mathrm{pK_A}$** : $[\mathrm{A^-}] > [\mathrm{AH}]$ (**la base $\mathrm{A^-}$ prédomine**).
 - Si **$\mathrm{pH} = \mathrm{pK_A}$** : $[\mathrm{AH}] = [\mathrm{A^-}]$ (à $\mathrm{pK_A} \pm 1$, on obtient une **solution tampon** dont le pH varie peu par ajout modéré d'acide, de base ou d'eau).
+:::
+
+## 4. Exemples chiffrés résolus (fiches du cours)
+
+:::methode[Application 1 — Calculs de pH et de $[\mathrm{H_3O^+}]$ (vinaigre vs nettoyant basique)]
+1. **Vinaigre** : on mesure $[\mathrm{H_3O^+}] = 1{,}6 \times 10^{-3}\ \mathrm{mol\cdot L^{-1}}$.
+
+$$\mathrm{pH} = -\log\!\left(\dfrac{1{,}6 \times 10^{-3}}{1}\right) = 2{,}80 \approx 2{,}8$$
+
+Comme $\mathrm{pH} < 7$, la solution est **acide**.
+
+2. **Solution basique de nettoyage** : le pH-mètre indique $\mathrm{pH} = 11{,}5$.
+
+$$[\mathrm{H_3O^+}] = c^\circ \times 10^{-\mathrm{pH}} = 10^{-11{,}5} \approx 3{,}2 \times 10^{-12}\ \mathrm{mol\cdot L^{-1}}$$
+
+3. **Comparaison** : le vinaigre possède la plus forte concentration en $\mathrm{H_3O^+}$ ($1{,}6 \times 10^{-3} \gg 3{,}2 \times 10^{-12}\ \mathrm{mol\cdot L^{-1}}$) mais le pH le plus **faible** ($2{,}8 < 11{,}5$), car la fonction $x \mapsto -\log(x)$ est décroissante.
+:::
+
+:::methode[Application 2 — Acidification des océans et ampholyte $\mathrm{HCO_3^-}$]
+1. **Fragilisation des coquilles marines ($\mathrm{CaCO_3}$)** par l'acide carbonique $\mathrm{H_2CO_3}$ (ou $\mathrm{CO_2,H_2O}$) :
+   - Couples mis en jeu : $\mathrm{CO_2,H_2O}/\mathrm{HCO_3^-}$ et $\mathrm{HCO_3^-}/\mathrm{CO_3^{2-}}$.
+   - Équation bilan : $\mathrm{H_2CO_3}_{(aq)} + \mathrm{CO_3^{2-}}_{(aq)} \rightleftharpoons 2\,\mathrm{HCO_3^-}_{(aq)}$.
+   - L'ion hydrogénocarbonate $\mathrm{HCO_3^-}$ est un **ampholyte** (espèce amphotère), à la fois base du premier couple et acide du second.
+2. **Comportement du bicarbonate de soude ($\mathrm{HCO_3^-}$) selon le réactif** :
+   - Face à un acide (acide éthanoïque $\mathrm{CH_3COOH}$), $\mathrm{HCO_3^-}$ joue le rôle de **base** : $\mathrm{CH_3COOH} + \mathrm{HCO_3^-} \rightleftharpoons \mathrm{CH_3COO^-} + \mathrm{CO_2,H_2O}$.
+   - Face à une base (ammoniac $\mathrm{NH_3}$), $\mathrm{HCO_3^-}$ joue le rôle d'**acide** : $\mathrm{NH_3} + \mathrm{HCO_3^-} \rightleftharpoons \mathrm{NH_4^+} + \mathrm{CO_3^{2-}}$.
+:::
+
+:::methode[Application 3 — Réaction de la méthylamine avec la phénolphtaléine]
+On ajoute de la méthylamine $\mathrm{CH_3{-}NH_2}$ à une solution incolore de phénolphtaléine $\mathrm{AH}$ (base conjuguée $\mathrm{A^-}$ rose). Le mélange rosit :
+- Équation : $\mathrm{CH_3{-}NH_2}_{(aq)} + \mathrm{AH}_{(aq)} \rightleftharpoons \mathrm{CH_3{-}NH_3^+}_{(aq)} + \mathrm{A^-}_{(aq)}$.
+- $\mathrm{CH_3{-}NH_2}$ capte un proton $\mathrm{H^+}$ : c'est une **base de Brønsted**.
+- Si on ajoute ensuite de l'acide chlorhydrique ($\mathrm{H_3O^+} + \mathrm{Cl^-}$) en excès, $\mathrm{A^-} + \mathrm{H_3O^+} \to \mathrm{AH} + \mathrm{H_2O}$ consomme la forme rose $\mathrm{A^-}$ : la solution redevient **incolore**.
+:::
+
+## 5. TP & Protocoles expérimentaux du cours
+
+### TP n°1 : Mesure de pH — Vérification expérimentale de $\mathrm{pH} = -\log([\mathrm{H_3O^+}]/c^\circ)$ et domaine de validité
+
+:::methode[Objectif, verrerie et protocole de dilution en cascade]
+**Objectif** : Mettre en évidence le lien entre le $\mathrm{pH}$ d'une solution d'acide chlorhydrique ($\mathrm{H_3O^+} + \mathrm{Cl^-}$, acide fort donc $[\mathrm{H_3O^+}] = c$) et sa concentration, valider la relation à l'aide du **z-score**, puis déterminer son **domaine de validité**.
+
+**Protocole de préparation de $S_2$ ($50{,}0\ \mathrm{mL}$, dilution $F = 10$ à partir de $S_1$ à $c_1 = 1{,}0 \times 10^{-1}\ \mathrm{mol\cdot L^{-1}}$) :**
+1. **Calcul du volume à prélever** : $c_2 = \dfrac{c_1}{10} = 1{,}0 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}$ et $V_1 = \dfrac{V_2}{F} = \dfrac{50{,}0}{10} = 5{,}0\ \mathrm{mL}$.
+2. **Prélèvement** : verser un peu de solution mère $S_1$ dans un bécher, prélever exactement $V_1 = 5{,}0\ \mathrm{mL}$ à l'aide d'une **pipette jaugée de $5{,}0\ \mathrm{mL}$** munie d'une propipette.
+3. **Dilution** : introduire le prélèvement dans une **fiole jaugée de $50{,}0\ \mathrm{mL}$** contenant déjà un peu d'eau distillée, compléter à l'eau distillée jusqu'au **trait de jauge** (bas du ménisque tangent au trait), boucher et homogénéiser par retournements successifs.
+4. **Dilutions successives** : répéter exactement le même protocole ($5{,}0\ \mathrm{mL}$ dans $50{,}0\ \mathrm{mL}$) à partir de $S_2$ pour obtenir $S_3$, puis de $S_3$ pour $S_4$ (et jusqu'à $S_5, S_6, S_7$). Étiqueter soigneusement chaque fiole !
+:::
+
+:::methode[Utilisation du pH-mètre, valeurs attendues et exploitation par z-score]
+**1. Étalonnage et mesure au pH-mètre :**
+- Le pH-mètre mesure une tension entre deux électrodes en verre dépendant de la température et de la sonde : il faut **l'étalonner** avant la séance avec **deux solutions tampons** de pH connus (ex. $\mathrm{pH} = 7$ et $\mathrm{pH} = 4$).
+- Entre deux mesures : **rincer la sonde à l'eau distillée** et **l'essuyer délicatement** avec du papier absorbant sans frotter la membrane de verre. (Précision : $\pm 0{,}1$ au pH-mètre, contre $\pm 1$ au papier pH.)
+
+**2. Tableau des valeurs attendues ($S_1$ à $S_4$) :**
+
+| Solution | $S_1$ | $S_2$ | $S_3$ | $S_4$ | $S_5$ | $S_6$ | $S_7$ |
+|---|---|---|---|---|---|---|---|
+| $c = [\mathrm{H_3O^+}]$ ($\mathrm{mol\cdot L^{-1}}$) | $1{,}0 \times 10^{-1}$ | $1{,}0 \times 10^{-2}$ | $1{,}0 \times 10^{-3}$ | $1{,}0 \times 10^{-4}$ | $1{,}0 \times 10^{-5}$ | $1{,}0 \times 10^{-6}$ | $1{,}0 \times 10^{-7}$ |
+| $\mathrm{pH}_{\text{théorique}} = -\log(c/c^\circ)$ | $1{,}0$ | $2{,}0$ | $3{,}0$ | $4{,}0$ | $5{,}0$ | $6{,}0$ | $7{,}0$ |
+| Comportement expérimental | Légère dérive ($c > 5\times 10^{-2}$) | Compatible ($\approx 2{,}0$) | Compatible ($\approx 3{,}0$) | Compatible ($\approx 4{,}0$) | Compatible ($\approx 5{,}0$) | Écart croissant ($\approx 6{,}0\text{–}6{,}2$) | Sature vers $\approx 6{,}8\text{–}7{,}0$ (eau pure) |
+
+**3. Évaluation de la mesure par le z-score (écart normalisé) :**
+Avec une incertitude-type $u(\mathrm{pH}) = 0{,}05$, le résultat s'écrit $\mathrm{pH} = \mathrm{pH}_{\text{mes}} \pm u(\mathrm{pH})$ et on compare à la valeur théorique par :
+
+$$z = \dfrac{\left|\mathrm{pH}_{\text{mes}} - \mathrm{pH}_{\text{réf}}\right|}{u(\mathrm{pH})}$$
+
+- Si **$z < 2$** : la mesure est **compatible** avec le modèle théorique.
+- Si **$z \ge 2$** : la mesure est **incompatible** (erreur de dilution, mauvais étalonnage ou sortie du domaine de validité).
+- Le graphique $\mathrm{pH}_{\text{mes}} = f(\mathrm{pH}_{\text{th}})$ (tracé sur papier ou sous Python) est une **droite passant par l'origine de pente $1$** sur le domaine de validité : $10^{-5}\ \mathrm{mol\cdot L^{-1}} \le [\mathrm{H_3O^+}] \le 5 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}$ (soit $1{,}3 \le \mathrm{pH} \le 5$ à $6$).
+:::
+
+:::attention[Pièges classiques d'ECE et du Bac (TP Mesure de pH)]
+- **Toujours préciser le nom ET le volume de la verrerie** dans un protocole de dilution (*« pipette jaugée de $5{,}0\ \mathrm{mL}$ »*, *« fiole jaugée de $50{,}0\ \mathrm{mL}$ »* — jamais d'éprouvette graduée ni de bécher pour prélever un volume précis !).
+- **Diluer par $100$** un acide fort fait augmenter le pH de **$+2$ unités** (et non $\times 100$ !).
+- **Sources d'incertitudes** : incertitude de la verrerie (cumulée lors des dilutions en cascade !), qualité de l'étalonnage du pH-mètre, rinçage/essuyage imparfait de la sonde, variation de température et dissolution du $\mathrm{CO_2}$ atmosphérique dans les solutions très diluées ($S_6, S_7$).
 :::

@@ -326,6 +326,168 @@
           "expectedDisplay": "Moins vite ($v_G < v_E$)."
         }
       ]
+    },
+    {
+      "id": "new-ex-4",
+      "title": "TP2 du cours — Étude chronophotographique du satellite Galileo et validation de la 2e loi de Newton",
+      "notion": "TP chronophotographie, Frenet, 2e loi de Newton et 3e loi de Kepler",
+      "difficulty": "bac",
+      "estimatedMinutes": 25,
+      "isAnnale": false,
+      "reflexeCle": "Pour valider expérimentalement la 2e loi de Newton sur une chronophotographie : 1) calculer $v_i = M_{i-1}M_{i+1}/(2\\Delta t)$ ; 2) calculer $a_i = \\Delta v_i/(2\\Delta t)$ ; 3) comparer la direction, le sens et la valeur de $a_i$ avec $F_G/m$.",
+      "context": "Lors du TP2, on exploite la chronophotographie d'un satellite européen Galileo (masse $m = 700\\ \\mathrm{kg}$) en orbite circulaire autour de la Terre à l'altitude $h = 23\\,222\\ \\mathrm{km}$, enregistrée avec un intervalle $\\Delta t = 1{,}00\\ \\mathrm{h} = 3\\,600\\ \\mathrm{s}$ entre deux positions successives.\nMesures effectuées sur l'enregistrement : la distance entre les positions $M_2$ et $M_4$ vaut $M_2M_4 = 2{,}56 \\times 10^4\\ \\mathrm{km}$, et le tracé graphique du vecteur variation de vitesse $\\Delta\\vec{v}_4 = \\vec{v}_5 - \\vec{v}_3$ donne une norme $\\Delta v_4 = 3{,}07 \\times 10^3\\ \\mathrm{m\\cdot s^{-1}}$ dirigée vers le centre de la Terre.\nDonnées : $R_T = 6\\,371\\ \\mathrm{km}$, $M_T = 5{,}97 \\times 10^{24}\\ \\mathrm{kg}$, $G = 6{,}67 \\times 10^{-11}\\ \\mathrm{m^3\\cdot kg^{-1}\\cdot s^{-2}}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Vitesse expérimentale $v_3$ sur la chronophotographie",
+          "prompt": "À partir de la distance $M_2M_4 = 2{,}56 \\times 10^4\\ \\mathrm{km}$ et de $\\Delta t = 3\\,600\\ \\mathrm{s}$, calculer la vitesse expérimentale $v_3$ au point $M_3$ en $\\mathrm{km\\cdot s^{-1}}$ (arrondie à $0{,}01$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "3.56",
+          "expectedNumeric": 3.56,
+          "tolerance": 0.04,
+          "unit": "km/s",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Utilise la méthode centrée : $v_3 = \\dfrac{M_2M_4}{2\\Delta t}$.",
+            "Attention : entre $M_2$ et $M_4$, il s'écoule $2\\Delta t = 7\\,200\\ \\mathrm{s}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application de la formule centrée",
+              "content": "$v_3 = \\dfrac{M_2M_4}{2\\Delta t} = \\dfrac{2{,}56 \\times 10^7}{2 \\times 3\\,600} = \\dfrac{2{,}56 \\times 10^7}{7\\,200} \\approx 3{,}56 \\times 10^3\\ \\mathrm{m\\cdot s^{-1}} = 3{,}56\\ \\mathrm{km\\cdot s^{-1}}$."
+            },
+            {
+              "title": "Interprétation",
+              "content": "Les mêmes mesures en $M_5$, $M_8$ et $M_{10}$ donnent la même norme : le mouvement est circulaire uniforme."
+            }
+          ],
+          "expectedDisplay": "$v_3 \\approx 3{,}56\\ \\mathrm{km\\cdot s^{-1}}$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Accélération expérimentale $a_4$",
+          "prompt": "À partir de $\\Delta v_4 = 3{,}07 \\times 10^3\\ \\mathrm{m\\cdot s^{-1}}$, calculer la norme de l'accélération expérimentale $a_4$ au point $M_4$ en $\\mathrm{m\\cdot s^{-2}}$ (arrondie à $0{,}01$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.43",
+          "expectedNumeric": 0.426,
+          "tolerance": 0.02,
+          "unit": "m/s²",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Par définition sur la chronophotographie, $a_4 = \\dfrac{\\Delta v_4}{2\\Delta t}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $a_4$",
+              "content": "$a_4 = \\dfrac{\\Delta v_4}{2\\Delta t} = \\dfrac{3{,}07 \\times 10^3}{7\\,200} \\approx 0{,}426\\ \\mathrm{m\\cdot s^{-2}} \\approx 0{,}43\\ \\mathrm{m\\cdot s^{-2}}$."
+            }
+          ],
+          "expectedDisplay": "$a_4 \\approx 0{,}43\\ \\mathrm{m\\cdot s^{-2}}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Force gravitationnelle dans le repère de Frenet",
+          "prompt": "Exprimer sur feuille la seule force $\\vec{F}_G$ s'exerçant sur le satellite Galileo dans le repère de Frenet $(\\vec{u}_T, \\vec{u}_N)$ et comparer sa direction et son sens à ceux de $\\vec{a}_4$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Dans le repère de Frenet, $\\vec{u}_N$ est dirigé vers le centre de la Terre (intérieur de l'orbite).",
+            "La force gravitationnelle est attractive : $\\vec{F}_G = G\\dfrac{M_T m}{r^2}\\vec{u}_N$ avec $r = R_T + h$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Expression dans Frenet",
+              "content": "Dans le référentiel géocentrique, la seule force extérieure est la force d'interaction gravitationnelle : $\\vec{F}_G = G\\dfrac{M_T m}{(R_T + h)^2}\\,\\vec{u}_N$."
+            },
+            {
+              "title": "Comparaison avec $\\vec{a}_4$",
+              "content": "Le vecteur $\\vec{a}_4$ (colinéaire et de même sens que $\\Delta\\vec{v}_4$) pointe vers le centre de la Terre, donc selon $+\\vec{u}_N$ : $\\vec{F}_G$ et $\\vec{a}_4$ ont **même direction et même sens**."
+            }
+          ],
+          "expectedDisplay": "$\\vec{F}_G = G\\dfrac{M_T m}{r^2}\\vec{u}_N$, même direction et même sens que $\\vec{a}_4$."
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Norme de la force gravitationnelle $F_G$",
+          "prompt": "Calculer la norme $F_G$ de la force gravitationnelle exercée par la Terre sur le satellite Galileo en newtons (arrondie à l'unité près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "318",
+          "expectedNumeric": 318.3,
+          "tolerance": 3,
+          "unit": "N",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule d'abord le rayon orbital en mètres : $r = R_T + h = 6\\,371 + 23\\,222 = 29\\,593\\ \\mathrm{km} = 2{,}9593 \\times 10^7\\ \\mathrm{m}$.",
+            "Applique $F_G = G\\dfrac{M_T m}{r^2}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Rayon orbital en mètres",
+              "content": "$r = R_T + h = 6\\,371 + 23\\,222 = 29\\,593\\ \\mathrm{km} = 2{,}9593 \\times 10^7\\ \\mathrm{m}$."
+            },
+            {
+              "title": "Calcul de $F_G$",
+              "content": "$F_G = \\dfrac{6{,}67 \\times 10^{-11} \\times 5{,}97 \\times 10^{24} \\times 700}{(2{,}9593 \\times 10^7)^2} \\approx 318\\ \\mathrm{N}$."
+            }
+          ],
+          "expectedDisplay": "$F_G \\approx 318\\ \\mathrm{N}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Quotient $F_G/m$ et validation de la 2e loi de Newton",
+          "prompt": "Calculer le quotient $\\dfrac{F_G}{m}$ en $\\mathrm{m\\cdot s^{-2}}$ (arrondi à $0{,}01$ près) et le comparer à l'accélération expérimentale $a_4$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.45",
+          "expectedNumeric": 0.455,
+          "tolerance": 0.015,
+          "unit": "m/s²",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Divise $F_G \\approx 318{,}3\\ \\mathrm{N}$ par $m = 700\\ \\mathrm{kg}$ (des $\\mathrm{N\\cdot kg^{-1}}$ équivalent à des $\\mathrm{m\\cdot s^{-2}}$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul du quotient",
+              "content": "$\\dfrac{F_G}{m} = \\dfrac{318{,}3}{700} \\approx 0{,}455\\ \\mathrm{N\\cdot kg^{-1}} = 0{,}455\\ \\mathrm{m\\cdot s^{-2}}$."
+            },
+            {
+              "title": "Validation de la 2e loi de Newton",
+              "content": "L'écart relatif avec $a_4 \\approx 0{,}43\\ \\mathrm{m\\cdot s^{-2}}$ est d'environ $6\\,\\%$ (dû au pas fini $\\Delta t = 1\\ \\mathrm{h}$ sur un arc de cercle). Comme $\\vec{F}_G$ et $\\vec{a}$ ont même direction, même sens et $F_G/m \\approx a$, on valide la 2e loi de Newton : $\\vec{F}_G = m\\vec{a}$."
+            }
+          ],
+          "expectedDisplay": "$\\dfrac{F_G}{m} \\approx 0{,}455\\ \\mathrm{m\\cdot s^{-2}} \\approx a_4 \\implies \\vec{F}_G = m\\vec{a}$"
+        },
+        {
+          "id": "p6",
+          "label": "Question 6 — Période de révolution théorique par la 3e loi de Kepler",
+          "prompt": "En utilisant la 3e loi de Kepler $T = 2\\pi\\sqrt{\\dfrac{r^3}{G M_T}}$, calculer la période de révolution $T$ d'un satellite Galileo en **heures** (arrondie à $0{,}1\\ \\mathrm{h}$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "14.1",
+          "expectedNumeric": 14.08,
+          "tolerance": 0.15,
+          "unit": "h",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule d'abord $T$ en secondes avec $r = 2{,}9593 \\times 10^7\\ \\mathrm{m}$.",
+            "Divise ensuite par $3\\,600$ pour convertir en heures."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Période en secondes",
+              "content": "$T = 2\\pi\\sqrt{\\dfrac{(2{,}9593 \\times 10^7)^3}{6{,}67 \\times 10^{-11} \\times 5{,}97 \\times 10^{24}}} \\approx 5{,}07 \\times 10^4\\ \\mathrm{s}$."
+            },
+            {
+              "title": "Conversion en heures",
+              "content": "$T = \\dfrac{5{,}07 \\times 10^4}{3\\,600} \\approx 14{,}1\\ \\mathrm{h}$, en accord avec les $14\\ \\mathrm{h}$ annoncées dans le TP."
+            }
+          ],
+          "expectedDisplay": "$T \\approx 14{,}1\\ \\mathrm{h}$"
+        }
+      ]
     }
   ]
 }

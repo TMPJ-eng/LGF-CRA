@@ -233,6 +233,164 @@
           "expectedDisplay": "$i_2 = 1{,}80\\ \\mathrm{mm}$"
         }
       ]
+    },
+    {
+      "id": "dif-tp-suture-young-zscore",
+      "title": "Contrôle d'un fil de suture USP 5/0 et étalonnage laser par fentes d'Young (Type Bac & TP n°2)",
+      "notion": "Courbe d'étalonnage L = f(1/a), incertitude-type, fentes d'Young et validation par z-score",
+      "difficulty": "bac",
+      "estimatedMinutes": 25,
+      "isAnnale": false,
+      "reflexeCle": "Pour la diffraction, la pente de $L = f(1/a)$ vaut $2\\lambda D$ (avec le facteur $2$). Pour les interférences d'Young, la pente de $i = f(1/b)$ vaut $\\lambda D$ (sans facteur $2$), on mesure $N - 1$ interfranges et on valide avec le z-score $Z = \\dfrac{|\\lambda_{\\text{théo}} - \\lambda_{\\text{exp}}|}{U(\\lambda)} < 2$.",
+      "context": "Cet exercice combine deux contrôles optiques issus des TP et sujets Type Bac du chapitre :\n- **Partie A (Diffraction)** : Un appareil industriel contrôle le diamètre d'un fil de suture chirurgical avec un laser vert ($\\lambda_1 = 532\\ \\mathrm{nm}$). La courbe d'étalonnage $L = f(1/a)$ tracée avec des fils calibrés donne une droite passant par l'origine d'équation $L = 1{,}60 \\times 10^{-6} \\times \\dfrac{1}{a}$ (avec $L$ et $a$ en $\\mathrm{m}$). La norme USP 5/0 impose un diamètre compris entre $0{,}100\\ \\mathrm{mm}$ et $0{,}149\\ \\mathrm{mm}$.\n- **Partie B (Interférences — TP n°2)** : On vérifie la longueur d'onde annoncée d'un laser rouge ($\\lambda_{\\text{théo}} = 680\\ \\mathrm{nm}$) à l'aide de fentes d'Young (écran à $D_2 = 2{,}00\\ \\mathrm{m}$).",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Partie A — Question 1 : Distance fil-écran $D_1$",
+          "prompt": "Sachant que le coefficient directeur de la droite $L = f(1/a)$ vaut $p = 2\\lambda_1 D_1 = 1{,}60 \\times 10^{-6}\\ \\mathrm{m^2}$ et que $\\lambda_1 = 532\\ \\mathrm{nm}$, calculer la distance fil-écran $D_1$ en mètres (arrondie à $0{,}01\\ \\mathrm{m}$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1.50",
+          "expectedNumeric": 1.5,
+          "tolerance": 0.02,
+          "unit": "m",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Isole $D_1 = \\dfrac{p}{2\\lambda_1}$ en convertissant $\\lambda_1 = 532 \\times 10^{-9}\\ \\mathrm{m}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Relation avec la pente",
+              "content": "Comme $L = \\dfrac{2\\lambda_1 D_1}{a}$, le coefficient directeur vaut $p = 2\\lambda_1 D_1$, donc $D_1 = \\dfrac{p}{2\\lambda_1}$."
+            },
+            {
+              "title": "Application numérique",
+              "content": "$D_1 = \\dfrac{1{,}60 \\times 10^{-6}}{2 \\times 532 \\times 10^{-9}} = \\dfrac{1{,}60 \\times 10^{-6}}{1{,}064 \\times 10^{-6}} \\approx 1{,}50\\ \\mathrm{m}$."
+            }
+          ],
+          "expectedDisplay": "$D_1 \\approx 1{,}50\\ \\mathrm{m}$"
+        },
+        {
+          "id": "p2",
+          "label": "Partie A — Question 2 : Diamètre $a$ du fil de suture",
+          "prompt": "Pour le fil de suture contrôlé, on mesure sur l'écran une largeur de tache centrale $L = 1{,}30\\ \\mathrm{cm}$. En déduire le diamètre $a$ du fil en millimètres ($\\mathrm{mm}$, arrondi à $0{,}001\\ \\mathrm{mm}$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.123",
+          "expectedNumeric": 0.123,
+          "tolerance": 0.002,
+          "unit": "mm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Utilise $a = \\dfrac{p}{L} = \\dfrac{1{,}60 \\times 10^{-6}}{1{,}30 \\times 10^{-2}}$ en mètres, puis convertis en $\\mathrm{mm}$ ($\\times 10^3$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $a$",
+              "content": "$a = \\dfrac{1{,}60 \\times 10^{-6}}{1{,}30 \\times 10^{-2}} \\approx 1{,}23 \\times 10^{-4}\\ \\mathrm{m} = 0{,}123\\ \\mathrm{mm}$ (soit $123\\ \\mu\\mathrm{m}$)."
+            }
+          ],
+          "expectedDisplay": "$a = 0{,}123\\ \\mathrm{mm}$"
+        },
+        {
+          "id": "p3",
+          "label": "Partie A — Question 3 : Incertitude-type $u(a)$ et conformité USP 5/0",
+          "prompt": "L'incertitude-type sur le diamètre vaut $u(a) = a \\cdot \\dfrac{u(L)}{L}$ avec $u(L) = 1{,}0\\ \\mathrm{mm}$ et $L = 13{,}0\\ \\mathrm{mm}$. Calculer $u(a)$ en micromètres ($\\mu\\mathrm{m}$, arrondi à $0{,}5\\ \\mu\\mathrm{m}$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "9.5",
+          "expectedNumeric": 9.5,
+          "tolerance": 0.6,
+          "unit": "μm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Avec $a = 123\\ \\mu\\mathrm{m}$, calcule $u(a) = 123 \\times \\dfrac{1{,}0}{13{,}0}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $u(a)$",
+              "content": "$u(a) = 123 \\times \\dfrac{1{,}0}{13{,}0} \\approx 9{,}5\\ \\mu\\mathrm{m}$ (arrondi par excès à $10\\ \\mu\\mathrm{m} = 0{,}010\\ \\mathrm{mm}$)."
+            },
+            {
+              "title": "Conclusion sur la norme USP 5/0",
+              "content": "L'intervalle $a = (0{,}123 \\pm 0{,}010)\\ \\mathrm{mm}$, soit $[0{,}113\\ \\mathrm{mm} ; 0{,}133\\ \\mathrm{mm}]$, est entièrement inclus dans la plage USP 5/0 ($[0{,}100 ; 0{,}149]\\ \\mathrm{mm}$) : le fil est **conforme**."
+            }
+          ],
+          "expectedDisplay": "$u(a) \\approx 9{,}5\\ \\mu\\mathrm{m}$ (soit $10\\ \\mu\\mathrm{m}$ par excès)"
+        },
+        {
+          "id": "p4",
+          "label": "Partie B — Question 4 : Influence de l'écartement $b$ des fentes d'Young",
+          "prompt": "Dans le TP sur les fentes d'Young, on augmente la distance $b$ entre les deux fentes (de $500\\ \\mu\\mathrm{m}$ à $1500\\ \\mu\\mathrm{m}$) en gardant $\\lambda$ et $D_2$ constants. Comment évolue l'interfrange $i$, et quel graphique permet une modélisation linéaire ?",
+          "inputMode": "mcq",
+          "choices": [
+            "$i$ diminue ; on trace $i = f(1/b)$ pour obtenir une droite passant par l'origine de pente $\\lambda D_2$",
+            "$i$ augmente ; on trace $i = f(b)$ pour obtenir une droite de pente $\\lambda D_2$",
+            "$i$ diminue ; on trace $i = f(1/b)$ pour obtenir une droite de pente $2\\lambda D_2$",
+            "$i$ ne dépend que de la largeur $a$ de chaque fente, pas de $b$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Rappelle-toi : $i = \\dfrac{\\lambda D_2}{b}$ (sans facteur $2$ !), donc $i$ est inversement proportionnel à $b$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Modélisation linéaire",
+              "content": "Comme $i = \\lambda D_2 \\cdot \\dfrac{1}{b}$, augmenter $b$ fait **diminuer** $i$. Tracer $i = f(1/b)$ donne une droite passant par l'origine de coefficient directeur $p = \\lambda D_2$."
+            }
+          ],
+          "expectedDisplay": "$i$ diminue ; droite $i = f(1/b)$ de pente $\\lambda D_2$."
+        },
+        {
+          "id": "p5",
+          "label": "Partie B — Question 5 : Longueur d'onde expérimentale $\\lambda_{\\text{exp}}$",
+          "prompt": "Pour $b = 800\\ \\mu\\mathrm{m}$ et $D_2 = 2{,}00\\ \\mathrm{m}$, on mesure une distance $d = 17{,}2\\ \\mathrm{mm}$ entre les centres de **11 franges brillantes consécutives**. En déduire la longueur d'onde expérimentale $\\lambda_{\\text{exp}}$ du laser en nanomètres ($\\mathrm{nm}$).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "688",
+          "expectedNumeric": 688,
+          "tolerance": 3,
+          "unit": "nm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Entre $11$ franges brillantes consécutives, il y a $11 - 1 = 10$ interfranges, donc $i = 1{,}72\\ \\mathrm{mm}$.",
+            "Utilise $\\lambda_{\\text{exp}} = \\dfrac{i \\cdot b}{D_2}$ en unités SI, puis convertis en $\\mathrm{nm}$ ($1\\ \\mathrm{m} = 10^9\\ \\mathrm{nm}$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de l'interfrange $i$",
+              "content": "Entre $11$ franges consécutives, il y a $10$ interfranges : $i = \\dfrac{17{,}2}{10} = 1{,}72\\ \\mathrm{mm} = 1{,}72 \\times 10^{-3}\\ \\mathrm{m}$."
+            },
+            {
+              "title": "Calcul de $\\lambda_{\\text{exp}}$",
+              "content": "$\\lambda_{\\text{exp}} = \\dfrac{i \\cdot b}{D_2} = \\dfrac{1{,}72 \\times 10^{-3} \\times 800 \\times 10^{-6}}{2{,}00} = 6{,}88 \\times 10^{-7}\\ \\mathrm{m} = 688\\ \\mathrm{nm}$."
+            }
+          ],
+          "expectedDisplay": "$\\lambda_{\\text{exp}} = 688\\ \\mathrm{nm}$"
+        },
+        {
+          "id": "p6",
+          "label": "Partie B — Question 6 : Validation par le z-score",
+          "prompt": "L'incertitude-type sur cette mesure est $U(\\lambda) = 12\\ \\mathrm{nm}$. Calculer le z-score $Z = \\dfrac{|\\lambda_{\\text{théo}} - \\lambda_{\\text{exp}}|}{U(\\lambda)}$ (arrondi à $0{,}01$ près) pour $\\lambda_{\\text{théo}} = 680\\ \\mathrm{nm}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.67",
+          "expectedNumeric": 0.67,
+          "tolerance": 0.03,
+          "unit": "",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule $Z = \\dfrac{|680 - 688|}{12}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul du z-score et conclusion",
+              "content": "$Z = \\dfrac{|680 - 688|}{12} = \\dfrac{8}{12} \\approx 0{,}67$. Comme $Z < 2$, la valeur expérimentale est **compatible** avec la longueur d'onde annoncée par le constructeur ($680\\ \\mathrm{nm}$)."
+            }
+          ],
+          "expectedDisplay": "$Z \\approx 0{,}67 < 2$ (accord validé)"
+        }
+      ]
     }
   ]
 }

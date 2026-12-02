@@ -273,6 +273,154 @@
           "expectedDisplay": "**Non**, $\\mathrm{I_2}$ est moléculaire (neutre)."
         }
       ]
+    },
+    {
+      "id": "mpa-ex-tp-nitrites-griess",
+      "title": "Type Bac du cours — Santé alimentaire : dosage spectrophotométrique des nitrites et DJA",
+      "notion": "Spectre UV-visible, dilution d'étalon, Beer-Lambert et DJA",
+      "difficulty": "bac",
+      "estimatedMinutes": 30,
+      "isAnnale": false,
+      "reflexeCle": "Pour une espèce incolore (ions nitrite $\\mathrm{NO_2^-}$), on utilise un réactif colorant (réactif de Griess) qui réagit totalement avec elle. Ensuite : choix de $\\lambda_{\\max}$, verrerie de dilution pour un étalon ($F = c_0/c_1$), loi de Beer-Lambert $c = A/k$, masse par tranche $m = c \\cdot V \\cdot M$, puis comparaison à la DJA.",
+      "context": "Pour doser les ions nitrite $\\mathrm{NO_2^-}$ (incolores, $M = 46\\ \\mathrm{g\\cdot mol^{-1}}$) contenus dans une tranche de viande en salaison, on les extrait dans un volume $V_i = 50{,}0\\ \\mathrm{mL}$ d'eau (solution $S_i$) puis on ajoute le réactif de Griess qui forme une espèce colorée dont le spectre d'absorption présente un pic maximal à $\\lambda_{\\max} = 530\\ \\mathrm{nm}$ (vert).\nLa gamme étalon est préparée à partir d'une solution mère $S_0$ à $c_0 = 3{,}0 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$. La droite d'étalonnage tracée à $530\\ \\mathrm{nm}$ a pour équation $A = 1{,}50 \\times 10^3 \\times c$ ($c$ en $\\mathrm{mol\\cdot L^{-1}}$). Pour $S_i$, on mesure $A_i = 0{,}31$.\nDonnées : verrerie disponible : pipettes jaugées de $5{,}0\\ \\mathrm{mL}$, $10{,}0\\ \\mathrm{mL}$, $20{,}0\\ \\mathrm{mL}$ ; fioles jaugées de $50\\ \\mathrm{mL}$, $100\\ \\mathrm{mL}$, $250\\ \\mathrm{mL}$. Pour les nitrites, $\\mathrm{DJA} = 0{,}07\\ \\mathrm{mg}$ par $\\mathrm{kg}$ de masse corporelle et par jour.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Couleur perçue et choix de $\\lambda$",
+          "prompt": "Sachant que le complexe formé avec le réactif de Griess présente un maximum d'absorption dans le vert ($\\lambda_{\\max} = 530\\ \\mathrm{nm}$), quelle est la couleur perçue de la solution ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Magenta (rose-violet), couleur complémentaire du vert sur le cercle chromatique",
+            "Verte, car la solution absorbe le vert",
+            "Jaune, car $\\lambda_{\\max} = 530\\ \\mathrm{nm}$",
+            "Incolore, car les ions nitrite sont incolores"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Sur le cercle chromatique, la couleur diamétralement opposée au vert est le magenta."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Couleur complémentaire",
+              "content": "La solution absorbe majoritairement dans le vert ($530\\ \\mathrm{nm}$) : elle transmet donc la couleur complémentaire, le **magenta** (rose-violet). On règle le spectrophotomètre à $\\lambda_{\\max} = 530\\ \\mathrm{nm}$ pour maximiser la sensibilité."
+            }
+          ],
+          "expectedDisplay": "Solution **magenta** (complémentaire du vert), travail à $\\lambda_{\\max} = 530\\ \\mathrm{nm}$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Préparation de la solution étalon $S_1$",
+          "prompt": "On souhaite préparer la solution étalon $S_1$ de concentration $c_1 = 60 \\times 10^{-6}\\ \\mathrm{mol\\cdot L^{-1}}$ à partir de $S_0$ ($c_0 = 3{,}0 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$). Quel couple de verrerie de la liste permet de réaliser cette dilution en une seule étape ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Pipette jaugée de $5{,}0\\ \\mathrm{mL}$ et fiole jaugée de $250\\ \\mathrm{mL}$ (facteur $F = 50$)",
+            "Pipette jaugée de $10{,}0\\ \\mathrm{mL}$ et fiole jaugée de $100\\ \\mathrm{mL}$ (facteur $F = 10$)",
+            "Pipette jaugée de $20{,}0\\ \\mathrm{mL}$ et fiole jaugée de $50\\ \\mathrm{mL}$ (facteur $F = 2{,}5$)",
+            "Éprouvette graduée de $50\\ \\mathrm{mL}$ et bécher de $250\\ \\mathrm{mL}$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Calcule le facteur de dilution $F = \\dfrac{c_0}{c_1} = \\dfrac{3{,}0 \\times 10^{-3}}{60 \\times 10^{-6}} = 50$.",
+            "Vérifie quel couple $(V_{\\text{fiole}}, V_{\\text{pipette}})$ donne $\\dfrac{V_{\\text{fiole}}}{V_{\\text{pipette}}} = 50$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Facteur de dilution et choix de verrerie",
+              "content": "$F = \\dfrac{3{,}0 \\times 10^{-3}}{6{,}0 \\times 10^{-5}} = 50$. Seul le couple **pipette jaugée de $5{,}0\\ \\mathrm{mL}$ + fiole jaugée de $250\\ \\mathrm{mL}$** vérifie $\\dfrac{250}{5{,}0} = 50$."
+            }
+          ],
+          "expectedDisplay": "Pipette jaugée de $5{,}0\\ \\mathrm{mL}$ et fiole jaugée de $250\\ \\mathrm{mL}$ ($F = 50$)."
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Concentration en ions nitrite de $S_i$",
+          "prompt": "À partir de la droite d'étalonnage $A = 1{,}50 \\times 10^3 \\times c$ et de $A_i = 0{,}31$, calculer la concentration $c_i$ en ions nitrite de $S_i$ en $\\mathrm{mol\\cdot L^{-1}}$ (ex. `2.1e-4`).",
+          "inputMode": "mathlive",
+          "evalMode": "scientific",
+          "expectedLatex": "2.07 \\times 10^{-4}",
+          "expectedNumeric": 0.0002067,
+          "tolerance": 0.00001,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$c_i = \\dfrac{A_i}{1{,}50 \\times 10^3} = \\dfrac{0{,}31}{1500}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Exploitation de Beer-Lambert",
+              "content": "$c_i = \\dfrac{0{,}31}{1{,}50 \\times 10^3} \\approx 2{,}07 \\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$ (soit $2{,}1 \\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$ avec $2\\ \\text{CS}$)."
+            }
+          ],
+          "expectedDisplay": "$c_i \\approx 2{,}1 \\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Masse d'ions nitrite dans une tranche",
+          "prompt": "Sachant que toute la tranche a été extraite dans $V_i = 50{,}0\\ \\mathrm{mL}$ et que $M(\\mathrm{NO_2^-}) = 46\\ \\mathrm{g\\cdot mol^{-1}}$, calculer la masse $m_{\\text{tranche}}$ d'ions nitrite dans une tranche, en $\\mathrm{mg}$ (arrondie à $0{,}01\\ \\mathrm{mg}$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.48",
+          "expectedNumeric": 0.475,
+          "tolerance": 0.02,
+          "unit": "mg",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule d'abord $n_i = c_i \\cdot V_i = 2{,}07 \\times 10^{-4} \\times 50{,}0 \\times 10^{-3}\\ \\mathrm{mol}$.",
+            "Multiplie par $M = 46\\ \\mathrm{g\\cdot mol^{-1}}$ puis convertis en $\\mathrm{mg}$ ($\\times 10^3$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Quantité de matière et masse",
+              "content": "$n_i = 2{,}067 \\times 10^{-4} \\times 5{,}00 \\times 10^{-2} = 1{,}033 \\times 10^{-5}\\ \\mathrm{mol}$.\n$m_{\\text{tranche}} = n_i \\cdot M = 1{,}033 \\times 10^{-5} \\times 46 \\approx 4{,}75 \\times 10^{-4}\\ \\mathrm{g} \\approx 0{,}48\\ \\mathrm{mg}$."
+            }
+          ],
+          "expectedDisplay": "$m_{\\text{tranche}} \\approx 0{,}48\\ \\mathrm{mg}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Masse maximale journalière pour une personne de $70\\ \\mathrm{kg}$",
+          "prompt": "Calculer la masse maximale $m_{\\max}$ de nitrites qu'une personne de $70\\ \\mathrm{kg}$ peut consommer par jour selon la $\\mathrm{DJA} = 0{,}07\\ \\mathrm{mg\\cdot kg^{-1}\\cdot j^{-1}}$ (en $\\mathrm{mg}$).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "4.9",
+          "expectedNumeric": 4.9,
+          "tolerance": 0.1,
+          "unit": "mg",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$m_{\\max} = \\mathrm{DJA} \\times m_{\\text{corporelle}} = 0{,}07 \\times 70$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de la DJA personnelle",
+              "content": "$m_{\\max} = 0{,}07 \\times 70 = 4{,}9\\ \\mathrm{mg}$ de nitrites par jour."
+            }
+          ],
+          "expectedDisplay": "$m_{\\max} = 4{,}9\\ \\mathrm{mg}$"
+        },
+        {
+          "id": "p6",
+          "label": "Question 6 — Nombre maximal de tranches par jour",
+          "prompt": "En déduire le nombre entier maximal $N$ de tranches de cette viande en salaison qu'une personne de $70\\ \\mathrm{kg}$ peut consommer par jour tout en respectant la DJA.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "10",
+          "expectedNumeric": 10,
+          "tolerance": 0.5,
+          "unit": "tranches",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule $N = \\dfrac{m_{\\max}}{m_{\\text{tranche}}} = \\dfrac{4{,}9}{0{,}475}$ et prends la partie entière inférieure pour ne pas dépasser la DJA."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Nombre maximal de tranches",
+              "content": "$N = \\dfrac{4{,}9}{0{,}475} \\approx 10{,}3$ : pour respecter la DJA, la personne peut consommer au maximum **$10$ tranches** par jour (en l'absence d'autres apports en nitrites)."
+            }
+          ],
+          "expectedDisplay": "$N = 10$ tranches par jour au maximum."
+        }
+      ]
     }
   ]
 }

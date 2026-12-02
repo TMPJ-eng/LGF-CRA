@@ -331,6 +331,159 @@
           "expectedDisplay": "$v_P \\approx 6{,}29\\ \\mathrm{m\\cdot s^{-1}}$"
         }
       ]
+    },
+    {
+      "id": "cu-ex-4",
+      "title": "Exercice du cours — Déviation d'un faisceau d'électrons (TEC, primitives et condensateur plan)",
+      "notion": "Primitives, champ électrique uniforme, déflexion et TEC",
+      "difficulty": "bac",
+      "estimatedMinutes": 25,
+      "isAnnale": false,
+      "reflexeCle": "Dans un dispositif canon + condensateur déviateur : 1) utiliser le TEC $\\frac{1}{2}mv_0^2 = eU_1$ pour la vitesse d'entrée $v_0$ ; 2) appliquer la 2e loi de Newton puis deux primitives successives pour obtenir $x(t)$ et $y(t)$ ; 3) éliminer $t$ pour trouver $y(x)$ et vérifier $|y_S| < d/2$.",
+      "context": "Des électrons (masse $m = 9{,}11 \\times 10^{-31}\\ \\mathrm{kg}$, charge $q = -e = -1{,}60 \\times 10^{-19}\\ \\mathrm{C}$) sont émis sans vitesse initiale par une cathode $C$ puis accélérés jusqu'à une anode $A$ par une tension $U_1 = U_{AC} = 1{,}5\\ \\mathrm{kV}$. Ils pénètrent ensuite en $O(0 ; 0)$ avec une vitesse horizontale $\\vec{v}_0$ entre deux plaques horizontales $P_1$ (en haut, chargée $+$) et $P_2$ (en bas, chargée $-$), de longueur $L = 8{,}0\\ \\mathrm{cm}$ et séparées d'une distance $d = 2{,}0\\ \\mathrm{cm}$, soumises à une tension $U = U_{P_1P_2} = 150\\ \\mathrm{V}$.\nOn travaille dans le repère $(O ; x, y)$ avec $(Ox)$ horizontal dans le sens de $\\vec{v}_0$ et $(Oy)$ vertical ascendant. Le poids des électrons est négligeable devant la force électrique.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Vitesse d'entrée $v_0$ par le théorème de l'énergie cinétique",
+          "prompt": "À l'aide du théorème de l'énergie cinétique appliqué entre $C$ et $A$, montrer sur feuille que $v_0 = \\sqrt{\\dfrac{2eU_1}{m}}$, puis calculer $v_0$ en $10^7\\ \\mathrm{m\\cdot s^{-1}}$ (arrondie à $0{,}01$ près, ex. pour $2{,}30 \\times 10^7$, saisir `2.30`).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2.30",
+          "expectedNumeric": 2.295,
+          "tolerance": 0.04,
+          "unit": "×10⁷ m/s",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$\\Delta E_c = \\dfrac{1}{2}mv_0^2 - 0 = q U_{CA} = (-e)(-U_1) = e U_1$ avec $U_1 = 1\\,500\\ \\mathrm{V}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Théorème de l'énergie cinétique entre $C$ et $A$",
+              "content": "$\\dfrac{1}{2}m v_0^2 - 0 = W_{CA}(\\vec{F}_e) = q U_{CA} = (-e)(-U_1) = e U_1 \\implies v_0 = \\sqrt{\\dfrac{2 e U_1}{m}}$."
+            },
+            {
+              "title": "Application numérique",
+              "content": "$v_0 = \\sqrt{\\dfrac{2 \\times 1{,}60 \\times 10^{-19} \\times 1\\,500}{9{,}11 \\times 10^{-31}}} \\approx 2{,}30 \\times 10^7\\ \\mathrm{m\\cdot s^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$v_0 \\approx 2{,}30 \\times 10^7\\ \\mathrm{m\\cdot s^{-1}}$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Valeur du champ électrique uniforme $E$",
+          "prompt": "Calculer la valeur $E$ du champ électrique uniforme entre les plaques $P_1$ et $P_2$ en $\\mathrm{V\\cdot m^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "7500",
+          "expectedNumeric": 7500,
+          "tolerance": 50,
+          "unit": "V/m",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Utilise $E = \\dfrac{U}{d}$ en convertissant $d = 2{,}0\\ \\mathrm{cm} = 0{,}020\\ \\mathrm{m}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Norme du champ électrique",
+              "content": "$E = \\dfrac{U}{d} = \\dfrac{150}{0{,}020} = 7\\,500\\ \\mathrm{V\\cdot m^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$E = 7\\,500\\ \\mathrm{V\\cdot m^{-1}}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Orientation de $\\vec{E}$, de $\\vec{F}_e$ et vecteur accélération",
+          "prompt": "Rédiger sur feuille la direction et le sens de $\\vec{E}$ et de $\\vec{F}_e$, puis appliquer la 2e loi de Newton pour établir les coordonnées $a_x(t)$ et $a_y(t)$ du vecteur accélération.",
+          "inputMode": "self-eval",
+          "hints": [
+            "$\\vec{E}$ est dirigé de la plaque $+$ ($P_1$, haut) vers la plaque $-$ ($P_2$, bas), donc selon $-\\vec{j}$.",
+            "Comme $q = -e < 0$, $\\vec{F}_e = -e\\vec{E}$ est dirigée vers le haut ($+\\vec{j}$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Champ et force électrostatique",
+              "content": "$\\vec{E}$ est vertical, dirigé vers le bas ($P_1 \\to P_2$) : $\\vec{E}\\begin{pmatrix}0\\\\-E\\end{pmatrix}$. Donc $\\vec{F}_e = -e\\vec{E}\\begin{pmatrix}0\\\\+eE\\end{pmatrix}$ est dirigée vers le haut."
+            },
+            {
+              "title": "2e loi de Newton",
+              "content": "Dans le référentiel terrestre galiléen (poids négligé) : $m\\vec{a} = \\vec{F}_e \\implies a_x(t) = 0$ et $a_y(t) = \\dfrac{eE}{m}$."
+            }
+          ],
+          "expectedDisplay": "$a_x(t) = 0$ et $a_y(t) = \\dfrac{eE}{m}$."
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Équations horaires par intégration (Fiche Méthode Primitives)",
+          "prompt": "À l'aide des primitives usuelles et des conditions initiales $\\vec{v}_0(v_0 ; 0)$ et $\\overrightarrow{OM}_0(0 ; 0)$, établir sur feuille $v_x(t)$, $v_y(t)$, puis $x(t)$ et $y(t)$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "1re intégration : $v_x(t) = K_1$ et $v_y(t) = \\dfrac{eE}{m}t + K_2$ ; utilise $v_x(0) = v_0$ et $v_y(0) = 0$.",
+            "2e intégration : primitive de $v_0$ est $v_0 t + K_3$, primitive de $\\dfrac{eE}{m}t$ est $\\dfrac{eE}{2m}t^2 + K_4$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "1re intégration (vitesse)",
+              "content": "$v_x(t) = K_1$ et $v_y(t) = \\dfrac{eE}{m}t + K_2$. À $t = 0$ : $v_x(0) = v_0 \\implies K_1 = v_0$ et $v_y(0) = 0 \\implies K_2 = 0$. Donc $v_x(t) = v_0$ et $v_y(t) = \\dfrac{eE}{m}t$."
+            },
+            {
+              "title": "2e intégration (position)",
+              "content": "$x(t) = v_0 t + K_3$ et $y(t) = \\dfrac{eE}{2m}t^2 + K_4$. À $t = 0$ : $x(0) = 0 \\implies K_3 = 0$ et $y(0) = 0 \\implies K_4 = 0$. Donc $x(t) = v_0 t$ et $y(t) = \\dfrac{eE}{2m}t^2$."
+            }
+          ],
+          "expectedDisplay": "$x(t) = v_0 t$ et $y(t) = \\dfrac{eE}{2m}t^2$."
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Déflexion $y_S$ à la sortie du condensateur",
+          "prompt": "En éliminant $t$ puis en remplaçant $E = U/d$ et $v_0^2 = 2eU_1/m$, montrer sur feuille que l'ordonnée à la sortie ($x = L$) vaut $y_S = \\dfrac{U L^2}{4 d U_1}$, puis calculer $y_S$ en **millimètres** (arrondie à $0{,}1\\ \\mathrm{mm}$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "8.0",
+          "expectedNumeric": 8.0,
+          "tolerance": 0.2,
+          "unit": "mm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Écris $t = \\dfrac{x}{v_0}$ dans $y(t)$, d'où $y(x) = \\dfrac{eE}{2m v_0^2}x^2$.",
+            "Remplace $E = U/d$ et $m v_0^2 = 2eU_1$ : les facteurs $e$ et $m$ se simplifient !",
+            "Calcule $y_S = \\dfrac{150 \\times (0{,}080)^2}{4 \\times 0{,}020 \\times 1\\,500}$ en mètres puis convertis en $\\mathrm{mm}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Équation de la trajectoire et simplification",
+              "content": "$y(x) = \\dfrac{eE}{2 m v_0^2}x^2 = \\dfrac{e (U/d)}{2 (2 e U_1)}x^2 = \\dfrac{U}{4 d U_1}x^2$ (parabole indépendante de $e$ et $m$ !)."
+            },
+            {
+              "title": "Calcul de $y_S$ en $x = L$",
+              "content": "$y_S = \\dfrac{150 \\times (0{,}080)^2}{4 \\times 0{,}020 \\times 1\\,500} = \\dfrac{0{,}96}{120} = 8{,}0 \\times 10^{-3}\\ \\mathrm{m} = 8{,}0\\ \\mathrm{mm}$."
+            }
+          ],
+          "expectedDisplay": "$y_S = 8{,}0\\ \\mathrm{mm}$"
+        },
+        {
+          "id": "p6",
+          "label": "Question 6 — L'électron sort-il du condensateur sans heurter les plaques ?",
+          "prompt": "Sachant que l'électron entre à mi-distance des deux plaques séparées de $d = 2{,}0\\ \\mathrm{cm}$, sort-il du condensateur sans heurter la plaque supérieure $P_1$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Non, car $y_S = 8{,}0\\ \\mathrm{mm}$ dépasse la distance $d$",
+            "Oui, car la plaque $P_1$ est à $y = +d/2 = +10{,}0\\ \\mathrm{mm}$ et $y_S = 8{,}0\\ \\mathrm{mm} < 10{,}0\\ \\mathrm{mm}$",
+            "Non, car l'électron est dévié vers la plaque inférieure $P_2$",
+            "On ne peut pas conclure sans connaître la durée du trajet"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Le point d'entrée $O$ est à mi-hauteur, donc la plaque $P_1$ se situe à l'ordonnée $y = +d/2 = +1{,}0\\ \\mathrm{cm} = +10{,}0\\ \\mathrm{mm}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Condition de sortie",
+              "content": "La plaque supérieure $P_1$ est située à $y = +d/2 = 10{,}0\\ \\mathrm{mm}$. Comme $0 < y_S = 8{,}0\\ \\mathrm{mm} < 10{,}0\\ \\mathrm{mm}$, l'électron sort du condensateur sans heurter $P_1$, puis poursuit un mouvement rectiligne uniforme."
+            }
+          ],
+          "expectedDisplay": "Oui, car $y_S = 8{,}0\\ \\mathrm{mm} < d/2 = 10{,}0\\ \\mathrm{mm}$."
+        }
+      ]
     }
   ]
 }

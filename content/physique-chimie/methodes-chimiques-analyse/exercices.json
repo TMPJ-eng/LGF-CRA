@@ -264,6 +264,147 @@
           "expectedDisplay": "Deux droites croissantes avec rupture de pente nette vers le haut à $V_E$."
         }
       ]
+    },
+    {
+      "id": "mca-ex-tp1-vinaigre-complet",
+      "title": "Type ECE / TP1 — Titrage pH-métrique d'un vinaigre à 8°, incertitude composée et z-score",
+      "notion": "Titrage pH-métrique, dilution, degré d'acidité, incertitude et z-score",
+      "difficulty": "bac",
+      "estimatedMinutes": 30,
+      "isAnnale": false,
+      "reflexeCle": "Pour contrôler le degré d'acidité d'un vinaigre : dilue d'un facteur $F = 10$, applique $c'_A V_A = c_B V_E$, remonte à $c_A = 10 c'_A$, puis calcule la masse d'acide dans $100\\ \\mathrm{g}$ de vinaigre ($d^\\circ = \\dfrac{1000\\,c_B V_E M}{V_A \\rho}$). Enfin, valide avec l'incertitude composée $U(d^\\circ)$ et le z-score ($z < 2$).",
+      "context": "On souhaite vérifier l'indication « $8{,}0^\\circ$ » sur l'étiquette d'un vinaigre commercial $S$ (solution d'acide éthanoïque $\\mathrm{CH_3COOH}$, $M = 60{,}0\\ \\mathrm{g\\cdot mol^{-1}}$, masse volumique $\\rho = 1{,}00 \\times 10^3\\ \\mathrm{g\\cdot L^{-1}}$). On dilue $S$ d'un facteur $F = 10$ en prélevant $V_p = 10{,}0\\ \\mathrm{mL}$ (pipette jaugée, $U(V_p) = 0{,}020\\ \\mathrm{mL}$) dans une fiole jaugée de $V_f = 100{,}0\\ \\mathrm{mL}$ ($U(V_f) = 0{,}08\\ \\mathrm{mL}$) pour obtenir $S'$.\nOn titre ensuite $V_A = 10{,}0\\ \\mathrm{mL}$ de $S'$ ($U(V_A) = 0{,}020\\ \\mathrm{mL}$) par une solution de soude ($\\mathrm{Na^+ + HO^-}$) de concentration $c_B = 0{,}100\\ \\mathrm{mol\\cdot L^{-1}}$ ($\\dfrac{U(c_B)}{c_B} = 5{,}0\\,\\%$). Le pic de la courbe dérivée $\\dfrac{\\mathrm{d}\\,\\mathrm{pH}}{\\mathrm{d}V}$ donne $V_E = 13{,}0\\ \\mathrm{mL}$ (avec $U(V_E) = 0{,}2\\ \\mathrm{mL}$) et $\\mathrm{pH}_E = 8{,}5$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Équation support et justification de $\\mathrm{pH}_E > 7$",
+          "prompt": "Écrire sur feuille l'équation de la réaction support du titrage entre $\\mathrm{CH_3COOH}$ et $\\mathrm{HO^-}$, puis justifier pourquoi $\\mathrm{pH}_E = 8{,}5 > 7$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "À l'équivalence, $\\mathrm{CH_3COOH}$ et $\\mathrm{HO^-}$ sont totalement consommés : quelle espèce acido-basique reste-t-il dans le bécher ?"
+          ],
+          "solutionSteps": [
+            {
+              "title": "Équation et nature de la solution à l'équivalence",
+              "content": "$\\mathrm{CH_3COOH}_{(aq)} + \\mathrm{HO^-}_{(aq)} \\longrightarrow \\mathrm{CH_3COO^-}_{(aq)} + \\mathrm{H_2O}_{(\\ell)}$. À l'équivalence, les deux réactifs ont totalement disparu et la solution contient la base conjuguée $\\mathrm{CH_3COO^-}$ : la solution est donc **basique** ($\\mathrm{pH}_E > 7$)."
+            }
+          ],
+          "expectedDisplay": "$\\mathrm{CH_3COOH} + \\mathrm{HO^-} \\to \\mathrm{CH_3COO^-} + \\mathrm{H_2O}$ ; $\\mathrm{pH}_E > 7$ car $\\mathrm{CH_3COO^-}$ est une base."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Concentration $c'_A$ de la solution diluée $S'$",
+          "prompt": "Calculer la concentration molaire $c'_A$ en acide éthanoïque de la solution diluée $S'$ en $\\mathrm{mol\\cdot L^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.130",
+          "expectedNumeric": 0.13,
+          "tolerance": 0.003,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Stœchiométrie $1:1$ : $c'_A V_A = c_B V_E \\implies c'_A = \\dfrac{0{,}100 \\times 13{,}0}{10{,}0}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Relation à l'équivalence",
+              "content": "$c'_A = \\dfrac{c_B \\cdot V_E}{V_A} = \\dfrac{0{,}100 \\times 13{,}0}{10{,}0} = 0{,}130\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$c'_A = 0{,}130\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Concentration $c_A$ du vinaigre commercial $S$",
+          "prompt": "En déduire la concentration molaire $c_A$ du vinaigre commercial $S$ en $\\mathrm{mol\\cdot L^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1.30",
+          "expectedNumeric": 1.3,
+          "tolerance": 0.03,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Le vinaigre a été dilué d'un facteur $F = \\dfrac{100{,}0}{10{,}0} = 10$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Prise en compte du facteur de dilution",
+              "content": "$c_A = F \\cdot c'_A = 10 \\times 0{,}130 = 1{,}30\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$c_A = 1{,}30\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Degré d'acidité $d^\\circ$ du vinaigre",
+          "prompt": "Calculer le degré d'acidité $d^\\circ$ du vinaigre (masse d'acide éthanoïque dans $100\\ \\mathrm{g}$ de vinaigre, en $^\\circ$, arrondi à $0{,}1$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "7.8",
+          "expectedNumeric": 7.8,
+          "tolerance": 0.1,
+          "unit": "°",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule d'abord $C_m = c_A \\cdot M = 1{,}30 \\times 60{,}0 = 78{,}0\\ \\mathrm{g\\cdot L^{-1}}$.",
+            "Comme $1{,}00\\ \\mathrm{L}$ de vinaigre pèse $1000\\ \\mathrm{g}$, dans $100\\ \\mathrm{g}$ il y a $10$ fois moins d'acide : $d^\\circ = \\dfrac{78{,}0}{10}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul du degré d'acidité",
+              "content": "$C_m = c_A \\cdot M = 1{,}30 \\times 60{,}0 = 78{,}0\\ \\mathrm{g\\cdot L^{-1}}$.\n$d^\\circ = \\dfrac{C_m}{\\rho} \\times 100 = \\dfrac{78{,}0}{1000} \\times 100 = 7{,}80^\\circ \\approx 7{,}8^\\circ$ (ou directement $d^\\circ = \\dfrac{1000 \\cdot c_B \\cdot V_E \\cdot M}{V_A \\cdot \\rho} = 7{,}8^\\circ$)."
+            }
+          ],
+          "expectedDisplay": "$d^\\circ = 7{,}8^\\circ$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Incertitude-type $U(d^\\circ)$",
+          "prompt": "À l'aide de la formule du TP : $\\dfrac{U(d^\\circ)}{d^\\circ} = \\sqrt{\\left(\\dfrac{U(V_p)}{V_p}\\right)^2 + \\left(\\dfrac{U(c_B)}{c_B}\\right)^2 + \\left(\\dfrac{U(V_f)}{V_f}\\right)^2 + \\left(\\dfrac{U(V_A)}{V_A}\\right)^2 + \\left(\\dfrac{U(V_E)}{V_E}\\right)^2}$, calculer $U(d^\\circ)$ en $^\\circ$ (arrondi à $0{,}01$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.41",
+          "expectedNumeric": 0.41,
+          "tolerance": 0.03,
+          "unit": "°",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Les deux termes dominants sont $\\dfrac{U(c_B)}{c_B} = 0{,}050$ et $\\dfrac{U(V_E)}{V_E} = \\dfrac{0{,}2}{13{,}0} \\approx 0{,}0154$.",
+            "On obtient $\\dfrac{U(d^\\circ)}{d^\\circ} \\approx 0{,}0524$, puis on multiplie par $7{,}80$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Propagation des incertitudes",
+              "content": "$\\dfrac{U(d^\\circ)}{d^\\circ} = \\sqrt{0{,}002^2 + 0{,}050^2 + 0{,}0008^2 + 0{,}002^2 + 0{,}0154^2} \\approx 0{,}0524$.\n$U(d^\\circ) = 7{,}80 \\times 0{,}0524 \\approx 0{,}41^\\circ$, d'où $d^\\circ = 7{,}8 \\pm 0{,}4^\\circ$."
+            }
+          ],
+          "expectedDisplay": "$U(d^\\circ) \\approx 0{,}41^\\circ$ (soit $d^\\circ = 7{,}8 \\pm 0{,}4^\\circ$)"
+        },
+        {
+          "id": "p6",
+          "label": "Question 6 — Validation par z-score",
+          "prompt": "En calculant le $z\\text{-score}$ entre $d^\\circ_{\\text{mes}} = 7{,}80^\\circ$ et l'étiquette $d^\\circ_{\\text{réf}} = 8{,}0^\\circ$ (avec $U(d^\\circ) = 0{,}41^\\circ$), que conclure sur la qualité de la mesure ?",
+          "inputMode": "mcq",
+          "choices": [
+            "La mesure est compatible avec l'étiquette car $z = \\dfrac{|7{,}80 - 8{,}0|}{0{,}41} \\approx 0{,}49 < 2$",
+            "La mesure est incompatible car $7{,}80 \\ne 8{,}0$",
+            "Le z-score vaut $2{,}05$, donc le vinaigre est frauduleux",
+            "On ne peut pas calculer le z-score sans indicateur coloré"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Calcule $z = \\dfrac{|7{,}80 - 8{,}0|}{0{,}41}$ et compare à $2$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul du z-score et conclusion",
+              "content": "$z = \\dfrac{|7{,}80 - 8{,}0|}{0{,}41} \\approx 0{,}49 < 2$ : le résultat expérimental est **compatible** avec l'étiquette à $8{,}0^\\circ$ (et respecte aussi la tolérance légale de $-0{,}2^\\circ$)."
+            }
+          ],
+          "expectedDisplay": "Mesure **compatible** avec l'étiquette ($z \\approx 0{,}49 < 2$)."
+        }
+      ]
     }
   ]
 }

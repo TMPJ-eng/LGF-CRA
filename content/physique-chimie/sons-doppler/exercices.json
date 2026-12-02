@@ -262,6 +262,174 @@
           "expectedDisplay": "$v = 108\\ \\mathrm{km\\cdot h^{-1}}$"
         }
       ]
+    },
+    {
+      "id": "dop-tp1-buys-ballot-radar",
+      "title": "De l'expérience de Buys Ballot au radar routier (TP n°1 — Effet Doppler & incertitudes)",
+      "notion": "Effet Doppler sans f_E, analyse spectrale, radar incliné à 25° et incertitude",
+      "difficulty": "bac",
+      "estimatedMinutes": 25,
+      "isAnnale": false,
+      "reflexeCle": "Quand la fréquence émise $f_S$ est inconnue, combiner approche ($f_1$) et éloignement ($f_2$) : $v_S = c \\cdot \\dfrac{f_1 - f_2}{f_1 + f_2}$. Pour un radar incliné d'un angle $\\alpha$, utiliser $\\Delta f = \\dfrac{2 v \\cos\\alpha}{c} f_0$ (calculatrice en degrés) et comparer l'écart à l'incertitude !",
+      "context": "On étudie trois situations expérimentales du TP sur l'effet Doppler :\n- **Partie A** : Expérience historique de Christoph Buys Ballot (1845) puis mesure de la vitesse d'une moto enregistrée au bord d'une route limitée à $70\\ \\mathrm{km\\cdot h^{-1}}$ (`moto.wav`, $c_{\\text{son}} = 340\\ \\mathrm{m\\cdot s^{-1}}$).\n- **Partie B** : Contrôle par radar routier automatique émettant des ondes radio de fréquence $f_0 = 34{,}3\\ \\mathrm{GHz}$ sous un angle réglementaire $\\alpha = 25^\\circ$ par rapport à l'axe de la route, sur une portion limitée à $90{,}0\\ \\mathrm{km\\cdot h^{-1}}$ ($c = 3{,}00 \\times 10^8\\ \\mathrm{m\\cdot s^{-1}}$, incertitude sur le décalage $\\Delta f$ : $200\\ \\mathrm{Hz}$).",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Partie A — Question 1 : Expérience de Buys Ballot (1845)",
+          "prompt": "À bord d'un train qui s'approche, des musiciens jouent un « La » ($f_S = 440\\ \\mathrm{Hz}$). Les musiciens immobiles au bord de la voie entendent un « La# » ($f_1 = 466\\ \\mathrm{Hz}$). Calculer la vitesse $v_S$ du train en $\\mathrm{m\\cdot s^{-1}}$ (arrondie à $0{,}1\\ \\mathrm{m\\cdot s^{-1}}$ près, avec $c_{\\text{son}} = 340\\ \\mathrm{m\\cdot s^{-1}}$).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "19.0",
+          "expectedNumeric": 19,
+          "tolerance": 0.2,
+          "unit": "m/s",
+          "keyboardPreset": "physique",
+          "hints": [
+            "En approche : $f_1 = \\dfrac{f_S}{1 - v_S/c_{\\text{son}}}$.",
+            "Isole $1 - \\dfrac{v_S}{c_{\\text{son}}} = \\dfrac{f_S}{f_1}$, d'où $v_S = c_{\\text{son}} \\left(1 - \\dfrac{f_S}{f_1}\\right)$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Isolement de la vitesse $v_S$",
+              "content": "Pour une source en approche : $f_1 = \\dfrac{f_S}{1 - v_S/c_{\\text{son}}} \\implies 1 - \\dfrac{v_S}{c_{\\text{son}}} = \\dfrac{f_S}{f_1} \\implies v_S = c_{\\text{son}} \\left(1 - \\dfrac{f_S}{f_1}\\right)$."
+            },
+            {
+              "title": "Application numérique",
+              "content": "$v_S = 340 \\times \\left(1 - \\dfrac{440}{466}\\right) = 340 \\times \\dfrac{26}{466} \\approx 19{,}0\\ \\mathrm{m\\cdot s^{-1}}$ (soit $68{,}3\\ \\mathrm{km\\cdot h^{-1}}$)."
+            }
+          ],
+          "expectedDisplay": "$v_S \\approx 19{,}0\\ \\mathrm{m\\cdot s^{-1}}$"
+        },
+        {
+          "id": "p2",
+          "label": "Partie A — Question 2 : Vitesse de la moto sans connaître $f_S$",
+          "prompt": "L'analyse spectrale (FFT sous Regressi) de l'enregistrement `moto.wav` donne un fondamental $f_1 = 220{,}7\\ \\mathrm{Hz}$ pendant l'approche et $f_2 = 192{,}3\\ \\mathrm{Hz}$ pendant l'éloignement. À l'aide de $v_S = c_{\\text{son}} \\cdot \\dfrac{f_1 - f_2}{f_1 + f_2}$, calculer la vitesse de la moto en $\\mathrm{km\\cdot h^{-1}}$ (arrondie à l'entier près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "84",
+          "expectedNumeric": 84,
+          "tolerance": 1,
+          "unit": "km/h",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule d'abord $v_S$ en $\\mathrm{m\\cdot s^{-1}}$ : $340 \\times \\dfrac{220{,}7 - 192{,}3}{220{,}7 + 192{,}3}$.",
+            "Multiplie ensuite le résultat par $3{,}6$ pour convertir en $\\mathrm{km\\cdot h^{-1}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul en m/s",
+              "content": "$v_S = 340 \\times \\dfrac{220{,}7 - 192{,}3}{220{,}7 + 192{,}3} = 340 \\times \\dfrac{28{,}4}{413{,}0} \\approx 23{,}4\\ \\mathrm{m\\cdot s^{-1}}$."
+            },
+            {
+              "title": "Conversion en km/h et conclusion",
+              "content": "$v_S = 23{,}38 \\times 3{,}6 \\approx 84\\ \\mathrm{km\\cdot h^{-1}} > 70\\ \\mathrm{km\\cdot h^{-1}}$ : la limitation de vitesse n'était pas respectée."
+            }
+          ],
+          "expectedDisplay": "$v_S \\approx 84\\ \\mathrm{km\\cdot h^{-1}}$"
+        },
+        {
+          "id": "p3",
+          "label": "Partie B — Question 3 : Nature des ondes d'un radar routier",
+          "prompt": "Dans la relation du radar routier $\\Delta f = \\dfrac{2 \\cdot v \\cdot \\cos\\alpha}{c} \\cdot f_0$, à quelle famille appartiennent les ondes émises ($f_0 = 34{,}3\\ \\mathrm{GHz}$) et quelle valeur de $c$ faut-il utiliser ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Ondes électromagnétiques (ondes radio), célérité $c = 3{,}00 \\times 10^8\\ \\mathrm{m\\cdot s^{-1}}$",
+            "Ondes sonores ultrasonores, célérité $c = 340\\ \\mathrm{m\\cdot s^{-1}}$",
+            "Ondes mécaniques longitudinales, célérité $c = 1{,}5 \\times 10^3\\ \\mathrm{m\\cdot s^{-1}}$",
+            "Ondes électromagnétiques, célérité $c = 340\\ \\mathrm{m\\cdot s^{-1}}$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Les ondes radio à $34{,}3\\ \\mathrm{GHz}$ font partie du spectre électromagnétique et se propagent dans l'air à la vitesse de la lumière."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Nature et célérité",
+              "content": "Un radar routier utilise des **ondes électromagnétiques** (domaine des ondes radio / micro-ondes), dont la célérité dans l'air vaut $c = 3{,}00 \\times 10^8\\ \\mathrm{m\\cdot s^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "Ondes électromagnétiques, $c = 3{,}00 \\times 10^8\\ \\mathrm{m\\cdot s^{-1}}$."
+        },
+        {
+          "id": "p4",
+          "label": "Partie B — Question 4 : Décalage Doppler à la limite $90{,}0\\ \\mathrm{km\\cdot h^{-1}}$",
+          "prompt": "Calculer le décalage Doppler théorique $\\Delta f_{90}$ (en $\\mathrm{Hz}$, arrondi à la dizaine près) pour un véhicule roulant à $90{,}0\\ \\mathrm{km\\cdot h^{-1}}$ devant ce radar ($f_0 = 34{,}3\\ \\mathrm{GHz}$, $\\alpha = 25^\\circ$, $c = 3{,}00 \\times 10^8\\ \\mathrm{m\\cdot s^{-1}}$).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "5180",
+          "expectedNumeric": 5180,
+          "tolerance": 15,
+          "unit": "Hz",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Convertis d'abord $v = 90{,}0 / 3{,}6 = 25{,}0\\ \\mathrm{m\\cdot s^{-1}}$ et $f_0 = 34{,}3 \\times 10^9\\ \\mathrm{Hz}$.",
+            "Vérifie que ta calculatrice est en mode **degrés** : $\\cos(25^\\circ) \\approx 0{,}9063$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Conversions",
+              "content": "$v = \\dfrac{90{,}0}{3{,}6} = 25{,}0\\ \\mathrm{m\\cdot s^{-1}}$ et $f_0 = 34{,}3 \\times 10^9\\ \\mathrm{Hz}$."
+            },
+            {
+              "title": "Application numérique",
+              "content": "$\\Delta f_{90} = \\dfrac{2 \\times 25{,}0 \\times \\cos(25^\\circ)}{3{,}00 \\times 10^8} \\times 34{,}3 \\times 10^9 \\approx 5181\\ \\mathrm{Hz} \\approx 5180\\ \\mathrm{Hz}$."
+            }
+          ],
+          "expectedDisplay": "$\\Delta f_{90} \\approx 5180\\ \\mathrm{Hz}$"
+        },
+        {
+          "id": "p5",
+          "label": "Partie B — Question 5 : Passage à $92{,}0\\ \\mathrm{km\\cdot h^{-1}}$ et incertitude",
+          "prompt": "La moto passe à $92{,}0\\ \\mathrm{km\\cdot h^{-1}}$. Calculer le décalage Doppler théorique $\\Delta f_{92}$ en $\\mathrm{Hz}$ (arrondi à la dizaine près). En comparant $\\Delta f_{92} - \\Delta f_{90}$ à l'incertitude du radar ($200\\ \\mathrm{Hz}$), vérifier mentalement si le radar déclenche.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "5300",
+          "expectedNumeric": 5300,
+          "tolerance": 15,
+          "unit": "Hz",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Convertis $92{,}0\\ \\mathrm{km\\cdot h^{-1}}$ en $\\mathrm{m\\cdot s^{-1}}$ ($25{,}56\\ \\mathrm{m\\cdot s^{-1}}$), ou utilise la proportionnalité $\\Delta f_{92} = \\Delta f_{90} \\times \\dfrac{92{,}0}{90{,}0}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $\\Delta f_{92}$",
+              "content": "$v = \\dfrac{92{,}0}{3{,}6} = 25{,}56\\ \\mathrm{m\\cdot s^{-1}} \\implies \\Delta f_{92} = \\dfrac{2 \\times 25{,}56 \\times \\cos(25^\\circ)}{3{,}00 \\times 10^8} \\times 34{,}3 \\times 10^9 \\approx 5296\\ \\mathrm{Hz} \\approx 5300\\ \\mathrm{Hz}$."
+            },
+            {
+              "title": "Comparaison à l'incertitude",
+              "content": "$\\Delta f_{92} - \\Delta f_{90} = 5296 - 5181 = 115\\ \\mathrm{Hz} < 200\\ \\mathrm{Hz}$ : l'écart est inférieur à l'incertitude de mesure du radar, donc le motard n'est **pas flashé**."
+            }
+          ],
+          "expectedDisplay": "$\\Delta f_{92} \\approx 5300\\ \\mathrm{Hz}$ (non flashé)"
+        },
+        {
+          "id": "p6",
+          "label": "Partie B — Question 6 : Vitesse minimale de déclenchement du radar",
+          "prompt": "Le radar déclenche lorsque le décalage atteint $\\Delta f_{\\text{seuil}} = \\Delta f_{90} + 200\\ \\mathrm{Hz} = 5381\\ \\mathrm{Hz}$. Calculer la vitesse minimale $v_{\\text{seuil}}$ (en $\\mathrm{km\\cdot h^{-1}}$, arrondie à $0{,}5\\ \\mathrm{km\\cdot h^{-1}}$ près) à partir de laquelle le motard aurait été flashé.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "93.5",
+          "expectedNumeric": 93.5,
+          "tolerance": 0.5,
+          "unit": "km/h",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Isole $v_{\\text{seuil}} = \\dfrac{c \\cdot \\Delta f_{\\text{seuil}}}{2 \\cdot f_0 \\cdot \\cos(25^\\circ)}$ en $\\mathrm{m\\cdot s^{-1}}$, puis multiplie par $3{,}6$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul en m/s",
+              "content": "$v_{\\text{seuil}} = \\dfrac{3{,}00 \\times 10^8 \\times 5381}{2 \\times 34{,}3 \\times 10^9 \\times \\cos(25^\\circ)} \\approx 25{,}97\\ \\mathrm{m\\cdot s^{-1}}$."
+            },
+            {
+              "title": "Conversion en km/h",
+              "content": "$v_{\\text{seuil}} = 25{,}97 \\times 3{,}6 \\approx 93{,}5\\ \\mathrm{km\\cdot h^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$v_{\\text{seuil}} \\approx 93{,}5\\ \\mathrm{km\\cdot h^{-1}}$"
+        }
+      ]
     }
   ]
 }
