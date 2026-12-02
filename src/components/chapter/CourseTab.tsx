@@ -3,6 +3,7 @@
 import { BookOpenCheck, CheckCircle2, FileText, List, Sparkles } from 'lucide-react';
 import React, { useState } from 'react';
 
+import { CourseQuickDrills } from '@/components/chapter/CourseQuickDrills';
 import { CourseVisualExample } from '@/components/chapter/CourseVisualExample';
 import { useStorage } from '@/components/providers/StorageProvider';
 import { MathText } from '@/components/ui/MathText';
@@ -126,6 +127,7 @@ export function CourseTab({ subject, chapterSlug, course }: CourseTabProps) {
           />
 
           {!expressMode && <CourseVisualExample chapterSlug={chapterSlug} />}
+          {!expressMode && <CourseQuickDrills subject={subject} chapterSlug={chapterSlug} />}
 
           {/* Footer metadata */}
           {course.frontmatter.sourceDocs.length > 0 && (

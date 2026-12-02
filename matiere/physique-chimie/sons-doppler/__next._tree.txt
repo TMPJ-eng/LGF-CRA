@@ -1,7 +1,7 @@
 :HL["/LGF-CRA/_next/static/css/592cb530be7ba03a.css","style"]
-:HL["/LGF-CRA/_next/static/css/bb7920c214b20fff.css","style"]
+:HL["/LGF-CRA/_next/static/css/8fe7ef811ea1e354.css","style"]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"chapter","t":"d","k":"sons-doppler","s":[]},"h":65632,"c":"$Q4"}]]
 2:[["children",{"s":{"n":"subject","t":"d","k":"physique-chimie","s":[]},"h":196704,"c":"$Q3"}]]
 1:[["children",{"s":"matiere","h":131168,"c":"$Q2"}]]
-0:{"b":"5MxAZ5VLcvMtLfz2NNJER","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"0lDSzplOEo4621UyKiOPu","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
