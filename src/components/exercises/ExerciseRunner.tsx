@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 
+import { ExerciseFigure } from '@/components/exercises/ExerciseFigure';
 import { MathFieldInput } from '@/components/exercises/MathFieldInput';
 import { MathText } from '@/components/ui/MathText';
 import { checkMathAnswer, type MathEvalResult } from '@/lib/math-eval';
@@ -562,6 +563,7 @@ export function ExerciseRunner({
         {/* Context / Énoncé */}
         <div className="mt-4 rounded-xl border border-border-subtle bg-subtle/40 p-4 text-sm leading-relaxed text-ink">
           <MathText text={exercise.context} as="div" />
+          <ExerciseFigure exercise={exercise} subject={subject} />
         </div>
       </div>
 
