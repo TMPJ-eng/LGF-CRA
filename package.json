@@ -7,6 +7,7 @@
     "prebuild": "node scripts/setup-assets.mjs && node scripts/build-search-index.mjs",
     "dev": "node scripts/setup-assets.mjs && node scripts/build-search-index.mjs && next dev --webpack",
     "build": "next build --webpack",
+    "build:ghpages": "NEXT_PUBLIC_BASE_PATH=/LGF-CRA npm run build",
     "postbuild": "node scripts/sync-root-export.mjs",
     "validate:content": "node scripts/validate-content.mjs",
     "typecheck": "tsc --noEmit",

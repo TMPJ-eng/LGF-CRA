@@ -1,6 +1,6 @@
-:HL["/_next/static/css/702044622c7ed520.css","style"]
-:HL["/_next/static/css/3b80c7255ad40fe0.css","style"]
+:HL["/LGF-CRA/_next/static/css/592cb530be7ba03a.css","style"]
+:HL["/LGF-CRA/_next/static/css/85534829392eb123.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"subject","t":"d","k":"physique-chimie","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"matiere","h":131168,"c":"$Q2"}]]
-0:{"b":"OAQ5IGCfVq8fZw2u_RISN","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"knX0uSuyZ0UD6Jvx5eBRQ","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
