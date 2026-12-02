@@ -10,7 +10,7 @@ import { visit } from 'unist-util-visit';
 
 import { compileCourseMarkdown, parseCourseFrontmatter } from '../src/lib/markdown.ts';
 
-const ALLOWED_SUBJECTS = ['mathematiques', 'physique-chimie', 'philosophie', 'histoire'];
+const ALLOWED_SUBJECTS = ['mathematiques', 'physique-chimie', 'philosophie', 'histoire', 'geographie'];
 const ALLOWED_CALLOUTS = new Set([
   'definition',
   'theoreme',

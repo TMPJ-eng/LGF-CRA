@@ -1,8 +1,8 @@
 ---
-title: "Géographie — Mers et océans : entre appropriation, protection et liberté de circulation"
-subject: histoire
+title: "Mers et océans : entre appropriation, protection et liberté de circulation"
+subject: geographie
 chapterSlug: mers-oceans-appropriation
-chapterNumber: 5
+chapterNumber: 2
 subtitle: "Convention de Montego Bay (1982), eaux territoriales, ZEE et haute mer, étude de cas sur l'océan Arctique et équilibre entre souveraineté, libre circulation et protection"
 estimatedMinutes: 45
 sourceScope: lgf

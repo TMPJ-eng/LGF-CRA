@@ -3,7 +3,7 @@ import path from 'node:path';
 
 import { extractCourseSearchEntries } from '../src/lib/markdown.ts';
 
-const SUBJECT_ORDER = ['mathematiques', 'physique-chimie', 'philosophie', 'histoire'];
+const SUBJECT_ORDER = ['mathematiques', 'physique-chimie', 'philosophie', 'histoire', 'geographie'];
 const projectRoot = process.cwd();
 const contentDir = path.join(projectRoot, 'content');
 const catalogPath = path.join(projectRoot, 'src/data/outils-catalog.json');

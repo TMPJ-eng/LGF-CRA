@@ -2,7 +2,8 @@ export type SubjectId =
   | 'mathematiques'
   | 'physique-chimie'
   | 'philosophie'
-  | 'histoire';
+  | 'histoire'
+  | 'geographie';
 
 export type Difficulty = 'facile' | 'moyen' | 'bac';
 

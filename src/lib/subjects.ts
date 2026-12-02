@@ -1,6 +1,6 @@
 import type { SubjectId } from '@/types/content';
 
-export type SubjectIconName = 'Sigma' | 'Atom' | 'Scale' | 'Landmark';
+export type SubjectIconName = 'Sigma' | 'Atom' | 'Scale' | 'Landmark' | 'Globe';
 
 export interface SubjectMeta {
   id: SubjectId;
@@ -24,6 +24,7 @@ export const SUBJECT_ORDER: readonly SubjectId[] = [
   'physique-chimie',
   'philosophie',
   'histoire',
+  'geographie',
 ] as const;
 
 export const SUBJECTS: Record<SubjectId, SubjectMeta> = {
@@ -80,10 +81,10 @@ export const SUBJECTS: Record<SubjectId, SubjectMeta> = {
   },
   histoire: {
     id: 'histoire',
-    label: 'Histoire-Géographie',
-    shortLabel: 'Histoire-Géo',
+    label: 'Histoire',
+    shortLabel: 'Histoire',
     trackLabel: 'Tronc commun',
-    description: 'Crise de 1929, régimes totalitaires, Seconde Guerre mondiale, mers et océans (cours LGF).',
+    description: 'Crise de 1929, régimes totalitaires et Seconde Guerre mondiale.',
     iconName: 'Landmark',
     colors: {
       lightHex: '#E11D48',
@@ -93,6 +94,23 @@ export const SUBJECTS: Record<SubjectId, SubjectMeta> = {
       badgeClass:
         'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/60',
       textClass: 'text-rose-600 dark:text-rose-400',
+    },
+  },
+  geographie: {
+    id: 'geographie',
+    label: 'Géographie',
+    shortLabel: 'Géo',
+    trackLabel: 'Tronc commun',
+    description: 'Mers et océans : vecteurs de la mondialisation, appropriation, protection et liberté de circulation.',
+    iconName: 'Globe',
+    colors: {
+      lightHex: '#0284C7',
+      darkHex: '#38BDF8',
+      dotClass: 'bg-sky-600 dark:bg-sky-400',
+      accentBorderClass: 'border-l-sky-600 dark:border-l-sky-400',
+      badgeClass:
+        'bg-sky-50 text-sky-700 border-sky-200/80 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60',
+      textClass: 'text-sky-600 dark:text-sky-400',
     },
   },
 };

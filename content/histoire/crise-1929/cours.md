@@ -1,5 +1,5 @@
 ---
-title: "Histoire — L'impact de la crise de 1929 : déséquilibres économiques et sociaux"
+title: "L'impact de la crise de 1929 : déséquilibres économiques et sociaux"
 subject: histoire
 chapterSlug: crise-1929
 chapterNumber: 1

@@ -45,6 +45,7 @@ const VALID_SUBJECTS: readonly SubjectId[] = [
   'physique-chimie',
   'philosophie',
   'histoire',
+  'geographie',
 ];
 
 interface GenericAstNode {

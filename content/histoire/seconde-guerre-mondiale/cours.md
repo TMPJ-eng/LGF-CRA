@@ -1,5 +1,5 @@
 ---
-title: "Histoire — La Seconde Guerre mondiale"
+title: "La Seconde Guerre mondiale"
 subject: histoire
 chapterSlug: seconde-guerre-mondiale
 chapterNumber: 3

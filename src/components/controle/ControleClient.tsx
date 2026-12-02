@@ -591,10 +591,22 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
                   className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-left transition-colors hover:border-ink"
                 >
                   <p className="text-xs font-semibold text-ink">
-                    DS Complet Histoire-Géographie — 2h (Sujets LGF)
+                    DS Complet Histoire — 2h (Crise de 1929, Totalitarismes, WW2)
                   </p>
                   <p className="mt-0.5 text-[11px] text-ink-muted">
-                    Question problématisée + Étude de document (1929, Totalitarismes, WW2, Océans)
+                    Question problématisée + Étude critique de document
+                  </p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => launchPreset('geographie', 2, 120, false)}
+                  className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-left transition-colors hover:border-ink"
+                >
+                  <p className="text-xs font-semibold text-ink">
+                    DS Complet Géographie — 2h (Mers et océans)
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-ink-muted">
+                    Question problématisée + Étude de cartes / Océan Arctique
                   </p>
                 </button>
               </div>

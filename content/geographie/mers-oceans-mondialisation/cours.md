@@ -1,8 +1,8 @@
 ---
-title: "Géographie — Mers et océans : vecteurs essentiels de la mondialisation"
-subject: histoire
+title: "Mers et océans : vecteurs essentiels de la mondialisation"
+subject: geographie
 chapterSlug: mers-oceans-mondialisation
-chapterNumber: 4
+chapterNumber: 1
 subtitle: "Ressources halieutiques et énergétiques, flux matériels, immatériels et humains, façades maritimes, points de passage stratégiques et recompositions (Chine, Arctique)"
 estimatedMinutes: 45
 sourceScope: lgf

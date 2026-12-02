@@ -1,5 +1,5 @@
 ---
-title: "Histoire — Les régimes totalitaires"
+title: "Les régimes totalitaires"
 subject: histoire
 chapterSlug: regimes-totalitaires
 chapterNumber: 2
