@@ -272,6 +272,150 @@
           "expectedDisplay": "$2$ solutions"
         }
       ]
+    },
+    {
+      "id": "lim-ds-complet-7q",
+      "title": "Sujet complet type Bac (60 min) — Étude complète de fonction, limites, asymptotes et TVI",
+      "notion": "Chapitre complet : limites, croissances comparées, asymptotes, position relative, variations, TVI",
+      "difficulty": "bac",
+      "estimatedMinutes": 60,
+      "isAnnale": false,
+      "reflexeCle": "Un vrai problème complet d'analyse (7 questions) : limites aux deux bornes, asymptote horizontale, position relative, dérivée, maximum, tangente et TVI.",
+      "context": "On considère la fonction $f$ définie sur $\\mathbb{R}$ par $f(x) = (2x - 1)\\mathrm{e}^{-x} + 1$, et on note $\\mathcal{C}_f$ sa courbe représentative dans un repère orthogonal.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Limite en $-\\infty$",
+          "prompt": "Déterminer sur feuille $\\lim_{x \\to -\\infty} f(x)$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "$2x - 1 \\to -\\infty$ et $\\mathrm{e}^{-x} \\to +\\infty$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Produit de limites",
+              "content": "$\\lim_{x\\to -\\infty} (2x-1) = -\\infty$ et $\\lim_{x\\to -\\infty} \\mathrm{e}^{-x} = +\\infty$, donc par produit et somme $\\lim_{x\\to -\\infty} f(x) = -\\infty$."
+            }
+          ],
+          "expectedDisplay": "$\\lim_{x\\to -\\infty} f(x) = -\\infty$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Limite en $+\\infty$ et asymptote horizontale",
+          "prompt": "Déterminer $\\lim_{x \\to +\\infty} f(x)$ par croissance comparée. Quelle est l'ordonnée $\\ell$ de l'asymptote horizontale $y = \\ell$ ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1",
+          "expectedNumeric": 1,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Développe $f(x) = \\dfrac{2x}{\\mathrm{e}^x} - \\dfrac{1}{\\mathrm{e}^x} + 1$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Croissance comparée",
+              "content": "$\\lim_{x\\to +\\infty} \\frac{x}{\\mathrm{e}^x} = 0$ et $\\lim_{x\\to +\\infty} \\frac{1}{\\mathrm{e}^x} = 0$, donc $\\lim_{x\\to +\\infty} f(x) = 1$. La droite $y = 1$ est asymptote horizontale en $+\\infty$."
+            }
+          ],
+          "expectedDisplay": "$\\ell = 1$ (asymptote horizontale $y = 1$)."
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Position relative par rapport à l'asymptote",
+          "prompt": "Étudier le signe de $f(x) - 1$. À partir de quelle abscisse $x_0$ la courbe $\\mathcal{C}_f$ passe-t-elle au-dessus de son asymptote $y = 1$ ?",
+          "inputMode": "mathlive",
+          "evalMode": "exact-fraction",
+          "expectedLatex": "\\frac{1}{2}",
+          "expectedNumeric": 0.5,
+          "keyboardPreset": "maths",
+          "hints": [
+            "$f(x) - 1 = (2x - 1)\\mathrm{e}^{-x}$, du signe de $2x - 1$ car $\\mathrm{e}^{-x} > 0$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Étude de signe",
+              "content": "$f(x) - 1 > 0 \\iff 2x - 1 > 0 \\iff x > \\frac{1}{2}$. $\\mathcal{C}_f$ est au-dessus de $y=1$ sur $]\\frac{1}{2} ; +\\infty[$."
+            }
+          ],
+          "expectedDisplay": "$x_0 = \\dfrac{1}{2}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Dérivée $f'(x)$",
+          "prompt": "Démontrer sur feuille que pour tout $x \\in \\mathbb{R}$, $f'(x) = (3 - 2x)\\mathrm{e}^{-x}$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Utilise $(uv)' = u'v + uv'$ avec $u(x) = 2x - 1$ et $v(x) = \\mathrm{e}^{-x}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Dérivation",
+              "content": "$f'(x) = 2\\mathrm{e}^{-x} + (2x-1)(-\\mathrm{e}^{-x}) = (2 - 2x + 1)\\mathrm{e}^{-x} = (3 - 2x)\\mathrm{e}^{-x}$."
+            }
+          ],
+          "expectedDisplay": "$f'(x) = (3 - 2x)\\mathrm{e}^{-x}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Abscisse du maximum",
+          "prompt": "Dresser le tableau de variations de $f$ sur feuille. En quelle abscisse $x_M$ la fonction $f$ atteint-elle son maximum ?",
+          "inputMode": "mathlive",
+          "evalMode": "exact-fraction",
+          "expectedLatex": "\\frac{3}{2}",
+          "expectedNumeric": 1.5,
+          "keyboardPreset": "maths",
+          "hints": [
+            "Résous $3 - 2x = 0$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Extremum",
+              "content": "$f'(x) = 0 \\iff x = \\frac{3}{2}$. $f$ croît sur $]-\\infty;\\frac{3}{2}]$ puis décroît sur $[\\frac{3}{2};+\\infty[$, avec maximum $f(\\frac{3}{2}) = 2\\mathrm{e}^{-3/2} + 1 \\approx 1{,}45$."
+            }
+          ],
+          "expectedDisplay": "$x_M = \\dfrac{3}{2}$ (maximum $1 + 2\\mathrm{e}^{-3/2} \\approx 1{,}45$)."
+        },
+        {
+          "id": "p6",
+          "label": "Question 6 — Tangente en $x = 0$",
+          "prompt": "Déterminer l'équation réduite $y = mx + p$ de la tangente $T_0$ à $\\mathcal{C}_f$ au point d'abscisse $0$. Que vaut le coefficient directeur $m$ ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "3",
+          "expectedNumeric": 3,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "$m = f'(0) = (3 - 0)\\mathrm{e}^0 = 3$ et $p = f(0) = (-1)(1) + 1 = 0$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Équation de $T_0$",
+              "content": "$f'(0) = 3$ et $f(0) = 0$, donc $T_0 : y = 3x$."
+            }
+          ],
+          "expectedDisplay": "$T_0 : y = 3x$ (coefficient directeur $m = 3$)."
+        },
+        {
+          "id": "p7",
+          "label": "Question 7 — Nombre de solutions de $f(x) = 1{,}2$",
+          "prompt": "Justifier sur feuille à l'aide du théorème des valeurs intermédiaires le nombre exact de solutions de l'équation $f(x) = 1{,}2$ sur $\\mathbb{R}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2",
+          "expectedNumeric": 2,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Sur $]-\\infty ; 1{,}5]$, $f$ monte de $-\\infty$ à $1{,}45 > 1{,}2$ ; sur $[1{,}5 ; +\\infty[$, $f$ descend de $1{,}45$ à $1 < 1{,}2$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "TVI sur chaque intervalle monotone",
+              "content": "$f$ est continue et strictement monotone sur chacun des deux intervalles, et $1{,}2$ appartient à $]-\\infty; 1{,}45]$ ainsi qu'à $]1; 1{,}45]$ : l'équation admet exactement **2 solutions**."
+            }
+          ],
+          "expectedDisplay": "$2$ solutions"
+        }
+      ]
     }
   ]
 }

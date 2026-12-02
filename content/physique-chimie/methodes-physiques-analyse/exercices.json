@@ -126,6 +126,153 @@
           "expectedDisplay": "$C_m \\approx 9{,}0\\ \\mathrm{g\\cdot L^{-1}}$"
         }
       ]
+    },
+    {
+      "id": "mpa-annale-2024-vin-complet",
+      "title": "Annale complète — Certification d'un vin : spectrophotométrie et conductimétrie (Bac Liban / Groupe 1, Juin 2024)",
+      "notion": "Chapitre complet : spectre UV-visible, Beer-Lambert, étalonnage, dilution, Kohlrausch, contrôle qualité",
+      "difficulty": "bac",
+      "estimatedMinutes": 50,
+      "isAnnale": true,
+      "annale": {
+        "session": "Groupe 1 / Liban — Juin 2024 (Certification d'un vin)",
+        "annee": 2024,
+        "centre": "Liban / Groupe 1",
+        "titre": "Certification d'un vin — Dosage spectrophotométrique par étalonnage et analyse physique",
+        "sourceName": "Labolycée — Annales Physique-Chimie 2024",
+        "sourceUrl": "https://www.labolycee.org"
+      },
+      "reflexeCle": "Un vrai sujet complet de chimie analytique (6 questions) : choix de $\\lambda_{\\max}$, protocole du blanc, modélisation Beer-Lambert, facteur de dilution, conversion en masse / $\\mathrm{g\\cdot L^{-1}}$ et loi de Kohlrausch.",
+      "context": "Pour contrôler une solution commerciale $S_0$ de diiode $\\mathrm{I_2}$ ($M = 253{,}8\\ \\mathrm{g\\cdot mol^{-1}}$) utilisée lors du contrôle qualité d'un vin, on dilue $S_0$ d'un facteur $F = 20$ dans une fiole jaugée de $100{,}0\\ \\mathrm{mL}$ (solution $S_1$). Le spectre d'absorption de $\\mathrm{I_2}$ présente un maximum à $\\lambda_{\\max} = 460\\ \\mathrm{nm}$ (bleu).\nLa droite d'étalonnage tracée à $460\\ \\mathrm{nm}$ a pour équation $A = 740 \\times c$ ($c$ en $\\mathrm{mol\\cdot L^{-1}}$). On mesure $A_1 = 0{,}370$ pour $S_1$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Couleur et longueur d'onde de travail",
+          "prompt": "Justifier sur feuille la couleur jaune-orangé de la solution de diiode et expliquer pourquoi on règle le spectrophotomètre à $\\lambda_{\\max} = 460\\ \\mathrm{nm}$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "La couleur perçue est la couleur complémentaire du bleu ($460\\ \\mathrm{nm}$). À $\\lambda_{\\max}$, la sensibilité (pente $\\varepsilon\\ell$) est maximale."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Couleur et sensibilité",
+              "content": "La solution absorbe dans le bleu ($460\\ \\mathrm{nm}$) et transmet donc la couleur complémentaire (jaune-orangé). Travailler à $\\lambda_{\\max}$ garantit la pente maximale et donc la meilleure précision de dosage."
+            }
+          ],
+          "expectedDisplay": "Couleur complémentaire du bleu ; sensibilité maximale à $\\lambda_{\\max}$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Protocole de dilution ($F = 20$)",
+          "prompt": "Quel volume $V_0$ de solution mère $S_0$ faut-il prélever à la pipette jaugée pour préparer $V_1 = 100{,}0\\ \\mathrm{mL}$ de solution diluée $S_1$ ($F = 20$) ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "5",
+          "expectedNumeric": 5,
+          "tolerance": 0.1,
+          "unit": "mL",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$V_0 = \\dfrac{V_1}{F} = \\dfrac{100{,}0}{20}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $V_0$",
+              "content": "$V_0 = \\dfrac{100{,}0}{20} = 5{,}0\\ \\mathrm{mL}$ prélevés à la pipette jaugée de $5{,}0\\ \\mathrm{mL}$ puis introduits dans une fiole jaugée de $100{,}0\\ \\mathrm{mL}$."
+            }
+          ],
+          "expectedDisplay": "$V_0 = 5{,}0\\ \\mathrm{mL}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Concentration de la solution diluée $S_1$",
+          "prompt": "À partir de $A_1 = 0{,}370$ et $A = 740 \\times c$, calculer $c_1$ en $\\mathrm{mmol\\cdot L^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.5",
+          "expectedNumeric": 0.5,
+          "tolerance": 0.02,
+          "unit": "mmol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$c_1 = \\dfrac{0{,}370}{740} = 5{,}00 \\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}} = 0{,}500\\ \\mathrm{mmol\\cdot L^{-1}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Exploitation de Beer-Lambert",
+              "content": "$c_1 = \\dfrac{0{,}370}{740} = 5{,}00 \\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}} = 0{,}500\\ \\mathrm{mmol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$c_1 = 0{,}500\\ \\mathrm{mmol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Concentration molaire $c_0$ de $S_0$",
+          "prompt": "En déduire la concentration $c_0$ de la solution commerciale $S_0$ en $\\mathrm{mol\\cdot L^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.01",
+          "expectedNumeric": 0.01,
+          "tolerance": 0.0005,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$c_0 = F \\times c_1 = 20 \\times 5{,}00 \\times 10^{-4}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Facteur de dilution",
+              "content": "$c_0 = 20 \\times 5{,}00 \\times 10^{-4} = 1{,}00 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$c_0 = 1{,}00 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Concentration massique en diiode",
+          "prompt": "Calculer la concentration en masse $C_m$ de diiode dans $S_0$ en $\\mathrm{g\\cdot L^{-1}}$ (arrondie à $0{,}01$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2.54",
+          "expectedNumeric": 2.538,
+          "tolerance": 0.03,
+          "unit": "g/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$C_m = c_0 \\times M(\\mathrm{I_2}) = 1{,}00 \\times 10^{-2} \\times 253{,}8$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $C_m$",
+              "content": "$C_m = 0{,}0100 \\times 253{,}8 \\approx 2{,}54\\ \\mathrm{g\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$C_m \\approx 2{,}54\\ \\mathrm{g\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p6",
+          "label": "Question 6 — Pourquoi ne pas utiliser la conductimétrie pour $\\mathrm{I_2}$ ?",
+          "prompt": "Peut-on doser directement le diiode $\\mathrm{I_2}$ dissous par conductimétrie ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Non, car le diiode $\\mathrm{I_2}$ est une espèce moléculaire électriquement neutre (non ionique)",
+            "Oui, car $\\mathrm{I_2}$ est coloré",
+            "Oui, à condition de diluer la solution",
+            "Oui, car toute espèce dissoute conduit le courant"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "La conductimétrie ne détecte que les **ions** (loi de Kohlrausch)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Limite de la conductimétrie",
+              "content": "La conductivité $\\sigma = \\sum \\lambda_i [X_i]$ ne dépend que des espèces **ioniques**. $\\mathrm{I_2}$ étant une molécule neutre, elle ne contribue pas à la conductivité."
+            }
+          ],
+          "expectedDisplay": "**Non**, $\\mathrm{I_2}$ est moléculaire (neutre)."
+        }
+      ]
     }
   ]
 }

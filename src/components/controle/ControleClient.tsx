@@ -113,9 +113,10 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>(() =>
     chapterOptions.map((c) => c.slug)
   );
-  const [questionLimit, setQuestionLimit] = useState<number>(8);
+  const [questionLimit, setQuestionLimit] = useState<number>(10);
   const [exerciseLimit, setExerciseLimit] = useState<number>(2);
-  const [durationMin, setDurationMin] = useState<number>(40);
+  const [longOnly, setLongOnly] = useState<boolean>(true);
+  const [durationMin, setDurationMin] = useState<number>(60);
 
   const [phase, setPhase] = useState<'setup' | 'running' | 'summary'>('setup');
   const [examQuestions, setExamQuestions] = useState<ExamQuestion[]>([]);
@@ -145,8 +146,8 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
   const handleChangeFormat = (nextFormat: ControleFormat) => {
     setFormat(nextFormat);
     if (nextFormat === 'quiz') setDurationMin(15);
-    else if (nextFormat === 'written') setDurationMin(40);
-    else setDurationMin(45);
+    else if (nextFormat === 'written') setDurationMin(60);
+    else setDurationMin(90);
   };
 
   const toggleSlug = (slug: string) => {
@@ -310,19 +311,29 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
           });
         }
       }
-      // Prioritize longer DS/Bac exercises (more parts / difficulty === 'bac') then shuffle within tiers
-      exPool.sort((a, b) => {
-        const scoreA = a.exercise.parts.length * 2 + (a.exercise.difficulty === 'bac' ? 2 : 0);
-        const scoreB = b.exercise.parts.length * 2 + (b.exercise.difficulty === 'bac' ? 2 : 0);
+      // If longOnly is enabled, keep only full Bac/DS subjects (>= 5 questions) when available
+      const longPool = exPool.filter((e) => e.exercise.parts.length >= 5);
+      const effectivePool = longOnly && longPool.length > 0 ? longPool : exPool;
+      // Sort by longest / most complete Bac subjects first
+      effectivePool.sort((a, b) => {
+        const scoreA =
+          a.exercise.parts.length * 3 +
+          (a.exercise.isAnnale ? 3 : 0) +
+          (a.exercise.difficulty === 'bac' ? 2 : 0);
+        const scoreB =
+          b.exercise.parts.length * 3 +
+          (b.exercise.isAnnale ? 3 : 0) +
+          (b.exercise.difficulty === 'bac' ? 2 : 0);
         return scoreB - scoreA;
       });
-      // Mild shuffle among top candidates so sessions vary while favoring big written exercises
-      const topSlice = exPool.slice(0, Math.max(exerciseLimit * 2, 4));
+      // Mild shuffle among top candidates
+      const topSlice = effectivePool.slice(0, Math.max(exerciseLimit * 2, 4));
       for (let i = topSlice.length - 1; i > 0; i -= 1) {
         const j = Math.floor(Math.random() * (i + 1));
         [topSlice[i], topSlice[j]] = [topSlice[j], topSlice[i]];
       }
-      exPool.splice(0, topSlice.length, ...topSlice);
+      exPool.length = 0;
+      exPool.push(...topSlice, ...effectivePool.slice(topSlice.length));
     }
 
     const pickedQ = qPool.slice(0, Math.min(questionLimit, qPool.length));
@@ -505,26 +516,38 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
             {/* 4. Volume & Duration */}
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {(format === 'written' || format === 'mixed') && (
-                <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                    Nombre de gros exercices écrits
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {[1, 2, 3].map((n) => (
-                      <button
-                        key={n}
-                        type="button"
-                        onClick={() => setExerciseLimit(n)}
-                        className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
-                          exerciseLimit === n
-                            ? 'border-ink bg-ink text-canvas'
-                            : 'border-border bg-surface text-ink-secondary hover:bg-subtle'
-                        }`}
-                      >
-                        {n} exercice{n > 1 ? 's' : ''}
-                      </button>
-                    ))}
+                <div className="space-y-3">
+                  <div>
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                      Nombre de gros sujets écrits
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {[1, 2, 3, 4].map((n) => (
+                        <button
+                          key={n}
+                          type="button"
+                          onClick={() => setExerciseLimit(n)}
+                          className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                            exerciseLimit === n
+                              ? 'border-ink bg-ink text-canvas'
+                              : 'border-border bg-surface text-ink-secondary hover:bg-subtle'
+                          }`}
+                        >
+                          {n} sujet{n > 1 ? 's' : ''}
+                        </button>
+                      ))}
+                    </div>
                   </div>
+
+                  <label className="flex cursor-pointer items-center gap-2 text-xs text-ink-secondary">
+                    <input
+                      type="checkbox"
+                      checked={longOnly}
+                      onChange={(e) => setLongOnly(e.target.checked)}
+                      className="h-3.5 w-3.5 rounded border-border"
+                    />
+                    <span>Uniquement les vrais gros sujets complets (≥ 5 questions)</span>
+                  </label>
                 </div>
               )}
 
@@ -534,7 +557,7 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
                     Nombre de questions QCM
                   </p>
                   <div className="flex flex-wrap gap-2">
-                    {[5, 8, 12, 15].map((n) => (
+                    {[5, 10, 15, 20].map((n) => (
                       <button
                         key={n}
                         type="button"
@@ -552,25 +575,47 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
                 </div>
               )}
 
-              <div>
+              <div className="sm:col-span-2">
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                  Durée du chronomètre
+                  Durée du chronomètre (choix libre jusqu’à 4h)
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  {[15, 30, 40, 60].map((m) => (
+                <div className="flex flex-wrap items-center gap-2">
+                  {[
+                    { m: 30, label: '30 min' },
+                    { m: 60, label: '1h' },
+                    { m: 90, label: '1h30' },
+                    { m: 120, label: '2h' },
+                    { m: 210, label: '3h30 (PC)' },
+                    { m: 240, label: '4h (Maths)' },
+                  ].map((opt) => (
                     <button
-                      key={m}
+                      key={opt.m}
                       type="button"
-                      onClick={() => setDurationMin(m)}
+                      onClick={() => setDurationMin(opt.m)}
                       className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
-                        durationMin === m
+                        durationMin === opt.m
                           ? 'border-ink bg-ink text-canvas'
                           : 'border-border bg-surface text-ink-secondary hover:bg-subtle'
                       }`}
                     >
-                      {m} min
+                      {opt.label}
                     </button>
                   ))}
+                  <div className="flex items-center gap-1.5 rounded-lg border border-border bg-canvas px-2.5 py-1 text-xs">
+                    <span className="text-ink-muted">Perso :</span>
+                    <input
+                      type="number"
+                      min={5}
+                      max={300}
+                      value={durationMin}
+                      onChange={(e) =>
+                        setDurationMin(Math.min(300, Math.max(5, Number(e.target.value) || 30)))
+                      }
+                      aria-label="Durée personnalisée en minutes"
+                      className="w-14 bg-transparent text-right font-mono font-semibold text-ink focus:outline-none"
+                    />
+                    <span className="text-ink-muted">min</span>
+                  </div>
                 </div>
               </div>
             </div>

@@ -440,6 +440,157 @@
           "expectedDisplay": "$v_n = -\\left(\\dfrac{2-\\sqrt{3}}{2+\\sqrt{3}}\\right)^n$"
         }
       ]
+    },
+    {
+      "id": "suites-ds-complet-7q",
+      "title": "Sujet complet type Bac (60 min) — Suites, récurrence, somme et algorithme de seuil",
+      "notion": "Chapitre complet : récurrence, convergence monotone, géométrique, somme, seuil",
+      "difficulty": "bac",
+      "estimatedMinutes": 60,
+      "isAnnale": false,
+      "reflexeCle": "Un vrai sujet de Bac complet (7 questions) couvrant 100 % du chapitre Suites : modélisation, premiers termes, récurrence, monotonie, convergence, suite auxiliaire géométrique, somme des termes et algorithme de seuil.",
+      "context": "Une réserve naturelle compte $u_0 = 500$ oiseaux au début de l'année 2024. Chaque année, la population diminue de $20\\,\\%$ par mortalité naturelle, tandis que $160$ nouveaux oiseaux sont réintroduits. On modélise le nombre d'oiseaux l'année $2024 + n$ par la suite $(u_n)$ définie par $u_0 = 500$ et $u_{n+1} = 0{,}8 u_n + 160$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Calcul des premiers termes",
+          "prompt": "Calculer $u_1$ et $u_2$. Saisir la valeur exacte de $u_2$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "608",
+          "expectedNumeric": 608,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "$u_1 = 0{,}8 \\times 500 + 160 = 560$, puis $u_2 = 0{,}8 \\times 560 + 160$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $u_1$ et $u_2$",
+              "content": "$u_1 = 0{,}8 \\times 500 + 160 = 560$ et $u_2 = 0{,}8 \\times 560 + 160 = 448 + 160 = 608$."
+            }
+          ],
+          "expectedDisplay": "$u_1 = 560$ et $u_2 = 608$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Récurrence : encadrement et croissance",
+          "prompt": "Démontrer par récurrence sur feuille que pour tout $n \\in \\mathbb{N}$, $500 \\le u_n \\le u_{n+1} \\le 800$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Initialisation : $500 \\le 500 \\le 560 \\le 800$.",
+            "Hérédité : multiplie par $0{,}8 > 0$ puis ajoute $160$ (note que $0{,}8 \\times 800 + 160 = 800$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Initialisation et hérédité",
+              "content": "$P(0)$ est vraie ($500 \\le 500 \\le 560 \\le 800$). Si $500 \\le u_k \\le u_{k+1} \\le 800$, en multipliant par $0{,}8 > 0$ et en ajoutant $160$ : $560 \\le u_{k+1} \\le u_{k+2} \\le 800$, donc $500 \\le u_{k+1} \\le u_{k+2} \\le 800$."
+            }
+          ],
+          "expectedDisplay": "Suite croissante et majorée par $800$."
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Convergence monotone et limite",
+          "prompt": "Justifier que $(u_n)$ converge vers un réel $\\ell$, puis déterminer $\\ell$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "800",
+          "expectedNumeric": 800,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Résous $\\ell = 0{,}8\\ell + 160$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Point fixe",
+              "content": "Croissante et majorée par $800$, $(u_n)$ converge vers $\\ell$ vérifiant $\\ell = 0{,}8\\ell + 160 \\iff 0{,}2\\ell = 160 \\iff \\ell = 800$."
+            }
+          ],
+          "expectedDisplay": "$\\ell = 800$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Suite auxiliaire géométrique",
+          "prompt": "On pose $v_n = u_n - 800$. Démontrer sur feuille que $(v_n)$ est géométrique de raison $q = 0{,}8$ et exprimer $u_n$ en fonction de $n$.",
+          "inputMode": "mathlive",
+          "evalMode": "symbolic",
+          "expectedLatex": "800 - 300 \\times 0.8^n",
+          "symbolicVariables": ["n"],
+          "keyboardPreset": "maths",
+          "hints": [
+            "$v_0 = 500 - 800 = -300$, donc $v_n = -300 \\times 0{,}8^n$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Expression explicite",
+              "content": "$v_{n+1} = 0{,}8 u_n + 160 - 800 = 0{,}8(u_n - 800) = 0{,}8 v_n$. Comme $v_0 = -300$, $v_n = -300 \\times 0{,}8^n$, d'où $u_n = 800 - 300 \\times 0{,}8^n$."
+            }
+          ],
+          "expectedDisplay": "$u_n = 800 - 300 \\times 0{,}8^n$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Recherche de seuil algébrique",
+          "prompt": "À partir de quelle année (valeur de $n$) la population dépassera-t-elle $750$ oiseaux ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "9",
+          "expectedNumeric": 9,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Résous $800 - 300 \\times 0{,}8^n > 750 \\iff 0{,}8^n < \\frac{1}{6}$.",
+            "$n > \\dfrac{\\ln(1/6)}{\\ln(0{,}8)} \\approx 8{,}03$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Résolution par $\\ln$",
+              "content": "$0{,}8^n < \\frac{50}{300} = \\frac{1}{6} \\iff n > \\frac{\\ln(1/6)}{\\ln(0{,}8)} \\approx 8{,}03$ (sens inversé car $\\ln(0{,}8) < 0$). Donc dès $n = 9$ (année 2033)."
+            }
+          ],
+          "expectedDisplay": "$n = 9$ (soit en 2033)."
+        },
+        {
+          "id": "p6",
+          "label": "Question 6 — Somme des termes $S_n$",
+          "prompt": "Exprimer sur feuille $S_n = u_0 + u_1 + \\dots + u_n$ en fonction de $n$, puis calculer la valeur exacte de $S_2 = u_0 + u_1 + u_2$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1668",
+          "expectedNumeric": 1668,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "$S_n = 800(n+1) - 300 \\dfrac{1 - 0{,}8^{n+1}}{1 - 0{,}8} = 800(n+1) - 1500(1 - 0{,}8^{n+1})$.",
+            "Et directement : $S_2 = 500 + 560 + 608$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Formule générale de $S_n$",
+              "content": "$S_n = \\sum_{k=0}^n (800 - 300\\times 0{,}8^k) = 800(n+1) - 300\\dfrac{1 - 0{,}8^{n+1}}{0{,}2} = 800(n+1) - 1500(1 - 0{,}8^{n+1})$."
+            },
+            {
+              "title": "Vérification pour $n = 2$",
+              "content": "$S_2 = 500 + 560 + 608 = 1668$."
+            }
+          ],
+          "expectedDisplay": "$S_n = 800(n+1) - 1500(1 - 0{,}8^{n+1})$ et $S_2 = 1668$."
+        },
+        {
+          "id": "p7",
+          "label": "Question 7 — Algorithme Python de seuil",
+          "prompt": "Rédiger sur feuille une fonction Python `seuil(A)` renvoyant le plus petit entier $n$ tel que $u_n > A$ (pour $A < 800$).",
+          "inputMode": "self-eval",
+          "hints": [
+            "Initialise `n = 0` et `u = 500`, puis `while u <= A:` mets à jour `u = 0.8 * u + 160` et `n = n + 1`."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Code Python attendu",
+              "content": "`def seuil(A):`\\n`  n = 0`\\n`  u = 500`\\n`  while u <= A:`\\n`    u = 0.8 * u + 160`\\n`    n = n + 1`\\n`  return n`"
+            }
+          ],
+          "expectedDisplay": "Boucle `while u <= A` incrémentant `n` et `u = 0.8 * u + 160`."
+        }
+      ]
     }
   ]
 }

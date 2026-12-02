@@ -171,6 +171,166 @@
           "expectedDisplay": "$z(x_P) \\approx 3{,}04\\ \\mathrm{m} \\approx 3{,}05\\ \\mathrm{m}$ (panier réussi !)"
         }
       ]
+    },
+    {
+      "id": "cu-annale-2024-basket",
+      "title": "Annale complète — Autour du basket-ball (Bac Métropole, 20 juin 2024 — Sujet 2, 24-PYCJ2ME1)",
+      "notion": "Chapitre complet : PFD, équations horaires, trajectoire parabolique, flèche, panier, énergie mécanique",
+      "difficulty": "bac",
+      "estimatedMinutes": 55,
+      "isAnnale": true,
+      "annale": {
+        "session": "Métropole — 20 juin 2024 (Jour 2, code 24-PYCJ2ME1)",
+        "annee": 2024,
+        "centre": "Métropole",
+        "titre": "Autour du basket-ball — Étude complète d'un lancer-franc dans le champ de pesanteur",
+        "sourceName": "Labolycée — Sujet 24-PYCJ2ME1 (Métropole J2 2024)",
+        "sourceUrl": "https://www.labolycee.org"
+      },
+      "reflexeCle": "Un vrai sujet de Bac complet (7 questions) couvrant 100 % du chapitre Champ uniforme : cadre d'étude, 2e loi de Newton, double intégration (vitesse puis position), équation de la trajectoire, sommet (flèche), validation du tir et conservation de l'énergie mécanique.",
+      "context": "Lors d'un lancer-franc au basket-ball, le joueur lâche le ballon (masse $m = 0{,}620\\ \\mathrm{kg}$, assimilé à son centre de masse $G$) à $t = 0$ depuis le point $A(x_0 = 0 ; z_0 = 2{,}20\\ \\mathrm{m})$ avec un vecteur vitesse $\\vec{v}_0$ de valeur $v_0 = 7{,}50\\ \\mathrm{m\\cdot s^{-1}}$ faisant un angle $\\alpha = 52^\\circ$ avec l'horizontale. Le centre du panier $P$ se situe à $x_P = 4{,}60\\ \\mathrm{m}$ et $z_P = 3{,}05\\ \\mathrm{m}$.\nOn néglige l'action de l'air et on prend $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Cadre de l'étude et vecteur accélération",
+          "prompt": "Rédiger sur feuille le système, le référentiel, le bilan des forces et l'application de la 2e loi de Newton pour montrer que $a_x(t) = 0$ et $a_z(t) = -g$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Système : le ballon ($m$). Référentiel : terrestre supposé galiléen. Force unique : le poids $\\vec{P} = m\\vec{g}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application de la 2e loi de Newton",
+              "content": "$\\sum\\vec{F}_{\\text{ext}} = m\\vec{a} \\implies m\\vec{g} = m\\vec{a} \\implies \\vec{a} = \\vec{g}$. Dans $(O,x,z)$ ascendant : $a_x = 0$ et $a_z = -g$."
+            }
+          ],
+          "expectedDisplay": "$a_x(t) = 0$ et $a_z(t) = -g$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Équations horaires du vecteur vitesse",
+          "prompt": "Établir par intégration sur feuille $v_x(t)$ et $v_z(t)$. Calculer la valeur constante de $v_x$ en $\\mathrm{m\\cdot s^{-1}}$ (arrondie à $0{,}01$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "4.62",
+          "expectedNumeric": 4.617,
+          "tolerance": 0.04,
+          "unit": "m/s",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$v_x(t) = v_0\\cos\\alpha = 7{,}50 \\cos(52^\\circ)$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Primitives de l'accélération",
+              "content": "$v_x(t) = v_0\\cos\\alpha = 7{,}50\\cos(52^\\circ) \\approx 4{,}62\\ \\mathrm{m\\cdot s^{-1}}$ et $v_z(t) = -gt + v_0\\sin\\alpha$."
+            }
+          ],
+          "expectedDisplay": "$v_x \\approx 4{,}62\\ \\mathrm{m\\cdot s^{-1}}$ et $v_z(t) = -9{,}81 t + 5{,}91$."
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Équations horaires de position $x(t)$ et $z(t)$",
+          "prompt": "Intégrer une seconde fois sur feuille en utilisant les conditions initiales $(0 ; z_0)$ pour établir $x(t)$ et $z(t)$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "$x(t) = (v_0\\cos\\alpha)t$ et $z(t) = -\\frac{1}{2}gt^2 + (v_0\\sin\\alpha)t + z_0$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Équations horaires de position",
+              "content": "$x(t) = (v_0\\cos\\alpha)t$ et $z(t) = -\\dfrac{1}{2}g t^2 + (v_0\\sin\\alpha)t + z_0$."
+            }
+          ],
+          "expectedDisplay": "$x(t) = 4{,}62 t$ et $z(t) = -4{,}905 t^2 + 5{,}91 t + 2{,}20$."
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Équation de la trajectoire $z(x)$",
+          "prompt": "Éliminer $t$ sur feuille pour démontrer que la trajectoire est parabolique : $z(x) = -\\dfrac{g}{2 v_0^2 \\cos^2\\alpha}x^2 + (\\tan\\alpha)x + z_0$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Exprime $t = \\dfrac{x}{v_0\\cos\\alpha}$ puis remplace dans $z(t)$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Substitution de $t$",
+              "content": "$z(x) = -\\dfrac{g}{2}\\left(\\dfrac{x}{v_0\\cos\\alpha}\\right)^2 + (v_0\\sin\\alpha)\\dfrac{x}{v_0\\cos\\alpha} + z_0 = -\\dfrac{g}{2v_0^2\\cos^2\\alpha}x^2 + (\\tan\\alpha)x + z_0$."
+            }
+          ],
+          "expectedDisplay": "Parabole d'équation $z(x) = -0{,}230 x^2 + 1{,}28 x + 2{,}20$."
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Instant et altitude au sommet (flèche)",
+          "prompt": "Calculer l'altitude maximale $z_S$ atteinte par le ballon au sommet $S$ en mètres (arrondie à $0{,}01\\ \\mathrm{m}$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "3.98",
+          "expectedNumeric": 3.98,
+          "tolerance": 0.05,
+          "unit": "m",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Au sommet, $v_z(t_S) = 0 \\implies t_S = \\dfrac{7{,}50\\sin(52^\\circ)}{9{,}81} \\approx 0{,}602\\ \\mathrm{s}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Instant du sommet",
+              "content": "$t_S = \\dfrac{5{,}91}{9{,}81} \\approx 0{,}602\\ \\mathrm{s}$."
+            },
+            {
+              "title": "Altitude maximale",
+              "content": "$z_S = -4{,}905(0{,}602)^2 + 5{,}91(0{,}602) + 2{,}20 \\approx 3{,}98\\ \\mathrm{m}$."
+            }
+          ],
+          "expectedDisplay": "$z_S \\approx 3{,}98\\ \\mathrm{m}$"
+        },
+        {
+          "id": "p6",
+          "label": "Question 6 — Altitude au niveau du panier ($x_P = 4{,}60\\ \\mathrm{m}$)",
+          "prompt": "Calculer l'altitude $z(x_P)$ du ballon lorsqu'il arrive à l'abscisse $x_P = 4{,}60\\ \\mathrm{m}$ du panier (en mètres, arrondie à $0{,}01\\ \\mathrm{m}$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "3.22",
+          "expectedNumeric": 3.22,
+          "tolerance": 0.06,
+          "unit": "m",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$t_P = \\dfrac{4{,}60}{4{,}617} \\approx 0{,}996\\ \\mathrm{s}$, puis calcule $z(t_P)$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $z(x_P)$",
+              "content": "$t_P \\approx 0{,}996\\ \\mathrm{s} \\implies z(t_P) = -4{,}905(0{,}996)^2 + 5{,}91(0{,}996) + 2{,}20 \\approx 3{,}22\\ \\mathrm{m}$ (le ballon passe $17\\ \\mathrm{cm}$ au-dessus du centre de l'arceau, qui a un rayon de $22{,}5\\ \\mathrm{cm}$)."
+            }
+          ],
+          "expectedDisplay": "$z(x_P) \\approx 3{,}22\\ \\mathrm{m}$"
+        },
+        {
+          "id": "p7",
+          "label": "Question 7 — Vitesse au passage du panier par énergie mécanique",
+          "prompt": "Par conservation de l'énergie mécanique entre $A(z_0 = 2{,}20\\ \\mathrm{m})$ et $P(z_P = 3{,}05\\ \\mathrm{m})$, calculer la norme de la vitesse $v_P$ du ballon à l'altitude $z_P = 3{,}05\\ \\mathrm{m}$ (en $\\mathrm{m\\cdot s^{-1}}$, arrondie à $0{,}05$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "6.29",
+          "expectedNumeric": 6.29,
+          "tolerance": 0.08,
+          "unit": "m/s",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$\\frac{1}{2}v_P^2 + g z_P = \\frac{1}{2}v_0^2 + g z_0 \\implies v_P = \\sqrt{v_0^2 + 2g(z_0 - z_P)}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Conservation de $E_m$",
+              "content": "$v_P = \\sqrt{7{,}50^2 + 2 \\times 9{,}81 \\times (2{,}20 - 3{,}05)} = \\sqrt{56{,}25 - 16{,}68} = \\sqrt{39{,}57} \\approx 6{,}29\\ \\mathrm{m\\cdot s^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$v_P \\approx 6{,}29\\ \\mathrm{m\\cdot s^{-1}}$"
+        }
+      ]
     }
   ]
 }

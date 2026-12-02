@@ -92,6 +92,147 @@
           "expectedDisplay": "$b = 0{,}40\\ \\mathrm{mm}$"
         }
       ]
+    },
+    {
+      "id": "dif-annale-2024-complet",
+      "title": "Annale complète — Utilisation d'un laser comme instrument de mesure (Bac Centres Étrangers, Juin 2024 J1)",
+      "notion": "Chapitre complet : diffraction, droite L=f(1/a), cohérence, différence de marche, Young, couleur",
+      "difficulty": "bac",
+      "estimatedMinutes": 55,
+      "isAnnale": true,
+      "annale": {
+        "session": "Centres Étrangers — Juin 2024 (Jour 1, Sujet complet)",
+        "annee": 2024,
+        "centre": "Centres Étrangers",
+        "titre": "Utilisation d'un laser comme instrument de mesure — Diffraction & Fentes d'Young",
+        "sourceName": "Labolycée — Annales Physique-Chimie 2024",
+        "sourceUrl": "https://www.labolycee.org"
+      },
+      "reflexeCle": "Un sujet complet d'optique ondulatoire (6 questions) : Partie A (diffraction + étalonnage $L = f(1/a)$), Partie B (interférences + différence de marche + mesure sur $N$ franges + changement de longueur d'onde).",
+      "context": "On éclaire successivement des fils calibrés puis des fentes d'Young avec un laser rouge de longueur d'onde $\\lambda_1 = 650\\ \\mathrm{nm}$. L'écran est placé à la distance $D = 2{,}00\\ \\mathrm{m}$.\nEn Partie A, le tracé de la largeur $L$ de la tache centrale de diffraction en fonction de $1/a$ donne une droite passant par l'origine de coefficient directeur $p = 2{,}60 \\times 10^{-6}\\ \\mathrm{m^2}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Partie A — Question 1 : Orientation et condition de diffraction",
+          "prompt": "Un fil calibré est tendu verticalement devant le laser. Comment s'oriente la figure de diffraction sur l'écran, et pourquoi observe-t-on ce phénomène ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Horizontalement (perpendiculairement au fil), car le diamètre $a$ est suffisamment petit devant la longueur d'onde (quelques dizaines de $\\lambda$)",
+            "Verticalement (parallèlement au fil)",
+            "En cercle concentrique",
+            "La diffraction ne se produit qu'avec une fente, jamais avec un fil"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "La figure s'étale toujours perpendiculairement à l'obstacle."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Orientation et condition",
+              "content": "La figure de diffraction s'étale **horizontalement** (perpendiculairement au fil vertical) dès que $a$ est assez petit (théorème de Babinet : un fil et une fente de même dimension $a$ donnent la même diffraction)."
+            }
+          ],
+          "expectedDisplay": "Étalement **horizontal**, perpendiculaire au fil."
+        },
+        {
+          "id": "p2",
+          "label": "Partie A — Question 2 : Relation $L = f(1/a)$",
+          "prompt": "Démontrer sur feuille, dans l'approximation des petits angles ($\\tan\\theta \\approx \\theta$), que $L = 2\\lambda_1 D \\cdot \\dfrac{1}{a}$, et vérifier que le coefficient directeur $p = 2{,}60 \\times 10^{-6}\\ \\mathrm{m^2}$ est compatible avec $\\lambda_1 = 650\\ \\mathrm{nm}$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Calcule $2 \\times 650 \\times 10^{-9} \\times 2{,}00$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Démonstration et vérification",
+              "content": "$\\theta = \\dfrac{\\lambda_1}{a}$ et $\\tan\\theta \\approx \\theta = \\dfrac{L}{2D} \\implies L = \\dfrac{2\\lambda_1 D}{a}$. Le coefficient directeur théorique vaut $2\\lambda_1 D = 2 \\times 650\\times 10^{-9} \\times 2{,}00 = 2{,}60 \\times 10^{-6}\\ \\mathrm{m^2}$ : parfait accord !"
+            }
+          ],
+          "expectedDisplay": "$p_{\\text{th}} = 2\\lambda_1 D = 2{,}60 \\times 10^{-6}\\ \\mathrm{m^2}$."
+        },
+        {
+          "id": "p3",
+          "label": "Partie A — Question 3 : Diamètre d'un fil inconnu",
+          "prompt": "Pour un fil de soie inconnu, on mesure $L = 5{,}20\\ \\mathrm{cm}$. Calculer son diamètre $a$ en micromètres ($\\mu\\mathrm{m}$).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "50",
+          "expectedNumeric": 50,
+          "tolerance": 1,
+          "unit": "μm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$a = \\dfrac{p}{L} = \\dfrac{2{,}60 \\times 10^{-6}}{5{,}20 \\times 10^{-2}}$ en mètres."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $a$",
+              "content": "$a = \\dfrac{2{,}60 \\times 10^{-6}}{5{,}20 \\times 10^{-2}} = 5{,}00 \\times 10^{-5}\\ \\mathrm{m} = 50{,}0\\ \\mu\\mathrm{m}$."
+            }
+          ],
+          "expectedDisplay": "$a = 50{,}0\\ \\mu\\mathrm{m}$"
+        },
+        {
+          "id": "p4",
+          "label": "Partie B — Question 4 : Interférences et différence de marche",
+          "prompt": "On remplace le fil par deux fentes d'Young éclairées par le même laser. Rappeler sur feuille la condition de cohérence et les conditions sur la différence de marche $\\delta$ pour une frange brillante puis une frange sombre.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Constructive : $\\delta = k\\lambda$ ; Destructive : $\\delta = (k + \\frac{1}{2})\\lambda$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Conditions d'interférences",
+              "content": "Les deux fentes sont éclairées par le même laser (sources cohérentes : même fréquence, déphasage constant). Frange brillante : $\\delta = k\\lambda$ ($k \\in \\mathbb{Z}$). Frange sombre : $\\delta = (k + \\frac{1}{2})\\lambda$."
+            }
+          ],
+          "expectedDisplay": "Brillante : $\\delta = k\\lambda$ ; Sombre : $\\delta = (k + \\frac{1}{2})\\lambda$."
+        },
+        {
+          "id": "p5",
+          "label": "Partie B — Question 5 : Interfrange et distance $b$ entre les fentes",
+          "prompt": "On mesure $d = 26{,}0\\ \\mathrm{mm}$ entre les milieux de **11 franges brillantes consécutives** (soit $10$ interfranges). En déduire l'écartement $b$ entre les deux fentes en $\\mathrm{mm}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.5",
+          "expectedNumeric": 0.5,
+          "tolerance": 0.02,
+          "unit": "mm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$i = \\dfrac{26{,}0}{10} = 2{,}60\\ \\mathrm{mm}$, puis $b = \\dfrac{\\lambda_1 D}{i}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $i$ et $b$",
+              "content": "$i = \\dfrac{26{,}0}{10} = 2{,}60\\ \\mathrm{mm} = 2{,}60 \\times 10^{-3}\\ \\mathrm{m}$, d'où $b = \\dfrac{650 \\times 10^{-9} \\times 2{,}00}{2{,}60 \\times 10^{-3}} = 5{,}00 \\times 10^{-4}\\ \\mathrm{m} = 0{,}50\\ \\mathrm{mm}$."
+            }
+          ],
+          "expectedDisplay": "$b = 0{,}50\\ \\mathrm{mm}$"
+        },
+        {
+          "id": "p6",
+          "label": "Partie B — Question 6 : Changement de laser (bleu)",
+          "prompt": "On remplace le laser rouge ($650\\ \\mathrm{nm}$) par un laser bleu ($\\lambda_2 = 450\\ \\mathrm{nm}$) sans changer $D$ ni $b$. Quel est le nouvel interfrange $i_2$ en $\\mathrm{mm}$ ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1.8",
+          "expectedNumeric": 1.8,
+          "tolerance": 0.05,
+          "unit": "mm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$i_2 = \\dfrac{\\lambda_2 D}{b} = \\dfrac{450 \\times 10^{-9} \\times 2{,}00}{0{,}50 \\times 10^{-3}}$ (les franges se resserrent !)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Nouvel interfrange",
+              "content": "$i_2 = \\dfrac{450 \\times 10^{-9} \\times 2{,}00}{5{,}00 \\times 10^{-4}} = 1{,}80 \\times 10^{-3}\\ \\mathrm{m} = 1{,}80\\ \\mathrm{mm}$ (les franges sont plus serrées en lumière bleue)."
+            }
+          ],
+          "expectedDisplay": "$i_2 = 1{,}80\\ \\mathrm{mm}$"
+        }
+      ]
     }
   ]
 }

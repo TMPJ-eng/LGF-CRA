@@ -224,6 +224,156 @@
           "expectedDisplay": "$E(X) = 6{,}2$ et $P(X \\ge 1) \\approx 0{,}9999$."
         }
       ]
+    },
+    {
+      "id": "ber-annale-2024-complet",
+      "title": "Annale complète — Probabilités, arbre pondéré et loi binomiale (Bac Métropole, 20 juin 2024 — Sujet 2)",
+      "notion": "Chapitre complet : arbre pondéré, probabilités totales, Bayes, loi binomiale, seuil",
+      "difficulty": "bac",
+      "estimatedMinutes": 50,
+      "isAnnale": true,
+      "annale": {
+        "session": "Métropole — 20 juin 2024 (Sujet 2, Exercice de probabilités)",
+        "annee": 2024,
+        "centre": "Métropole",
+        "titre": "Probabilités complètes : arbre pondéré, loi binomiale B(n, p) et recherche de seuil",
+        "sourceName": "APMEP — Sujet 2 Métropole 20 juin 2024",
+        "sourceUrl": "https://www.apmep.fr/Annales-Terminale-Generale"
+      },
+      "reflexeCle": "Un vrai sujet complet de probabilités au Bac (6 questions) : Partie A (arbre pondéré + probabilités totales + conditionnelle inverse), Partie B (justification loi binomiale + calcul exact + espérance/écart-type + recherche de seuil).",
+      "context": "Une plateforme de streaming analyse ses abonnés : $35\\,\\%$ ont l'abonnement Premium ($A$) et $65\\,\\%$ l'abonnement Standard ($\\overline{A}$). Parmi les abonnés Premium, $90\\,\\%$ regardent au moins un film par semaine ($F$) ; parmi les abonnés Standard, $60\\,\\%$ regardent au moins un film par semaine.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Partie A — Question 1 : Arbre et intersection",
+          "prompt": "Construire l'arbre pondéré sur feuille, puis calculer $P(A \\cap F)$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.315",
+          "expectedNumeric": 0.315,
+          "tolerance": 0.001,
+          "keyboardPreset": "proba",
+          "hints": [
+            "$P(A \\cap F) = P(A) \\times P_A(F) = 0{,}35 \\times 0{,}90$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $P(A \\cap F)$",
+              "content": "$P(A \\cap F) = 0{,}35 \\times 0{,}90 = 0{,}315$."
+            }
+          ],
+          "expectedDisplay": "$P(A \\cap F) = 0{,}315$"
+        },
+        {
+          "id": "p2",
+          "label": "Partie A — Question 2 : Formule des probabilités totales",
+          "prompt": "Calculer la probabilité $P(F)$ qu'un abonné choisi au hasard regarde au moins un film par semaine.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.705",
+          "expectedNumeric": 0.705,
+          "tolerance": 0.002,
+          "keyboardPreset": "proba",
+          "hints": [
+            "$P(F) = P(A \\cap F) + P(\\overline{A} \\cap F) = 0{,}315 + 0{,}65 \\times 0{,}60$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Probabilités totales",
+              "content": "$P(F) = 0{,}315 + 0{,}65 \\times 0{,}60 = 0{,}315 + 0{,}390 = 0{,}705$."
+            }
+          ],
+          "expectedDisplay": "$P(F) = 0{,}705$"
+        },
+        {
+          "id": "p3",
+          "label": "Partie A — Question 3 : Probabilité conditionnelle inverse",
+          "prompt": "Sachant qu'un abonné regarde au moins un film par semaine, calculer la probabilité $P_F(A)$ qu'il soit abonné Premium (arrondie à $10^{-3}$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.447",
+          "expectedNumeric": 0.4468,
+          "tolerance": 0.002,
+          "keyboardPreset": "proba",
+          "hints": [
+            "$P_F(A) = \\dfrac{P(A \\cap F)}{P(F)} = \\dfrac{0{,}315}{0{,}705}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Formule de Bayes",
+              "content": "$P_F(A) = \\dfrac{0{,}315}{0{,}705} = \\dfrac{21}{47} \\approx 0{,}447$."
+            }
+          ],
+          "expectedDisplay": "$P_F(A) \\approx 0{,}447$"
+        },
+        {
+          "id": "p4",
+          "label": "Partie B — Question 4 : Justification de la loi binomiale et espérance",
+          "prompt": "On prélève un échantillon aléatoire de $n = 20$ abonnés (assimilé à un tirage avec remise) et on note $X$ le nombre d'abonnés vérifiant $F$. Justifier sur feuille la loi de $X$ et calculer $E(X)$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "14.1",
+          "expectedNumeric": 14.1,
+          "tolerance": 0.05,
+          "keyboardPreset": "proba",
+          "hints": [
+            "$X \\sim \\mathcal{B}(20 ; 0{,}705)$, donc $E(X) = 20 \\times 0{,}705$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Loi et espérance",
+              "content": "20 épreuves de Bernoulli identiques et indépendantes (succès $F$, $p = 0{,}705$), donc $X \\sim \\mathcal{B}(20 ; 0{,}705)$ et $E(X) = 20 \\times 0{,}705 = 14{,}1$."
+            }
+          ],
+          "expectedDisplay": "$E(X) = 14{,}1$"
+        },
+        {
+          "id": "p5",
+          "label": "Partie B — Question 5 : Écart-type de $X$",
+          "prompt": "Calculer l'écart-type $\\sigma(X)$ arrondi à $10^{-2}$ près.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2.04",
+          "expectedNumeric": 2.0395,
+          "tolerance": 0.03,
+          "keyboardPreset": "proba",
+          "hints": [
+            "$\\sigma(X) = \\sqrt{n p (1 - p)} = \\sqrt{20 \\times 0{,}705 \\times 0{,}295}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $\\sigma(X)$",
+              "content": "$V(X) = 20 \\times 0{,}705 \\times 0{,}295 = 4{,}1595$, donc $\\sigma(X) = \\sqrt{4{,}1595} \\approx 2{,}04$."
+            }
+          ],
+          "expectedDisplay": "$\\sigma(X) \\approx 2{,}04$"
+        },
+        {
+          "id": "p6",
+          "label": "Partie B — Question 6 : Recherche de seuil sur $n$",
+          "prompt": "On interroge $n$ abonnés indépendamment. Quel est le plus petit entier $n$ tel que la probabilité qu'au moins un abonné ne regarde PAS de film chaque semaine ($\\overline{F}$, proba $0{,}295$) soit $\\ge 0{,}99$ ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "14",
+          "expectedNumeric": 14,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "L'événement contraire est « tous les $n$ abonnés vérifient $F$ », de probabilité $0{,}705^n$.",
+            "Résous $1 - 0{,}705^n \\ge 0{,}99 \\iff 0{,}705^n \\le 0{,}01 \\iff n \\ge \\dfrac{\\ln(0{,}01)}{\\ln(0{,}705)} \\approx 13{,}17$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Mise en inéquation",
+              "content": "$1 - 0{,}705^n \\ge 0{,}99 \\iff 0{,}705^n \\le 0{,}01$."
+            },
+            {
+              "title": "Résolution par $\\ln$",
+              "content": "$n \\ge \\dfrac{\\ln(0{,}01)}{\\ln(0{,}705)} \\approx 13{,}17$ (sens inversé car $\\ln(0{,}705) < 0$), donc $n = 14$."
+            }
+          ],
+          "expectedDisplay": "$n = 14$"
+        }
+      ]
     }
   ]
 }

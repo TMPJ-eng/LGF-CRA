@@ -112,8 +112,15 @@ export function HomeDashboard({ chapters }: HomeDashboardProps) {
 
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
-            href="/controle/"
+            href="/annales/"
             className="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
+          >
+            <ClipboardCheck className="h-4 w-4" />
+            <span>Annales Bac</span>
+          </Link>
+          <Link
+            href="/controle/"
+            className="inline-flex items-center gap-2 rounded-xl border border-border bg-subtle px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-border-subtle"
           >
             <ClipboardCheck className="h-4 w-4" />
             <span>Contrôle Blanc</span>

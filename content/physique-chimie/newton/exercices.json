@@ -191,6 +191,141 @@
           "expectedDisplay": "$M_{\\text{Mars}} \\approx 6{,}4 \\times 10^{23}\\ \\mathrm{kg}$"
         }
       ]
+    },
+    {
+      "id": "new-annale-2024-jupiter-complet",
+      "title": "Annale complète — À la découverte des lunes glacées de Jupiter (Bac Centres Étrangers, Juin 2024 J2)",
+      "notion": "Chapitre complet : Frenet, 2e loi de Newton, satellites, 3e loi de Kepler, comparaison d'orbites",
+      "difficulty": "bac",
+      "estimatedMinutes": 55,
+      "isAnnale": true,
+      "annale": {
+        "session": "Centres Étrangers — Juin 2024 (Jour 2, Sujet complet)",
+        "annee": 2024,
+        "centre": "Centres Étrangers",
+        "titre": "À la découverte des lunes glacées de Jupiter — Étude complète de Europe et Ganymède",
+        "sourceName": "Labolycée — À la découverte des lunes glacées de Jupiter",
+        "sourceUrl": "https://www.labolycee.org/la-decouverte-des-lunes-glacees-de-jupiter"
+      },
+      "reflexeCle": "Sujet de Bac complet (6 questions) couvrant 100 % du chapitre Newton & Kepler : référentiel, force gravitationnelle, projection dans Frenet, vitesse orbitale, 3e loi de Kepler, calcul de masse et comparaison de deux satellites.",
+      "context": "La sonde européenne JUICE explore les lunes glacées de Jupiter, notamment Europe ($r_E = 6{,}71 \\times 10^8\\ \\mathrm{m}$, période $T_E = 3{,}55\\ \\mathrm{jours}$) et Ganymède ($r_G = 1{,}07 \\times 10^9\\ \\mathrm{m}$).\nDonnées : $G = 6{,}67 \\times 10^{-11}\\ \\mathrm{m^3\\cdot kg^{-1}\\cdot s^{-2}}$, $M_J = 1{,}90 \\times 10^{27}\\ \\mathrm{kg}$, $1\\ \\mathrm{jour} = 86\\,400\\ \\mathrm{s}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Référentiel et force gravitationnelle",
+          "prompt": "Préciser sur feuille le référentiel adapté à l'étude d'Europe et écrire l'expression vectorielle de la force gravitationnelle $\\vec{F}_{J/E}$ dans la base de Frenet $(\\vec{u}_T, \\vec{u}_N)$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Référentiel jovicentrique (centré sur Jupiter), supposé galiléen ; $\\vec{F}_{J/E} = G\\frac{M_J m_E}{r_E^2}\\vec{u}_N$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Cadre et force",
+              "content": "Dans le référentiel jovicentrique galiléen, Europe (masse $m_E$) est soumise uniquement à $\\vec{F}_{J/E} = G\\dfrac{M_J m_E}{r_E^2}\\vec{u}_N$."
+            }
+          ],
+          "expectedDisplay": "$\\vec{F}_{J/E} = G\\dfrac{M_J m_E}{r_E^2}\\vec{u}_N$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Mouvement circulaire uniforme",
+          "prompt": "Appliquer la 2e loi de Newton sur feuille et projeter dans le repère de Frenet pour démontrer que le mouvement d'Europe est uniforme et que $v_E = \\sqrt{\\dfrac{G M_J}{r_E}}$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Sur $\\vec{u}_T$ : $\\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$. Sur $\\vec{u}_N$ : $\\frac{v^2}{r_E} = G\\frac{M_J}{r_E^2}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Projections dans Frenet",
+              "content": "$\\vec{a} = G\\frac{M_J}{r_E^2}\\vec{u}_N$. Donc $a_T = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0 \\implies v = \\text{cte}$ et $a_N = \\frac{v_E^2}{r_E} = G\\frac{M_J}{r_E^2} \\implies v_E = \\sqrt{\\frac{G M_J}{r_E}}$."
+            }
+          ],
+          "expectedDisplay": "$v_E = \\sqrt{\\dfrac{G M_J}{r_E}}$ (mouvement circulaire uniforme)."
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Vitesse orbitale d'Europe",
+          "prompt": "Calculer la valeur numérique de $v_E$ en $\\mathrm{km\\cdot s^{-1}}$ (arrondie à $0{,}1$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "13.7",
+          "expectedNumeric": 13.74,
+          "tolerance": 0.15,
+          "unit": "km/s",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$v_E = \\sqrt{\\dfrac{6{,}67 \\times 10^{-11} \\times 1{,}90 \\times 10^{27}}{6{,}71 \\times 10^8}}$ en $\\mathrm{m\\cdot s^{-1}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application numérique",
+              "content": "$v_E = 1{,}374 \\times 10^4\\ \\mathrm{m\\cdot s^{-1}} \\approx 13{,}7\\ \\mathrm{km\\cdot s^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$v_E \\approx 13{,}7\\ \\mathrm{km\\cdot s^{-1}}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Démonstration de la 3e loi de Kepler",
+          "prompt": "À partir de $T_E = \\dfrac{2\\pi r_E}{v_E}$, démontrer sur feuille la 3e loi de Kepler : $\\dfrac{T_E^2}{r_E^3} = \\dfrac{4\\pi^2}{G M_J}$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Élève $T_E = \\frac{2\\pi r_E}{v_E}$ au carré et remplace $v_E^2$ par $\\frac{G M_J}{r_E}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "3e loi de Kepler",
+              "content": "$T_E^2 = \\dfrac{4\\pi^2 r_E^2}{v_E^2} = \\dfrac{4\\pi^2 r_E^3}{G M_J} \\implies \\dfrac{T_E^2}{r_E^3} = \\dfrac{4\\pi^2}{G M_J}$."
+            }
+          ],
+          "expectedDisplay": "$\\dfrac{T_E^2}{r_E^3} = \\dfrac{4\\pi^2}{G M_J}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Période de révolution de Ganymède",
+          "prompt": "En utilisant la 3e loi de Kepler entre Europe ($r_E, T_E$) et Ganymède ($r_G = 1{,}07 \\times 10^9\\ \\mathrm{m}$), calculer la période $T_G$ de Ganymède en **jours** (arrondie à $0{,}05$ jour près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "7.15",
+          "expectedNumeric": 7.15,
+          "tolerance": 0.1,
+          "unit": "jours",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$\\dfrac{T_G^2}{r_G^3} = \\dfrac{T_E^2}{r_E^3} \\implies T_G = T_E \\sqrt{\\left(\\dfrac{r_G}{r_E}\\right)^3}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Rapport des périodes",
+              "content": "$T_G = 3{,}55 \\times \\left(\\dfrac{1{,}07 \\times 10^9}{6{,}71 \\times 10^8}\\right)^{3/2} = 3{,}55 \\times (1{,}595)^{1{,}5} \\approx 7{,}15\\ \\mathrm{jours}$."
+            }
+          ],
+          "expectedDisplay": "$T_G \\approx 7{,}15\\ \\mathrm{jours}$ (résonance $1:2$ avec Europe !)"
+        },
+        {
+          "id": "p6",
+          "label": "Question 6 — Comparaison des vitesses orbitales",
+          "prompt": "Ganymède tourne-t-elle plus vite ou moins vite qu'Europe autour de Jupiter ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Plus vite car son orbite est plus grande",
+            "Moins vite car $v = \\sqrt{GM_J/r}$ décroît lorsque le rayon orbital $r$ augmente ($r_G > r_E \\implies v_G < v_E$)",
+            "À la même vitesse car elles tournent autour de la même planète",
+            "On ne peut pas savoir sans connaître la masse de Ganymède"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Regarde comment $v = \\sqrt{GM_J/r}$ dépend de $r$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Conclusion",
+              "content": "Comme $r_G > r_E$ et $v = \\sqrt{GM_J/r}$, Ganymède a une vitesse orbitale **plus faible** ($v_G \\approx 10{,}9\\ \\mathrm{km\\cdot s^{-1}} < 13{,}7\\ \\mathrm{km\\cdot s^{-1}}$)."
+            }
+          ],
+          "expectedDisplay": "Moins vite ($v_G < v_E$)."
+        }
+      ]
     }
   ]
 }

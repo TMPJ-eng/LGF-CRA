@@ -16,6 +16,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
   const pathname = usePathname() || '/';
 
   const isCoursActive = pathname === '/' || pathname.startsWith('/matiere');
+  const isAnnalesActive = pathname.startsWith('/annales');
   const isControleActive = pathname.startsWith('/controle');
   const isOutilsActive = pathname.startsWith('/outils');
 
@@ -46,6 +47,16 @@ export function Header({ onOpenSearch }: HeaderProps) {
               }`}
             >
               Cours
+            </Link>
+            <Link
+              href="/annales/"
+              className={`rounded-lg px-2 py-1.5 text-xs font-medium transition-colors sm:px-2.5 sm:text-sm ${
+                isAnnalesActive
+                  ? 'bg-subtle text-ink'
+                  : 'text-ink-secondary hover:bg-subtle/60 hover:text-ink'
+              }`}
+            >
+              Annales
             </Link>
             <Link
               href="/controle/"
