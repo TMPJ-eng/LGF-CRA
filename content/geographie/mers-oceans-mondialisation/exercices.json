@@ -239,6 +239,223 @@
           "expectedDisplay": "Limites de la carte : invisibilité de la surpêche (32 %), des flux migratoires dangereux et des tensions géopolitiques locales."
         }
       ]
+    },
+    {
+      "id": "geo-g1-cables-numeriques",
+      "title": "Question problématisée : Les câbles sous-marins et flux immatériels, un enjeu stratégique majeur de la mondialisation",
+      "notion": "Flux immatériels, câbles sous-marins, rôle des GAFAM et vulnérabilités stratégiques",
+      "difficulty": "bac",
+      "estimatedMinutes": 30,
+      "isAnnale": false,
+      "reflexeCle": "Ne croyez jamais que les flux numériques passent surtout par satellites : 99 % des flux immatériels transitent par 1,3 million de km de câbles sous-marins, superposés aux grandes routes maritimes, largement financés par les GAFAM (40 %, ex. Marea) et exposés aux vulnérabilités des détroits et des rivalités géopolitiques.",
+      "context": "**Sujet type Bac (Question problématisée)** : *Pourquoi les câbles sous-marins et les flux immatériels constituent-ils un enjeu stratégique majeur de la mondialisation ?*\n\nConstruisez cette réponse géographique en 5 étapes : ordres de grandeur, géographie des réseaux, rôle croissant des GAFAM, vulnérabilités/enjeux géopolitiques et conclusion.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Maîtriser les chiffres clés des flux immatériels",
+          "prompt": "Quelle affirmation présente les **ordres de grandeur exacts** du cours sur les câbles sous-marins ?",
+          "inputMode": "mcq",
+          "choices": [
+            "99 % des flux immatériels mondiaux (données, Internet, transactions financières) transitent par environ 1,3 million de km de câbles sous-marins, dont 40 % sont commandés par les GAFAM",
+            "90 % des flux immatériels passent par satellites et seulement 10 % par des câbles sous-marins",
+            "Les câbles sous-marins mesurent environ 50 000 km au total et appartiennent exclusivement à l'ONU",
+            "Les câbles sous-marins ne relient que l'Afrique et l'Amérique du Sud"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Rappelle-toi les trois chiffres incontournables : 99 %, 1,3 million de km, 40 % par les GAFAM."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Le poids écrasant des câbles sous-marins",
+              "content": "Contrairement à une idée reçue, les satellites ne jouent qu'un rôle marginal : **99 % des flux immatériels** (communications, cloud, transactions financières mondiales) passent par **1,3 million de km de câbles sous-marins** de fibre optique posés sur les fonds océaniques, dont **40 % des commandes** proviennent aujourd'hui des **GAFAM**."
+            }
+          ],
+          "expectedDisplay": "99 % des flux immatériels via 1,3 million de km de câbles sous-marins, dont 40 % commandés par les GAFAM."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Analyser la géographie des câbles et leur superposition aux routes maritimes",
+          "prompt": "Expliquez en 5 lignes comment se répartissent spatialement les câbles sous-marins à l'échelle mondiale et ce que révèle leur comparaison avec la carte du trafic maritime.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Souligne la corrélation forte : la carte des câbles sous-marins se superpose presque parfaitement à celle des 90 % de flux matériels.",
+            "Nomme les grands pôles reliés (Amérique du Nord, Europe, Asie orientale), les passages obligés (Suez, Bab el-Mandeb, Malacca, Gibraltar) et les espaces moins denses (marges africaines et sud-américaines)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Une géographie calquée sur la hiérarchie de la mondialisation",
+              "content": "La carte des câbles sous-marins se **superpose presque parfaitement** à celle des flux matériels (90 % du commerce mondial). Les faisceaux les plus denses relient les trois grands pôles économiques — **Amérique du Nord**, **Europe** et **Asie orientale** — via l'Atlantique Nord, le Pacifique et l'axe Europe–Asie qui emprunte les mêmes verrous stratégiques que les porte-conteneurs (**Gibraltar**, **Suez**, **Bab el-Mandeb**, **Malacca**). À l'inverse, malgré un rattrapage progressif, l'**Afrique** et l'**Amérique du Sud** restent moins densément maillées, reflétant les inégalités de la mondialisation."
+            }
+          ],
+          "expectedDisplay": "Superposition presque parfaite avec les routes maritimes reliant Amérique du Nord, Europe et Asie orientale via les mêmes détroits/canaux ; Afrique et Amérique du Sud moins denses."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Expliquer le rôle des nouveaux acteurs privés (GAFAM)",
+          "prompt": "Rédigez en 4 à 5 lignes un paragraphe expliquant pourquoi les **GAFAM** investissent massivement dans les câbles sous-marins, en vous appuyant sur l'exemple précis du câble **Marea (2018)**.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Mentionne les 40 % des commandes par les GAFAM et le câble Marea (2018), financé par Microsoft et Facebook (avec Telxius) entre les États-Unis et l'Espagne.",
+            "Explique l'enjeu : sécuriser la bande passante, réduire la latence pour le cloud et les données, et ne plus dépendre uniquement des opérateurs télécoms classiques."
+          ],
+          "solutionSteps": [
+            {
+              "title": "L'affirmation des géants du numérique (GAFAM)",
+              "content": "Alors que la pose de câbles relevait historiquement des États et des opérateurs télécoms nationaux, les géants américains du numérique (**GAFAM**) commandent désormais **40 % des nouveaux câbles sous-marins** pour maîtriser leurs propres autoroutes de données et répondre à l'explosion du cloud et du streaming. L'exemple emblématique est le câble transatlantique **Marea (2018)**, financé par **Microsoft** et **Facebook**, qui relie la côte Est des États-Unis à l'Espagne avec un débit gigantesque. Cette privatisation partielle des infrastructures critiques renforce le poids géopolitique et économique des firmes transnationales."
+            }
+          ],
+          "expectedDisplay": "GAFAM = 40 % des commandes de câbles pour maîtriser leurs flux de données/cloud (ex. câble Marea en 2018 financé par Microsoft et Facebook entre États-Unis et Espagne)."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Identifier les vulnérabilités et enjeux géopolitiques",
+          "prompt": "Pourquoi les câbles sous-marins constituent-ils des infrastructures à la fois **vitales** et **vulnérables** sur le plan géopolitique ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Ils sont concentrés dans des passages étroits (détroits de Bab el-Mandeb, Malacca, canal de Suez), exposés aux accidents (ancres, chaluts, séismes), mais aussi aux risques de sabotage, d'espionnage et de rivalités de puissance en haute mer et dans les ZEE",
+            "Parce que la Convention de Montego Bay interdit totalement de poser des câbles dans une ZEE étrangère",
+            "Parce qu'un câble coupé est réparé instantanément par satellite sans navire câblier",
+            "Parce que les États ne s'intéressent plus aux données numériques"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Rappelle-toi aussi que Montego Bay autorise la libre pose de câbles dans les ZEE et en haute mer, ce qui les rend difficiles à surveiller en permanence."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Vulnérabilités techniques et rivalités de puissance",
+              "content": "Reposant sur les fonds marins et convergeant dans des détroits étroits et instables (comme **Bab el-Mandeb**, zone de tensions liées aux attaques des Houthis, ou **Malacca**), les câbles sous-marins sont vulnérables aux accidents (ancres de navires, pêche au chalut, séismes) comme aux menaces géopolitiques : **espionnage** des données, **sabotage** en temps de crise, et rivalités technologiques entre puissances (États-Unis, Chine, Europe) pour contrôler la fabrication, la pose et la maintenance de ces artères vitales."
+            }
+          ],
+          "expectedDisplay": "Concentration dans les détroits (Bab el-Mandeb, Malacca, Suez) + vulnérabilité aux accidents, à l'espionnage et au sabotage → enjeu majeur de souveraineté numérique."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Rédiger la conclusion",
+          "prompt": "Rédigez une **conclusion** de 3 à 4 phrases répondant à la problématique et ouvrant sur l'articulation entre puissance maritime commerciale, numérique et militaire.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Résume : 99 % des flux immatériels, superposition aux routes maritimes, rôle des GAFAM (40 %) et vulnérabilité stratégique.",
+            "Ouvre sur la nécessité de sécuriser les fonds marins et les détroits (droit international / marines de guerre)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Modèle de conclusion rédigée",
+              "content": "Invisibles à la surface des océans, les **1,3 million de km de câbles sous-marins** constituent pourtant la colonne vertébrale de la mondialisation numérique en acheminant **99 % des flux immatériels**. Calqués sur les grandes routes maritimes, financés pour **40 %** par les **GAFAM** (à l'image du câble **Marea**) et concentrés dans quelques détroits stratégiques, ils cristallisent aujourd'hui des enjeux majeurs de souveraineté, de sécurité et de rivalités géopolitiques. La maîtrise des espaces maritimes ne se joue donc plus seulement à la surface pour les porte-conteneurs, mais aussi dans les grands fonds océaniques."
+            }
+          ],
+          "expectedDisplay": "Synthèse (99 % des flux, 1,3 M km, GAFAM 40 %, vulnérabilités) + ouverture sur la maîtrise géopolitique des fonds marins."
+        }
+      ]
+    },
+    {
+      "id": "geo-g1-routes-soie-chine",
+      "title": "Étude de cas : l'essor portuaire chinois, les Nouvelles routes de la soie et les routes arctiques",
+      "notion": "Recomposition des routes maritimes : affirmation chinoise (Xi Jinping, 2013) et routes polaires",
+      "difficulty": "bac",
+      "estimatedMinutes": 30,
+      "isAnnale": false,
+      "reflexeCle": "Articulez les deux grandes recompositions maritimes actuelles : 1) le basculement vers l'Asie orientale tiré par la Chine (15/20 plus grands ports, Nouvelles routes de la soie depuis 2013, 1re puissance commerciale mais États-Unis = 1re puissance militaire navale) ; 2) l'ouverture progressive mais contrainte des routes arctiques (-40 % de temps, mais été uniquement et danger des icebergs).",
+      "context": "**Dossier d'étude de cas — Repères sur les recompositions maritimes contemporaines** :\n- **Repère 1 (Essor portuaire chinois)** : En 2000, la Chine comptait 4 des 20 plus grands ports mondiaux ; elle en concentre aujourd'hui **15 sur 20** (Shanghai, Ningbo-Zhoushan, Shenzhen, Guangzhou, Qingdao…), faisant de la façade d'Asie orientale la première au monde.\n- **Repère 2 (Stratégie chinoise)** : Lancées en **2013** par le président **Xi Jinping**, les **Nouvelles routes de la soie** (*Belt and Road Initiative*) combinent infrastructures terrestres et « Route de la soie maritime » reliant la Chine à l'Europe, au Moyen-Orient et à l'Afrique (prises de participations portuaires, sécurisation des détroits par lesquels transitent **90 % du commerce chinois**).\n- **Repère 3 (Routes arctiques)** : Avec la fonte de la banquise, la **route du Nord-Est** (côtes russes) et la **route du Nord-Ouest** offrent un **gain de temps de 40 %** entre l'Asie orientale et l'Europe par rapport à la route classique par le canal de Suez, suscitant l'intérêt d'une « Route de la soie polaire » chinoise.\n\n**Consigne** : Montrez comment l'affirmation maritime de la Chine et l'ouverture potentielle des routes arctiques recomposent la géographie de la mondialisation maritime, tout en soulignant leurs limites.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Mesurer le basculement portuaire vers la Chine",
+          "prompt": "Que révèle le passage de **4 à 15 ports chinois** parmi les 20 plus grands ports mondiaux depuis l'an 2000 ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Un basculement majeur du centre de gravité du commerce maritime vers la façade d'Asie orientale, portée par le rôle d'« atelier du monde » de la Chine et la conteneurisation géante",
+            "Le déclin complet de la conteneurisation et du commerce par mer",
+            "La disparition totale du Northern Range européen et des façades américaines",
+            "Le fait que la Chine est devenue la première puissance militaire navale loin devant les États-Unis"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Attention au piège du cours : la Chine est devenue la 1re puissance commerciale maritime, mais les États-Unis restent la 1re puissance militaire navale."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Le primat de la façade d'Asie orientale",
+              "content": "Passer de **4 à 15 des 20 plus grands ports mondiaux** en deux décennies illustre l'essor spectaculaire de la façade d'**Asie orientale**, devenue la première façade maritime de la planète grâce aux exportations industrielles chinoises et aux porte-conteneurs géants (jusqu'à plus de 21 000 conteneurs). La Chine s'impose ainsi comme la **première puissance commerciale maritime**, même si les **États-Unis** demeurent la **première puissance militaire navale**."
+            }
+          ],
+          "expectedDisplay": "Basculement vers la façade d'Asie orientale (15/20 plus grands ports) : Chine = 1re puissance commerciale maritime (mais États-Unis = 1re puissance militaire navale)."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Expliquer les objectifs des Nouvelles routes de la soie (2013)",
+          "prompt": "Expliquez en 5 lignes pourquoi le président **Xi Jinping** lance les **Nouvelles routes de la soie** en **2013** et quel problème géopolitique maritime elles cherchent à résoudre pour la Chine.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Rappelle que 90 % du commerce chinois transite par des détroits stratégiques (notamment Malacca, puis Bab el-Mandeb et Suez), ce qui crée une forte vulnérabilité.",
+            "Les Nouvelles routes de la soie visent à sécuriser les approvisionnements, investir dans des ports stratégiques (en Asie du Sud, Afrique, Méditerranée) et diversifier les itinéraires commerciaux."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Stratégie de puissance et sécurisation des flux",
+              "content": "Parce que **90 % du commerce extérieur chinois** dépend de détroits vulnérables (en particulier **Malacca**, **Ormuz**, **Bab el-Mandeb** et le canal de **Suez**), le président **Xi Jinping** lance en **2013** le projet stratégique des **Nouvelles routes de la soie**. Sur le volet maritime, la Chine finance et acquiert des participations dans de nombreux ports en Asie, en Afrique et en Méditerranée (comme Le Pirée) afin de sécuriser ses approvisionnements énergétiques, d'écouler ses exportations vers l'Europe et l'Afrique et d'affirmer son leadership géoéconomique mondial."
+            }
+          ],
+          "expectedDisplay": "Xi Jinping (2013) : sécuriser les flux (90 % du commerce chinois par des détroits comme Malacca), investir dans des ports étrangers et affirmer la puissance commerciale chinoise."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Évaluer les atouts des routes arctiques",
+          "prompt": "Quels sont les principaux avantages géographiques et stratégiques des **routes arctiques** (Nord-Est et Nord-Ouest) par rapport à la route classique Europe–Asie ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Un gain de temps d'environ 40 % entre l'Asie orientale et l'Europe, permettant d'économiser du carburant et de contourner des verrous géopolitiquement instables comme Malacca, Bab el-Mandeb (attaques des Houthis) et le canal de Suez",
+            "Une navigation libre toute l'année sans aucune contrainte climatique ni glace",
+            "L'absence totale de souveraineté ou de revendication étatique dans l'océan Arctique",
+            "Un raccourci reliant directement l'Afrique de l'Ouest à l'Amérique du Sud"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Relie le chiffre -40 % de temps de trajet au contournement des détroits et canaux encombrés ou risqués."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Raccourci économique et alternative stratégique",
+              "content": "La **route du Nord-Est** (le long de la Russie) et la **route du Nord-Ouest** (au nord du Canada) réduisent d'environ **40 %** le temps de trajet entre les ports d'Asie orientale et le Northern Range européen. Outre les économies de distance et de carburant, elles offrent une alternative stratégique à la route traditionnelle qui traverse des passages vulnérables aux crises géopolitiques (détroit de **Bab el-Mandeb** perturbé par les Houthis, canal de **Suez**, détroit de **Malacca**)."
+            }
+          ],
+          "expectedDisplay": "Gain de temps de 40 % Asie–Europe + contournement des verrous stratégiques instables (Malacca, Bab el-Mandeb, Suez)."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Montrer les limites physiques, environnementales et géopolitiques des routes arctiques",
+          "prompt": "Expliquez en 5 lignes pourquoi les routes arctiques restent encore aujourd'hui des **routes secondaires et potentielles** plutôt qu'un remplacement immédiat du canal de Suez.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Contraintes physiques : navigables seulement quelques mois en été, présence dangereuse d'icebergs, nécessité de brise-glaces coûteux, manque de ports de secours.",
+            "Contraintes environnementales et géopolitiques : écosystème polaire fragile (risque de marée noire), tensions sur la souveraineté (Russie, Canada, États-Unis, Chine)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Des contraintes majeures qui freinent l'essor polaire",
+              "content": "Malgré le recul de la banquise, les routes arctiques ne peuvent pas encore remplacer la route de Suez (élargie en 2015 jusqu'à 97 navires/jour). Sur le plan physique, elles ne sont **praticables qu'en été**, restent très **dangereuses en raison des icebergs** et exigent des navires renforcés ou l'escorte coûteuse de brise-glaces, dans un espace dépourvu d'infrastructures portuaires denses. À cela s'ajoutent les risques écologiques graves pour un milieu polaire fragile et les rivalités géopolitiques entre États riverains (Russie, Canada, États-Unis) et puissances extérieures comme la Chine."
+            }
+          ],
+          "expectedDisplay": "Navigation limitée à l'été, danger des icebergs, coût des brise-glaces, faiblesse des ports, fragilité écologique et tensions géopolitiques."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Synthétiser les recompositions maritimes (Conclusion)",
+          "prompt": "Rédigez en 4 lignes une **conclusion** synthétisant la manière dont ces recompositions transforment la hiérarchie maritime mondiale sans effacer les grands axes historiques.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Montre la complémentarité : essor fulgurant de la Chine (15/20 ports, Nouvelles routes de la soie) + ouverture progressive de l'Arctique, mais persistance des 4 grandes façades, du rôle naval des États-Unis et de l'axe Suez–Malacca."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Modèle de conclusion rédigée",
+              "content": "En somme, l'affirmation spectaculaire de la **Chine** (**15 des 20 plus grands ports mondiaux**, **Nouvelles routes de la soie** depuis **2013**) et la perspective des **routes arctiques** (**-40 %** de temps de trajet) redessinent profondément la carte maritime mondiale au profit de l'Asie orientale et des hautes latitudes. Toutefois, ces recompositions s'ajoutent plus qu'elles ne se substituent encore aux équilibres établis : l'axe traditionnel par Suez et Malacca reste dominant, les routes polaires demeurent saisonnières et risquées, et les **États-Unis** conservent leur rang de première puissance militaire navale."
+            }
+          ],
+          "expectedDisplay": "Affirmation chinoise et perspectives arctiques recomposent la carte maritime, tout en coexistant avec la centralité de Suez/Malacca et la suprématie navale militaire américaine."
+        }
+      ]
     }
   ]
 }

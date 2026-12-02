@@ -261,6 +261,222 @@
           "expectedDisplay": "Kant : nécessité de postuler le libre arbitre pour fonder la morale et le droit ; Spinoza : défense sociale (chien enragé) et libération par la connaissance."
         }
       ]
+    },
+    {
+      "id": "philo-cl-dissert-inconscient",
+      "title": "Dissertation guidée : « Sommes-nous responsables de ce dont nous n'avons pas conscience ? »",
+      "notion": "Conscience, inconscient, déterminismes et responsabilité (Descartes, Freud, Marx, Bourdieu, Kant)",
+      "difficulty": "bac",
+      "estimatedMinutes": 35,
+      "isAnnale": false,
+      "reflexeCle": "Mobilisez la progression en 3 temps du chapitre : I. La conscience réfléchie et la raison fondent classiquement la responsabilité (Descartes) ; II. Mais l'inconscient psychique (Freud) et les déterminismes sociaux (Marx, Bourdieu) limitent notre lucidité ; III. Pourtant, nous restons responsables par le travail de prise de conscience et par le postulat pratique du libre arbitre (Kant).",
+      "context": "Sujet de dissertation type Bac : **« Sommes-nous responsables de ce dont nous n'avons pas conscience ? »**\nVous allez construire l'analyse du sujet, mobiliser les auteurs du cours (Descartes, Freud, Marx, Bourdieu, Kant) et structurer une démonstration complète en 5 étapes.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Analyser les termes et le paradoxe du sujet",
+          "prompt": "Pourquoi la question « Sommes-nous responsables de ce dont nous n'avons pas conscience ? » pose-t-elle immédiatement un problème moral et juridique ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Parce que la responsabilité suppose habituellement de savoir ce que l'on fait (conscience réfléchie et volonté), alors que de nombreux actes humains sont influencés par des mobiles inconscients ou des déterminismes ignorés",
+            "Parce que la loi interdit de dormir pendant un procès",
+            "Parce que la conscience et l'inconscient signifient exactement la même chose en philosophie",
+            "Parce que personne n'est jamais responsable de ses actes devant un tribunal"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Rappelle-toi le sens de conscience (cum scientia = avec savoir) et le rôle du libre arbitre devant un tribunal."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Le cœur du problème",
+              "content": "Être **responsable**, c'est pouvoir répondre de ses actes devant la morale ou la justice parce qu'on les a choisis en connaissance de cause. Or, si une part de nos mobiles nous échappe (inconscient psychique, conditionnements sociaux), soit nous ne sommes plus responsables de ces actes, soit la responsabilité exige aussi de devenir lucide sur ce qui agit en nous."
+            }
+          ],
+          "expectedDisplay": "Tension entre responsabilité (qui suppose conscience et volonté) et existence de mobiles inconscients ou de déterminismes ignorés."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Partie I : Conscience, raison et responsabilité (Descartes)",
+          "prompt": "Rédigez en 5 à 6 lignes le cœur de la **Partie I**, montrant pourquoi la tradition philosophique (et le droit) lie étroitement responsabilité et conscience, en vous appuyant sur le **regret** et **Descartes**.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Définis la conscience (cum scientia) et les 3 éléments du regret (passé, bien/mal, conviction qu'on aurait pu agir autrement).",
+            "Cite Descartes : la raison comme « puissance de bien juger et de distinguer le vrai d'avec le faux », et le rôle de la volonté."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Partie I)",
+              "content": "À première vue, on ne peut être tenu pour responsable que de ce dont on a **conscience** (*cum scientia*, « avec savoir »). C'est ce que montre la justice lorsqu'elle juge un crime passionnel — à la différence d'un animal comme le chien qui a mordu Isabelle Dinoire par pure pulsion : l'être humain dispose d'une **conscience réfléchie** capable d'anticiper les conséquences de ses actes et de juger du bien et du mal, comme l'atteste l'expérience du **regret**. Selon **René Descartes**, la raison est *« la puissance de bien juger et de distinguer le vrai d'avec le faux »* : éclairée par la raison, la volonté humaine peut dire non à ses impulsions. Par conséquent, là où la conscience fait totalement défaut (somnambulisme, trouble psychiatrique grave), la responsabilité semble disparaître."
+            }
+          ],
+          "expectedDisplay": "Conscience réfléchie (regret, tribunal) + Descartes (raison comme puissance de bien juger et volonté) → sans conscience, pas de responsabilité pleine."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Partie II : L'inconscient et les déterminismes (Freud, Marx, Bourdieu)",
+          "prompt": "Quel ensemble de références du cours permet le mieux de montrer dans la **Partie II** que notre conscience ne maîtrise pas l'ensemble de nos actes ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Freud (« Le moi n'est pas maître dans sa propre maison »), Marx (« l'être social détermine la conscience ») et Bourdieu (poids du capital financier et culturel dans Les Héritiers)",
+            "Aristote (« une hirondelle ne fait pas le printemps ») et Épicure (ataraxie)",
+            "Descartes (animaux-machines) et Pavlov uniquement",
+            "Rousseau (La Nouvelle Héloïse) et Schopenhauer (pendule souffrance-ennui)"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Pense aux « maîtres du soupçon » et à la sociologie étudiés dans la partie II du chapitre Conscience et liberté."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Mobiliser les maîtres du soupçon et la sociologie",
+              "content": "**Sigmund Freud** (*Introduction à la psychanalyse*, 1916) affirme que *« le moi n'est pas maître dans sa propre maison »* : l'inconscient oriente nos désirs, nos lapsus et nos conduites à notre insu. De manière complémentaire, **Karl Marx** (*Critique de l'économie politique*, 1859) montre que *« c'est l'être social qui détermine la conscience »*, et **Pierre Bourdieu** (*Les Héritiers*, 1964) met en évidence le poids du **capital culturel et financier** sur nos choix et nos goûts. Si nos actes obéissent à des causes psychiques et sociales inconscientes, le libre arbitre absolu paraît fragilisé."
+            }
+          ],
+          "expectedDisplay": "Freud (inconscient, le moi n'est pas maître chez lui), Marx (être social détermine la conscience) et Bourdieu (capital culturel et financier)."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Partie III : Peut-on encore fonder la responsabilité ? (Kant et Spinoza)",
+          "prompt": "Rédigez en 6 à 7 lignes la **Partie III** montrant pourquoi l'existence de l'inconscient et des déterminismes ne nous dédouane pas de toute responsabilité, en mobilisant **Kant** (postulat de la raison pratique) et/ou le travail de lucidité (**Spinoza**).",
+          "inputMode": "self-eval",
+          "hints": [
+            "Chez Kant (Critique de la raison pure / pratique), la science ne peut ni prouver ni nier le libre arbitre, mais la raison pratique doit le postuler pour rendre possibles la morale et les tribunaux.",
+            "Par ailleurs, ignorer ses déterminismes n'est pas une excuse définitive : on a la responsabilité d'apprendre à se connaître (raison, instruction, compréhension de ses passions chez Spinoza)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Partie III)",
+              "content": "Pour autant, l'existence de mobiles inconscients ne saurait servir d'alibi universel pour abolir toute responsabilité. D'une part, comme l'établit **Emmanuel Kant**, si la **raison théorique** ne connaît que des phénomènes déterminés par des causes et ne peut donc ni prouver ni réfuter le libre arbitre (*« J'ai dû limiter la connaissance pour faire une place à la croyance »*), la **raison pratique** doit **postuler** le libre arbitre : sans ce postulat, il n'y aurait plus ni morale, ni droit, ni société juste. D'autre part, même dans une perspective déterministe comme celle de **Spinoza**, l'individu reste comptable de ses actes devant la société (qui doit se protéger) et peut travailler à élargir sa lucidité par la raison et l'instruction. Nous sommes donc aussi responsables de l'effort que nous faisons — ou refusons de faire — pour prendre conscience de ce qui nous détermine."
+            }
+          ],
+          "expectedDisplay": "Kant (libre arbitre comme postulat de la raison pratique indispensable à la morale et au droit) + exigence de lucidité sur nos déterminismes (Spinoza)."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Rédiger la conclusion",
+          "prompt": "Rédigez une **conclusion** claire de 4 à 5 lignes qui réponde directement à la question « Sommes-nous responsables de ce dont nous n'avons pas conscience ? » sans vous contredire.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Rappelle la progression : 1) la conscience fonde classiquement la responsabilité ; 2) l'inconscient et les déterminismes limitent notre transparence à nous-mêmes ; 3) réponse nuancée : nous ne sommes pas responsables d'un mécanisme totalement subi, mais nous restons responsables devant la morale et le droit de travailler à devenir lucides."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Modèle de conclusion rédigée",
+              "content": "En définitive, si la conscience réfléchie et la raison constituent le fondement classique de la responsabilité morale et juridique, les analyses de Freud, Marx et Bourdieu montrent que nos actes sont largement traversés par un inconscient psychique et des déterminismes sociaux qui échappent à notre regard immédiat. Pour autant, nous ne sommes pas déchargés de toute responsabilité envers ce qui nous échappe : la morale et le droit exigent de postuler notre liberté avec Kant, et notre dignité de sujet consiste précisément à conquérir, par la réflexion et la connaissance de soi, une conscience plus lucide des forces qui agissent en nous."
+            }
+          ],
+          "expectedDisplay": "Réponse nuancée : l'inconscient et les déterminismes limitent notre lucidité immédiate, mais le postulat moral de la liberté (Kant) et le devoir de prise de conscience maintiennent notre responsabilité."
+        }
+      ]
+    },
+    {
+      "id": "philo-cl-explication-bergson",
+      "title": "Explication de texte guidée : Henri Bergson, L'Évolution créatrice (1907)",
+      "notion": "Conscience animale vs conscience humaine, souvenir joué vs souvenir représenté (Bergson)",
+      "difficulty": "bac",
+      "estimatedMinutes": 30,
+      "isAnnale": false,
+      "reflexeCle": "Dans cet extrait de Bergson, distinguez bien les 2 différences exactes entre le chien et l'homme : 1) souvenir « captif de la perception » vs évoqué « à son gré » ; 2) souvenir « joué » (au sens théâtral/corporel, réflexe) vs « pensé, représenté et rêvé » (conscience réfléchie).",
+      "context": "**Extrait de Henri Bergson, *L'Évolution créatrice* (1907)** :\n« Le souvenir d'un même spectacle auquel ils auront assisté modifiera probablement de la même manière un cerveau de chien et un cerveau d'homme, si la perception a été la même ; pourtant le souvenir devra être tout autre chose dans une conscience d'homme que dans une conscience de chien. Chez le chien le souvenir restera captif de la perception ; il ne se réveillera que lorsqu'une perception analogue viendra le rappeler en reproduisant le même spectacle, et il se manifestera alors par la reconnaissance, plutôt jouée que pensée, de la perception actuelle bien plus que par une renaissance véritable du souvenir lui-même. L'homme, au contraire, est capable d'évoquer le souvenir à son gré, à n'importe quel moment, indépendamment de la perception actuelle. Il ne se borne pas à jouer sa vie passée, il se la représente et il la rêve. »",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Dégager le problème et la thèse de Bergson",
+          "prompt": "À quel problème précis répond cet extrait de Bergson et quelle thèse défend-il ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Problème : la mémoire et la conscience sont-elles de même nature chez l'animal et chez l'homme ? Thèse : malgré une modification cérébrale semblable, le souvenir reste chez le chien captif de la perception et corporellement joué, alors que l'homme l'évoque librement et se le représente",
+            "Problème : les chiens ont-ils un cerveau plus petit que celui des humains ? Thèse : les animaux n'ont aucune mémoire ni aucune perception",
+            "Problème : pourquoi les hommes oublient-ils leurs rêves ? Thèse : le cerveau ne joue aucun rôle dans la mémoire",
+            "Problème : faut-il dresser les chiens par réflexes ? Thèse : l'homme et le chien possèdent exactement la même conscience réfléchie"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Relis la première phrase : Bergson accorde un point commun cérébral (« pourtant… ») avant d'opposer les deux formes de conscience."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Problème et thèse",
+              "content": "**Problème** : une même perception enregistrée dans le cerveau produit-elle la même forme de souvenir et de conscience chez l'animal et chez l'être humain ? **Thèse** : non ; même si la trace cérébrale est analogue, la conscience humaine se distingue radicalement de la conscience animale parce qu'elle se libère de la perception immédiate pour se représenter librement le passé."
+            }
+          ],
+          "expectedDisplay": "Problème : différence entre mémoire/conscience animale et humaine. Thèse : malgré un cerveau modifié de façon semblable, le souvenir est captif et joué chez le chien, libre et représenté chez l'homme."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Structurer le plan du texte",
+          "prompt": "Quels sont les **trois mouvements logiques** qui organisent cet extrait ?",
+          "inputMode": "mcq",
+          "choices": [
+            "1) Concession initiale sur le cerveau et énoncé de la différence de conscience ; 2) Analyse de la mémoire du chien (captive et jouée) ; 3) Contraste avec la conscience humaine (évocation libre, représentation et rêve)",
+            "1) Biographie de Bergson ; 2) Expérience de Pavlov ; 3) Conclusion sur Descartes",
+            "1) Le rêve chez le chien ; 2) La perception chez l'homme ; 3) L'oubli",
+            "1) Critique des sciences ; 2) Éloge de la nature ; 3) Critique du langage"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Repère les marqueurs structurels : « pourtant… », « Chez le chien… », « L'homme, au contraire… »."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Les 3 temps de l'argumentation",
+              "content": "1. **Point de départ et thèse** (phrase 1) : à perception égale, modification cérébrale probable identique, mais différence essentielle au niveau de la conscience. 2. **Le fonctionnement du souvenir chez le chien** (phrase 2) : captif de la perception et « plutôt joué que pensé ». 3. **La spécificité humaine** (phrases 3-4) : évocation volontaire, représentation mentale et rêve du passé."
+            }
+          ],
+          "expectedDisplay": "1) Concession cérébrale et thèse ; 2) Le souvenir captif et joué chez le chien ; 3) Le souvenir librement évoqué, représenté et rêvé chez l'homme."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Expliquer la 1re phrase : cerveau ≠ conscience",
+          "prompt": "Expliquez en 4 à 5 lignes pourquoi Bergson commence par accorder que le spectacle *« modifiera probablement de la même manière un cerveau de chien et un cerveau d'homme »* avant d'introduire le « pourtant ».",
+          "inputMode": "self-eval",
+          "hints": [
+            "Bergson refuse de réduire la conscience au simple fonctionnement matériel du cerveau : deux traces physiques proches peuvent correspondre à deux expériences conscientes très différentes."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Explication du 1er mouvement",
+              "content": "Bergson commence par une concession rigoureuse aux sciences biologiques : face à un même spectacle, les organes sensoriels et le cerveau du chien et de l'homme peuvent subir une modification matérielle comparable. Mais l'adverbe **« pourtant »** introduit sa thèse anti-réductionniste : la conscience ne se réduit pas à une simple empreinte cérébrale. Ce qui sépare l'homme de l'animal n'est pas l'absence de mémoire chez l'animal (Bergson reconnaît que le chien a une forme de conscience spontanée et de mémoire), mais la **manière** dont le souvenir est vécu."
+            }
+          ],
+          "expectedDisplay": "Bergson accorde la similitude cérébrale pour montrer que la conscience ne se réduit pas au cerveau : la différence est qualitative dans la manière de vivre le souvenir."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Expliquer « captif de la perception » et « plutôt joué que pensé »",
+          "prompt": "Expliquez en 6 lignes les deux caractéristiques du souvenir chez le chien (*« captif de la perception »* et *« plutôt joué que pensé »*) en illustrant votre explication par un exemple concret du cours.",
+          "inputMode": "self-eval",
+          "hints": [
+            "« Captif » = prisonnier du présent : il faut une perception analogue pour déclencher la réaction (ex. le chien battu qui revoit son agresseur).",
+            "« Joué » est à prendre au sens théâtral (jouer un rôle avec son corps, réagir par réflexe/habitude motrice) et non comme un jeu amusant."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Explication du 2e mouvement (le chien)",
+              "content": "Chez le chien, le souvenir présente deux limites liées à la **conscience spontanée**. D'abord, il reste **« captif de la perception »** : l'animal est prisonnier du présent immédiat et ne peut pas faire surgir un souvenir de lui-même. Il faut qu'une **perception analogue** se présente pour le réveiller — par exemple, un chien autrefois frappé ne repense pas spontanément à son agression, mais se remet à trembler ou à fuir lorsqu'il revoit son agresseur ou un bâton. Ensuite, cette reconnaissance est **« plutôt jouée que pensée »** : le verbe *jouer* est ici pris au sens théâtral, celui d'un corps qui rejoue un comportement moteur ou un réflexe adapté à l'action, sans qu'il y ait une véritable image mentale contemplée pour elle-même."
+            }
+          ],
+          "expectedDisplay": "Captif = dépendant d'une perception analogue présente (ex. chien frappé revoyant son agresseur) ; joué = réaction corporelle/motrice (sens théâtral) plutôt que pensée réfléchie."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Expliquer la liberté humaine et discuter le texte",
+          "prompt": "Expliquez en 5 à 6 lignes le dernier mouvement (*« évoquer le souvenir à son gré »*, *« se la représente et il la rêve »*) en le reliant à la **conscience réfléchie** et à une nuance issue de l'éthologie moderne.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Relie « à son gré » et « se la représente » à la conscience réfléchie (se détacher du présent, voyager dans le passé, imaginer).",
+            "Pour la nuance critique, pense à la distinction des espèces en éthologie (ex. test du miroir réussi par le chimpanzé ou l'éléphant)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Explication du 3e mouvement et ouverture critique",
+              "content": "À l'opposé, l'homme possède une **conscience réfléchie** qui l'affranchit de l'immédiateté : il peut convoquer un souvenir **« à son gré »**, sans qu'aucun stimulus présent ne le lui impose. Il ne se contente pas de réagir corporellement au passé, il **« se la représente »** (il met son passé à distance sous forme d'images mentales et de concepts) et **« il la rêve »** (il peut revivre son histoire de manière désintéressée, ce qui rend aussi possibles le regret et le projet). En guise de nuance, l'éthologie contemporaine invite toutefois à ne pas regrouper tous les animaux dans une même catégorie : si la distinction de Bergson éclaire bien la différence entre réflexe et réflexion, certaines espèces comme le chimpanzé ou l'éléphant réussissent le **test du miroir** et manifestent des formes élaborées de conscience de soi."
+            }
+          ],
+          "expectedDisplay": "Chez l'homme, la conscience réfléchie permet évocation volontaire, représentation mentale et rêve du passé ; nuance éthologique sur la diversité des espèces (test du miroir)."
+        }
+      ]
     }
   ]
 }

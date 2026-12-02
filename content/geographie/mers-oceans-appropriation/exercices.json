@@ -239,6 +239,222 @@
           "expectedDisplay": "Intérêt : coopération scientifique/environnementale incluant les autochtones ; limites : pas de pouvoir militaire et blocages géopolitiques."
         }
       ]
+    },
+    {
+      "id": "geo-g2-montego-bay-tensions",
+      "title": "Question problématisée : La Convention de Montego Bay (1982) permet-elle de concilier souveraineté des États et liberté de circulation ?",
+      "notion": "Droit de la mer (CNUDM 1982 : 12 / 200 / 350 milles, haute mer) et tensions géopolitiques",
+      "difficulty": "bac",
+      "estimatedMinutes": 35,
+      "isAnnale": false,
+      "reflexeCle": "Ne confondez jamais eaux territoriales (12 milles, souveraineté totale) et ZEE (200 milles, souveraineté économique MAIS liberté de circulation maintenue). Montrez que Montego Bay (1982) établit un compromis juridique remarquable, mais que la course aux ressources et les rivalités (mer de Chine méridionale, Arctique, détroits) mettent ce cadre sous tension.",
+      "context": "**Sujet type Bac (Question problématisée)** : *La Convention de Montego Bay (1982) permet-elle de concilier l'affirmation de la souveraineté des États et le principe de liberté de circulation sur les mers et océans ?*\n\nConstruisez la démonstration en 5 étapes : architecture juridique de Montego Bay, distinction clé souveraineté/libre circulation, rivalités d'appropriation, menaces sur la libre circulation et conclusion.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Maîtriser le zonage de la Convention de Montego Bay (1982)",
+          "prompt": "Quelle proposition restitue exactement les **seuils** et les **droits** définis par la Convention des Nations unies sur le droit de la mer (Montego Bay, 1982) ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Eaux territoriales = 12 milles nautiques (souveraineté totale avec droit de passage inoffensif) ; ZEE = 200 milles (souveraineté économique sur les ressources + libre circulation des navires et pose de câbles) ; plateau continental extensible jusqu'à 350 milles (sol et sous-sol, validé par l'ONU) ; haute mer au-delà de 200 milles",
+            "Eaux territoriales = 200 milles (navigation étrangère totalement interdite) ; ZEE = 12 milles ; haute mer à partir de 350 milles uniquement",
+            "Montego Bay supprime toutes les ZEE pour faire de tous les océans une haute mer sans souveraineté",
+            "La ZEE donne une souveraineté totale à l'État riverain, y compris le droit d'interdire le passage de tout navire commercial étranger"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Vérifie les trois chiffres exacts : 12 milles (~22 km), 200 milles (~370 km), 350 milles (plateau continental)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "L'architecture juridique de Montego Bay (1982)",
+              "content": "La **Convention de Montego Bay (CNUDM, 1982)** organise un découpage progressif depuis les côtes : **12 milles nautiques** (~22 km) d'**eaux territoriales** (souveraineté totale, sous réserve du droit de passage inoffensif) ; **200 milles** (~370 km) de **ZEE** (souveraineté *économique* exclusive sur les ressources halieutiques et énergétiques, mais maintien de la **liberté de circulation** et de pose de câbles) ; extension possible du **plateau continental** jusqu'à **350 milles** (sol et sous-sol uniquement, après validation scientifique par l'**ONU**) ; enfin la **haute mer** au-delà de 200 milles."
+            }
+          ],
+          "expectedDisplay": "12 milles = eaux territoriales (souveraineté totale) ; 200 milles = ZEE (souveraineté économique + libre circulation) ; 350 milles = plateau continental (sol/sous-sol, ONU) ; > 200 milles = haute mer."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Expliquer comment Montego Bay organise un compromis équilibré (Partie I)",
+          "prompt": "Rédigez en 5 à 6 lignes la **Partie I** montrant comment la Convention de Montego Bay parvient en principe à concilier appropriation étatique et liberté de circulation, en citant les deux plus vastes ZEE mondiales.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Insiste sur la distinction fondamentale entre souveraineté économique (exploitation des ressources dans la ZEE) et liberté de circulation (essentielle pour les 90 % du commerce mondial et les 99 % des câbles).",
+            "Cite les États-Unis et la France (grâce à ses outre-mer) comme les deux plus vastes ZEE du monde."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Partie I — Un compromis juridique)",
+              "content": "Adoptée sous l'égide de l'ONU en **1982**, la **Convention de Montego Bay** a été conçue comme un compromis entre deux exigences vitales. D'une part, elle reconnaît la **territorialisation** légitime des États côtiers en leur garantissant une souveraineté totale dans les **eaux territoriales (12 milles)** et un monopole d'exploitation des ressources dans leur **ZEE (200 milles)** — conférant aux **États-Unis** et à la **France** les deux plus vastes ZEE de la planète. D'autre part, elle préserve la **liberté de circulation** indispensable à la mondialisation (90 % du commerce mondial et 99 % des flux numériques) : dans les ZEE comme en **haute mer**, les navires étrangers peuvent librement naviguer et poser des câbles sous-marins, et même dans les eaux territoriales existe un droit de passage inoffensif."
+            }
+          ],
+          "expectedDisplay": "Compromis de Montego Bay (1982) : monopole économique sur les ressources (ZEE de 200 milles ; É.-U. et France = 2 plus vastes) + maintien de la liberté de circulation et pose de câbles."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Identifier les tensions liées aux revendications d'appropriation (Partie II)",
+          "prompt": "Rédigez en 5 à 6 lignes la **Partie II** montrant que ce cadre juridique attise néanmoins des **rivalités d'appropriation** sur les ressources et les frontières maritimes, en vous appuyant sur au moins **trois espaces de tensions** du cours.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Cite l'océan Arctique (5 États riverains : Russie, Canada, États-Unis, Norvège, Danemark ; revendications sur le plateau continental et la dorsale de Lomonossov).",
+            "Cite la mer de Chine méridionale (revendications chinoises contestées par ses voisins et les États-Unis) et la Méditerranée orientale (gisements d'hydrocarbures)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Partie II — Rivalités d'appropriation)",
+              "content": "En pratique, la course aux ressources halieutiques et énergétiques (30 % des hydrocarbures offshore) transforme les règles de Montego Bay en terrain de rivalités géopolitiques. Dans l'**océan Arctique**, les **5 États riverains** (**Russie, Canada, États-Unis, Norvège, Danemark** via le Groenland) multiplient les demandes d'extension de plateau continental jusqu'à **350 milles** auprès de l'ONU, notamment autour de la **dorsale de Lomonossov**. En **mer de Chine méridionale**, la Chine revendique la quasi-totalité de l'espace maritime (poldérisation d'îlots) au détriment de ses voisins, provoquant la riposte diplomatique et navale des États-Unis au nom de la liberté de navigation. Des tensions similaires opposent les riverains en **Méditerranée orientale** autour des réserves gazières offshore."
+            }
+          ],
+          "expectedDisplay": "Rivalités d'appropriation : Arctique (5 riverains, dorsale de Lomonossov, extensions à 350 milles), mer de Chine méridionale et Méditerranée orientale."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Repérer les menaces pesant sur la liberté de circulation",
+          "prompt": "Outre les conflits de souveraineté entre États, quelles menaces concrètes pèsent aujourd'hui sur la **liberté de circulation** maritime dans les détroits et routes stratégiques ?",
+          "inputMode": "mcq",
+          "choices": [
+            "La piraterie maritime (détroit de Malacca, golfe de Guinée, golfe d'Aden) et les crises géopolitiques ou attaques armées dans les détroits vitaux (détroit d'Ormuz pour 40 % du pétrole, Bab el-Mandeb avec les attaques des Houthis)",
+            "Uniquement les tempêtes dans l'océan Pacifique Sud",
+            "L'interdiction légale du commerce maritime par l'ONU depuis 1982",
+            "L'absence de toute flotte militaire américaine ou européenne dans le monde"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Pense aux deux catégories de menaces vues en cours : piraterie (Malacca, golfe de Guinée, golfe d'Aden) et crises géopolitiques dans les détroits (Ormuz, Bab el-Mandeb/Houthis)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Piraterie et insécurité dans les détroits",
+              "content": "La liberté de circulation ne va jamais de soi : elle est menacée par la **piraterie** dans des zones clés (**détroit de Malacca**, **golfe de Guinée**, **golfe d'Aden**) et par les crises géopolitiques dans les verrous stratégiques — tensions récurrentes dans le **détroit d'Ormuz** (40 % du pétrole mondial) et attaques des **Houthis** près de **Bab el-Mandeb**, qui contraignent de nombreux porte-conteneurs à contourner l'Afrique. La sécurisation passe donc aussi par des opérations navales internationales."
+            }
+          ],
+          "expectedDisplay": "Piraterie (Malacca, golfe de Guinée, golfe d'Aden) + crises géopolitiques dans les détroits (Ormuz, Bab el-Mandeb/Houthis) nécessitant une sécurisation navale."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Rédiger la conclusion",
+          "prompt": "Rédigez une **conclusion** de 3 à 4 phrases répondant directement à la problématique et ouvrant sur le troisième grand enjeu des océans : la **protection environnementale**.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Réponse nuancée : Montego Bay fournit un socle juridique indispensable et largement respecté, mais insuffisant à lui seul face aux rapports de force géopolitiques (et certains États comme les États-Unis ne l'ont même pas ratifié).",
+            "Ouvre sur la coopération internationale (Conseil de l'Arctique 1996, ONU) et la protection de la biodiversité en haute mer."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Modèle de conclusion rédigée",
+              "content": "En définitive, la **Convention de Montego Bay (1982)** constitue un cadre juridique indispensable qui parvient largement à concilier souveraineté économique des États (ZEE de 200 milles, plateau continental jusqu'à 350 milles) et **liberté de circulation** maritime. Néanmoins, cet équilibre reste fragile face aux revendications géopolitiques (mer de Chine méridionale, Arctique), à la piraterie et aux crises dans les détroits stratégiques (Ormuz, Bab el-Mandeb), qui exigent des instances de dialogue (comme le **Conseil de l'Arctique** créé en 1996) et une sécurisation navale. Au-delà de l'appropriation et de la circulation, le défi majeur du XXIᵉ siècle consiste désormais à renforcer la gouvernance onusienne pour assurer la **protection environnementale** des océans et de la haute mer."
+            }
+          ],
+          "expectedDisplay": "Socle juridique indispensable mais fragilisé par les rivalités et l'insécurité des détroits → ouverture sur la coopération (Conseil de l'Arctique, ONU) et la protection de la haute mer."
+        }
+      ]
+    },
+    {
+      "id": "geo-g2-protection-haute-mer",
+      "title": "Étude de cas : protéger les espaces maritimes entre surpêche, nodules polymétalliques et gouvernance de la haute mer",
+      "notion": "Pressions environnementales (surpêche 32 %), AMP, grands fonds et gouvernance internationale (ONU)",
+      "difficulty": "moyen",
+      "estimatedMinutes": 25,
+      "isAnnale": false,
+      "reflexeCle": "Ne opposez pas artificiellement appropriation et protection : un État peut créer des Aires marines protégées (AMP) dans sa ZEE, tandis que la haute mer (au-delà de 200 milles), dépourvue de souveraineté nationale, est beaucoup plus difficile à protéger et dépend de la gouvernance internationale de l'ONU.",
+      "context": "**Dossier d'étude de cas — Menaces et protection des espaces maritimes** :\n- **Pressions sur les milieux** : La maritimisation s'accompagne d'une forte **surpêche** (**32 % des stocks de poissons surexploités en 2018**, contre **10 % en 1974**), de pollutions plastiques, de dégazages et marées noires, du réchauffement et de l'acidification des océans, ainsi que de projets d'extraction minière dans les grands fonds (**nodules polymétalliques** riches en métaux stratégiques).\n- **Outils de protection à plusieurs échelles** : Dans leurs **ZEE (200 milles)**, les États créent des **Aires marines protégées (AMP)**, fixent des quotas de pêche et luttent contre la pêche illégale. En **haute mer** (eaux internationales au-delà de 200 milles), la protection et la réglementation des fonds marins reposent sur la coopération internationale encadrée par l'**ONU**, sous la vigilance des **ONG** et des populations locales (comme les **Inuits** en Arctique).\n\n**Consigne** : Montrez pourquoi la protection des mers et océans est devenue un enjeu mondial urgent, et expliquez pourquoi elle est plus complexe en haute mer que dans les ZEE.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Qualifier et chiffrer les menaces sur les écosystèmes marins",
+          "prompt": "Quels chiffres et facteurs illustrent le mieux la fragilisation actuelle des milieux marins ?",
+          "inputMode": "mcq",
+          "choices": [
+            "La surpêche passée de 10 % des stocks surexploités en 1974 à 32 % en 2018 (alors que la pêche et l'aquaculture dépassent 100 millions de tonnes/an), les pollutions (plastiques, marées noires, dégazages), le réchauffement/acidification et les convoitises sur les nodules polymétalliques",
+            "La baisse continue du trafic maritime mondial depuis 1974",
+            "Le fait que 100 % des océans soient déjà des réserves naturelles intégrales",
+            "L'absence totale de ressources minérales dans les grands fonds marins"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Relève les chiffres exacts du cours : 10 % (1974) → 32 % (2018) de stocks surexploités, > 100 M de tonnes/an."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Des pressions cumulées sur 71 % de la planète",
+              "content": "L'industrialisation de la pêche (navires-usines) fait grimper la part des stocks halieutiques surexploités de **10 % en 1974 à 32 % en 2018**, menaçant la sécurité alimentaire de plus d'**1 milliard d'hommes**. À la surpêche s'ajoutent les pollutions d'origine terrestre et maritime (plastiques, dégazages, marées noires), le changement climatique (réchauffement, acidification, fonte de la banquise) et les projets d'extraction des **nodules polymétalliques** dans les abysses."
+            }
+          ],
+          "expectedDisplay": "Surpêche (10 % en 1974 → 32 % en 2018), pollutions (plastiques, dégazages, marées noires), réchauffement/acidification et projets d'exploitation des nodules polymétalliques."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Comprendre le rôle paradoxal des ZEE dans la protection (AMP)",
+          "prompt": "Expliquez en 4 à 5 lignes pourquoi il ne faut pas opposer de façon simpliste **appropriation (ZEE)** et **protection**, en montrant le rôle des **Aires marines protégées (AMP)**.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Dans sa ZEE (200 milles), un État a des compétences juridiques et des moyens de contrôle (garde-côtes, marine) : il peut donc y instaurer des AMP, des quotas de pêche et sanctionner la pêche illégale.",
+            "Cependant, la protection reste inégale selon la volonté politique et les moyens de surveillance de chaque État."
+          ],
+          "solutionSteps": [
+            {
+              "title": "La ZEE : un levier d'exploitation mais aussi de protection",
+              "content": "Loin de s'opposer systématiquement à l'écologie, l'**appropriation** dans le cadre d'une **ZEE (200 milles)** donne à l'État riverain l'autorité juridique pour protéger le milieu marin : il peut y créer des **Aires marines protégées (AMP)**, fixer des **quotas de pêche** durables, contrôler les dégazages et lutter contre la pêche illégale. Toutefois, l'efficacité de cette protection dépend des moyens de surveillance de chaque État (souvent limités dans les pays en développement) et peut entrer en conflit avec ses intérêts économiques à court terme (offshore, pêche industrielle)."
+            }
+          ],
+          "expectedDisplay": "La ZEE permet aux États d'imposer des AMP, des quotas et des contrôles contre la pêche illégale, même si l'efficacité dépend de la volonté politique et des moyens de surveillance."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Identifier le défi spécifique de la haute mer et des nodules polymétalliques",
+          "prompt": "Pourquoi la protection de la **haute mer** (au-delà de 200 milles) et des **grands fonds marins** (nodules polymétalliques) est-elle beaucoup plus difficile à mettre en œuvre ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Parce qu'aucun État n'y exerce de souveraineté nationale : la protection dépend d'accords multilatéraux longs à négocier sous l'égide de l'ONU, et la surveillance d'immenses espaces internationaux face à la pêche illégale ou à l'extraction minière reste très complexe",
+            "Parce que la haute mer est entièrement recouverte de banquise toute l'année",
+            "Parce qu'il n'existe aucune espèce vivante ni aucune ressource au-delà de 200 milles",
+            "Parce que les ONG interdisent à l'ONU de réglementer les fonds marins"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Compare le statut juridique de la ZEE (souveraineté d'un État précis) et celui de la haute mer (eaux internationales sans souveraineté nationale)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Un espace sans souveraineté nationale",
+              "content": "Au-delà de **200 milles**, la **haute mer** échappe à la souveraineté nationale : c'est un espace de libre circulation où il est très difficile de faire respecter des règles environnementales communes. Alors que les **nodules polymétalliques** des grands fonds suscitent l'appétit d'États et d'entreprises minières pour la transition énergétique, seule la **gouvernance internationale encadrée par l'ONU** (réglementation des fonds marins internationaux et accords sur la biodiversité en haute mer) peut éviter un pillage incontrôlé."
+            }
+          ],
+          "expectedDisplay": "Absence de souveraineté nationale en haute mer → dépendance à des accords multilatéraux encadrés par l'ONU et difficulté de surveillance (pêche illégale, nodules polymétalliques)."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Mobiliser la diversité des acteurs de la gouvernance maritime",
+          "prompt": "Expliquez en 5 lignes comment différents types d'**acteurs** (États, organisations internationales, ONG, populations locales) interviennent pour protéger les espaces maritimes, en prenant appui notamment sur l'exemple de l'**océan Arctique**.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Cite les 4 catégories d'acteurs : 1) États (AMP, lois nationales) ; 2) Organisations internationales/régionales (ONU, Conseil de l'Arctique créé en 1996) ; 3) ONG environnementales (alerte, plaidoyer) ; 4) Populations autochtones (Inuits en Arctique, dont le mode de vie est menacé)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Une gouvernance multi-acteurs et multi-scalaire",
+              "content": "La protection des mers mobilise une grande diversité d'acteurs aux intérêts parfois divergents. À l'échelle nationale, les **États** déploient des **AMP** et des réglementations dans leurs ZEE. À l'échelle régionale et mondiale, des instances de coopération comme l'**ONU** et le **Conseil de l'Arctique (1996)** cherchent à concilier exploitation et préservation. Enfin, la société civile joue un rôle d'alerte essentiel : les **ONG** dénoncent la surpêche, les forages offshore et les projets miniers abyssaux, tandis que les populations autochtones comme les **Inuits** en Arctique défendent un écosystème polaire vital pour leur survie culturelle et matérielle."
+            }
+          ],
+          "expectedDisplay": "4 acteurs articulés : États (AMP/ZEE), organisations internationales (ONU, Conseil de l'Arctique 1996), ONG environnementales et populations locales (Inuits)."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Conclure sur l'articulation des 3 enjeux du chapitre",
+          "prompt": "Rédigez en 3 à 4 phrases une **conclusion** montrant comment l'enjeu de la **protection** s'articule aujourd'hui avec les deux autres logiques du chapitre (**appropriation** et **liberté de circulation**).",
+          "inputMode": "self-eval",
+          "hints": [
+            "Rappelle le triptyque du cours : appropriation, liberté de circulation, protection — et souligne que la durabilité de la mondialisation maritime dépend désormais d'une gouvernance internationale renforcée."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Modèle de conclusion rédigée",
+              "content": "Face à la **surpêche (32 % des stocks)**, aux pollutions et aux convoitises sur les **nodules polymétalliques**, la **protection** des océans est devenue une urgence planétaire indissociable des deux autres logiques maritimes. Si les États peuvent utiliser leur **ZEE** pour déployer des **Aires marines protégées**, seule une gouvernance multilatérale renforcée sous l'égide de l'**ONU**, associant États, ONG et populations locales, peut encadrer efficacement la **haute mer**. Concilier souveraineté, liberté de circulation et préservation écologique constitue ainsi le grand défi géopolitique des océans au XXIᵉ siècle."
+            }
+          ],
+          "expectedDisplay": "Synthèse reliant surpêche (32 %), AMP en ZEE et gouvernance onusienne de la haute mer pour concilier appropriation, libre circulation et protection."
+        }
+      ]
     }
   ]
 }

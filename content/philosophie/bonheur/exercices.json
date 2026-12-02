@@ -258,6 +258,222 @@
           "expectedDisplay": "1) Plaisir esthétique désintéressé (Taj Mahal, Versailles ; Kant) ; 2) Plaisir imaginatif du désir lui-même et inquiétude vivante (Rousseau)."
         }
       ]
+    },
+    {
+      "id": "philo-bonh-dissert-desir",
+      "title": "Dissertation guidée : « Le désir est-il nécessairement source de souffrance ? »",
+      "notion": "Désir, souffrance, plaisir négatif et plaisirs positifs (Schopenhauer, Kant, Rousseau, Épicure)",
+      "difficulty": "bac",
+      "estimatedMinutes": 35,
+      "isAnnale": false,
+      "reflexeCle": "Attention à l'adverbe « nécessairement » : s'il suffit de montrer une seule forme de désir non douloureuse pour nuancer la thèse pessimiste de Schopenhauer, construisez une progression rigoureuse : I. Le pessimisme de Schopenhauer (désir = manque = souffrance, pendule souffrance-ennui) ; II. Les limites par hypothèses (plaisir esthétique de Kant, plaisir dans le désir chez Rousseau) ; III. Maîtriser ses désirs pour un plaisir stable (Épicure).",
+      "context": "Sujet de dissertation type Bac : **« Le désir est-il nécessairement source de souffrance ? »**\nConstruisez pas à pas l'analyse du sujet, l'argumentation et la critique philosophique en mobilisant **Schopenhauer**, **Kant**, **Rousseau** et **Épicure**.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Analyser le terme « nécessairement » et définir le désir",
+          "prompt": "Quel piège faut-il éviter face à l'adverbe « nécessairement » dans le sujet « Le désir est-il nécessairement source de souffrance ? » ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Il ne faut pas confondre « souvent » et « nécessairement » : « nécessairement » signifie de manière inévitable, par essence — il faut donc examiner si le désir est douloureux par nature ou s'il existe des désirs et plaisirs positifs",
+            "« Nécessairement » signifie uniquement « pour survivre biologiquement »",
+            "« Nécessairement » oblige à répondre oui dans les trois parties",
+            "Il faut ignorer cet adverbe et parler uniquement du bonheur politique"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "En philosophie, « nécessaire » s'oppose à « contingent » (qui peut être autrement) : si un seul type de désir échappe à la souffrance, la nécessité est réfutée."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Enjeu de l'adverbe « nécessairement »",
+              "content": "Demander si le désir est **nécessairement** source de souffrance, c'est demander si la souffrance appartient à l'**essence même** du désir (thèse pessimiste de Schopenhauer), ou si certains désirs — ou une certaine manière de désirer — peuvent être sources de joie et d'équilibre."
+            }
+          ],
+          "expectedDisplay": "« Nécessairement » interroge l'essence du désir : est-il inévitablement douloureux (Schopenhauer) ou peut-il produire joie et équilibre (Rousseau, Épicure) ?"
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Partie I : Le pessimisme métaphysique de Schopenhauer",
+          "prompt": "Rédigez en 6 lignes l'argumentation centrale de **Schopenhauer** expliquant pourquoi le désir semble nécessairement lié à la souffrance (intégrez les notions de **manque**, **bonheur négatif**, **pendule** et ***hubris***).",
+          "inputMode": "self-eval",
+          "hints": [
+            "Désir = manque = souffrance ; la satisfaction n'est qu'un retour à l'état zéro (bonheur « rien que de négatif »).",
+            "Cite l'image du pendule (souffrance → ennui) et l'explication de l'hubris (démesure du désir)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Partie I — Schopenhauer)",
+              "content": "Dans *Le Monde comme volonté et comme représentation*, **Arthur Schopenhauer** défend un pessimisme métaphysique : vivre, c'est désirer, or tout désir naît d'un **manque**, et tout manque est **souffrance**. La satisfaction ne crée aucun bien positif : le bonheur n'est *« rien que de négatif »*, c'est-à-dire la simple négation momentanée d'une souffrance, un retour à l'état zéro. Bien plus, *« la souffrance est la condition préliminaire de toute jouissance »*, et dès qu'un désir est comblé, l'homme tombe dans le vide de l'**ennui**, ce qui explique que la vie *« oscille, comme un pendule, de la souffrance à l'ennui »*. C'est aussi l'origine de l'***hubris*** (la démesure du désir) : pour fuir l'ennui, nous réinventons sans cesse de nouveaux manques."
+            }
+          ],
+          "expectedDisplay": "Schopenhauer : désir = manque = souffrance ; bonheur « rien que de négatif » (état zéro) ; pendule souffrance-ennui ; hubris."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Partie II : Critiquer Schopenhauer par hypothèses (Kant et Rousseau)",
+          "prompt": "Parmi les trois hypothèses testées en cours contre Schopenhauer, lesquelles permettent le plus solidement de montrer qu'il existe des plaisirs positifs ou un plaisir dans le désir lui-même ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Le plaisir esthétique désintéressé (Kant, ex. contempler le château de Versailles ou le Taj Mahal sans vouloir le posséder) et le plaisir lié à l'imagination et à l'inquiétude du désir (Rousseau, La Nouvelle Héloïse)",
+            "Uniquement le cadeau surprise, qui réfute totalement Schopenhauer sans aucune objection possible",
+            "La richesse matérielle, qui garantit toujours un bonheur certain selon Kant",
+            "L'ennui, qui serait le plus grand des plaisirs positifs"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Rappelle-toi les 3 hypothèses du cours : 1) le cadeau (faible car dépend de nos désirs antérieurs) ; 2) le plaisir esthétique (Kant) ; 3) le plaisir dans le désir lui-même (Rousseau)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Tester les hypothèses critiques",
+              "content": "Si l'hypothèse du cadeau rencontre une objection (offrir un livre à qui veut une console ne fait pas plaisir), deux autres expériences fragilisent Schopenhauer : d'une part, le **plaisir esthétique** analysé par **Kant** (*Critique de la faculté de juger*) — devant le château de Versailles ou le Taj Mahal, la contemplation désintéressée suspend le manque et offre un pur plaisir positif ; d'autre part, le plaisir présent **dans le désir lui-même** grâce à l'imagination."
+            }
+          ],
+          "expectedDisplay": "Plaisir esthétique désintéressé (Kant, Versailles/Taj Mahal) + plaisir imaginatif dans l'élan du désir (Rousseau)."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Expliquer le paradoxe de Rousseau",
+          "prompt": "Expliquez en 4 à 5 lignes la formule de **Jean-Jacques Rousseau** dans *La Nouvelle Héloïse* : *« Tant qu'on désire, on peut se passer d'être heureux »*, en précisant le sens étymologique d'**inquiétude**.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Inquiétude = privation de quiétude (calme immobile) : c'est une mise en mouvement vivante nourrie par l'imagination."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Analyse de Rousseau",
+              "content": "Lorsque **Rousseau** écrit *« Tant qu'on désire, on peut se passer d'être heureux »*, il renverse la thèse de Schopenhauer : le désir non encore satisfait n'est pas un pur supplice, car l'**imagination** nous fait anticiper et savourer par avance ce que nous espérons. Le désir engendre une **inquiétude** au sens étymologique — il nous arrache à la *quiétude*, c'est-à-dire au repos immobile et fade. Loin d'être nécessairement douloureuse, cette tension dynamique donne goût et mouvement à l'existence."
+            }
+          ],
+          "expectedDisplay": "Rousseau : par l'imagination et l'inquiétude (privation de quiétude immobile), le désir procure un élan joyeux avant même sa satisfaction."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Partie III : Transformer le désir par la sagesse (Épicure)",
+          "prompt": "Rédigez en 5 à 6 lignes la **Partie III** montrant, avec **Épicure**, à quelle condition le désir cesse d'être source de souffrance pour devenir chemin vers un bonheur stable.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Distingue les désirs naturels et nécessaires des désirs vains et illimités.",
+            "Mobilise les notions d'aponie (absence de douleur corporelle) et d'ataraxie (tranquillité de l'âme) et le rapport au hasard (bonum augurium)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Partie III — Épicure)",
+              "content": "Le désir n'est donc pas *nécessairement* source de souffrance : il ne le devient que lorsqu'il est aveugle et illimité. C'est la leçon d'**Épicure**, qui invite à exercer une **connaissance rationnelle de nos désirs** afin de limiter la part du hasard (*bonum augurium*). En triant nos désirs pour privilégier les désirs **naturels et nécessaires** (boire, manger simplement, cultiver l'amitié et la philosophie) et en renonçant aux désirs vains et insatiables (richesse, gloire), l'être humain échappe à la spirale de l'*hubris*. Le plaisir cesse alors d'être une brève trêve dans la douleur pour devenir un état positif et durable d'équilibre : l'**aponie** (absence de douleur du corps) et l'**ataraxie** (tranquillité de l'âme)."
+            }
+          ],
+          "expectedDisplay": "Épicure : trier les désirs (privilégier les désirs naturels et nécessaires contre les désirs vains) pour limiter le hasard et atteindre aponie et ataraxie."
+        }
+      ]
+    },
+    {
+      "id": "philo-bonh-explication-kant-moral",
+      "title": "Explication de texte guidée : Emmanuel Kant, Fondements de la métaphysique des mœurs (1785)",
+      "notion": "Impératif catégorique, dignité de la personne vs simple moyen (Kant)",
+      "difficulty": "bac",
+      "estimatedMinutes": 30,
+      "isAnnale": false,
+      "reflexeCle": "Ne faites jamais le contresens classique sur Kant : il n'interdit pas d'utiliser autrui comme moyen (comme un chauffeur de taxi), mais de l'utiliser SIMPLEMENT (uniquement) comme un moyen, en oubliant sa dignité et sa liberté de personne.",
+      "context": "**Extrait d'Emmanuel Kant, *Fondements de la métaphysique des mœurs* (1785)** :\n« Les êtres dont l'existence dépend, à vrai dire, non pas de notre volonté, mais de la nature, n'ont cependant, quand ce sont des êtres dépourvus de raison, qu'une valeur relative, celle de moyens, et voilà pourquoi on les nomme des choses ; au contraire, les êtres raisonnables sont appelés des personnes, parce que leur nature les désigne déjà comme des fins en soi, c'est-à-dire comme quelque chose qui ne peut pas être employé simplement comme moyen, quelque chose qui par suite limite d'autant toute faculté d'agir comme bon nous semble. [...] L'impératif pratique sera donc celui-ci : Agis de telle sorte que tu traites l'humanité aussi bien dans ta personne que dans la personne de tout autre toujours en même temps comme une fin, et jamais simplement comme un moyen. »",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Identifier le problème et le paradoxe kantien",
+          "prompt": "À quel problème répond cet extrait des *Fondements de la métaphysique des mœurs* (1785), et en quoi la position de Kant est-elle paradoxale par rapport au bonheur ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Problème : sur quel principe universel et certain fonder le devoir moral ? Paradoxe : alors que le bonheur est un idéal incertain de l'imagination, la morale possède une règle rationnelle universelle fondée sur la dignité de la personne",
+            "Problème : comment devenir riche sans travailler ? Paradoxe : Kant affirme que les objets ont la même dignité que les personnes",
+            "Problème : comment supprimer toutes les lois en démocratie ? Paradoxe : la morale dépend uniquement des goûts individuels",
+            "Problème : pourquoi le bonheur est-il imaginaire ? Paradoxe : Kant est un pessimiste radical comme Schopenhauer"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Rappelle-toi l'opposition du cours entre le bonheur (concept empirique incertain) et la morale (certitude universelle fondée sur la raison et la liberté)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Problème et paradoxe",
+              "content": "Kant répond au problème suivant : *comment distinguer avec certitude et universalité ce qui est moralement permis de ce qui est interdit ?* Sa thèse est **paradoxale** (*para* = contre, *doxa* = opinion courante) : alors que nous ne pouvons jamais savoir avec certitude ce qui nous rendra heureux, notre raison nous permet de savoir universellement ce qu'est le devoir moral en respectant la dignité de toute **personne**."
+            }
+          ],
+          "expectedDisplay": "Problème : fonder un principe moral universel. Paradoxe : incertitude empirique du bonheur vs universalité rationnelle du devoir moral."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Distinguer « choses » (objets) et « personnes »",
+          "prompt": "Expliquez en 5 lignes l'opposition établie dans la première partie du texte entre **choses (objets)** qui n'ont qu'une *« valeur relative, celle de moyens »* et **personnes** qui sont des *« fins en soi »*.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Un objet est fabriqué pour servir à un but extérieur (un outil) ; sa valeur est relative à son utilité.",
+            "Une personne est un être raisonnable et libre : elle a une dignité propre qui limite notre droit d'agir comme bon nous semble."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Explication du 1er mouvement (choses vs personnes)",
+              "content": "Kant fonde la morale sur une distinction ontologique rigoureuse. Les **choses** (objets dépourvus de raison) n'ont qu'une **valeur relative** : elles sont des **moyens**, c'est-à-dire que leur seule finalité est de servir à un usage déterminé (un marteau sert à enfoncer un clou, on peut le remplacer ou le jeter). À l'inverse, les êtres raisonnables et libres sont des **personnes** : ils sont des **« fins en soi »**, dotés d'une dignité absolue qui ne dépend pas de leur utilité pour autrui. C'est cette dignité qui pose une limite morale infranchissable à nos caprices et à nos désirs."
+            }
+          ],
+          "expectedDisplay": "Choses/objets = valeur relative de simples moyens utiles ; personnes = êtres raisonnables et libres, fins en soi dotées d'une dignité qui limite notre arbitraire."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Éviter le contresens sur « jamais simplement comme un moyen »",
+          "prompt": "Que signifie exactement l'adverbe **« simplement »** dans la formule *« jamais simplement comme un moyen, mais toujours en même temps comme une fin »* ?",
+          "inputMode": "mcq",
+          "choices": [
+            "En société, nous recourons légitimement aux services d'autrui comme moyen (ex. un chauffeur de taxi), mais nous ne devons jamais le réduire uniquement à un outil en bafouant sa liberté et sa dignité",
+            "Il est moralement interdit de payer quelqu'un pour un service ou de travailler avec autrui",
+            "On peut traiter autrui comme un objet tant que cela nous rend heureux",
+            "L'impératif ne s'applique qu'aux autres et jamais à soi-même"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Pense aux deux exemples opposés du cours : le chauffeur de taxi (moyen ET fin) vs Iqbal Masih, enfant exploité (réduit à un simple moyen)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "La nuance décisive du mot « simplement »",
+              "content": "Kant est réaliste : la vie sociale suppose que nous utilisions autrui comme moyen (je recours au chauffeur de **taxi** pour me déplacer). Mais je le traite *en même temps comme une fin* lorsque je respecte son libre consentement, sa rémunération juste et sa dignité. À l'inverse, l'exploitation d'un enfant comme **Iqbal Masih** ou l'esclavage violent l'impératif catégorique parce qu'ils traitent une personne *simplement* comme un outil jetable."
+            }
+          ],
+          "expectedDisplay": "Recourir aux services d'autrui (chauffeur de taxi) est légitime si l'on respecte en même temps sa liberté et sa dignité ; l'exploitation (Iqbal Masih) le réduit à un simple moyen."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Expliquer « dans ta personne comme dans la personne de tout autre »",
+          "prompt": "Expliquez en 4 à 5 lignes pourquoi Kant précise que le respect de l'humanité vaut **« aussi bien dans ta personne que dans la personne de tout autre »**, et illustrez par un exemple concret.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Nous avons aussi des devoirs envers nous-mêmes : nous ne devons pas nous réduire à un simple objet ni renoncer à notre liberté (ex. servitude volontaire, auto-exploitation, ou questions de bioéthique)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Devoirs envers autrui et devoirs envers soi-même",
+              "content": "L'universalité de l'impératif catégorique implique que la dignité humaine réside en moi autant qu'en autrui. Je n'ai donc pas seulement des devoirs envers les autres (ne pas les manipuler, ne pas les asservir) : j'ai aussi le devoir de ne pas me traiter **moi-même** comme une simple chose ou marchandise (par exemple en vendant ma liberté ou en instrumentalisant mon propre corps uniquement pour un profit, débat que l'on retrouve aujourd'hui dans les questions de bioéthique examinées par le CCNE)."
+            }
+          ],
+          "expectedDisplay": "La dignité humaine vaut en soi-même comme en autrui : interdiction de s'instrumentaliser soi-même autant que d'instrumentaliser les autres."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Rédiger une conclusion articulant morale et liberté",
+          "prompt": "Rédigez en 4 à 5 lignes la **conclusion** de l'explication, en montrant l'intérêt durable de cette formule de Kant (lien avec les droits de l'homme et la bioéthique) et une limite éventuelle.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Relie Kant à l'exigence universelle des droits de l'homme (1789) et aux débats actuels du CCNE (GPA, euthanasie).",
+            "Comme limite/ouverture, on peut noter que dans des dilemmes concrets complexes, déterminer ce qui respecte le mieux la dignité humaine exige encore une délibération délicate."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Modèle de conclusion rédigée",
+              "content": "Ainsi, dans cet extrait majeur des *Fondements de la métaphysique des mœurs*, Kant établit un critère rationnel et universel de la moralité : alors que le bonheur demeure un idéal incertain de l'imagination, le devoir nous commande absolument de reconnaître en tout être raisonnable une personne, fin en soi, et jamais un simple outil. Cette exigence inspire directement l'universalisme des droits de l'homme (1789) et éclaire encore nos débats contemporains de bioéthique (CCNE). Toutefois, si la règle est universelle dans son principe, son application face à des dilemmes concrets (comme la fin de vie) montre qu'elle exige toujours un discernement attentif."
+            }
+          ],
+          "expectedDisplay": "Synthèse (critère universel de dignité de la personne) + portée (droits de l'homme, bioéthique/CCNE) + ouverture sur la difficulté d'application aux dilemmes concrets."
+        }
+      ]
     }
   ]
 }

@@ -248,6 +248,222 @@
           "expectedDisplay": "Le New Deal est un demi-succès qui ne sort pas totalement les États-Unis de la crise avant la Seconde Guerre mondiale."
         }
       ]
+    },
+    {
+      "id": "hist-1929-democraties-reponses",
+      "title": "Question problématisée : Comment les démocraties répondent-elles à la crise des années 1930 ?",
+      "notion": "Politiques anti-crise des démocraties (New Deal de Roosevelt, Front populaire de Léon Blum)",
+      "difficulty": "bac",
+      "estimatedMinutes": 35,
+      "isAnnale": false,
+      "reflexeCle": "Montrez d'abord l'échec des remèdes libéraux et de la coopération internationale (conférence de Londres, 1933), puis comparez les politiques interventionnistes et sociales des démocraties (New Deal dès 1933 aux États-Unis, Front populaire en juin 1936 en France) avant d'en dresser un bilan nuancé (progrès sociaux majeurs mais sortie économique incomplète).",
+      "context": "**Sujet type Bac (Question problématisée)** : *Comment les démocraties répondent-elles à la crise économique et sociale des années 1930 ?*\n\nConstruisez cette réponse en 5 étapes : contextualisation, plan comparatif, analyse du New Deal, analyse du Front populaire, puis bilan et limites.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Identifier le tournant économique des démocraties",
+          "prompt": "Pourquoi les démocraties occidentales abandonnent-elles progressivement le libéralisme économique strict au début des années 1930 ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Face à l'ampleur du chômage de masse (24,9 % aux États-Unis en 1933), à l'aggravation de la déflation et à l'échec de la coopération internationale (conférence économique mondiale de Londres en juin 1933), l'intervention de l'État apparaît indispensable",
+            "Parce que la crise de 1929 n'a touché ni les États-Unis ni la France",
+            "Parce que les démocraties adoptent le plan quinquennal soviétique et abolissent la propriété privée",
+            "Parce que le chômage avait déjà totalement disparu dès 1930"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Pense à l'échec des premières politiques libérales (Hoover aux États-Unis), à la loi Hawley-Smoot (1930) et à l'échec de la conférence de Londres (juin 1933)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "De l'échec libéral à l'interventionnisme étatique",
+              "content": "Les premières réponses libérales et déflationnistes échouent à enrayer la Grande Dépression : aux États-Unis, le chômage atteint **24,9 % en 1933**, et le repli protectionniste (loi **Hawley-Smoot** de 1930) bloque le commerce mondial. En **juin 1933**, l'échec de la **conférence économique mondiale de Londres** confirme l'impossibilité d'une solution internationale coordonnée. Les démocraties se tournent alors vers un **interventionnisme étatique** destiné à relancer l'économie et à protéger les travailleurs."
+            }
+          ],
+          "expectedDisplay": "Échec du libéralisme et de la conférence de Londres (juin 1933) face au chômage de masse (24,9 % aux É.-U.) → tournant vers l'interventionnisme d'État."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Choisir un plan thématique et progressif",
+          "prompt": "Quel plan en **3 parties** répond le mieux à la question problématisée ?",
+          "inputMode": "mcq",
+          "choices": [
+            "I. La Première Guerre mondiale / II. Le krach de 1929 / III. La Seconde Guerre mondiale",
+            "I. L'échec des solutions libérales et de la coopération internationale / II. Le recours à l'interventionnisme économique et social : New Deal aux États-Unis et Front populaire en France / III. Un bilan contrasté : acquis sociaux durables mais reprise économique incomplète",
+            "I. Le nazisme en Allemagne / II. Le fascisme en Italie / III. L'Estado Novo au Brésil",
+            "I. Le café au Brésil / II. Les Hoovervilles / III. Les accords Matignon"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Un bon plan en histoire combine contexte/rupture, mise en œuvre comparée des mesures et bilan critique."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Plan structuré en 3 temps",
+              "content": "**I. Face à la dépression, l'échec du libéralisme et de la coopération internationale (1929–1933).** **II. De nouvelles politiques interventionnistes et sociales (New Deal aux États-Unis dès 1933, Front populaire en France en 1936).** **III. Un bilan nuancé : des transformations durables de l'État social, mais des limites économiques persistantes.**"
+            }
+          ],
+          "expectedDisplay": "I. Échec libéral et de Londres (1933) / II. Interventionnisme et réformes sociales (New Deal et Front populaire) / III. Bilan nuancé et limites."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Analyser le New Deal de Roosevelt (1933)",
+          "prompt": "Rédigez en 5 à 6 lignes une sous-partie précise sur le **New Deal** lancé par **Franklin D. Roosevelt** à partir de **1933** aux États-Unis (mesures économiques, grands travaux et mesures sociales).",
+          "inputMode": "self-eval",
+          "hints": [
+            "Mentionne le contrôle des banques et la dévaluation du dollar, les grands travaux pour résorber le chômage, le soutien à l'agriculture et l'industrie, et la naissance de l'État-providence (assurances chômage et vieillesse)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Le New Deal)",
+              "content": "Élu président des États-Unis et entré en fonction en **1933**, **Franklin D. Roosevelt** lance le **New Deal** (« Nouvelle Donne »), rompant avec le laisser-faire. Sur le plan financier et économique, l'État fédéral assainit et contrôle les banques, procède à une **dévaluation du dollar** pour soutenir les exportations, encadre la production agricole et industrielle et finance de vastes programmes de **grands travaux** (routes, barrages, infrastructures) afin de redonner du travail aux chômeurs. Sur le plan social, Roosevelt jette les bases d'un **État-providence** en créant des **assurances chômage et vieillesse** et en renforçant les droits syndicaux, redonnant confiance aux citoyens américains."
+            }
+          ],
+          "expectedDisplay": "New Deal (Roosevelt, 1933) : contrôle bancaire, dévaluation, grands travaux, soutien agricole/industriel et création des assurances chômage et vieillesse."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Analyser le Front populaire en France (juin 1936)",
+          "prompt": "Rédigez en 5 à 6 lignes une sous-partie précise sur la réponse du **Front populaire** de **Léon Blum** en France en **juin 1936** (contexte, **accords Matignon** et lois sociales).",
+          "inputMode": "self-eval",
+          "hints": [
+            "La France est touchée plus tardivement (1931–1932) mais durablement ; victoire de la coalition de gauche en mai-juin 1936 accompagnée de grandes grèves.",
+            "Cite les accords Matignon (juin 1936), la hausse des salaires, les 15 jours de congés payés et la semaine de 40 heures."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Le Front populaire)",
+              "content": "Frappée plus tardivement (1931–1932) mais durablement par la crise, la France porte au pouvoir en **mai–juin 1936** le **Front populaire**, coalition de gauche dirigée par **Léon Blum**. Dans un climat de grandes grèves ouvrières, le gouvernement fait signer les **accords Matignon (juin 1936)** entre patronat et syndicats, qui prévoient des augmentations de salaires et la reconnaissance des délégués du personnel et conventions collectives. Parallèlement, le Parlement vote deux avancées sociales historiques : **15 jours de congés payés** et la réduction de la durée légale du travail à **40 heures par semaine**, visant à la fois à améliorer la condition ouvrière et à relancer la consommation."
+            }
+          ],
+          "expectedDisplay": "Front populaire (Léon Blum, juin 1936) : accords Matignon (hausses de salaires, droits syndicaux), 15 jours de congés payés et semaine de 40 heures."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Dresser un bilan nuancé et conclure",
+          "prompt": "Rédigez en 5 à 6 lignes le **bilan et les limites** de ces réponses démocratiques, en concluant sur leur portée politique face à la montée des régimes autoritaires.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Limites économiques : le chômage baisse mais reste élevé aux États-Unis (jusqu'à la Seconde Guerre mondiale) ; en France, inflation, fuite des capitaux et reprise industrielle fragile.",
+            "Succès politique et social : les démocraties préservent les libertés et inventent l'État social, contrairement aux dictatures qui choisissent l'autarcie et l'économie de guerre."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Bilan et conclusion)",
+              "content": "Le bilan de ces politiques démocratiques est contrasté. Sur le plan strictement économique, la reprise demeure fragile : aux États-Unis, malgré la baisse du chômage, l'économie ne retrouve le plein-emploi qu'avec la mobilisation industrielle de la Seconde Guerre mondiale ; en France, le Front populaire se heurte à l'inflation, à la fuite des capitaux et à une vive opposition politique, conduisant à sa chute en 1938. Toutefois, sur le plan social et politique, ces expériences constituent une victoire décisive : elles transforment durablement le rôle de l'État en protecteur social et démontrent que les démocraties peuvent répondre à la crise sans sacrifier les libertés, à l'inverse des dictatures engagées dans l'autarcie et l'économie de guerre."
+            }
+          ],
+          "expectedDisplay": "Limites économiques (reprise incomplète, tensions financières en France) mais succès politique et social (préservation de la démocratie et naissance de l'État-providence)."
+        }
+      ]
+    },
+    {
+      "id": "hist-1929-amerique-latine-vargas",
+      "title": "Étude critique de document : effondrement du café au Brésil et Estado Novo de Getulio Vargas (1937)",
+      "notion": "Impact de la crise de 1929 en Amérique latine et basculement autoritaire au Brésil",
+      "difficulty": "moyen",
+      "estimatedMinutes": 25,
+      "isAnnale": false,
+      "reflexeCle": "Pour l'Amérique latine face à la crise de 1929, montrez le double enchaînement : 1) dépendance aux exportations de matières premières → chute des prix (-45 % pour le café brésilien) et cessation de paiement ; 2) crise politique → coups d'État (Argentine 1930) et régimes autoritaires nationalistes (Estado Novo de Getulio Vargas au Brésil en 1937).",
+      "context": "**Document — Synthèse de repères historiques sur le Brésil dans les années 1930** :\n*« Entre 1929 et 1931, l'effondrement de la demande des États-Unis et de l'Europe provoque une chute de 45 % du prix du café brésilien, principale richesse d'exportation du pays. Face à l'accumulation d'énormes stocks invendus que le gouvernement rachète pour soutenir les cours, des millions de sacs de café sont détruits ou utilisés comme combustible dans les locomotives. Privé de devises, l'État brésilien se retrouve en cessation de paiement. Arrivé au pouvoir en 1930, Getulio Vargas instaure en novembre 1937 l'Estado Novo (\"État nouveau\"), un régime autoritaire, nationaliste et interventionniste qui supprime les partis politiques, encadre les syndicats et cherche à développer une industrie nationale pour réduire la dépendance aux importations. »*\n\n**Consigne** : En vous appuyant sur le document et vos connaissances, montrez comment la crise de 1929 bouleverse l'économie et le régime politique du Brésil dans les années 1930.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Expliquer la vulnérabilité de l'économie brésilienne",
+          "prompt": "Pourquoi la crise née à Wall Street en octobre 1929 frappe-t-elle aussi brutalement le Brésil et l'Amérique latine ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Parce que leurs économies reposent sur l'exportation de matières premières agricoles ou minières (comme le café au Brésil) vers les États-Unis et l'Europe, dont la demande s'effondre avec le protectionnisme et la récession",
+            "Parce que le Brésil possédait la plus grande bourse du monde en 1929",
+            "Parce que l'URSS a envahi l'Amérique du Sud en 1930",
+            "Parce que le Brésil n'exportait aucun produit agricole"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Relie le texte aux canaux de diffusion de la crise vus en cours : contraction du commerce mondial (Hawley-Smoot, 1930) et rapatriement des capitaux américains."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Une économie dépendante des exportations",
+              "content": "Comme d'autres pays d'Amérique latine, le Brésil dépend fortement des capitaux étrangers et de l'exportation d'une matière première majeure : le **café**. Lorsque la Grande Dépression contracte la demande des États-Unis et de l'Europe et que les barrières douanières se relèvent (loi **Hawley-Smoot**, 1930), les exportations s'effondrent et le prix du café chute de **45 %**."
+            }
+          ],
+          "expectedDisplay": "Dépendance aux exportations de matières premières (café) et aux capitaux étrangers → chute de la demande mondiale et baisse de 45 % du prix du café."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Analyser les effets économiques et financiers",
+          "prompt": "Expliquez en 4 à 5 lignes le sens de deux faits précis relevés dans le document : l'utilisation du café comme **combustible pour les locomotives** et la **cessation de paiement** de l'État.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Brûler le café montre la gravité de la surproduction et la tentative désespérée d'enrayer la chute des prix en détruisant l'offre excédentaire.",
+            "La cessation de paiement signifie que l'État, privé des recettes d'exportation et de devises, ne peut plus rembourser sa dette extérieure."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Surproduction et faillite financière",
+              "content": "La destruction de millions de sacs de café — utilisés jusque dans les chaudières des **locomotives** — illustre l'absurdité tragique d'une crise de surproduction relative : pour empêcher les cours de s'effondrer davantage après une baisse de **45 %**, l'État rachète et détruit les excédents invendables. Simultanément, la chute des recettes d'exportation prive le pays des devises étrangères indispensables au remboursement de ses emprunts, plaçant l'État brésilien en **cessation de paiement**."
+            }
+          ],
+          "expectedDisplay": "Café brûlé dans les locomotives = tentative d'enrayer la chute des prix (-45 %) face aux stocks invendus ; cessation de paiement = incapacité à rembourser la dette faute de devises."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Caractériser l'Estado Novo de Getulio Vargas (1937)",
+          "prompt": "Quelles sont les caractéristiques politiques et économiques de l'**Estado Novo** instauré par **Getulio Vargas** en **1937** ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Un régime autoritaire et nationaliste (suppression des partis, encadrement des syndicats) menant une politique interventionniste d'industrialisation par substitution aux importations",
+            "Une démocratie parlementaire libérale fondée sur le libre-échange intégral",
+            "Une république communiste rattachée à l'URSS de Staline",
+            "Un protectorat britannique créé lors de la conférence de Londres"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Relis la dernière phrase du document et fais le lien avec la sous-partie du cours sur les régimes autoritaires."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Autoritarisme politique et nationalisme économique",
+              "content": "En **1937**, **Getulio Vargas** instaure l'**Estado Novo** : politiquement, il supprime les partis et encadre étroitement les syndicats dans un cadre autoritaire et corporatiste ; économiquement, il cherche à briser la dépendance au café en développant une **industrie nationale** destinée à remplacer les produits importés (logique d'interventionnisme et de recherche d'autosuffisance / autarcie partielle)."
+            }
+          ],
+          "expectedDisplay": "Régime autoritaire et nationaliste (partis supprimés, syndicats encadrés) + interventionnisme économique visant à substituer une industrie nationale aux importations."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Replacer le cas brésilien à l'échelle continentale et mondiale",
+          "prompt": "Montrez en 4 à 5 lignes que l'évolution du Brésil n'est pas isolée en Amérique latine ni dans le monde des années 1930, en citant au moins deux autres exemples précis du cours.",
+          "inputMode": "self-eval",
+          "hints": [
+            "En Amérique latine : coup d'État militaire en Argentine dès 1930.",
+            "En Europe : fragilisation des démocraties et arrivée d'Hitler au pouvoir en Allemagne le 30 janvier 1933, politiques d'autarcie et de grands travaux dans les régimes autoritaires."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Mise en perspective continentale et mondiale",
+              "content": "Le basculement du Brésil s'inscrit dans une vague plus large de déstabilisation politique provoquée par la Grande Dépression. En Amérique latine, l'**Argentine** connaît dès **1930** un coup d'État militaire qui met fin à l'ordre démocratique. À l'échelle mondiale, la crise fragilise partout les régimes parlementaires et favorise les solutions autoritaires et nationalistes — à l'image de l'accession d'**Adolf Hitler** au poste de chancelier en Allemagne le **30 janvier 1933** — qui recourent à l'interventionnisme, aux grands travaux et à la recherche d'**autarcie**."
+            }
+          ],
+          "expectedDisplay": "Coup d'État en Argentine (1930) + montée des régimes autoritaires/totalitaires en Europe (Hitler, 30 janvier 1933) recourant à l'interventionnisme et à l'autarcie."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Porter un regard critique sur le document",
+          "prompt": "Rédigez en 3 à 4 phrases une **conclusion critique** indiquant ce que ce document permet bien de comprendre et ce qu'il laisse dans l'ombre (nuance entre dictature autoritaire et régime totalitaire, ou diversité des réponses dans les années 1930).",
+          "inputMode": "self-eval",
+          "hints": [
+            "Le document montre bien le lien entre crise économique des matières premières et autoritarisme, mais il ne dit pas que d'autres pays (États-Unis, France) préservent la démocratie, ni que l'Estado Novo reste un régime autoritaire distinct des régimes totalitaires européens (pas de projet d'extermination raciale ni d'économie de guerre expansionniste)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Conclusion critique",
+              "content": "Ce document met clairement en lumière le mécanisme par lequel la crise de 1929 frappe les pays exportateurs de matières premières (effondrement de 45 % du prix du café, cessation de paiement) et favorise l'avènement de régimes autoritaires interventionnistes comme l'**Estado Novo** de **Getulio Vargas** en **1937**. Toutefois, pour nuancer l'analyse, il convient de rappeler que la crise ne conduit pas partout à la dictature (les États-Unis avec le New Deal et la France avec le Front populaire maintiennent la démocratie) et que le régime autoritaire brésilien se distingue des régimes totalitaires européens comme l'Allemagne nazie, qui s'engage dans une économie de guerre et une logique expansionniste."
+            }
+          ],
+          "expectedDisplay": "Apport : lien crise des matières premières → autoritarisme nationaliste (Vargas, 1937). Limites : maintien démocratique ailleurs (É.-U., France) et distinction entre régime autoritaire et totalitarisme."
+        }
+      ]
     }
   ]
 }
