@@ -5,6 +5,216 @@ import React, { useState } from 'react';
 
 import { MathText } from '@/components/ui/MathText';
 
+function InteractiveNewton() {
+  const [view, setView] = useState<'incline' | 'frenet'>('incline');
+  const [alphaDeg, setAlphaDeg] = useState(25);
+  const rad = (alphaDeg * Math.PI) / 180;
+  const ax = (9.81 * Math.sin(rad)).toFixed(2);
+
+  return (
+    <div className="w-full max-w-md space-y-3">
+      <div className="flex gap-1.5 text-[11px]">
+        <button
+          type="button"
+          onClick={() => setView('incline')}
+          className={`rounded-lg border px-2.5 py-1 font-medium ${
+            view === 'incline'
+              ? 'border-ink bg-ink text-canvas'
+              : 'border-border bg-subtle text-ink-secondary'
+          }`}
+        >
+          Plan incliné (OCA / COD)
+        </button>
+        <button
+          type="button"
+          onClick={() => setView('frenet')}
+          className={`rounded-lg border px-2.5 py-1 font-medium ${
+            view === 'frenet'
+              ? 'border-ink bg-ink text-canvas'
+              : 'border-border bg-subtle text-ink-secondary'
+          }`}
+        >
+          Repère de Frenet (uT, uN)
+        </button>
+      </div>
+
+      {view === 'incline' ? (
+        <>
+          <svg viewBox="0 0 320 175" className="w-full text-ink" role="img" aria-label="Schéma du plan incliné avec triangles OCA et COD et projection du poids">
+            {/* Horizontal base OA */}
+            <line x1="25" y1="145" x2="295" y2="145" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.4" />
+            {/* Inclined plane OC */}
+            <line x1="25" y1="145" x2="270" y2={145 - Math.tan(rad) * 185} stroke="currentColor" strokeWidth="2.2" />
+            {/* Vertical right edge CA */}
+            <line x1="270" y1="145" x2="270" y2={145 - Math.tan(rad) * 185} stroke="currentColor" strokeOpacity="0.3" strokeDasharray="3 3" />
+            {/* Block on slope */}
+            <g transform={`translate(155, ${145 - Math.tan(rad) * 100}) rotate(${-alphaDeg})`}>
+              <rect x="-14" y="-14" width="28" height="14" rx="2" fill="#4F46E5" fillOpacity="0.2" stroke="#4F46E5" strokeWidth="1.4" />
+              {/* Axis Ox along slope (downward) */}
+              <line x1="0" y1="-7" x2="-65" y2="-7" stroke="#0D9488" strokeWidth="1.4" strokeDasharray="3 2" />
+              <text x="-72" y="-10" fontSize="9" fontWeight="bold" fill="#0D9488">x</text>
+              {/* Axis Oy perpendicular to slope */}
+              <line x1="0" y1="-7" x2="0" y2="-52" stroke="#0D9488" strokeWidth="1.4" />
+              <text x="5" y="-48" fontSize="9" fontWeight="bold" fill="#0D9488">RN (y)</text>
+              {/* Friction f */}
+              <line x1="0" y1="-7" x2="36" y2="-7" stroke="#D97706" strokeWidth="1.8" />
+              <text x="38" y="-10" fontSize="9" fontWeight="bold" fill="#D97706">f</text>
+              {/* Dotted -y line for angle alpha */}
+              <line x1="0" y1="-7" x2="0" y2="48" stroke="currentColor" strokeOpacity="0.4" strokeDasharray="2 2" />
+            </g>
+            {/* Vertical weight P from block center */}
+            <line
+              x1="155"
+              y1={145 - Math.tan(rad) * 100 - 7}
+              x2="155"
+              y2={145 - Math.tan(rad) * 100 + 48}
+              stroke="#E11D48"
+              strokeWidth="2.2"
+            />
+            <text x="160" y={145 - Math.tan(rad) * 100 + 48} fontSize="10" fontWeight="bold" fill="#E11D48">P</text>
+            <text x="64" y="139" fontSize="9.5" fontWeight="bold" fill="#4F46E5">α = {alphaDeg}°</text>
+            <text x="20" y="159" fontSize="8.5" fill="currentColor" opacity="0.7">O</text>
+            <text x="266" y="159" fontSize="8.5" fill="currentColor" opacity="0.7">A</text>
+            <text x="274" y={145 - Math.tan(rad) * 185 + 4} fontSize="8.5" fill="currentColor" opacity="0.7">C</text>
+            <text x="160" y="168" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#4F46E5">
+              Sans frottement : ax = g·sin({alphaDeg}°) = {ax} m·s⁻²
+            </text>
+          </svg>
+          <div className="flex items-center justify-between gap-3 text-xs">
+            <label htmlFor="incline-slider" className="font-medium text-ink-secondary">
+              Angle de pente <span className="font-mono font-semibold text-ink">α = {alphaDeg}°</span>
+            </label>
+            <input
+              id="incline-slider"
+              type="range"
+              min={10}
+              max={45}
+              step={1}
+              value={alphaDeg}
+              onChange={(e) => setAlphaDeg(Number(e.target.value))}
+              className="w-36 accent-indigo-600"
+            />
+          </div>
+        </>
+      ) : (
+        <svg viewBox="0 0 320 175" className="w-full text-ink" role="img" aria-label="Repère de Frenet sur une trajectoire circulaire">
+          <circle cx="160" cy="95" r="64" fill="none" stroke="currentColor" strokeOpacity="0.35" strokeDasharray="4 4" strokeWidth="1.6" />
+          <circle cx="160" cy="95" r="4" fill="#4F46E5" />
+          <text x="168" y="99" fontSize="9.5" fontWeight="bold" fill="#4F46E5">Centre O</text>
+          {/* Point M at top-right */}
+          <circle cx="205" cy="50" r="4.5" fill="#18181B" />
+          <text x="214" y="46" fontSize="9.5" fontWeight="bold" fill="currentColor">M</text>
+          {/* u_T tangent */}
+          <line x1="205" y1="50" x2="245" y2="90" stroke="#0D9488" strokeWidth="2.2" />
+          <text x="249" y="95" fontSize="9.5" fontWeight="bold" fill="#0D9488">uT (v)</text>
+          {/* u_N centripetal */}
+          <line x1="205" y1="50" x2="173" y2="82" stroke="#E11D48" strokeWidth="2.2" />
+          <text x="172" y="62" fontSize="9.5" fontWeight="bold" fill="#E11D48">uN (aN = v²/r)</text>
+          <text x="160" y="170" textAnchor="middle" fontSize="9" fill="currentColor" opacity="0.8">
+            Circulaire uniforme : aT = dv/dt = 0 et a = aN·uN (centripète)
+          </text>
+        </svg>
+      )}
+    </div>
+  );
+}
+
+function InteractiveDoppler() {
+  const [view, setView] = useState<'waves' | 'radar'>('waves');
+  const [speedRatio, setSpeedRatio] = useState(35); // % of c (visual)
+  const shift = (speedRatio / 100) * 18;
+
+  return (
+    <div className="w-full max-w-md space-y-3">
+      <div className="flex gap-1.5 text-[11px]">
+        <button
+          type="button"
+          onClick={() => setView('waves')}
+          className={`rounded-lg border px-2.5 py-1 font-medium ${
+            view === 'waves'
+              ? 'border-ink bg-ink text-canvas'
+              : 'border-border bg-subtle text-ink-secondary'
+          }`}
+        >
+          Fronts d’onde Doppler
+        </button>
+        <button
+          type="button"
+          onClick={() => setView('radar')}
+          className={`rounded-lg border px-2.5 py-1 font-medium ${
+            view === 'radar'
+              ? 'border-ink bg-ink text-canvas'
+              : 'border-border bg-subtle text-ink-secondary'
+          }`}
+        >
+          Radar routier (angle α)
+        </button>
+      </div>
+
+      {view === 'waves' ? (
+        <>
+          <svg viewBox="0 0 320 155" className="w-full text-ink" role="img" aria-label="Compression et dilatation des fronts d'onde par effet Doppler">
+            {[1, 2, 3, 4].map((k) => (
+              <circle
+                key={k}
+                cx={160 - k * shift}
+                cy="75"
+                r={k * 16}
+                fill="none"
+                stroke="#4F46E5"
+                strokeOpacity={1 - k * 0.16}
+                strokeWidth="1.5"
+              />
+            ))}
+            <circle cx="160" cy="75" r="5" fill="#E11D48" />
+            <line x1="165" y1="75" x2="195" y2="75" stroke="#E11D48" strokeWidth="2" />
+            <text x="198" y="79" fontSize="9.5" fontWeight="bold" fill="#E11D48">vS</text>
+            <text x="58" y="144" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#D97706">
+              Éloignement : λR &gt; λE (grave)
+            </text>
+            <text x="252" y="144" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#0D9488">
+              Approche : λR &lt; λE (aigu)
+            </text>
+          </svg>
+          <div className="flex items-center justify-between gap-3 text-xs">
+            <label htmlFor="doppler-slider" className="font-medium text-ink-secondary">
+              Vitesse source <span className="font-mono font-semibold text-ink">vS / c = {speedRatio}%</span>
+            </label>
+            <input
+              id="doppler-slider"
+              type="range"
+              min={0}
+              max={60}
+              step={5}
+              value={speedRatio}
+              onChange={(e) => setSpeedRatio(Number(e.target.value))}
+              className="w-36 accent-indigo-600"
+            />
+          </div>
+        </>
+      ) : (
+        <svg viewBox="0 0 320 165" className="w-full text-ink" role="img" aria-label="Schéma du radar routier avec angle alpha et double effet Doppler">
+          {/* Road */}
+          <line x1="20" y1="110" x2="300" y2="110" stroke="currentColor" strokeOpacity="0.4" strokeWidth="2" />
+          {/* Car */}
+          <rect x="60" y="92" width="46" height="18" rx="4" fill="#4F46E5" fillOpacity="0.2" stroke="#4F46E5" strokeWidth="1.5" />
+          <line x1="106" y1="101" x2="162" y2="101" stroke="#0D9488" strokeWidth="2.2" />
+          <text x="166" y="105" fontSize="9.5" fontWeight="bold" fill="#0D9488">v</text>
+          {/* Radar */}
+          <rect x="242" y="34" width="22" height="18" rx="3" fill="#E11D48" fillOpacity="0.2" stroke="#E11D48" strokeWidth="1.5" />
+          <text x="253" y="28" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#E11D48">Radar</text>
+          {/* Beam */}
+          <line x1="106" y1="101" x2="242" y2="43" stroke="#E11D48" strokeDasharray="4 3" strokeWidth="1.8" />
+          <text x="152" y="88" fontSize="9.5" fontWeight="bold" fill="#D97706">α = 25°</text>
+          <text x="160" y="140" textAnchor="middle" fontSize="9.5" fontWeight="bold" fill="currentColor">
+            Double effet Doppler (aller-retour) : |Δf| = (2 · v · cos α / c) · f₀
+          </text>
+        </svg>
+      )}
+    </div>
+  );
+}
+
 function InteractiveDiffraction() {
   const [slitUm, setSlitUm] = useState(80);
   // lambda = 633 nm, D = 2.0 m => L(mm) = 2 * 633e-9 * 2.0 / (a * 1e-6) * 1000 = 2532 / a
@@ -907,7 +1117,11 @@ export function CourseVisualExample({ chapterSlug }: { chapterSlug: string }) {
 
       <div className="mt-4 grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="flex justify-center rounded-xl border border-border-subtle bg-surface p-4">
-          {chapterSlug === 'diffraction-interferences' ? (
+          {chapterSlug === 'newton' ? (
+            <InteractiveNewton />
+          ) : chapterSlug === 'sons-doppler' ? (
+            <InteractiveDoppler />
+          ) : chapterSlug === 'diffraction-interferences' ? (
             <InteractiveDiffraction />
           ) : chapterSlug === 'champ-uniforme' ? (
             <InteractiveProjectile />

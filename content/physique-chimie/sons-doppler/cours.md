@@ -94,6 +94,12 @@ $$f_R = \dfrac{f_E}{1 - \dfrac{v_S}{c}} \quad (\text{rapprochement}) \qquad ; \q
 
 *Cas où la fréquence d'émission $f_E$ est inconnue :* si l'on mesure $f_1$ à l'approche et $f_2$ à l'éloignement d'une même source :
 $$v_S = c \cdot \dfrac{f_1 - f_2}{f_1 + f_2}$$
+
+:::
+
+:::formule[Récepteur mobile (source fixe) & Décalage en longueur d'onde (astrophysique)]{usage="Calculer la fréquence perçue par un observateur mobile ou la vitesse radiale d'une étoile/galaxie à partir de son spectre (redshift / blueshift)" units="$v_R, v, c$ dans la même unité ; $\Delta\lambda, \lambda_0$ en $\mathrm{nm}$ ou $\mathrm{m}$" trap="Pour le récepteur mobile, la vitesse $v_R$ est au NUMÉRATEUR ($1 \pm v_R/c$), et non au dénominateur ! Pour la formule en longueur d'onde $\frac{\Delta\lambda}{\lambda_0} = \frac{v}{c}$, bien vérifier que $v \ll c$"}
+$$f_R = f_E\left(1 \pm \dfrac{v_R}{c}\right) \quad (+ \text{ approche},\; - \text{ éloignement}) \qquad ; \qquad \dfrac{|\Delta\lambda|}{\lambda_0} = \dfrac{|\lambda_R - \lambda_0|}{\lambda_0} = \dfrac{v}{c} \quad (v \ll c)$$
+
 :::
 
 :::methode[Exploiter un radar Doppler, une échographie, un loch naval ou un spectre d'étoile]

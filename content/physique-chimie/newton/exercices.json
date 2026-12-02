@@ -3,76 +3,249 @@
   "chapterSlug": "newton",
   "exercices": [
     {
-      "id": "new-ex-1",
-      "title": "Lunes glacées de Jupiter : 2e loi de Newton et 3e loi de Kepler (Bac Centres Étrangers 2024, J2)",
-      "notion": "Satellites et 3e loi de Kepler",
-      "difficulty": "bac",
-      "estimatedMinutes": 15,
-      "isAnnale": true,
-      "annale": {
-        "session": "Centres Étrangers (Jour 2 — À la découverte des lunes glacées de Jupiter)",
-        "annee": 2024,
-        "centre": "Centres Étrangers",
-        "titre": "Mouvement circulaire d'Europe autour de Jupiter",
-        "sourceName": "Labolycée — À la découverte des lunes glacées de Jupiter",
-        "sourceUrl": "https://www.labolycee.org/la-decouverte-des-lunes-glacees-de-jupiter"
-      },
-      "reflexeCle": "Toujours dérouler la rédaction standard : Système, Référentiel jovicentrique galiléen, Force gravitationnelle, 2e loi de Newton projetée dans Frenet, puis $T = 2\\pi r/v$ pour la 3e loi de Kepler.",
-      "context": "On étudie le mouvement de la lune Europe autour de Jupiter, assimilé à un mouvement circulaire de rayon $r = 6{,}71 \\times 10^8\\ \\mathrm{m}$ dans le référentiel jovicentrique supposé galiléen.\nDonnées : $G = 6{,}67 \\times 10^{-11}\\ \\mathrm{m^3\\cdot kg^{-1}\\cdot s^{-2}}$, masse de Jupiter $M_J = 1{,}90 \\times 10^{27}\\ \\mathrm{kg}$.",
+      "id": "new-plan-incline",
+      "title": "Skieur sur plan incliné avec frottements : projection, 2e loi de Newton et MRUV",
+      "notion": "Projection de vecteurs, 2e loi de Newton et MRUV",
+      "difficulty": "moyen",
+      "estimatedMinutes": 25,
+      "isAnnale": false,
+      "reflexeCle": "Choisir (Ox) parallèle à la pente (vers le bas) et (Oy) perpendiculaire à la pente : ainsi $\\overrightarrow{R}_N$ et $\\overrightarrow{f}$ n’ont qu’une seule coordonnée non nulle, et seul le poids $\\overrightarrow{P}$ se projette en $P_x = +mg\\sin\\alpha$ et $P_y = -mg\\cos\\alpha$.",
+      "context": "Un skieur de masse $m = 75{,}0\\ \\mathrm{kg}$ s’élance sans vitesse initiale ($v_0 = 0$) du sommet $O$ d’une piste rectiligne inclinée d’un angle $\\alpha = 20^\\circ$ par rapport à l’horizontale. L’ensemble des forces de frottement est modélisé par une force constante $\\overrightarrow{f}$ parallèle à la pente, de sens opposé au mouvement et de norme $f = 60{,}0\\ \\mathrm{N}$. On donne $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.",
       "parts": [
         {
           "id": "p1",
-          "label": "Question 1 — Vitesse orbitale d'Europe",
-          "prompt": "À l'aide de la deuxième loi de Newton dans le repère de Frenet, calculer la vitesse orbitale $v$ d'Europe en $\\mathrm{km\\cdot s^{-1}}$ (arrondie à $0{,}1\\ \\mathrm{km\\cdot s^{-1}}$ près).",
-          "inputMode": "mathlive",
-          "evalMode": "numeric",
-          "expectedLatex": "13.7",
-          "expectedNumeric": 13.74,
-          "tolerance": 0.15,
-          "unit": "km/s",
-          "keyboardPreset": "physique",
+          "label": "Question 1 — Projection du poids sur le repère de la pente",
+          "prompt": "Dans le repère $(O;\\overrightarrow{i},\\overrightarrow{j})$ où $(Ox)$ est dirigé selon la pente vers le bas et $(Oy)$ perpendiculaire à la pente vers le haut, quelles sont les coordonnées du poids $\\overrightarrow{P}$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "$P_x = +mg\\sin\\alpha$ et $P_y = -mg\\cos\\alpha$",
+            "$P_x = +mg\\cos\\alpha$ et $P_y = -mg\\sin\\alpha$",
+            "$P_x = -mg\\sin\\alpha$ et $P_y = +mg\\cos\\alpha$",
+            "$P_x = 0$ et $P_y = -mg$"
+          ],
+          "correctIndex": 0,
           "hints": [
-            "Applique $v = \\sqrt{\\dfrac{G M_J}{r}}$ en unités SI ($\\mathrm{m\\cdot s^{-1}}$).",
-            "Convertis ensuite en $\\mathrm{km\\cdot s^{-1}}$ en divisant par $1000$."
+            "L’angle entre $\\overrightarrow{P}$ (vertical) et l’axe $(Oy)$ (perpendiculaire à la pente) vaut $\\alpha$ (triangles rectangles $OCA$ et $COD$).",
+            "La composante selon $(Ox)$ est le côté opposé à $\\alpha$ ($\\sin\\alpha$) dirigé vers $+x$."
           ],
           "solutionSteps": [
             {
-              "title": "Application de la 2e loi de Newton dans Frenet",
-              "content": "Sur $\\vec{u}_N$ : $\\dfrac{v^2}{r} = G\\dfrac{M_J}{r^2} \\implies v = \\sqrt{\\dfrac{G M_J}{r}}$."
-            },
-            {
-              "title": "Application numérique",
-              "content": "$v = \\sqrt{\\dfrac{6{,}67 \\times 10^{-11} \\times 1{,}90 \\times 10^{27}}{6{,}71 \\times 10^8}} \\approx 1{,}374 \\times 10^4\\ \\mathrm{m\\cdot s^{-1}} \\approx 13{,}7\\ \\mathrm{km\\cdot s^{-1}}$."
+              "title": "Orientation et trigonométrie",
+              "content": "L’angle entre $\\overrightarrow{P}$ et la direction $(-y)$ vaut $\\alpha$. Donc $P_x = +mg\\sin\\alpha$ (côté opposé, sens de $+x$) et $P_y = -mg\\cos\\alpha$ (côté adjacent, sens de $-y$)."
             }
           ],
-          "expectedDisplay": "$v \\approx 13{,}7\\ \\mathrm{km\\cdot s^{-1}}$"
+          "expectedDisplay": "$P_x = +mg\\sin\\alpha$ et $P_y = -mg\\cos\\alpha$"
         },
         {
           "id": "p2",
-          "label": "Question 2 — Période de révolution en jours",
-          "prompt": "En déduire la période de révolution $T$ d'Europe autour de Jupiter en **jours terrestres** ($1\\ \\mathrm{jour} = 86\\,400\\ \\mathrm{s}$), arrondie à $0{,}05$ jour près.",
+          "label": "Question 2 — Valeur de la réaction normale $R_N$",
+          "prompt": "En projetant la deuxième loi de Newton sur l’axe $(Oy)$ (pas de décollement : $a_y = 0$), calculer la norme $R_N$ de la réaction normale de la piste (en $\\mathrm{N}$, à 3 CS).",
           "inputMode": "mathlive",
           "evalMode": "numeric",
-          "expectedLatex": "3.55",
-          "expectedNumeric": 3.55,
-          "tolerance": 0.08,
-          "unit": "jours",
+          "expectedLatex": "691",
+          "expectedNumeric": 691,
+          "tolerance": 0.02,
+          "unit": "N",
           "keyboardPreset": "physique",
           "hints": [
-            "Calcule d'abord $T = \\dfrac{2\\pi r}{v}$ en secondes (avec $v = 1{,}374 \\times 10^4\\ \\mathrm{m\\cdot s^{-1}}$).",
-            "Divise le résultat en secondes par $86\\,400$."
+            "Sur $(Oy)$ : $R_N + P_y = m a_y = 0 \\implies R_N = mg\\cos\\alpha$."
           ],
           "solutionSteps": [
             {
-              "title": "Période en secondes",
-              "content": "$T = \\dfrac{2\\pi \\times 6{,}71 \\times 10^8}{1{,}374 \\times 10^4} \\approx 3{,}068 \\times 10^5\\ \\mathrm{s}$."
-            },
-            {
-              "title": "Conversion en jours",
-              "content": "$T = \\dfrac{3{,}068 \\times 10^5}{86\\,400} \\approx 3{,}55\\ \\mathrm{jours}$."
+              "title": "Projection sur $(Oy)$",
+              "content": "$R_N - mg\\cos\\alpha = 0 \\implies R_N = 75{,}0 \\times 9{,}81 \\times \\cos(20^\\circ) \\approx 691\\ \\mathrm{N}$."
             }
           ],
-          "expectedDisplay": "$T \\approx 3{,}55\\ \\mathrm{jours}$"
+          "expectedDisplay": "$R_N = 691\\ \\mathrm{N}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Accélération $a_x$ le long de la pente",
+          "prompt": "En projetant la deuxième loi de Newton sur $(Ox)$, établir l’expression littérale de $a_x$ puis calculer sa valeur numérique (en $\\mathrm{m\\cdot s^{-2}}$, à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2.56",
+          "expectedNumeric": 2.56,
+          "tolerance": 0.02,
+          "unit": "m·s⁻²",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Sur $(Ox)$ : $mg\\sin\\alpha - f = m a_x \\implies a_x = g\\sin\\alpha - f/m$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Expression littérale et AN",
+              "content": "$a_x = g\\sin\\alpha - \\dfrac{f}{m} = 9{,}81\\times\\sin(20^\\circ) - \\dfrac{60{,}0}{75{,}0} = 3{,}355 - 0{,}800 = 2{,}56\\ \\mathrm{m\\cdot s^{-2}}$."
+            }
+          ],
+          "expectedDisplay": "$a_x = g\\sin\\alpha - \\dfrac{f}{m} = 2{,}56\\ \\mathrm{m\\cdot s^{-2}}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Vitesse au bout de 5,0 s",
+          "prompt": "L’accélération $a_x$ étant constante (MRUV) avec $v_0 = 0$, calculer la vitesse $v$ du skieur à $t = 5{,}0\\ \\mathrm{s}$ (en $\\mathrm{m\\cdot s^{-1}}$).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "12.8",
+          "expectedNumeric": 12.8,
+          "tolerance": 0.02,
+          "unit": "m·s⁻¹",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$v_x(t) = a_x t + v_{0x} = a_x t$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Équation horaire de la vitesse",
+              "content": "$v_x(5{,}0) = 2{,}555 \\times 5{,}0 \\approx 12{,}8\\ \\mathrm{m\\cdot s^{-1}}$ (soit $\\approx 46\\ \\mathrm{km\\cdot h^{-1}}$)."
+            }
+          ],
+          "expectedDisplay": "$v = 12{,}8\\ \\mathrm{m\\cdot s^{-1}}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Distance parcourue en 5,0 s",
+          "prompt": "À l’aide de l’équation horaire $x(t)$ du MRUV, calculer la distance parcourue par le skieur pendant ces $5{,}0\\ \\mathrm{s}$ (en $\\mathrm{m}$).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "31.9",
+          "expectedNumeric": 31.9,
+          "tolerance": 0.03,
+          "unit": "m",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$x(t) = \\dfrac{1}{2}a_x t^2 + v_{0x}t + x_0 = \\dfrac{1}{2}a_x t^2$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Intégration par primitive",
+              "content": "$x(5{,}0) = \\dfrac{1}{2} \\times 2{,}555 \\times 5{,}0^2 \\approx 31{,}9\\ \\mathrm{m}$."
+            }
+          ],
+          "expectedDisplay": "$x(5{,}0) = 31{,}9\\ \\mathrm{m}$"
+        }
+      ]
+    },
+    {
+      "id": "new-frenet-virage",
+      "title": "Voiture dans un virage circulaire : repère de Frenet et adhérence",
+      "notion": "Repère de Frenet et force centripète",
+      "difficulty": "moyen",
+      "estimatedMinutes": 20,
+      "isAnnale": false,
+      "reflexeCle": "Dans le repère de Frenet $(\\overrightarrow{u}_T, \\overrightarrow{u}_N)$ d’un virage circulaire de rayon $R$ à vitesse constante : $a_T = 0$ et $a_N = v^2/R$ dirigée vers le centre du virage.",
+      "context": "Une voiture de masse $m = 1\\,200\\ \\mathrm{kg}$ négocie un virage horizontal circulaire de rayon $R = 50{,}0\\ \\mathrm{m}$ à la vitesse constante $v = 72{,}0\\ \\mathrm{km\\cdot h^{-1}}$. L’adhérence latérale maximale des pneus sur la chaussée vaut $F_{\\max} = 10\\,800\\ \\mathrm{N}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Conversion de la vitesse en SI",
+          "prompt": "Convertir la vitesse $v = 72{,}0\\ \\mathrm{km\\cdot h^{-1}}$ en $\\mathrm{m\\cdot s^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "20.0",
+          "expectedNumeric": 20,
+          "tolerance": 0.01,
+          "unit": "m·s⁻¹",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Diviser par $3{,}6$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Conversion",
+              "content": "$v = \\dfrac{72{,}0}{3{,}6} = 20{,}0\\ \\mathrm{m\\cdot s^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$v = 20{,}0\\ \\mathrm{m\\cdot s^{-1}}$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Composantes de l’accélération dans Frenet",
+          "prompt": "Le mouvement étant circulaire uniforme, calculer l’accélération normale $a_N$ (en $\\mathrm{m\\cdot s^{-2}}$).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "8.00",
+          "expectedNumeric": 8,
+          "tolerance": 0.02,
+          "unit": "m·s⁻²",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$a_T = \\mathrm{d}v/\\mathrm{d}t = 0$ et $a_N = v^2 / R$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Repère de Frenet",
+              "content": "$a_T = 0$ et $a_N = \\dfrac{20{,}0^2}{50{,}0} = 8{,}00\\ \\mathrm{m\\cdot s^{-2}}$ (dirigée vers le centre du virage)."
+            }
+          ],
+          "expectedDisplay": "$a_T = 0$ et $a_N = 8{,}00\\ \\mathrm{m\\cdot s^{-2}}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Force centripète d’adhérence",
+          "prompt": "En appliquant la 2e loi de Newton sur $\\overrightarrow{u}_N$, calculer la norme $F$ de la force latérale exercée par la route sur les pneus (en $\\mathrm{N}$).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "9600",
+          "expectedNumeric": 9600,
+          "tolerance": 0.02,
+          "unit": "N",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$F = m \\cdot a_N = m\\dfrac{v^2}{R}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application de la 2e loi de Newton",
+              "content": "$F = 1\\,200 \\times 8{,}00 = 9\\,600\\ \\mathrm{N} < F_{\\max} = 10\\,800\\ \\mathrm{N}$ : la voiture ne dérape pas."
+            }
+          ],
+          "expectedDisplay": "$F = 9\\,600\\ \\mathrm{N}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Vitesse maximale avant dérapage",
+          "prompt": "Calculer la vitesse maximale $v_{\\max}$ (en $\\mathrm{m\\cdot s^{-1}}$, à 3 CS) permettant de prendre ce virage sans dépasser $F_{\\max} = 10\\,800\\ \\mathrm{N}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "21.2",
+          "expectedNumeric": 21.2,
+          "tolerance": 0.02,
+          "unit": "m·s⁻¹",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$m\\dfrac{v_{\\max}^2}{R} = F_{\\max} \\implies v_{\\max} = \\sqrt{\\dfrac{F_{\\max} R}{m}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Vitesse limite",
+              "content": "$v_{\\max} = \\sqrt{\\dfrac{10\\,800 \\times 50{,}0}{1\\,200}} = \\sqrt{450} \\approx 21{,}2\\ \\mathrm{m\\cdot s^{-1}}$ (soit $76{,}4\\ \\mathrm{km\\cdot h^{-1}}$)."
+            }
+          ],
+          "expectedDisplay": "$v_{\\max} = 21{,}2\\ \\mathrm{m\\cdot s^{-1}}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Cas d’un freinage dans le virage",
+          "prompt": "Si le conducteur freine pendant le virage ($v$ diminue), comment est orienté le vecteur accélération $\\overrightarrow{a}$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Vers l’intérieur du virage ET vers l’arrière ($a_N > 0$ et $a_T < 0$)",
+            "Uniquement vers l’arrière ($a_N = 0$ et $a_T < 0$)",
+            "Vers l’extérieur du virage et vers l’avant",
+            "Strictement vers le centre du virage ($a_T = 0$)"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "$a_T = \\mathrm{d}v/\\mathrm{d}t < 0$ (sens opposé à $\\overrightarrow{u}_T$) et $a_N = v^2/R > 0$ (vers le centre)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Composition de $a_T$ et $a_N$",
+              "content": "$\\overrightarrow{a} = a_T\\overrightarrow{u}_T + a_N\\overrightarrow{u}_N$ avec $a_T < 0$ (freinage) et $a_N > 0$ (courbure) : $\\overrightarrow{a}$ pointe vers l’intérieur et l’arrière."
+            }
+          ],
+          "expectedDisplay": "Vers l’intérieur et l’arrière ($a_N > 0$, $a_T < 0$)."
         }
       ]
     },
@@ -131,17 +304,17 @@
           "prompt": "Rédiger sur feuille le bilan des forces et l'application de la 2e loi de Newton dans le repère de Frenet pour démontrer que le mouvement circulaire de Phobos est uniforme et établir $v = \\sqrt{\\dfrac{G M_{\\text{Mars}}}{r}}$.",
           "inputMode": "self-eval",
           "hints": [
-            "Précise : système = Phobos ($m$), référentiel = marso-centrique galiléen, force unique = $\\vec{F} = G\\frac{M_{\\text{Mars}} m}{r^2}\\vec{u}_N$.",
-            "Projette sur $\\vec{u}_T$ ($\\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$) puis sur $\\vec{u}_N$ ($\\frac{v^2}{r} = G\\frac{M_{\\text{Mars}}}{r^2}$)."
+            "Précise : système = Phobos ($m$), référentiel = marso-centrique galiléen, force unique = $\\overrightarrow{F} = G\\frac{M_{\\text{Mars}} m}{r^2}\\overrightarrow{u}_N$.",
+            "Projette sur $\\overrightarrow{u}_T$ ($\\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$) puis sur $\\overrightarrow{u}_N$ ($\\frac{v^2}{r} = G\\frac{M_{\\text{Mars}}}{r^2}$)."
           ],
           "solutionSteps": [
             {
               "title": "Cadre de l'étude",
-              "content": "Système : Phobos de masse $m$. Référentiel : marso-centrique supposé galiléen. Force unique : $\\vec{F} = G\\dfrac{M_{\\text{Mars}} m}{r^2}\\vec{u}_N$."
+              "content": "Système : Phobos de masse $m$. Référentiel : marso-centrique supposé galiléen. Force unique : $\\overrightarrow{F} = G\\dfrac{M_{\\text{Mars}} m}{r^2}\\overrightarrow{u}_N$."
             },
             {
               "title": "Projection dans Frenet",
-              "content": "D'après la 2e loi de Newton, $\\vec{a} = G\\dfrac{M_{\\text{Mars}}}{r^2}\\vec{u}_N$. Sur $\\vec{u}_T$ : $a_T = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0 \\implies v = \\text{cte}$ (mouvement uniforme). Sur $\\vec{u}_N$ : $\\dfrac{v^2}{r} = G\\dfrac{M_{\\text{Mars}}}{r^2} \\implies v = \\sqrt{\\dfrac{G M_{\\text{Mars}}}{r}}$."
+              "content": "D'après la 2e loi de Newton, $\\overrightarrow{a} = G\\dfrac{M_{\\text{Mars}}}{r^2}\\overrightarrow{u}_N$. Sur $\\overrightarrow{u}_T$ : $a_T = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0 \\implies v = \\text{cte}$ (mouvement uniforme). Sur $\\overrightarrow{u}_N$ : $\\dfrac{v^2}{r} = G\\dfrac{M_{\\text{Mars}}}{r^2} \\implies v = \\sqrt{\\dfrac{G M_{\\text{Mars}}}{r}}$."
             }
           ],
           "expectedDisplay": "Mouvement circulaire uniforme, $v = \\sqrt{\\dfrac{G M_{\\text{Mars}}}{r}}$."
@@ -213,18 +386,18 @@
         {
           "id": "p1",
           "label": "Question 1 — Référentiel et force gravitationnelle",
-          "prompt": "Préciser sur feuille le référentiel adapté à l'étude d'Europe et écrire l'expression vectorielle de la force gravitationnelle $\\vec{F}_{J/E}$ dans la base de Frenet $(\\vec{u}_T, \\vec{u}_N)$.",
+          "prompt": "Préciser sur feuille le référentiel adapté à l'étude d'Europe et écrire l'expression vectorielle de la force gravitationnelle $\\overrightarrow{F}_{J/E}$ dans la base de Frenet $(\\overrightarrow{u}_T, \\overrightarrow{u}_N)$.",
           "inputMode": "self-eval",
           "hints": [
-            "Référentiel jovicentrique (centré sur Jupiter), supposé galiléen ; $\\vec{F}_{J/E} = G\\frac{M_J m_E}{r_E^2}\\vec{u}_N$."
+            "Référentiel jovicentrique (centré sur Jupiter), supposé galiléen ; $\\overrightarrow{F}_{J/E} = G\\frac{M_J m_E}{r_E^2}\\overrightarrow{u}_N$."
           ],
           "solutionSteps": [
             {
               "title": "Cadre et force",
-              "content": "Dans le référentiel jovicentrique galiléen, Europe (masse $m_E$) est soumise uniquement à $\\vec{F}_{J/E} = G\\dfrac{M_J m_E}{r_E^2}\\vec{u}_N$."
+              "content": "Dans le référentiel jovicentrique galiléen, Europe (masse $m_E$) est soumise uniquement à $\\overrightarrow{F}_{J/E} = G\\dfrac{M_J m_E}{r_E^2}\\overrightarrow{u}_N$."
             }
           ],
-          "expectedDisplay": "$\\vec{F}_{J/E} = G\\dfrac{M_J m_E}{r_E^2}\\vec{u}_N$."
+          "expectedDisplay": "$\\overrightarrow{F}_{J/E} = G\\dfrac{M_J m_E}{r_E^2}\\overrightarrow{u}_N$."
         },
         {
           "id": "p2",
@@ -232,12 +405,12 @@
           "prompt": "Appliquer la 2e loi de Newton sur feuille et projeter dans le repère de Frenet pour démontrer que le mouvement d'Europe est uniforme et que $v_E = \\sqrt{\\dfrac{G M_J}{r_E}}$.",
           "inputMode": "self-eval",
           "hints": [
-            "Sur $\\vec{u}_T$ : $\\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$. Sur $\\vec{u}_N$ : $\\frac{v^2}{r_E} = G\\frac{M_J}{r_E^2}$."
+            "Sur $\\overrightarrow{u}_T$ : $\\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$. Sur $\\overrightarrow{u}_N$ : $\\frac{v^2}{r_E} = G\\frac{M_J}{r_E^2}$."
           ],
           "solutionSteps": [
             {
               "title": "Projections dans Frenet",
-              "content": "$\\vec{a} = G\\frac{M_J}{r_E^2}\\vec{u}_N$. Donc $a_T = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0 \\implies v = \\text{cte}$ et $a_N = \\frac{v_E^2}{r_E} = G\\frac{M_J}{r_E^2} \\implies v_E = \\sqrt{\\frac{G M_J}{r_E}}$."
+              "content": "$\\overrightarrow{a} = G\\frac{M_J}{r_E^2}\\overrightarrow{u}_N$. Donc $a_T = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0 \\implies v = \\text{cte}$ et $a_N = \\frac{v_E^2}{r_E} = G\\frac{M_J}{r_E^2} \\implies v_E = \\sqrt{\\frac{G M_J}{r_E}}$."
             }
           ],
           "expectedDisplay": "$v_E = \\sqrt{\\dfrac{G M_J}{r_E}}$ (mouvement circulaire uniforme)."
@@ -335,7 +508,7 @@
       "estimatedMinutes": 25,
       "isAnnale": false,
       "reflexeCle": "Pour valider expérimentalement la 2e loi de Newton sur une chronophotographie : 1) calculer $v_i = M_{i-1}M_{i+1}/(2\\Delta t)$ ; 2) calculer $a_i = \\Delta v_i/(2\\Delta t)$ ; 3) comparer la direction, le sens et la valeur de $a_i$ avec $F_G/m$.",
-      "context": "Lors du TP2, on exploite la chronophotographie d'un satellite européen Galileo (masse $m = 700\\ \\mathrm{kg}$) en orbite circulaire autour de la Terre à l'altitude $h = 23\\,222\\ \\mathrm{km}$, enregistrée avec un intervalle $\\Delta t = 1{,}00\\ \\mathrm{h} = 3\\,600\\ \\mathrm{s}$ entre deux positions successives.\nMesures effectuées sur l'enregistrement : la distance entre les positions $M_2$ et $M_4$ vaut $M_2M_4 = 2{,}56 \\times 10^4\\ \\mathrm{km}$, et le tracé graphique du vecteur variation de vitesse $\\Delta\\vec{v}_4 = \\vec{v}_5 - \\vec{v}_3$ donne une norme $\\Delta v_4 = 3{,}07 \\times 10^3\\ \\mathrm{m\\cdot s^{-1}}$ dirigée vers le centre de la Terre.\nDonnées : $R_T = 6\\,371\\ \\mathrm{km}$, $M_T = 5{,}97 \\times 10^{24}\\ \\mathrm{kg}$, $G = 6{,}67 \\times 10^{-11}\\ \\mathrm{m^3\\cdot kg^{-1}\\cdot s^{-2}}$.",
+      "context": "Lors du TP2, on exploite la chronophotographie d'un satellite européen Galileo (masse $m = 700\\ \\mathrm{kg}$) en orbite circulaire autour de la Terre à l'altitude $h = 23\\,222\\ \\mathrm{km}$, enregistrée avec un intervalle $\\Delta t = 1{,}00\\ \\mathrm{h} = 3\\,600\\ \\mathrm{s}$ entre deux positions successives.\nMesures effectuées sur l'enregistrement : la distance entre les positions $M_2$ et $M_4$ vaut $M_2M_4 = 2{,}56 \\times 10^4\\ \\mathrm{km}$, et le tracé graphique du vecteur variation de vitesse $\\Delta\\overrightarrow{v}_4 = \\overrightarrow{v}_5 - \\overrightarrow{v}_3$ donne une norme $\\Delta v_4 = 3{,}07 \\times 10^3\\ \\mathrm{m\\cdot s^{-1}}$ dirigée vers le centre de la Terre.\nDonnées : $R_T = 6\\,371\\ \\mathrm{km}$, $M_T = 5{,}97 \\times 10^{24}\\ \\mathrm{kg}$, $G = 6{,}67 \\times 10^{-11}\\ \\mathrm{m^3\\cdot kg^{-1}\\cdot s^{-2}}$.",
       "parts": [
         {
           "id": "p1",
@@ -389,23 +562,23 @@
         {
           "id": "p3",
           "label": "Question 3 — Force gravitationnelle dans le repère de Frenet",
-          "prompt": "Exprimer sur feuille la seule force $\\vec{F}_G$ s'exerçant sur le satellite Galileo dans le repère de Frenet $(\\vec{u}_T, \\vec{u}_N)$ et comparer sa direction et son sens à ceux de $\\vec{a}_4$.",
+          "prompt": "Exprimer sur feuille la seule force $\\overrightarrow{F}_G$ s'exerçant sur le satellite Galileo dans le repère de Frenet $(\\overrightarrow{u}_T, \\overrightarrow{u}_N)$ et comparer sa direction et son sens à ceux de $\\overrightarrow{a}_4$.",
           "inputMode": "self-eval",
           "hints": [
-            "Dans le repère de Frenet, $\\vec{u}_N$ est dirigé vers le centre de la Terre (intérieur de l'orbite).",
-            "La force gravitationnelle est attractive : $\\vec{F}_G = G\\dfrac{M_T m}{r^2}\\vec{u}_N$ avec $r = R_T + h$."
+            "Dans le repère de Frenet, $\\overrightarrow{u}_N$ est dirigé vers le centre de la Terre (intérieur de l'orbite).",
+            "La force gravitationnelle est attractive : $\\overrightarrow{F}_G = G\\dfrac{M_T m}{r^2}\\overrightarrow{u}_N$ avec $r = R_T + h$."
           ],
           "solutionSteps": [
             {
               "title": "Expression dans Frenet",
-              "content": "Dans le référentiel géocentrique, la seule force extérieure est la force d'interaction gravitationnelle : $\\vec{F}_G = G\\dfrac{M_T m}{(R_T + h)^2}\\,\\vec{u}_N$."
+              "content": "Dans le référentiel géocentrique, la seule force extérieure est la force d'interaction gravitationnelle : $\\overrightarrow{F}_G = G\\dfrac{M_T m}{(R_T + h)^2}\\,\\overrightarrow{u}_N$."
             },
             {
-              "title": "Comparaison avec $\\vec{a}_4$",
-              "content": "Le vecteur $\\vec{a}_4$ (colinéaire et de même sens que $\\Delta\\vec{v}_4$) pointe vers le centre de la Terre, donc selon $+\\vec{u}_N$ : $\\vec{F}_G$ et $\\vec{a}_4$ ont **même direction et même sens**."
+              "title": "Comparaison avec $\\overrightarrow{a}_4$",
+              "content": "Le vecteur $\\overrightarrow{a}_4$ (colinéaire et de même sens que $\\Delta\\overrightarrow{v}_4$) pointe vers le centre de la Terre, donc selon $+\\overrightarrow{u}_N$ : $\\overrightarrow{F}_G$ et $\\overrightarrow{a}_4$ ont **même direction et même sens**."
             }
           ],
-          "expectedDisplay": "$\\vec{F}_G = G\\dfrac{M_T m}{r^2}\\vec{u}_N$, même direction et même sens que $\\vec{a}_4$."
+          "expectedDisplay": "$\\overrightarrow{F}_G = G\\dfrac{M_T m}{r^2}\\overrightarrow{u}_N$, même direction et même sens que $\\overrightarrow{a}_4$."
         },
         {
           "id": "p4",
@@ -455,10 +628,10 @@
             },
             {
               "title": "Validation de la 2e loi de Newton",
-              "content": "L'écart relatif avec $a_4 \\approx 0{,}43\\ \\mathrm{m\\cdot s^{-2}}$ est d'environ $6\\,\\%$ (dû au pas fini $\\Delta t = 1\\ \\mathrm{h}$ sur un arc de cercle). Comme $\\vec{F}_G$ et $\\vec{a}$ ont même direction, même sens et $F_G/m \\approx a$, on valide la 2e loi de Newton : $\\vec{F}_G = m\\vec{a}$."
+              "content": "L'écart relatif avec $a_4 \\approx 0{,}43\\ \\mathrm{m\\cdot s^{-2}}$ est d'environ $6\\,\\%$ (dû au pas fini $\\Delta t = 1\\ \\mathrm{h}$ sur un arc de cercle). Comme $\\overrightarrow{F}_G$ et $\\overrightarrow{a}$ ont même direction, même sens et $F_G/m \\approx a$, on valide la 2e loi de Newton : $\\overrightarrow{F}_G = m\\overrightarrow{a}$."
             }
           ],
-          "expectedDisplay": "$\\dfrac{F_G}{m} \\approx 0{,}455\\ \\mathrm{m\\cdot s^{-2}} \\approx a_4 \\implies \\vec{F}_G = m\\vec{a}$"
+          "expectedDisplay": "$\\dfrac{F_G}{m} \\approx 0{,}455\\ \\mathrm{m\\cdot s^{-2}} \\approx a_4 \\implies \\overrightarrow{F}_G = m\\overrightarrow{a}$"
         },
         {
           "id": "p6",

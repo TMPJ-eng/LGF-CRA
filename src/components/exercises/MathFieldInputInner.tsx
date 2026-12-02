@@ -165,7 +165,7 @@ export default function MathFieldInputInner({
   onChange,
   onSubmit,
   preset = 'maths',
-  placeholder = 'Saisir une réponse mathématique…',
+  placeholder = '\\text{Saisir une réponse mathématique…}',
   readOnly = false,
   disabled = false,
   ariaLabel = 'Champ de saisie mathématique',

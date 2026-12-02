@@ -3,71 +3,248 @@
   "chapterSlug": "sons-doppler",
   "exercices": [
     {
-      "id": "dop-ex-1",
-      "title": "Cinémomètre Doppler et vitesse d'une balle (Bac Amérique du Nord 2024, J2)",
-      "notion": "Effet Doppler et mesure de vitesse",
-      "difficulty": "bac",
-      "estimatedMinutes": 12,
-      "isAnnale": true,
-      "annale": {
-        "session": "Amérique du Nord (Jour 2 — Cinémomètre Doppler)",
-        "annee": 2024,
-        "centre": "Amérique du Nord",
-        "titre": "Mesure de vitesse par effet Doppler (radar)",
-        "sourceName": "Labolycée — Annales Physique-Chimie",
-        "sourceUrl": "https://www.labolycee.org"
-      },
-      "reflexeCle": "Pour un radar (aller-retour de l'onde électromagnétique de célérité $c = 3{,}00 \\times 10^8\\ \\mathrm{m\\cdot s^{-1}}$), utiliser $\\Delta f = \\dfrac{2 v}{c} f_E$ puis convertir $\\mathrm{m\\cdot s^{-1}}$ en $\\mathrm{km\\cdot h^{-1}}$ en multipliant par $3{,}6$.",
-      "context": "Un cinémomètre radar émet une onde électromagnétique de fréquence $f_E = 24{,}0\\ \\mathrm{GHz}$ ($24{,}0 \\times 10^9\\ \\mathrm{Hz}$) en direction d'une balle qui s'approche en ligne droite dans l'axe du faisceau. Le décalage Doppler mesuré entre l'onde émise et l'onde réfléchie vaut $\\Delta f = 4{,}00\\ \\mathrm{kHz}$ ($4{,}00 \\times 10^3\\ \\mathrm{Hz}$).\nDonnée : $c = 3{,}00 \\times 10^8\\ \\mathrm{m\\cdot s^{-1}}$, relation du cinémomètre : $\\Delta f = \\dfrac{2 v}{c} f_E$.",
+      "id": "dop-attenuation-concert",
+      "title": "Concert en plein air & mur antibruit : atténuation géométrique et par absorption",
+      "notion": "Intensité sonore, atténuation géométrique et absorption",
+      "difficulty": "moyen",
+      "estimatedMinutes": 20,
+      "isAnnale": false,
+      "reflexeCle": "En champ libre isotrope : $I = P/(4\\pi d^2)$ et $A_{\\text{géom}} = 20\\log(d_2/d_1)$. Les atténuations en décibels s’additionnent : $L_{\\text{final}} = L_1 - A_{\\text{géom}} - A_{\\text{abs}}$.",
+      "context": "Une enceinte de concert en plein air est modélisée par une source ponctuelle isotrope de puissance acoustique $P = 12{,}6\\ \\mathrm{W}$. On donne $I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$. Un mur antibruit placé à $d_2 = 40{,}0\\ \\mathrm{m}$ possède une atténuation par absorption $A_{\\text{abs}} = 18{,}0\\ \\mathrm{dB}$.",
       "parts": [
         {
           "id": "p1",
-          "label": "Question 1 — Vitesse en m/s",
-          "prompt": "Calculer la vitesse $v$ de la balle en $\\mathrm{m\\cdot s^{-1}}$.",
+          "label": "Question 1 — Intensité sonore à 10,0 m",
+          "prompt": "Calculer l’intensité sonore $I_1$ à la distance $d_1 = 10{,}0\\ \\mathrm{m}$ de l’enceinte (en $\\mathrm{W\\cdot m^{-2}}$).",
           "inputMode": "mathlive",
           "evalMode": "numeric",
-          "expectedLatex": "25",
-          "expectedNumeric": 25,
-          "tolerance": 0.3,
-          "unit": "m/s",
+          "expectedLatex": "0.0100",
+          "expectedNumeric": 0.01,
+          "tolerance": 0.03,
+          "unit": "W·m⁻²",
           "keyboardPreset": "physique",
           "hints": [
-            "Isole $v = \\dfrac{c \\cdot \\Delta f}{2 f_E}$.",
-            "Attention aux préfixes : $\\mathrm{kHz} = 10^3\\ \\mathrm{Hz}$ et $\\mathrm{GHz} = 10^9\\ \\mathrm{Hz}$."
+            "$I_1 = \\dfrac{P}{4\\pi d_1^2}$."
           ],
           "solutionSteps": [
             {
-              "title": "Expression littérale",
-              "content": "$v = \\dfrac{c \\cdot \\Delta f}{2 f_E}$."
-            },
-            {
-              "title": "Application numérique",
-              "content": "$v = \\dfrac{3{,}00 \\times 10^8 \\times 4{,}00 \\times 10^3}{2 \\times 24{,}0 \\times 10^9} = \\dfrac{1{,}20 \\times 10^{12}}{4{,}80 \\times 10^{10}} = 25{,}0\\ \\mathrm{m\\cdot s^{-1}}$."
+              "title": "Propagation sphérique",
+              "content": "$I_1 = \\dfrac{12{,}6}{4\\pi \\times 10{,}0^2} \\approx 1{,}00 \\times 10^{-2}\\ \\mathrm{W\\cdot m^{-2}}$."
             }
           ],
-          "expectedDisplay": "$v = 25{,}0\\ \\mathrm{m\\cdot s^{-1}}$"
+          "expectedDisplay": "$I_1 = 1{,}00 \\times 10^{-2}\\ \\mathrm{W\\cdot m^{-2}}$"
         },
         {
           "id": "p2",
-          "label": "Question 2 — Conversion en km/h",
-          "prompt": "Exprimer cette vitesse en $\\mathrm{km\\cdot h^{-1}}$.",
+          "label": "Question 2 — Niveau d’intensité sonore $L_1$",
+          "prompt": "En déduire le niveau d’intensité sonore $L_1$ à $10{,}0\\ \\mathrm{m}$ (en $\\mathrm{dB}$).",
           "inputMode": "mathlive",
           "evalMode": "numeric",
-          "expectedLatex": "90",
-          "expectedNumeric": 90,
-          "tolerance": 0.5,
-          "unit": "km/h",
+          "expectedLatex": "100",
+          "expectedNumeric": 100,
+          "tolerance": 0.02,
+          "unit": "dB",
           "keyboardPreset": "physique",
           "hints": [
-            "Pour passer de $\\mathrm{m\\cdot s^{-1}}$ à $\\mathrm{km\\cdot h^{-1}}$, multiplie par $3{,}6$."
+            "$L_1 = 10\\log(I_1/I_0)$."
           ],
           "solutionSteps": [
             {
-              "title": "Conversion",
-              "content": "$v = 25{,}0 \\times 3{,}6 = 90{,}0\\ \\mathrm{km\\cdot h^{-1}}$."
+              "title": "Passage en décibels",
+              "content": "$L_1 = 10\\log\\left(\\dfrac{1{,}00\\times 10^{-2}}{1{,}0\\times 10^{-12}}\\right) = 10\\log(10^{10}) = 100\\ \\mathrm{dB}$."
             }
           ],
-          "expectedDisplay": "$v = 90\\ \\mathrm{km\\cdot h^{-1}}$"
+          "expectedDisplay": "$L_1 = 100\\ \\mathrm{dB}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Atténuation géométrique à 40,0 m",
+          "prompt": "Calculer le niveau sonore $L_2$ juste devant le mur antibruit situé à $d_2 = 40{,}0\\ \\mathrm{m}$ (en $\\mathrm{dB}$).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "88.0",
+          "expectedNumeric": 88,
+          "tolerance": 0.02,
+          "unit": "dB",
+          "keyboardPreset": "physique",
+          "hints": [
+            "La distance est multipliée par $4$ ($2$ fois doublée) : $A_{\\text{géom}} = 20\\log(4) \\approx 12{,}0\\ \\mathrm{dB}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Atténuation géométrique",
+              "content": "$A_{\\text{géom}} = 20\\log(40{,}0/10{,}0) = 20\\log(4) \\approx 12{,}0\\ \\mathrm{dB}$, donc $L_2 = 100 - 12{,}0 = 88{,}0\\ \\mathrm{dB}$."
+            }
+          ],
+          "expectedDisplay": "$L_2 = 88{,}0\\ \\mathrm{dB}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Niveau sonore derrière le mur antibruit",
+          "prompt": "Calculer le niveau sonore $L_3$ perçu par un riverain juste derrière le mur antibruit ($A_{\\text{abs}} = 18{,}0\\ \\mathrm{dB}$).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "70.0",
+          "expectedNumeric": 70,
+          "tolerance": 0.02,
+          "unit": "dB",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$L_3 = L_2 - A_{\\text{abs}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Atténuation par absorption",
+              "content": "$L_3 = 88{,}0 - 18{,}0 = 70{,}0\\ \\mathrm{dB}$ (en dessous du seuil de risque de $85\\ \\mathrm{dB}$)."
+            }
+          ],
+          "expectedDisplay": "$L_3 = 70{,}0\\ \\mathrm{dB}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Distance minimale sans mur pour 85 dB",
+          "prompt": "Sans mur antibruit, à quelle distance minimale $d_{\\min}$ de l’enceinte le niveau passe-t-il sous le seuil de risque $85{,}0\\ \\mathrm{dB}$ (en $\\mathrm{m}$, à 3 CS) ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "56.2",
+          "expectedNumeric": 56.2,
+          "tolerance": 0.03,
+          "unit": "m",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$20\\log(d_{\\min}/10{,}0) = 100 - 85{,}0 = 15{,}0 \\implies d_{\\min} = 10{,}0 \\times 10^{15/20}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Inversion du logarithme",
+              "content": "$\\log(d_{\\min}/10{,}0) = 0{,}75 \\implies d_{\\min} = 10{,}0 \\times 10^{0{,}75} \\approx 56{,}2\\ \\mathrm{m}$."
+            }
+          ],
+          "expectedDisplay": "$d_{\\min} = 56{,}2\\ \\mathrm{m}$"
+        }
+      ]
+    },
+    {
+      "id": "dop-astrophysique-redshift",
+      "title": "Astrophysique : décalage spectral (redshift) et vitesse radiale d’une galaxie",
+      "notion": "Effet Doppler-Fizeau en longueur d’onde (redshift)",
+      "difficulty": "moyen",
+      "estimatedMinutes": 15,
+      "isAnnale": false,
+      "reflexeCle": "Si $\\lambda_R > \\lambda_0$, la raie est décalée vers le rouge (redshift) : l’astre s’éloigne. Pour $v \\ll c$, $\\dfrac{|\\lambda_R - \\lambda_0|}{\\lambda_0} = \\dfrac{v}{c}$.",
+      "context": "Dans le spectre d’absorption d’une galaxie lointaine, la raie $\\mathrm{H}\\alpha$ de l’hydrogène est mesurée à la longueur d’onde $\\lambda_R = 669{,}4\\ \\mathrm{nm}$, alors que sa longueur d’onde au laboratoire est $\\lambda_0 = 656{,}3\\ \\mathrm{nm}$. On donne $c = 3{,}00 \\times 10^8\\ \\mathrm{m\\cdot s^{-1}}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Sens du mouvement de la galaxie",
+          "prompt": "En comparant $\\lambda_R$ et $\\lambda_0$, indiquer si la galaxie s’approche ou s’éloigne de la Terre.",
+          "inputMode": "mcq",
+          "choices": [
+            "Elle s’éloigne : $\\lambda_R > \\lambda_0$ correspond à un décalage vers le rouge (redshift)",
+            "Elle s’approche : $\\lambda_R > \\lambda_0$ correspond à un décalage vers le bleu (blueshift)",
+            "Elle est immobile par rapport à la Terre",
+            "On ne peut pas conclure sans connaître la fréquence"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Les longueurs d’onde augmentent du violet ($400\\ \\mathrm{nm}$) vers le rouge ($800\\ \\mathrm{nm}$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Interprétation spectrale",
+              "content": "$\\lambda_R = 669{,}4\\ \\mathrm{nm} > \\lambda_0 = 656{,}3\\ \\mathrm{nm}$ : les fronts d’onde sont étirés (décalage vers le rouge / redshift), donc la galaxie s’éloigne."
+            }
+          ],
+          "expectedDisplay": "La galaxie s’éloigne (redshift)."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Décalage en longueur d’onde $\\Delta\\lambda$",
+          "prompt": "Calculer le décalage $\\Delta\\lambda = \\lambda_R - \\lambda_0$ (en $\\mathrm{nm}$).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "13.1",
+          "expectedNumeric": 13.1,
+          "tolerance": 0.01,
+          "unit": "nm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$\\Delta\\lambda = 669{,}4 - 656{,}3$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul",
+              "content": "$\\Delta\\lambda = 669{,}4 - 656{,}3 = 13{,}1\\ \\mathrm{nm}$."
+            }
+          ],
+          "expectedDisplay": "$\\Delta\\lambda = 13{,}1\\ \\mathrm{nm}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Vitesse radiale $v$ de la galaxie",
+          "prompt": "En utilisant la relation Doppler-Fizeau $\\dfrac{\\Delta\\lambda}{\\lambda_0} = \\dfrac{v}{c}$ (valable pour $v \\ll c$), calculer la vitesse radiale $v$ en $\\mathrm{km\\cdot s^{-1}}$ (à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "5990",
+          "expectedNumeric": 5990,
+          "tolerance": 0.02,
+          "unit": "km·s⁻¹",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Le rapport $\\Delta\\lambda / \\lambda_0$ est sans unité (les $\\mathrm{nm}$ se simplifient) : $v = 3{,}00\\times 10^5 \\times \\dfrac{13{,}1}{656{,}3}\\ \\mathrm{km\\cdot s^{-1}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application numérique",
+              "content": "$v = 3{,}00\\times 10^8 \\times \\dfrac{13{,}1}{656{,}3} = 5{,}99\\times 10^6\\ \\mathrm{m\\cdot s^{-1}} = 5\\,990\\ \\mathrm{km\\cdot s^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$v = 5\\,990\\ \\mathrm{km\\cdot s^{-1}}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Validation de l’approximation $v \\ll c$",
+          "prompt": "Calculer le rapport $v/c$ (en pourcentage, à 2 CS) pour justifier l’usage de la formule approchée.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2.0",
+          "expectedNumeric": 2,
+          "tolerance": 0.05,
+          "unit": "%",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$v/c = \\Delta\\lambda / \\lambda_0 = 13{,}1 / 656{,}3$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Vérification",
+              "content": "$v/c \\approx 0{,}020 = 2{,}0\\,\\% \\ll 1$ : l’approximation non relativiste est bien justifiée."
+            }
+          ],
+          "expectedDisplay": "$v/c = 2{,}0\\,\\% \\ll 1$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Cas d’un récepteur mobile",
+          "prompt": "Si un détecteur se rapproche à vitesse $v_R$ d’une source sonore **fixe** de fréquence $f_E$, quelle est la fréquence perçue $f_R$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "$f_R = f_E\\left(1 + \\dfrac{v_R}{c}\\right)$",
+            "$f_R = f_E\\left(1 - \\dfrac{v_R}{c}\\right)$",
+            "$f_R = \\dfrac{f_E}{1 + v_R/c}$",
+            "$f_R = f_E$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Pour un récepteur mobile, $v_R/c$ est au numérateur, avec le signe $+$ à l’approche ($f_R > f_E$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Récepteur mobile",
+              "content": "À l’approche d’une source fixe, le récepteur croise plus de fronts d’onde par seconde : $f_R = f_E(1 + v_R/c)$."
+            }
+          ],
+          "expectedDisplay": "$f_R = f_E\\left(1 + \\dfrac{v_R}{c}\\right)$"
         }
       ]
     },

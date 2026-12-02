@@ -63,70 +63,55 @@ export function SubjectChaptersView({ subject, chapters }: SubjectChaptersViewPr
             const pct = computeChapterPercent(ch, prog);
 
             return (
-              <Link
+              <div
                 key={ch.chapterSlug}
-                href={`/matiere/${ch.subject}/${ch.chapterSlug}/`}
-                className="group block rounded-2xl border border-border bg-surface p-5 shadow-xs transition-all hover:border-ink-muted/60 hover:bg-subtle/30"
+                className="group rounded-2xl border border-border bg-surface p-5 shadow-xs transition-all hover:border-ink-muted/60"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-md bg-subtle px-2 py-0.5 font-mono text-xs font-semibold text-ink-secondary">
-                        Chapitre {ch.frontmatter.chapterNumber}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-xs text-ink-muted">
-                        <Clock className="h-3 w-3" />
-                        {ch.frontmatter.estimatedMinutes} min
-                      </span>
-                      {prog?.courseRead && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
-                          <CheckCircle2 className="h-3 w-3" />
-                          Lu
+                <Link
+                  href={`/matiere/${ch.subject}/${ch.chapterSlug}/`}
+                  className="block"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-md bg-subtle px-2 py-0.5 font-mono text-xs font-semibold text-ink-secondary">
+                          Chapitre {ch.frontmatter.chapterNumber}
                         </span>
-                      )}
-                    </div>
-
-                    <h3 className="mt-2 text-base font-semibold text-ink">
-                      {ch.frontmatter.title}
-                    </h3>
-                    {ch.frontmatter.subtitle && (
-                      <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
-                        {ch.frontmatter.subtitle}
-                      </p>
-                    )}
-
-                    <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-ink-muted">
-                      <span>{ch.quizCount} QCM</span>
-                      <span>·</span>
-                      <span>{ch.flashcardCount} flashcards</span>
-                      <span>·</span>
-                      <span>{ch.exerciseCount} exercices</span>
-                      {ch.annaleCount > 0 && (
-                        <>
-                          <span>·</span>
-                          <span className="font-medium text-indigo-700 dark:text-indigo-300">
-                            {ch.annaleCount} annale{ch.annaleCount > 1 ? 's' : ''}
+                        <span className="inline-flex items-center gap-1 text-xs text-ink-muted">
+                          <Clock className="h-3 w-3" />
+                          {ch.frontmatter.estimatedMinutes} min
+                        </span>
+                        {prog?.courseRead && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                            <CheckCircle2 className="h-3 w-3" />
+                            Lu
                           </span>
-                        </>
-                      )}
-                      {prog?.bestQuizScore !== null && prog?.bestQuizScore !== undefined && (
-                        <>
-                          <span>·</span>
-                          <span className="font-medium text-ink">
+                        )}
+                        {prog?.bestQuizScore !== null && prog?.bestQuizScore !== undefined && (
+                          <span className="rounded-full bg-subtle px-2 py-0.5 text-[11px] font-medium text-ink">
                             Record quiz : {prog.bestQuizScore}/20
                           </span>
-                        </>
+                        )}
+                      </div>
+
+                      <h3 className="mt-2 text-base font-semibold text-ink group-hover:underline">
+                        {ch.frontmatter.title}
+                      </h3>
+                      {ch.frontmatter.subtitle && (
+                        <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
+                          {ch.frontmatter.subtitle}
+                        </p>
                       )}
                     </div>
-                  </div>
 
-                  <div className="flex shrink-0 flex-col items-end gap-2">
-                    <span className="font-mono text-xs font-semibold text-ink-secondary">
-                      {pct}%
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-ink-muted transition-transform group-hover:translate-x-0.5" />
+                    <div className="flex shrink-0 flex-col items-end gap-2">
+                      <span className="font-mono text-xs font-semibold text-ink-secondary">
+                        {pct}%
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-ink-muted transition-transform group-hover:translate-x-0.5" />
+                    </div>
                   </div>
-                </div>
+                </Link>
 
                 <div className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-subtle">
                   <div
@@ -134,7 +119,36 @@ export function SubjectChaptersView({ subject, chapters }: SubjectChaptersViewPr
                     style={{ width: `${pct}%` }}
                   />
                 </div>
-              </Link>
+
+                {/* Direct 1-click tab shortcuts */}
+                <div className="mt-3.5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
+                  <Link
+                    href={`/matiere/${ch.subject}/${ch.chapterSlug}/`}
+                    className="rounded-lg border border-border bg-subtle/60 px-2.5 py-1 text-ink-secondary transition-colors hover:border-ink-muted hover:text-ink"
+                  >
+                    Cours
+                  </Link>
+                  <Link
+                    href={`/matiere/${ch.subject}/${ch.chapterSlug}/?tab=quiz`}
+                    className="rounded-lg border border-border bg-subtle/60 px-2.5 py-1 text-ink-secondary transition-colors hover:border-ink-muted hover:text-ink"
+                  >
+                    Quiz ({ch.quizCount})
+                  </Link>
+                  <Link
+                    href={`/matiere/${ch.subject}/${ch.chapterSlug}/?tab=flashcards`}
+                    className="rounded-lg border border-border bg-subtle/60 px-2.5 py-1 text-ink-secondary transition-colors hover:border-ink-muted hover:text-ink"
+                  >
+                    Flashcards ({ch.flashcardCount})
+                  </Link>
+                  <Link
+                    href={`/matiere/${ch.subject}/${ch.chapterSlug}/?tab=exercices`}
+                    className="rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-indigo-700 transition-colors hover:bg-indigo-500/20 dark:text-indigo-300"
+                  >
+                    Exercices ({ch.exerciseCount})
+                    {ch.annaleCount > 0 ? ` · ${ch.annaleCount} annale${ch.annaleCount > 1 ? 's' : ''}` : ''}
+                  </Link>
+                </div>
+              </div>
             );
           })}
         </div>

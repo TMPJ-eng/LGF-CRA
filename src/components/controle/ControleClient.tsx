@@ -1,9 +1,12 @@
 'use client';
 
 import {
+  BookOpen,
   CheckCircle2,
   ClipboardCheck,
   Clock,
+  Eye,
+  EyeOff,
   FileText,
   History,
   Layers,
@@ -14,6 +17,7 @@ import {
   Sparkles,
   XCircle,
 } from 'lucide-react';
+import Link from 'next/link';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { ExerciseRunner, type PartSelfStatus } from '@/components/exercises/ExerciseRunner';
@@ -124,6 +128,7 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
   const [exerciseLimit, setExerciseLimit] = useState<number>(2);
   const [longOnly, setLongOnly] = useState<boolean>(true);
   const [variableMode, setVariableMode] = useState<boolean>(false);
+  const [blindMode, setBlindMode] = useState<boolean>(false);
   const [durationMin, setDurationMin] = useState<number>(60);
 
   const [phase, setPhase] = useState<'setup' | 'running' | 'summary'>('setup');
@@ -659,6 +664,16 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
                         <p className="mt-1 text-[11px] leading-snug text-ink-muted">
                           {ds.subtitle}
                         </p>
+                        <div className="mt-2 flex flex-wrap gap-1">
+                          {Array.from(new Set(ds.exercices.map((e) => e.chapterTitle))).map((chTitle) => (
+                            <span
+                              key={chTitle}
+                              className="rounded-md border border-border-subtle bg-subtle px-1.5 py-0.5 text-[10px] font-medium text-ink-secondary"
+                            >
+                              {chTitle.split(':')[0]?.trim()}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                       <p className="mt-2.5 text-[11px] font-medium text-ink-secondary">
                         {ds.exercices.length} gros blocs · {totalParts} questions corrigées →
@@ -1015,7 +1030,19 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
               )}
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <button
+                type="button"
+                onClick={() => setBlindMode((b) => !b)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-subtle px-2.5 py-1 text-xs font-medium text-ink-secondary transition-colors hover:text-ink"
+                title="Masquer les noms de chapitres pendant le chrono pour s'entraîner comme au vrai Bac"
+              >
+                {blindMode ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                <span className="hidden sm:inline">
+                  {blindMode ? 'Afficher chapitres' : 'Mode aveugle'}
+                </span>
+              </button>
+
               <span
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1 font-mono text-sm font-semibold ${
                   remainingSec <= 60
@@ -1053,27 +1080,42 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
                           : 'border-border bg-surface text-ink-secondary hover:bg-subtle'
                       }`}
                     >
-                      Exercice {idx + 1} · {exItem.chapterTitle}
+                      Exercice {idx + 1}
+                      {!blindMode && ` · ${exItem.chapterTitle}`}
                     </button>
                   ))}
                 </div>
 
-                {examExercises[currentExIdx] &&
-                  PARAMETRIC_TEMPLATES.some(
-                    (t) =>
-                      t.subject === subject &&
-                      t.chapterSlug === examExercises[currentExIdx].chapterSlug
-                  ) && (
-                    <button
-                      type="button"
-                      data-testid="regenerate-values-btn"
-                      onClick={regenerateCurrentExercise}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/35 bg-indigo-500/10 px-3 py-1.5 text-xs font-medium text-indigo-700 transition-colors hover:bg-indigo-500/20 dark:text-indigo-300"
+                <div className="flex flex-wrap items-center gap-2">
+                  {!blindMode && examExercises[currentExIdx] && (
+                    <Link
+                      href={`/matiere/${subject}/${examExercises[currentExIdx].chapterSlug}/`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-ink-muted hover:text-ink"
                     >
-                      <RefreshCw className="h-3.5 w-3.5" />
-                      <span>Nouvelles valeurs</span>
-                    </button>
+                      <BookOpen className="h-3.5 w-3.5" />
+                      <span>Fiche : {examExercises[currentExIdx].chapterTitle}</span>
+                    </Link>
                   )}
+
+                  {examExercises[currentExIdx] &&
+                    PARAMETRIC_TEMPLATES.some(
+                      (t) =>
+                        t.subject === subject &&
+                        t.chapterSlug === examExercises[currentExIdx].chapterSlug
+                    ) && (
+                      <button
+                        type="button"
+                        data-testid="regenerate-values-btn"
+                        onClick={regenerateCurrentExercise}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/35 bg-indigo-500/10 px-3 py-1.5 text-xs font-medium text-indigo-700 transition-colors hover:bg-indigo-500/20 dark:text-indigo-300"
+                      >
+                        <RefreshCw className="h-3.5 w-3.5" />
+                        <span>Nouvelles valeurs</span>
+                      </button>
+                    )}
+                </div>
               </div>
 
               {examExercises[currentExIdx] && (
@@ -1255,7 +1297,16 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
                     key={exItem.exercise.id}
                     className="rounded-xl border border-border bg-surface p-4 text-xs"
                   >
-                    <p className="font-semibold text-ink">{exItem.exercise.title}</p>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="font-semibold text-ink">{exItem.exercise.title}</p>
+                      <Link
+                        href={`/matiere/${subject}/${exItem.chapterSlug}/`}
+                        className="inline-flex items-center gap-1 rounded-lg border border-border bg-subtle px-2.5 py-1 text-[11px] font-medium text-ink-secondary transition-colors hover:border-ink-muted hover:text-ink"
+                      >
+                        <BookOpen className="h-3 w-3" />
+                        <span>Revoir : {exItem.chapterTitle}</span>
+                      </Link>
+                    </div>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {exItem.exercise.parts.map((p, idx) => {
                         const st = stMap[p.id];
