@@ -18,6 +18,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
   const isCoursActive = pathname === '/' || pathname.startsWith('/matiere');
   const isAnnalesActive = pathname.startsWith('/annales');
   const isControleActive = pathname.startsWith('/controle');
+  const isReviewActive = pathname.startsWith('/a-revoir');
   const isOutilsActive = pathname.startsWith('/outils');
 
   return (
@@ -67,6 +68,16 @@ export function Header({ onOpenSearch }: HeaderProps) {
               }`}
             >
               Contrôle
+            </Link>
+            <Link
+              href="/a-revoir/"
+              className={`rounded-lg px-2 py-1.5 text-xs font-medium transition-colors sm:px-2.5 sm:text-sm ${
+                isReviewActive
+                  ? 'bg-subtle text-ink'
+                  : 'text-ink-secondary hover:bg-subtle/60 hover:text-ink'
+              }`}
+            >
+              À revoir
             </Link>
             <Link
               href="/outils/"

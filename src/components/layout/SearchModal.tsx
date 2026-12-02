@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Calculator, ClipboardCheck, Search, X } from 'luc
 import { useRouter } from 'next/navigation';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { MathText } from '@/components/ui/MathText';
 import { isValidSubjectId, SUBJECTS } from '@/lib/subjects';
 import type { SearchIndexItem, SearchItemKind } from '@/types/content';
 
@@ -306,7 +307,7 @@ function SearchModalDialog({ onClose }: { onClose: () => void }) {
                                 }`}
                               />
                               <span className="truncate text-sm font-medium text-ink">
-                                {item.title}
+                                <MathText text={item.title} />
                               </span>
                               {item.badge && (
                                 <span className="shrink-0 rounded-md border border-border-subtle bg-canvas px-1.5 py-0.5 text-[10px] font-medium text-ink-secondary">
@@ -316,12 +317,12 @@ function SearchModalDialog({ onClose }: { onClose: () => void }) {
                             </div>
                             {item.subtitle && (
                               <div className="mt-0.5 truncate pl-4 text-xs text-ink-secondary">
-                                {item.subtitle}
+                                <MathText text={item.subtitle} />
                               </div>
                             )}
-                            {item.snippet && (
+                            {item.snippet && item.snippet !== item.subtitle && (
                               <div className="mt-0.5 line-clamp-1 pl-4 text-xs text-ink-muted">
-                                {item.snippet}
+                                <MathText text={item.snippet} />
                               </div>
                             )}
                           </div>
@@ -338,7 +339,9 @@ function SearchModalDialog({ onClose }: { onClose: () => void }) {
 
         <div className="flex items-center justify-between border-t border-border-subtle bg-subtle/40 px-4 py-2 text-[11px] text-ink-muted">
           <span>↑↓ Naviguer · Entrée Ouvrir · Échap Fermer</span>
-          <span>{items.length} entrées indexées</span>
+          <span>
+            {loading ? 'Chargement de l’index…' : `${items.length} entrées indexées`}
+          </span>
         </div>
       </div>
     </div>

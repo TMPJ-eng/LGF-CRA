@@ -1,0 +1,17 @@
+{
+  "name": "Bac Révision — Terminale Générale",
+  "short_name": "Bac Révision",
+  "description": "Cours complets, quiz, flashcards, annales et contrôles blancs de Terminale Générale.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#18181B",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -11,6 +11,7 @@ const eslintConfig = [
       '_next/**',
       '_not-found/**',
       '404/**',
+      'a-revoir/**',
       'annales/**',
       'controle/**',
       'matiere/**',

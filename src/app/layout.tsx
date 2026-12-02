@@ -13,10 +13,17 @@ import { PomodoroProvider } from '@/components/providers/PomodoroProvider';
 import { StorageProvider } from '@/components/providers/StorageProvider';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/+$/, '');
+
 export const metadata: Metadata = {
   title: 'Bac Révision — Terminale Générale',
   description:
-    'Plateforme de révision du Baccalauréat Général : Mathématiques, Physique-Chimie, Philosophie et Histoire.',
+    'Plateforme de révision du Baccalauréat Général : Mathématiques, Physique-Chimie, Philosophie, Histoire et Géographie.',
+  manifest: `${basePath}/manifest.webmanifest`,
+  icons: {
+    icon: `${basePath}/icon.svg`,
+    apple: `${basePath}/icon.svg`,
+  },
 };
 
 const ANTI_FOUC_SCRIPT = `(function(){try{var raw=localStorage.getItem('bac_revision_state_v1');var parsed=raw?JSON.parse(raw):null;var theme=parsed&&parsed.theme?parsed.theme:'system';var isDark=theme==='dark'||(theme!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',isDark);document.documentElement.style.colorScheme=isDark?'dark':'light';}catch(e){}})();`;

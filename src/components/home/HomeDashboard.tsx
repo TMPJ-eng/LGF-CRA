@@ -8,11 +8,12 @@ import {
   ClipboardCheck,
   Download,
   History,
+  Link2,
   Upload,
   Users,
 } from 'lucide-react';
 import Link from 'next/link';
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useStorage } from '@/components/providers/StorageProvider';
 import { chapterKey } from '@/lib/storage';
@@ -46,6 +47,54 @@ export function HomeDashboard({ chapters }: HomeDashboardProps) {
   const { state, hydrated, exportJson, importJson } = useStorage();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [importMsg, setImportMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  // Auto-import progression from #sync=... link when switching devices
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const hash = window.location.hash;
+    if (!hash.startsWith('#sync=')) return;
+    const encoded = hash.slice(6);
+    if (!encoded) return;
+    try {
+      const b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+      const binary = atob(b64);
+      const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+      const jsonText = new TextDecoder().decode(bytes);
+      const res = importJson(jsonText, 'merge');
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      if (res.ok) {
+        setImportMsg({
+          ok: true,
+          text: `Progression synchronisée depuis le lien (${res.chaptersCount} chapitre(s), ${res.controleCount} contrôle(s)).`,
+        });
+      } else {
+        setImportMsg({ ok: false, text: res.error });
+      }
+    } catch {
+      setImportMsg({ ok: false, text: 'Lien de synchronisation invalide ou corrompu.' });
+    }
+  }, [importJson]);
+
+  const handleCopySyncLink = async () => {
+    try {
+      const json = exportJson();
+      const bytes = new TextEncoder().encode(json);
+      let binary = '';
+      for (const b of bytes) binary += String.fromCharCode(b);
+      const b64url = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      const syncUrl = `${window.location.origin}${window.location.pathname}#sync=${b64url}`;
+      await navigator.clipboard.writeText(syncUrl);
+      setImportMsg({
+        ok: true,
+        text: 'Lien de synchronisation copié ! Ouvre-le sur ton téléphone ou un autre ordinateur pour récupérer ta progression.',
+      });
+    } catch {
+      setImportMsg({
+        ok: false,
+        text: 'Impossible de copier le lien automatiquement. Utilise « Exporter .json ».',
+      });
+    }
+  };
 
   const lastVisitedSummary = useMemo(() => {
     if (!hydrated || !state.lastVisitedChapter) return null;
@@ -267,6 +316,14 @@ export function HomeDashboard({ chapters }: HomeDashboardProps) {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={handleCopySyncLink}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-xs font-medium text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
+          >
+            <Link2 className="h-3.5 w-3.5" />
+            <span>Lien synchro</span>
+          </button>
+          <button
+            type="button"
             onClick={handleExport}
             className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-xs font-medium text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
           >
@@ -308,13 +365,32 @@ export function HomeDashboard({ chapters }: HomeDashboardProps) {
         <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-ink-secondary">
           <Users className="h-4 w-4" />
         </span>
-        <div className="text-xs leading-relaxed text-ink-secondary sm:text-sm">
+        <div className="flex-1 text-xs leading-relaxed text-ink-secondary sm:text-sm">
           <p className="font-semibold text-ink">Projet collaboratif</p>
           <p className="mt-0.5">
             Cette plateforme de révision de Terminale est un projet collaboratif ouvert. Si vous
             souhaitez participer à son enrichissement (ajout ou mise à jour de chapitres, fiches ou
-            exercices), n’hésitez pas à manifester votre intérêt pour contribuer.
+            exercices), vous pouvez contribuer directement sur GitHub.
           </p>
+          <div className="mt-2.5 flex flex-wrap items-center gap-3 text-xs font-medium">
+            <a
+              href="https://github.com/TMPJ-eng/LGF-CRA"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-ink underline decoration-border underline-offset-4 hover:decoration-ink"
+            >
+              <span>Voir le dépôt GitHub</span>
+              <ArrowRight className="h-3 w-3" />
+            </a>
+            <a
+              href="https://github.com/TMPJ-eng/LGF-CRA/issues/new"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-ink-secondary underline decoration-border underline-offset-4 hover:text-ink hover:decoration-ink"
+            >
+              <span>Proposer un cours ou signaler une erreur</span>
+            </a>
+          </div>
         </div>
       </section>
     </div>

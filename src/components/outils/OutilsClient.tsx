@@ -435,7 +435,9 @@ export function OutilsClient() {
                   <BookMarked className="h-4 w-4 text-ink-muted" />
                   <h3 className="text-sm font-semibold text-ink">{fiche.title}</h3>
                 </div>
-                <p className="mt-1.5 text-xs text-ink-secondary">{fiche.summary}</p>
+                <p className="mt-1.5 text-xs text-ink-secondary">
+                  <MathText text={fiche.summary} />
+                </p>
                 <div className="mt-3 space-y-1.5 rounded-xl bg-subtle/60 p-3 text-sm">
                   {fiche.formulasLatex.map((f, i) => (
                     <div key={i}>

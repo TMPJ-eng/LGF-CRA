@@ -37,6 +37,7 @@ La **diffraction** est le phénomène par lequel une onde qui rencontre une ouve
 
 :::formule[Écart angulaire $\theta$ et largeur $L$ de la tache centrale]{usage="Déterminer le diamètre $a$ d'un cheveu/fil ou la largeur d'une fente à partir de la figure de diffraction sur un écran à distance $D$" units="$\theta$ en $\mathrm{rad}$ ; $\lambda, a, L, D$ TOUS convertis en mètres ($\mathrm{m}$)" trap="$\theta$ est le DEMI-angle au sommet de la tache centrale : $\tan\theta = \frac{L/2}{D} = \frac{L}{2D}$, d'où le facteur $2$ dans $L = \frac{2\lambda D}{a}$ ! Les taches latérales ont pour largeur $L/2$"}
 $$\theta = \dfrac{\lambda}{a} \qquad \text{et (petits angles)} \qquad \tan\theta \approx \theta = \dfrac{L}{2D} \implies L = \dfrac{2\lambda D}{a}$$
+
 *Méthode expérimentale :* Pour mesurer un fil inconnu avec précision, on trace la droite d'étalonnage **$L = f\!\left(\dfrac{1}{a}\right)$** avec des fils calibrés : c'est une droite passant par l'origine de pente $2\lambda D$.
 :::
 

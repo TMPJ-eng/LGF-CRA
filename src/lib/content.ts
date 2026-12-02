@@ -249,3 +249,62 @@ export async function getAllExercisePoolsForControle(): Promise<ControleExercise
 
   return pools;
 }
+
+export interface ReviewChapterPool {
+  subject: SubjectId;
+  chapterSlug: string;
+  chapterTitle: string;
+  flashcards: Array<{
+    id: string;
+    notion: string;
+    category: string;
+    front: string;
+    back: string;
+  }>;
+  exercices: Array<{
+    id: string;
+    title: string;
+    notion: string;
+    difficulty: string;
+  }>;
+}
+
+export async function getAllReviewPools(): Promise<ReviewChapterPool[]> {
+  const chapters = await getAllChapters();
+  const pools: ReviewChapterPool[] = [];
+
+  for (const ch of chapters) {
+    const chapterDir = path.join(CONTENT_DIR, ch.subject, ch.chapterSlug);
+    const fcFile = readJsonSafe<FlashcardsFile>(path.join(chapterDir, 'flashcards.json'), {
+      subject: ch.subject,
+      chapterSlug: ch.chapterSlug,
+      cards: [],
+    });
+    const exFile = readJsonSafe<ExercicesFile>(path.join(chapterDir, 'exercices.json'), {
+      subject: ch.subject,
+      chapterSlug: ch.chapterSlug,
+      exercices: [],
+    });
+
+    pools.push({
+      subject: ch.subject,
+      chapterSlug: ch.chapterSlug,
+      chapterTitle: ch.frontmatter.title,
+      flashcards: (fcFile.cards ?? []).map((c) => ({
+        id: c.id,
+        notion: c.notion,
+        category: c.category,
+        front: c.front,
+        back: c.back,
+      })),
+      exercices: (exFile.exercices ?? []).map((e) => ({
+        id: e.id,
+        title: e.title,
+        notion: e.notion,
+        difficulty: e.difficulty,
+      })),
+    });
+  }
+
+  return pools;
+}

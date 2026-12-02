@@ -67,7 +67,7 @@
         "(u v)' = u'v + uv' \\qquad \\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2} \\qquad (e^{u})' = u' e^{u}"
       ],
       "exampleLatex": "f(x) = (2x+1)e^{-x} \\implies f'(x) = 2e^{-x} + (2x+1)(-e^{-x}) = (-2x+1)e^{-x}",
-      "trap": "Oublier le facteur u'(x) lors de la dérivation d'une composée e^{u(x)} (ex : la dérivée de e^{-x} est -e^{-x}, pas e^{-x} !)."
+      "trap": "Oublier le facteur $u'(x)$ lors de la dérivation d'une composée $e^{u(x)}$ (ex : la dérivée de $e^{-x}$ est $-e^{-x}$, pas $e^{-x}$ !)."
     },
     {
       "id": "trinome",
@@ -103,13 +103,13 @@
         "\\text{Dilution : } C_{\\text{mère}} V_{\\text{mère}} = C_{\\text{fille}} V_{\\text{fille}} \\quad F = \\frac{C_{\\text{mère}}}{C_{\\text{fille}}} = \\frac{V_{\\text{fille}}}{V_{\\text{mère}}}"
       ],
       "exampleLatex": "n(\\text{NaCl}) = \\frac{5,85\\text{ g}}{58,5\\text{ g}\\cdot\\text{mol}^{-1}} = 0,100\\text{ mol}.",
-      "trap": "Confondre masse volumique ρ (g·mL⁻¹ ou kg·m⁻³) et concentration en masse C_m (masse de soluté / volume de solution)."
+      "trap": "Confondre masse volumique $\\rho$ ($\\mathrm{g\\cdot mL^{-1}}$ ou $\\mathrm{kg\\cdot m^{-3}}$) et concentration en masse $C_m$ (masse de soluté / volume de solution)."
     },
     {
       "id": "tableau-avancement",
       "title": "Tableau d'avancement & Réactif limitant",
       "subject": "physique-chimie",
-      "summary": "Méthode pour déterminer x_max, la composition finale et la relation à l'équivalence d'un titrage.",
+      "summary": "Méthode pour déterminer $x_{\\max}$, la composition finale et la relation à l'équivalence d'un titrage.",
       "formulasLatex": [
         "aA + bB \\longrightarrow cC + dD \\qquad x_{\\max} = \\min\\left(\\frac{n_0(A)}{a},\\; \\frac{n_0(B)}{b}\\right)",
         "\\text{Proportions stœchiométriques : } \\frac{n_0(A)}{a} = \\frac{n_0(B)}{b}"

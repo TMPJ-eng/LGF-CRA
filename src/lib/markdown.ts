@@ -66,11 +66,26 @@ function isCalloutType(name: string | undefined): name is CalloutType {
 
 function mdastToPlainText(node: GenericAstNode | undefined): string {
   if (!node) return '';
+  if ((node.type === 'inlineMath' || node.type === 'math') && typeof node.value === 'string') {
+    const expr = node.value.replace(/\s+/g, ' ').trim();
+    return expr ? `$${expr}$` : '';
+  }
   if (typeof node.value === 'string') return node.value;
   if (Array.isArray(node.children)) {
     return node.children.map((child) => mdastToPlainText(child)).join(' ').replace(/\s+/g, ' ').trim();
   }
   return '';
+}
+
+function truncateSafeMath(input: string, maxLen: number): string {
+  if (input.length <= maxLen) return input;
+  const sliced = input.slice(0, maxLen).trimEnd();
+  const dollarCount = (sliced.match(/\$/g) ?? []).length;
+  if (dollarCount % 2 === 1) {
+    const lastDollar = sliced.lastIndexOf('$');
+    return lastDollar > 0 ? sliced.slice(0, lastDollar).trimEnd() : sliced;
+  }
+  return sliced;
 }
 
 function hastToPlainText(node: GenericAstNode | undefined): string {
@@ -495,7 +510,7 @@ export async function extractCourseSearchEntries(
     subject,
     title: frontmatter.title,
     subtitle: frontmatter.subtitle,
-    snippet: `${frontmatter.subtitle} ${frontmatter.keyNotions.join(' · ')}`.trim(),
+    snippet: frontmatter.keyNotions.join(' · ').trim(),
     keywords: [...frontmatter.keyNotions, ...frontmatter.prerequisites],
     href: baseHref,
     badge: `Ch. ${frontmatter.chapterNumber}`,
@@ -524,7 +539,7 @@ export async function extractCourseSearchEntries(
       subject,
       title: c.title,
       subtitle: frontmatter.title,
-      snippet: [c.bodyText, extra].filter(Boolean).join(' — ').slice(0, 220),
+      snippet: truncateSafeMath([c.bodyText, extra].filter(Boolean).join(' — '), 220),
       keywords: [frontmatter.title, c.usage ?? '', c.units ?? ''].filter(Boolean),
       href: `${baseHref}#${c.id}`,
       badge: c.type === 'formule' ? 'Formule' : 'Définition',

@@ -1,9 +1,166 @@
 'use client';
 
 import { Compass } from 'lucide-react';
-import React from 'react';
+import React, { useState } from 'react';
 
 import { MathText } from '@/components/ui/MathText';
+
+function InteractiveDiffraction() {
+  const [slitUm, setSlitUm] = useState(80);
+  // lambda = 633 nm, D = 2.0 m => L(mm) = 2 * 633e-9 * 2.0 / (a * 1e-6) * 1000 = 2532 / a
+  const widthMm = (2532 / slitUm).toFixed(1);
+  const centralPx = Math.min(140, Math.max(34, (2532 / slitUm) * 2.6));
+  const halfC = centralPx / 2;
+  const sideW = centralPx / 2;
+
+  return (
+    <div className="w-full max-w-md space-y-3">
+      <svg viewBox="0 0 320 150" className="w-full text-ink" role="img" aria-label="Simulation interactive de diffraction">
+        <rect x="10" y="18" width="300" height="72" rx="8" fill="#18181B" />
+        {/* Side lobes */}
+        <rect x={160 - halfC - sideW - 8} y="42" width={sideW * 0.72} height="24" rx="12" fill="#EF4444" fillOpacity="0.45" />
+        <rect x={160 + halfC + 8 + sideW * 0.28} y="42" width={sideW * 0.72} height="24" rx="12" fill="#EF4444" fillOpacity="0.45" />
+        {/* Central spot */}
+        <rect x={160 - halfC} y="38" width={centralPx} height="32" rx="16" fill="#EF4444" fillOpacity="0.92" />
+        {/* Dimension arrow for L */}
+        <line x1={160 - halfC} y1="108" x2={160 + halfC} y2="108" stroke="#E11D48" strokeWidth="1.8" />
+        <line x1={160 - halfC} y1="100" x2={160 - halfC} y2="116" stroke="#E11D48" strokeWidth="1.4" />
+        <line x1={160 + halfC} y1="100" x2={160 + halfC} y2="116" stroke="#E11D48" strokeWidth="1.4" />
+        <text x="160" y="132" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#E11D48">
+          L = {widthMm} mm (λ = 633 nm, D = 2,0 m)
+        </text>
+      </svg>
+      <div className="flex items-center justify-between gap-3 text-xs">
+        <label htmlFor="slit-slider" className="font-medium text-ink-secondary">
+          Largeur fente <span className="font-mono font-semibold text-ink">a = {slitUm} µm</span>
+        </label>
+        <input
+          id="slit-slider"
+          type="range"
+          min={40}
+          max={160}
+          step={5}
+          value={slitUm}
+          onChange={(e) => setSlitUm(Number(e.target.value))}
+          className="w-36 accent-rose-600"
+        />
+      </div>
+    </div>
+  );
+}
+
+function InteractiveProjectile() {
+  const [angleDeg, setAngleDeg] = useState(45);
+  const v0 = 20; // m/s
+  const g = 9.81;
+  const rad = (angleDeg * Math.PI) / 180;
+  const range = (v0 * v0 * Math.sin(2 * rad)) / g;
+  const maxH = (v0 * v0 * Math.sin(rad) * Math.sin(rad)) / (2 * g);
+  const maxRangeRef = (v0 * v0) / g; // ~40.77 m
+
+  const pts: string[] = [];
+  for (let i = 0; i <= 24; i += 1) {
+    const x = (range * i) / 24;
+    const y = x * Math.tan(rad) - (g * x * x) / (2 * v0 * v0 * Math.cos(rad) * Math.cos(rad));
+    const sx = 28 + (x / maxRangeRef) * 265;
+    const sy = 152 - (Math.max(0, y) / 22) * 124;
+    pts.push(`${sx.toFixed(1)},${sy.toFixed(1)}`);
+  }
+
+  return (
+    <div className="w-full max-w-md space-y-3">
+      <svg viewBox="0 0 320 172" className="w-full text-ink" role="img" aria-label="Simulation interactive de trajectoire parabolique">
+        <line x1="28" y1="152" x2="305" y2="152" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.2" />
+        <line x1="28" y1="152" x2="28" y2="18" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.2" />
+        <polyline points={pts.join(' ')} fill="none" stroke="#0D9488" strokeWidth="2.4" />
+        <text x="165" y="24" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#0D9488">
+          Portée xP = {range.toFixed(1)} m · Flèche ymax = {maxH.toFixed(1)} m
+        </text>
+        <text x="295" y="166" fontSize="9" fill="currentColor" opacity="0.65">x (m)</text>
+        <text x="14" y="24" fontSize="9" fill="currentColor" opacity="0.65">y</text>
+      </svg>
+      <div className="flex items-center justify-between gap-3 text-xs">
+        <label htmlFor="angle-slider" className="font-medium text-ink-secondary">
+          Angle de tir <span className="font-mono font-semibold text-ink">α = {angleDeg}°</span> (v₀ = 20 m/s)
+        </label>
+        <input
+          id="angle-slider"
+          type="range"
+          min={15}
+          max={75}
+          step={1}
+          value={angleDeg}
+          onChange={(e) => setAngleDeg(Number(e.target.value))}
+          className="w-36 accent-teal-600"
+        />
+      </div>
+    </div>
+  );
+}
+
+function InteractiveTitrage() {
+  const [volMl, setVolMl] = useState(12.5);
+  const ve = 12.5;
+  // Smooth Henderson-like titration curve for weak acid (pKa = 4.8) by strong base
+  const phAt = (v: number) => {
+    if (v <= 0.1) return 2.9;
+    if (v < ve - 0.6) return 4.8 + Math.log10(v / (ve - v));
+    if (v <= ve + 0.6) return 8.4 + ((v - ve) / 0.6) * 2.4;
+    return 11.4 + Math.log10(Math.max(0.2, (v - ve) / 10));
+  };
+
+  const pts: string[] = [];
+  for (let i = 0; i <= 50; i += 1) {
+    const v = (25 * i) / 50;
+    const pH = Math.min(13.5, Math.max(2, phAt(v)));
+    const sx = 32 + (v / 25) * 265;
+    const sy = 152 - (pH / 14) * 130;
+    pts.push(`${sx.toFixed(1)},${sy.toFixed(1)}`);
+  }
+
+  const curPh = Math.min(13.5, Math.max(2, phAt(volMl)));
+  const cx = 32 + (volMl / 25) * 265;
+  const cy = 152 - (curPh / 14) * 130;
+  const phaseLabel =
+    Math.abs(volMl - ve) <= 0.5
+      ? 'Équivalence (V = VE)'
+      : volMl < ve
+        ? 'Avant équivalence (AH en excès)'
+        : 'Après équivalence (HO⁻ en excès)';
+
+  return (
+    <div className="w-full max-w-md space-y-3">
+      <svg viewBox="0 0 320 172" className="w-full text-ink" role="img" aria-label="Courbe interactive de titrage pH-métrique">
+        <line x1="32" y1="152" x2="305" y2="152" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.2" />
+        <line x1="32" y1="152" x2="32" y2="18" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.2" />
+        {/* VE marker */}
+        <line x1={32 + 0.5 * 265} y1="22" x2={32 + 0.5 * 265} y2="152" stroke="#D97706" strokeDasharray="3 3" strokeOpacity="0.7" />
+        <text x={32 + 0.5 * 265} y="165" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#D97706">VE = 12,5 mL</text>
+        <polyline points={pts.join(' ')} fill="none" stroke="#4F46E5" strokeWidth="2.2" />
+        <circle cx={cx} cy={cy} r="5" fill="#E11D48" />
+        <text x="170" y="24" textAnchor="middle" fontSize="9.5" fontWeight="bold" fill="#4F46E5">
+          pH = {curPh.toFixed(1)} · {phaseLabel}
+        </text>
+        <text x="12" y="26" fontSize="9" fill="currentColor" opacity="0.65">pH</text>
+      </svg>
+      <div className="flex items-center justify-between gap-3 text-xs">
+        <label htmlFor="titrage-slider" className="font-medium text-ink-secondary">
+          Volume versé <span className="font-mono font-semibold text-ink">V = {volMl.toFixed(1)} mL</span>
+        </label>
+        <input
+          id="titrage-slider"
+          type="range"
+          min={0}
+          max={25}
+          step={0.5}
+          value={volMl}
+          onChange={(e) => setVolMl(Number(e.target.value))}
+          className="w-36 accent-indigo-600"
+        />
+      </div>
+    </div>
+  );
+}
 
 interface VisualExampleSpec {
   title: string;
@@ -750,7 +907,15 @@ export function CourseVisualExample({ chapterSlug }: { chapterSlug: string }) {
 
       <div className="mt-4 grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="flex justify-center rounded-xl border border-border-subtle bg-surface p-4">
-          {spec.svg}
+          {chapterSlug === 'diffraction-interferences' ? (
+            <InteractiveDiffraction />
+          ) : chapterSlug === 'champ-uniforme' ? (
+            <InteractiveProjectile />
+          ) : chapterSlug === 'methodes-chimiques-analyse' ? (
+            <InteractiveTitrage />
+          ) : (
+            spec.svg
+          )}
         </div>
 
         <ol className="space-y-3">
