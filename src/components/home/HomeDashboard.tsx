@@ -382,14 +382,6 @@ export function HomeDashboard({ chapters }: HomeDashboardProps) {
               <span>Déposer des cours (Google Drive)</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
-            <a
-              href="https://github.com/TMPJ-eng/LGF-CRA"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-ink-secondary underline decoration-border underline-offset-4 hover:text-ink hover:decoration-ink"
-            >
-              <span>Voir le dépôt GitHub</span>
-            </a>
           </div>
         </div>
       </section>
