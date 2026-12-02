@@ -1,0 +1,111 @@
+{
+  "subject": "histoire",
+  "chapterSlug": "mers-oceans-appropriation",
+  "cards": [
+    {
+      "id": "moa-f01",
+      "notion": "Définitions",
+      "category": "definition",
+      "front": "Qu'est-ce que l'**appropriation** d'un espace maritime ?",
+      "back": "Prise de possession et affirmation du contrôle juridique, économique ou militaire d'un territoire maritime par un État (territorialisation des mers)."
+    },
+    {
+      "id": "moa-f02",
+      "notion": "Définitions",
+      "category": "definition",
+      "front": "Qu'est-ce que la **protection** d'un espace maritime ?",
+      "back": "Adoption de mesures (Aires marines protégées, quotas, traités) visant à limiter ou supprimer l'impact négatif des activités humaines sur l'environnement marin."
+    },
+    {
+      "id": "moa-f03",
+      "notion": "Définitions",
+      "category": "definition",
+      "front": "Qu'est-ce que la **liberté de circulation** maritime ?",
+      "back": "Droit garanti par le droit international pour tout type de flux (navires commerciaux, câbles sous-marins) de se déplacer librement en haute mer et dans les ZEE."
+    },
+    {
+      "id": "moa-f04",
+      "notion": "Droit de la mer",
+      "category": "repere",
+      "front": "**Convention de Montego Bay** (**1982**)",
+      "back": "Convention des Nations unies sur le droit de la mer qui fixe les limites de souveraineté et d'exploitation des États : eaux territoriales (12 milles), ZEE (200 milles) et haute mer."
+    },
+    {
+      "id": "moa-f05",
+      "notion": "Eaux territoriales",
+      "category": "formule",
+      "front": "**Eaux territoriales** : distance et souveraineté",
+      "back": "Jusqu'à **12 milles nautiques** (~22 km) des côtes : **souveraineté totale** de l'État riverain (eau, sous-sol, espace aérien), avec droit de passage inoffensif."
+    },
+    {
+      "id": "moa-f06",
+      "notion": "ZEE",
+      "category": "formule",
+      "front": "**Zone économique exclusive (ZEE)** : distance et droits",
+      "back": "Jusqu'à **200 milles nautiques** (~370 km) des côtes : **souveraineté économique** (exploitation exclusive des ressources halieutiques, énergétiques et minérales), mais liberté de circulation maintenue."
+    },
+    {
+      "id": "moa-f07",
+      "notion": "Plateau continental",
+      "category": "formule",
+      "front": "Extension du **plateau continental**",
+      "back": "Un État peut demander à l'ONU l'extension de ses droits sur les ressources du sol et du sous-sol jusqu'à **350 milles nautiques** (enjeu majeur en Arctique)."
+    },
+    {
+      "id": "moa-f08",
+      "notion": "Haute mer",
+      "category": "definition",
+      "front": "**Haute mer (eaux internationales)**",
+      "back": "Espace situé au-delà des 200 milles (ZEE) : espace de **libre circulation** n'appartenant à aucun État, où l'exploitation des fonds marins est réglementée par l'**ONU**."
+    },
+    {
+      "id": "moa-f09",
+      "notion": "Piège",
+      "category": "piege",
+      "front": "Un État peut-il interdire le passage des navires commerciaux dans sa ZEE ?",
+      "back": "**Non.** La ZEE confère uniquement une **souveraineté économique** sur les ressources ; la liberté de circulation y reste garantie."
+    },
+    {
+      "id": "moa-f10",
+      "notion": "Étude de cas Arctique",
+      "category": "repere",
+      "front": "Les **5 États riverains** de l'océan Arctique",
+      "back": "**Russie, Canada, États-Unis, Norvège et Danemark** (via le Groenland)."
+    },
+    {
+      "id": "moa-f11",
+      "notion": "Étude de cas Arctique",
+      "category": "repere",
+      "front": "Enjeux économiques de l'océan Arctique",
+      "back": "Fonte de la banquise → accès à d'importantes réserves d'hydrocarbures/minerais et ouverture saisonnière des **routes du Nord-Est et du Nord-Ouest** (-40 % de temps Asie-Europe, mais danger des icebergs)."
+    },
+    {
+      "id": "moa-f12",
+      "notion": "Gouvernance Arctique",
+      "category": "repere",
+      "front": "**Conseil de l'Arctique** (1996) et acteurs non étatiques",
+      "back": "Forum de coopération scientifique et environnementale entre États arctiques (associant les peuples autochtones comme les **Inuits**), face aux intérêts de la Chine et aux alertes des ONG."
+    },
+    {
+      "id": "moa-f13",
+      "notion": "Tensions maritimes",
+      "category": "repere",
+      "front": "Principales zones de tensions et de piraterie",
+      "back": "Tensions de ZEE en **mer de Chine méridionale** et **Méditerranée orientale** ; piraterie et crises autour des détroits (**Malacca, golfe de Guinée, Bab el-Mandeb, Ormuz**)."
+    },
+    {
+      "id": "moa-f14",
+      "notion": "Protection",
+      "category": "definition",
+      "front": "Que sont les **Aires marines protégées (AMP)** ?",
+      "back": "Espaces maritimes délimités où les activités humaines (pêche, extraction) sont réglementées ou interdites afin de préserver la biodiversité et les écosystèmes marins."
+    },
+    {
+      "id": "moa-f15",
+      "notion": "Méthode Bac",
+      "category": "methode",
+      "front": "Comment articuler les échelles dans un sujet sur l'appropriation des mers ?",
+      "back": "Croiser l'échelle **locale** (littoraux, AMP, Inuits), **nationale** (ZEE, marines de guerre), **régionale** (Arctique, mer de Chine, Conseil de l'Arctique) et **mondiale** (ONU, Montego Bay, haute mer)."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "subject": "histoire",
+  "chapterSlug": "seconde-guerre-mondiale",
+  "cards": [
+    {
+      "id": "sgm-f01",
+      "notion": "Bilan et nature",
+      "category": "definition",
+      "front": "Pourquoi parle-t-on de **guerre totale** et de **guerre d'anéantissement** ?",
+      "back": "**60 millions de morts**. **Guerre totale** : mobilisation de toutes les ressources, populations et technologies. **Guerre d'anéantissement** : objectif idéologique et racial de détruire des populations entières (Juifs, Tziganes, Slaves, opposants)."
+    },
+    {
+      "id": "sgm-f02",
+      "notion": "Blitzkrieg",
+      "category": "definition",
+      "front": "Qu'est-ce que la **Blitzkrieg** (10 mai 1940) ?",
+      "back": "« Guerre éclair » fondée sur l'action combinée des blindés et de l'aviation : elle met fin à la « drôle de guerre », traverse les Ardennes et provoque la défaite française en quelques semaines."
+    },
+    {
+      "id": "sgm-f03",
+      "notion": "Front de l'Est",
+      "category": "repere",
+      "front": "Opération **Barbarossa** (**22 juin 1941**)",
+      "back": "Invasion de l'URSS par l'Allemagne nazie (rupture du pacte germano-soviétique) : guerre idéologique contre le communisme et guerre raciale pour le *Lebensraum* (~15 millions de civils soviétiques morts)."
+    },
+    {
+      "id": "sgm-f04",
+      "notion": "Mondialisation",
+      "category": "repere",
+      "front": "**Pearl Harbor** (**7 décembre 1941**) et **Victory Program** (janvier 1942)",
+      "back": "L'attaque surprise japonaise contre Pearl Harbor (Hawaï) fait entrer les États-Unis en guerre. Roosevelt lance le *Victory Program*, faisant des États-Unis le « grand arsenal des démocraties »."
+    },
+    {
+      "id": "sgm-f05",
+      "notion": "Tournants",
+      "category": "formule",
+      "front": "Les 3 grands tournants militaires de **1942-1943**",
+      "back": "1) **Midway** (juin 1942, Pacifique) · 2) **El-Alamein** (3 nov. 1942, Afrique) · 3) **Stalingrad** (capitulation de von Paulus le 2 février 1943, URSS)."
+    },
+    {
+      "id": "sgm-f06",
+      "notion": "Offensives alliées",
+      "category": "formule",
+      "front": "Les 3 grandes opérations de **1944** contre l'Allemagne",
+      "back": "- **Overlord** (6 juin 1944) : débarquement allié en Normandie (Eisenhower)\n- **Dragoon** (15 août 1944) : débarquement en Provence\n- **Bagration** : grande contre-offensive soviétique à l'Est."
+    },
+    {
+      "id": "sgm-f07",
+      "notion": "Fin de la guerre",
+      "category": "repere",
+      "front": "**8 mai 1945**, **6 et 9 août 1945**, **2 septembre 1945**",
+      "back": "**8 mai** : capitulation de l'Allemagne (après le suicide d'Hitler le 30 avril). **6 et 9 août** : bombes atomiques américaines sur **Hiroshima** et **Nagasaki** (décision de Truman). **2 septembre** : capitulation du Japon (Hirohito)."
+    },
+    {
+      "id": "sgm-f08",
+      "notion": "Crimes de masse",
+      "category": "repere",
+      "front": "**Katyn** (1940), **Nankin** (1937) et **Dresde**",
+      "back": "- **Katyn** : 22 000 officiers polonais exécutés par les Soviétiques.\n- **Nankin** : massacre japonais en Chine (plus travail forcé, expériences chimiques, > 200 000 « femmes de réconfort »).\n- **Dresde** : symbole des bombardements stratégiques sur les civils."
+    },
+    {
+      "id": "sgm-f09",
+      "notion": "Shoah",
+      "category": "definition",
+      "front": "Rôle des **Einsatzgruppen** (dès août 1941)",
+      "back": "Unités mobiles de tuerie nazies opérant à l'arrière du front de l'Est : elles fusillent systématiquement les Juifs et cadres communistes, marquant le début de la **Shoah**."
+    },
+    {
+      "id": "sgm-f10",
+      "notion": "Shoah",
+      "category": "repere",
+      "front": "**Conférence de Wannsee** (**20 janvier 1942**) et **Auschwitz-Birkenau**",
+      "back": "À Wannsee, les nazis organisent la **« Solution finale »** : déportation des Juifs de toute l'Europe vers les camps comme Auschwitz-Birkenau (sélection, chambres à gaz, travail forcé). Bilan : **6 millions de Juifs** assassinés (plus génocide des Tziganes)."
+    },
+    {
+      "id": "sgm-f11",
+      "notion": "Défaite de 1940",
+      "category": "repere",
+      "front": "Bilan de la défaite française (mai-juin 1940) et **armistice du 22 juin 1940**",
+      "back": "**60 000 soldats morts**, **2 millions de prisonniers**, **8 millions de civils** sur les routes de l'exode. Pétain signe l'armistice à **Rethondes** le 22 juin 1940 ; il obtient les pleins pouvoirs le **10 juillet 1940** (régime de Vichy)."
+    },
+    {
+      "id": "sgm-f12",
+      "notion": "Vichy",
+      "category": "definition",
+      "front": "**Révolution nationale** et **entrevue de Montoire** (octobre 1940)",
+      "back": "Régime autoritaire et antirépublicain de Pétain (*« Travail, Famille, Patrie »*). À **Montoire** (octobre 1940), Pétain engage officiellement la France dans la **collaboration d'État** avec l'Allemagne nazie."
+    },
+    {
+      "id": "sgm-f13",
+      "notion": "Collaboration",
+      "category": "repere",
+      "front": "**Rafle du Vel' d'Hiv** (**16 juillet 1942**)",
+      "back": "Près de **13 000 Juifs étrangers** sont raflés en région parisienne et regroupés au Vélodrome d'Hiver avant d'être déportés à Auschwitz. Elle s'inscrit dans la politique antisémite de Vichy (statut des Juifs dès 1940)."
+    },
+    {
+      "id": "sgm-f14",
+      "notion": "Radicalisation de Vichy",
+      "category": "repere",
+      "front": "**Milice** (janvier 1943) et **STO** (février 1943)",
+      "back": "Instaurés par **Pierre Laval** : la **Milice** traque Juifs et résistants aux côtés de la Gestapo ; le **STO** (Service du travail obligatoire) envoie de jeunes Français travailler en Allemagne, ce qui pousse de nombreux réfractaires vers la Résistance."
+    },
+    {
+      "id": "sgm-f15",
+      "notion": "Résistance extérieure",
+      "category": "repere",
+      "front": "**Appel du 18 juin 1940**",
+      "back": "Sur la BBC, le général **de Gaulle** refuse l'armistice et appelle à la Résistance. Il fonde la **France libre**, les **FFL** et le Comité national français (septembre 1941)."
+    },
+    {
+      "id": "sgm-f16",
+      "notion": "Résistance intérieure",
+      "category": "repere",
+      "front": "**Jean Moulin**, **CNR** et Libération de Paris (**août 1944**)",
+      "back": "Jean Moulin unifie les mouvements de Résistance intérieure et crée le **Conseil national de la Résistance (CNR)**. En août 1944, Paris est libéré (résistants + division **Leclerc**) et le **GPRF** de de Gaulle rétablit la République."
+    },
+    {
+      "id": "sgm-f17",
+      "notion": "Piège",
+      "category": "piege",
+      "front": "La collaboration de Vichy est-elle uniquement imposée par l'Allemagne ?",
+      "back": "**Non.** Le régime de Vichy mène une **collaboration d'État volontaire** (entrevue de Montoire) et adopte dès 1940 sa propre législation antisémite (statut des Juifs), avant de participer activement à la rafle du Vel' d'Hiv et de créer la Milice."
+    }
+  ]
+}

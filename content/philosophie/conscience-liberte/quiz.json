@@ -1,0 +1,198 @@
+{
+  "subject": "philosophie",
+  "chapterSlug": "conscience-liberte",
+  "questions": [
+    {
+      "id": "conscience-liberte-q01",
+      "type": "mcq",
+      "notion": "Conscience",
+      "difficulty": "facile",
+      "prompt": "Que signifie l'étymologie latine du mot conscience (*cum scientia*) ?",
+      "choices": [
+        "« Avec savoir » : non seulement être ou agir, mais savoir que l'on est et ce que l'on fait",
+        "« Sans contrainte » : pouvoir faire tout ce qui nous plaît",
+        "« Avec sentiment » : éprouver des émotions agréables ou désagréables",
+        "« Avant la nature » : exister en dehors des lois physiques"
+      ],
+      "correctIndex": 0,
+      "hint": "Pense à la phrase du cours : « Je suis ET je sais que je suis au lycée. »",
+      "explanation": "Étymologiquement, *cum scientia* signifie **avec savoir**. La conscience implique un savoir de ce que nous sommes et faisons, à ne pas confondre avec le simple fait de sentir."
+    },
+    {
+      "id": "conscience-liberte-q02",
+      "type": "mcq",
+      "notion": "Libre arbitre",
+      "difficulty": "facile",
+      "prompt": "Comment le cours définit-il précisément le **libre arbitre** ?",
+      "choices": [
+        "La capacité de s'extraire des lois de la nature, de son passé, de sa culture et de ses habitudes par la seule force de sa volonté",
+        "Le droit accordé par un État démocratique de voter et de s'exprimer librement",
+        "L'absence totale de désirs et de besoins biologiques",
+        "La capacité de connaître mathématiquement toutes les lois de l'univers"
+      ],
+      "correctIndex": 0,
+      "hint": "Retiens l'expression soulignée en cours : « par la seule force de sa volonté ».",
+      "explanation": "Le libre arbitre est la capacité supposée de l'homme de s'extraire des déterminismes naturels (pulsions, instincts) et acquis (passé, culture, habitudes) **par la seule force de sa volonté**."
+    },
+    {
+      "id": "conscience-liberte-q03",
+      "type": "mcq",
+      "notion": "Conscience spontanée et réfléchie",
+      "difficulty": "facile",
+      "prompt": "Laquelle de ces capacités relève spécifiquement de la **conscience réfléchie** (et non de la simple conscience spontanée) ?",
+      "choices": [
+        "Se représenter le passé, le futur, l'irréel (une licorne), le bien et le mal, et se voir soi-même par dédoublement",
+        "Réagir immédiatement à une odeur par un réflexe de fuite",
+        "Percevoir directement un objet présent devant ses yeux",
+        "Transpirer lorsque la température ambiante augmente"
+      ],
+      "correctIndex": 0,
+      "hint": "La conscience réfléchie permet de se représenter ce qui n'est pas immédiatement présent.",
+      "explanation": "Alors que la **conscience spontanée** est immédiate et liée au présent, la **conscience réfléchie** permet de se représenter l'absent (passé, futur, irréel), les concepts abstraits, la morale et soi-même."
+    },
+    {
+      "id": "conscience-liberte-q04",
+      "type": "mcq",
+      "notion": "Conscience animale (Bergson)",
+      "difficulty": "moyen",
+      "prompt": "Dans *L'Évolution créatrice* (1907), que signifie **Bergson** en affirmant que chez le chien le souvenir est « plutôt joué que pensé » ?",
+      "choices": [
+        "Le chien réagit corporellement comme un acteur jouant un rôle face à une perception analogue, sans se représenter librement son passé",
+        "Le chien s'amuse avec ses souvenirs comme lorsqu'il joue à la balle",
+        "Le chien est totalement dépourvu de cerveau et de perception",
+        "Le chien rêve consciemment de son passé à n'importe quel moment de la journée"
+      ],
+      "correctIndex": 0,
+      "hint": "Pense au sens théâtral du verbe « jouer » expliqué en cours.",
+      "explanation": "Chez le chien, le souvenir reste **captif de la perception** : il se réveille devant une scène analogue (ex. revoir son agresseur) et se manifeste par un comportement réflexe (« joué » comme un rôle), non par une évocation libre."
+    },
+    {
+      "id": "conscience-liberte-q05",
+      "type": "mcq",
+      "notion": "Raison et volonté (Descartes)",
+      "difficulty": "moyen",
+      "prompt": "Pourquoi **Descartes** qualifie-t-il la raison de *« puissance de bien juger et de distinguer le vrai d'avec le faux »* ?",
+      "choices": [
+        "Parce qu'elle nous permet de repérer les contradictions par nous-mêmes et de chercher la vérité indépendamment de ce qu'on nous dit",
+        "Parce qu'elle garantit que nos sensations corporelles ne nous trompent jamais",
+        "Parce qu'elle supprime automatiquement toutes nos peurs et addictions sans effort",
+        "Parce qu'elle nous dispense de douter et de réfléchir"
+      ],
+      "correctIndex": 0,
+      "hint": "Pense aux exemples du cours : Robinson face à l'hallucination de sa sœur, ou The Truman Show.",
+      "explanation": "La raison est une **puissance** d'autonomie : en repérant des **contradictions**, elle suscite le doute et permet à l'individu de découvrir la vérité par lui-même, contre les illusions sensibles ou les discours extérieurs."
+    },
+    {
+      "id": "conscience-liberte-q06",
+      "type": "mcq",
+      "notion": "Illusion du libre arbitre (Spinoza)",
+      "difficulty": "moyen",
+      "prompt": "Dans la *Lettre à Schuller* (1675), pourquoi la pierre en mouvement imaginée par **Spinoza** se croit-elle libre ?",
+      "choices": [
+        "Parce qu'elle a conscience de son effort pour se mouvoir mais ignore la cause extérieure qui la pousse",
+        "Parce qu'elle a choisi elle-même sa direction avant de commencer à rouler",
+        "Parce qu'elle peut s'arrêter par un pur acte de volonté",
+        "Parce que les lois de la physique ne s'appliquent pas aux objets conscients"
+      ],
+      "correctIndex": 0,
+      "hint": "Relie l'image de la pierre à la définition spinoziste de l'illusion du libre arbitre.",
+      "explanation": "Pour Spinoza, la pierre illustre la condition humaine : nous avons **conscience de nos appétits (désirs)** mais nous **ignorons les causes qui nous déterminent**, ce qui crée l'illusion du libre arbitre."
+    },
+    {
+      "id": "conscience-liberte-q07",
+      "type": "mcq",
+      "notion": "Illusion du libre arbitre (Spinoza)",
+      "difficulty": "bac",
+      "prompt": "Comment **Spinoza** explique-t-il qu'une femme enceinte alcoolique parvienne à arrêter de boire ?",
+      "choices": [
+        "Non par la seule force de sa volonté, mais parce qu'un désir plus fort (avoir un enfant en bonne santé) l'emporte sur son désir d'alcool",
+        "Parce que le libre arbitre s'active uniquement pendant la grossesse",
+        "Parce qu'elle a éliminé tout désir de son existence",
+        "Parce qu'elle ignore les causes de son alcoolisme"
+      ],
+      "correctIndex": 0,
+      "hint": "Pour Spinoza, le changement résulte d'un rapport de force entre désirs.",
+      "explanation": "Selon Spinoza, notre volonté abstraite n'a pas de force propre : on ne vainc un désir que par un **désir plus fort** (rapport de force affectif)."
+    },
+    {
+      "id": "conscience-liberte-q08",
+      "type": "mcq",
+      "notion": "Maîtres du soupçon",
+      "difficulty": "moyen",
+      "prompt": "Quels sont les trois philosophes du XIXᵉ siècle que **Paul Ricœur** appelle les « maîtres du soupçon » ?",
+      "choices": [
+        "Karl Marx, Friedrich Nietzsche et Sigmund Freud",
+        "René Descartes, Baruch Spinoza et Emmanuel Kant",
+        "Aristote, Épicure et Arthur Schopenhauer",
+        "Galilée, Isaac Newton et Émile Durkheim"
+      ],
+      "correctIndex": 0,
+      "hint": "Ils dénoncent respectivement les illusions sociales, morales/religieuses et inconscientes de la conscience.",
+      "explanation": "Les trois maîtres du soupçon sont **Marx** (être social → conscience), **Nietzsche** (généalogie morale et religieuse) et **Freud** (le moi n'est pas maître dans sa propre maison)."
+    },
+    {
+      "id": "conscience-liberte-q09",
+      "type": "mcq",
+      "notion": "Maîtres du soupçon",
+      "difficulty": "facile",
+      "prompt": "À quel auteur appartient la citation : *« Le moi n'est pas maître dans sa propre maison »* (1916) ?",
+      "choices": [
+        "Sigmund Freud (*Introduction à la psychanalyse*)",
+        "Karl Marx (*Critique de l'économie politique*)",
+        "René Descartes (*Discours de la méthode*)",
+        "Emmanuel Kant (*Critique de la raison pure*)"
+      ],
+      "correctIndex": 0,
+      "hint": "Le « moi » désigne ici la conscience, dominée par une instance cachée.",
+      "explanation": "**Freud** utilise cette formule pour montrer que le *moi* (la conscience) ne dirige pas souverainement nos pensées et nos désirs, qui proviennent en grande partie de l'**inconscient**."
+    },
+    {
+      "id": "conscience-liberte-q10",
+      "type": "mcq",
+      "notion": "Responsabilité (Spinoza)",
+      "difficulty": "bac",
+      "prompt": "Pour **Spinoza**, si le libre arbitre n'existe pas, au nom de quoi la société peut-elle néanmoins sanctionner un criminel dangereux ?",
+      "choices": [
+        "Pour protéger la société, comme on met hors d'état de nuire un chien enragé même s'il n'est pas fautif d'avoir attrapé la rage",
+        "Parce que les théologiens l'exigent pour sauver son âme",
+        "Parce que le criminel est en réalité un « empire dans un empire »",
+        "On ne peut plus du tout sanctionner un criminel selon Spinoza"
+      ],
+      "correctIndex": 0,
+      "hint": "Pense à l'analogie du chien enragé (et au film de Kurosawa mentionné en cours).",
+      "explanation": "Spinoza justifie la sanction par la **protection de la société** (comme face à un chien enragé) et invite chacun à cultiver des **bons désirs** (joie) grâce à la raison, l'instruction et de bonnes fréquentations."
+    },
+    {
+      "id": "conscience-liberte-q11",
+      "type": "mcq",
+      "notion": "Révolution scientifique et Kant",
+      "difficulty": "bac",
+      "prompt": "Qu'est-ce qui caractérise la **révolution scientifique du XVIIᵉ siècle** (Galilée, Descartes, Newton) rappelée pour comprendre Kant ?",
+      "choices": [
+        "La physique devient mathématique en abandonnant la recherche des finalités (buts) pour expliquer les phénomènes par leurs causes efficientes",
+        "Les savants expliquent désormais le vent et le soleil par la volonté des dieux",
+        "La science démontre mathématiquement l'existence de Dieu et du libre arbitre",
+        "La physique renonce à toute observation et à toute mesure"
+      ],
+      "correctIndex": 0,
+      "hint": "Pense à l'exemple du vent (punir Ulysse vs différence de pression) et du soleil (chauffer les hommes vs fusion de l'hydrogène).",
+      "explanation": "La science moderne substitue la **cause efficiente** (un phénomène causé par un autre phénomène selon une loi mathématique) à la **finalité** (le but ou le sens)."
+    },
+    {
+      "id": "conscience-liberte-q12",
+      "type": "mcq",
+      "notion": "Postulat de la raison pratique (Kant)",
+      "difficulty": "bac",
+      "prompt": "Pourquoi **Kant** fait-il du libre arbitre un **« postulat de la raison pratique »** ?",
+      "choices": [
+        "Parce que la science ne peut ni prouver ni réfuter le libre arbitre, mais il faut l'admettre pour fonder la morale, la responsabilité et le droit",
+        "Parce que la physique de Newton a démontré l'existence du libre arbitre dans le cerveau",
+        "Parce que la raison théorique prouve que rien n'est déterminé dans la nature",
+        "Parce que le libre arbitre est une illusion inutile dont la justice peut se passer"
+      ],
+      "correctIndex": 0,
+      "hint": "Rappelle-toi la citation de Kant (1781) : « J'ai dû limiter la connaissance pour faire une place à la croyance. »",
+      "explanation": "Un **postulat** est admis sans démonstration. La **raison théorique** (science) ne connaît que les phénomènes déterminés ; la **raison pratique** (morale, action) doit postuler le libre arbitre comme fondement indispensable de la responsabilité et des tribunaux."
+    }
+  ]
+}

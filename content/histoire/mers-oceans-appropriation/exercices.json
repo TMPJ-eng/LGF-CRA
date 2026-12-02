@@ -1,0 +1,244 @@
+{
+  "subject": "histoire",
+  "chapterSlug": "mers-oceans-appropriation",
+  "exercices": [
+    {
+      "id": "moa-ex-1",
+      "title": "Question problématisée guidée : l'appropriation des espaces maritimes et ses enjeux à toutes les échelles",
+      "notion": "Droit de la mer, territorialisation, Arctique et protection",
+      "difficulty": "bac",
+      "estimatedMinutes": 35,
+      "isAnnale": false,
+      "reflexeCle": "Partir du cadre juridique (Montego Bay 1982 : 12 milles / 200 milles / haute mer), montrer les rivalités géopolitiques qu'il engendre (Arctique, mer de Chine, détroits), puis l'articuler avec les enjeux de liberté de circulation et de protection environnementale à toutes les échelles.",
+      "context": "**Sujet (problématique du cours)** : *Pourquoi l'appropriation des espaces maritimes génère-t-elle des enjeux multiples à toutes les échelles ?*\n\nConstruisez votre réponse en 6 étapes : analyse du sujet, plan, droit maritime international, étude de cas Arctique, équilibre entre libre circulation et protection, puis conclusion.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Définir les termes du sujet",
+          "prompt": "Quelles trois notions du cours faut-il définir dès l'introduction pour cadrer ce sujet ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Appropriation, protection et liberté de circulation",
+            "Spéculation, déflation et autarcie",
+            "Blitzkrieg, collaboration et résistance",
+            "Conteneurisation, tourisme balnéaire et croisière"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Ce sont les trois termes du titre même du chapitre T1 G2."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Les trois piliers conceptuels",
+              "content": "L'introduction doit définir l'**appropriation** (contrôle d'un espace maritime par un État), la **protection** (mesures limitant l'impact humain sur l'environnement) et la **liberté de circulation** (libre déplacement des flux), dont la coexistence crée des enjeux multiples."
+            }
+          ],
+          "expectedDisplay": "Définir appropriation, protection et liberté de circulation."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Choisir un plan multiscalaire",
+          "prompt": "Quel plan en trois parties répond le mieux à la problématique ?",
+          "inputMode": "mcq",
+          "choices": [
+            "I. La Convention de Montego Bay et l'appropriation juridique / II. Des rivalités géopolitiques et économiques majeures (ex. Arctique, mer de Chine) / III. Un équilibre délicat entre liberté de circulation et protection de l'environnement",
+            "I. Les eaux territoriales / II. Les navires-usines / III. Les câbles sous-marins",
+            "I. La Russie / II. La Chine / III. Le Canada",
+            "I. 1917-1939 / II. 1939-1945 / III. 1982"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Combine cadre juridique, rivalités géopolitiques et défis environnementaux/sécuritaires."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Plan structuré en 3 parties",
+              "content": "**I. Des espaces maritimes de plus en plus appropriés dans le cadre du droit international (Montego Bay, 1982).** **II. Des enjeux géopolitiques et économiques majeurs à l'échelle régionale et mondiale (étude de cas de l'océan Arctique, mer de Chine).** **III. Concilier appropriation, liberté de circulation et protection environnementale.**"
+            }
+          ],
+          "expectedDisplay": "I. Appropriation et droit de la mer (Montego Bay) / II. Rivalités géopolitiques et économiques (Arctique, mer de Chine) / III. Libre circulation et protection."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Expliquer Montego Bay (Partie I)",
+          "prompt": "Rédigez en 5 à 6 lignes la partie **I** en présentant avec précision le découpage juridique instauré par la Convention de Montego Bay (1982).",
+          "inputMode": "self-eval",
+          "hints": [
+            "Citez la Convention des Nations unies de Montego Bay (1982).",
+            "Distinguez eaux territoriales (12 milles, souveraineté totale), ZEE (200 milles, souveraineté économique sur les ressources, extension possible du plateau continental jusqu'à 350 milles) et haute mer (libre circulation, fonds marins réglementés par l'ONU)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Partie I)",
+              "content": "Pour encadrer la territorialisation des mers, la **Convention des Nations unies sur le droit de la mer de Montego Bay (1982)** découpe les océans en trois zones principales. Jusqu'à **12 milles nautiques** des côtes, l'État riverain exerce une **souveraineté totale** sur ses **eaux territoriales**. Jusqu'à **200 milles nautiques**, sa **Zone économique exclusive (ZEE)** lui confère une **souveraineté économique** pour exploiter les ressources halieutiques, énergétiques et minérales (avec une extension possible du plateau continental jusqu'à 350 milles), tout en garantissant la liberté de navigation. Au-delà de la ZEE, la **haute mer (eaux internationales)** est un espace de libre circulation où l'exploitation des fonds marins est réglementée par l'**ONU**."
+            }
+          ],
+          "expectedDisplay": "Montego Bay (1982) : eaux territoriales (12 milles, souveraineté totale), ZEE (200 milles, souveraineté économique), haute mer (libre circulation, ONU)."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Mobiliser l'étude de cas de l'océan Arctique (Partie II)",
+          "prompt": "Rédigez en 5 à 6 lignes comment l'océan Arctique illustre les rivalités d'appropriation et les stratégies d'acteurs à plusieurs échelles.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Mentionnez la fonte de la banquise, les ressources (hydrocarbures, minerais) et les routes du Nord-Est et du Nord-Ouest (-40 % de temps).",
+            "Citez les 5 États riverains (Russie, Canada, États-Unis, Norvège, Danemark), l'intérêt de la Chine, le rôle des Inuits et des ONG, ainsi que le Conseil de l'Arctique (1996)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Partie II)",
+              "content": "L'**océan Arctique** est un laboratoire des enjeux d'appropriation. Sous l'effet du changement climatique, la fonte estivale de la banquise rend accessibles d'importantes réserves d'hydrocarbures et ouvre de façon saisonnière les **routes maritimes du Nord-Est et du Nord-Ouest** (gain de temps potentiel de **40 %** entre l'Asie et l'Europe). Les **cinq États riverains** (**Russie, Canada, États-Unis, Norvège, Danemark** via le Groenland) cherchent à étendre leur plateau continental dans le cadre de Montego Bay, tandis que des puissances extérieures comme la **Chine** s'intéressent aux routes polaires. Face à ces ambitions, les peuples autochtones (**Inuits**) et les ONG alertent sur les risques écologiques, tandis que le **Conseil de l'Arctique (1996)** tente de maintenir une coopération scientifique aujourd'hui fragilisée par les tensions géopolitiques."
+            }
+          ],
+          "expectedDisplay": "Fonte de la banquise (ressources + routes Nord-Est/Nord-Ouest) + stratégies des 5 riverains, de la Chine, des Inuits/ONG et du Conseil de l'Arctique."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Sécurisation et protection environnementale (Partie III)",
+          "prompt": "Quel duo d'enjeux caractérise la partie III sur la gouvernance durable des mers et océans ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Sécuriser la liberté de circulation face à la piraterie et aux crises dans les détroits (Ormuz, Bab el-Mandeb, Malacca) et protéger la biodiversité (AMP, lutte contre la surpêche à 32 %, coopération ONU en haute mer)",
+            "Supprimer toutes les ZEE et interdire le transport par conteneurs",
+            "Développer uniquement la pêche industrielle par navires-usines",
+            "Fermer les canaux de Suez et de Panama"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Combine l'enjeu sécuritaire (libre circulation) et l'enjeu écologique (protection)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Double défi sécuritaire et environnemental",
+              "content": "La gouvernance maritime doit concilier la sécurisation des routes commerciales contre la piraterie et les crises géopolitiques (Bab el-Mandeb, Ormuz, Malacca) avec la protection d'écosystèmes menacés par la surpêche (32 %) et les pollutions, grâce aux **Aires marines protégées (AMP)** et à la régulation de l'**ONU** en haute mer."
+            }
+          ],
+          "expectedDisplay": "Sécurisation des flux (piraterie, détroits) + protection environnementale (AMP, lutte contre la surpêche, régulation ONU)."
+        },
+        {
+          "id": "p6",
+          "label": "Étape 6 — Conclusion",
+          "prompt": "Rédigez une conclusion en 3 phrases répondant à la problématique et soulignant l'articulation des échelles.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Montrez comment l'appropriation répond à des intérêts économiques et stratégiques mais impose une gouvernance internationale pour préserver la paix, la libre circulation et l'environnement."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Conclusion)",
+              "content": "Ainsi, l'appropriation des espaces maritimes encadrée par la Convention de Montego Bay (1982) répond à des enjeux économiques, énergétiques et stratégiques majeurs qui s'expriment de l'échelle locale (populations littorales, AMP) à l'échelle mondiale (haute mer, ONU). L'exemple de l'océan Arctique révèle combien la territorialisation des mers attise les rivalités entre puissances tout en fragilisant des milieux sensibles. L'enjeu majeur du XXIe siècle consiste dès lors à renforcer la coopération internationale afin de concilier souveraineté des États, liberté de circulation et protection durable des océans."
+            }
+          ],
+          "expectedDisplay": "Synthèse multiscalaire (Montego Bay, Arctique) + défi de concilier souveraineté, libre circulation et protection durable."
+        }
+      ]
+    },
+    {
+      "id": "moa-ex-2",
+      "title": "Étude critique de cas : l'océan Arctique au cœur des stratégies d'acteurs",
+      "notion": "Acteurs, revendications et gouvernance de l'Arctique",
+      "difficulty": "moyen",
+      "estimatedMinutes": 25,
+      "isAnnale": false,
+      "reflexeCle": "Dans une étude de cas de géographie, toujours classer les acteurs (États riverains, puissances extérieures, acteurs locaux/ONG, organisations internationales) et montrer les tensions entre exploitation économique, souveraineté et protection.",
+      "context": "**Dossier — L'océan Arctique (p. 60-61 du manuel, étude de cas du cours)** :\nLe réchauffement climatique provoque un recul rapide de la banquise estivale dans l'océan Arctique. Les cinq États riverains (Russie, Canada, États-Unis, Norvège, Danemark/Groenland) déposent des dossiers auprès de l'ONU pour étendre leur plateau continental au-delà des 200 milles de leur ZEE. Des compagnies maritimes testent les passages du Nord-Est et du Nord-Ouest (qui réduiraient de 40 % le trajet Asie-Europe), tandis que les populations inuites et les ONG environnementales s'inquiètent des risques de pollution.\n\n**Consigne** : Analysez les stratégies concurrentes des acteurs en Arctique et les limites de la gouvernance régionale.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Identifier le cadre juridique mobilisé",
+          "prompt": "Sur quel texte international les cinq États riverains s'appuient-ils pour demander l'extension de leur plateau continental en Arctique ?",
+          "inputMode": "mcq",
+          "choices": [
+            "La Convention des Nations unies sur le droit de la mer de Montego Bay (1982)",
+            "Le Pacte germano-soviétique (1939)",
+            "La loi Hawley-Smoot (1930)",
+            "La Charte de l'Atlantique (1941)"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "C'est le texte fondateur du droit maritime international permettant l'extension du plateau continental jusqu'à 350 milles."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Cadre juridique de référence",
+              "content": "Les États riverains s'appuient sur la **Convention de Montego Bay (1982)**, qui leur permet de demander auprès de l'ONU une extension de leurs droits économiques sur le sol et le sous-sol du plateau continental jusqu'à **350 milles nautiques**."
+            }
+          ],
+          "expectedDisplay": "La Convention de Montego Bay (1982), qui encadre les ZEE (200 milles) et l'extension du plateau continental (jusqu'à 350 milles)."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Expliquer les deux attraits majeurs de l'Arctique",
+          "prompt": "Rédigez en 3 à 4 lignes les deux raisons principales pour lesquelles l'océan Arctique suscite un intérêt croissant des États et des entreprises.",
+          "inputMode": "self-eval",
+          "hints": [
+            "1) Ressources : hydrocarbures offshore, minerais, pêche ; 2) Routes maritimes du Nord-Est et du Nord-Ouest (-40 % de temps Asie-Europe)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé",
+              "content": "La fonte de la banquise liée au réchauffement climatique rend l'Arctique attractif pour deux raisons majeures : d'une part, l'accès facilité à d'importantes **ressources naturelles** (hydrocarbures offshore, minerais, ressources halieutiques) ; d'autre part, l'ouverture saisonnière de nouvelles **routes maritimes** (**Nord-Est** le long de la Russie et **Nord-Ouest** au nord du Canada), offrant un **gain de temps d'environ 40 %** entre l'Asie et l'Europe."
+            }
+          ],
+          "expectedDisplay": "Accès aux ressources (hydrocarbures, minerais, pêche) + nouvelles routes maritimes Nord-Est et Nord-Ouest (-40 % de temps)."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Distinguer les catégories d'acteurs",
+          "prompt": "Rédigez en 4 à 5 lignes la diversité des acteurs impliqués en Arctique en montrant comment leurs intérêts s'opposent.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Opposer les États riverains (Russie, Canada, États-Unis, Norvège, Danemark) et les puissances extérieures (Chine) aux populations autochtones (Inuits) et ONG environnementales."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé",
+              "content": "L'Arctique oppose des acteurs aux objectifs contradictoires : les **cinq États riverains** (Russie, Canada, États-Unis, Norvège, Danemark) cherchent à affirmer leur souveraineté économique et militaire sur les ressources et les passages ; des **puissances non riveraines** comme la **Chine** souhaitent garantir la libre circulation pour développer une « Route de la soie polaire » ; à l'opposé, les **populations autochtones (Inuits)** et les **ONG environnementales** exigent la protection d'un milieu extrêmement fragile menacé par les risques de marées noires et l'exploitation industrielle."
+            }
+          ],
+          "expectedDisplay": "États riverains (souveraineté et ressources) vs puissances extérieures (Chine, libre circulation) vs Inuits et ONG (protection)."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Nuancer le potentiel des routes arctiques",
+          "prompt": "Quelle limite géographique et technique majeure freine encore l'exploitation commerciale massive des routes du Nord-Est et du Nord-Ouest ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Elles allongent le trajet de 40 % par rapport au canal de Suez",
+            "Elles ne sont praticables qu'en été et restent très dangereuses en raison des icebergs et des conditions extrêmes",
+            "Elles sont situées en Méditerranée",
+            "Elles sont totalement interdites par la Convention de Montego Bay"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Rappelle-toi la nuance soulignée dans le cours de géographie (chapitre 4 et chapitre 5)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Contraintes naturelles persistantes",
+              "content": "Malgré le recul de la banquise, les routes arctiques ne sont praticables qu'en **été** et demeurent risquées en raison de la dérive des **icebergs**, du manque d'infrastructures portuaires et du coût élevé de l'escorte par brise-glaces."
+            }
+          ],
+          "expectedDisplay": "Praticabilité limitée à l'été et danger persistant des icebergs."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Évaluer le rôle du Conseil de l'Arctique",
+          "prompt": "En 3 à 4 lignes, montrez l'intérêt et les limites du Conseil de l'Arctique (1996) dans la gouvernance de cet espace.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Intérêt : coopération scientifique, environnementale et inclusion des peuples autochtones.",
+            "Limites : pas de compétence militaire directe, fragilisé par les rivalités géopolitiques (Russie / pays occidentaux)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé",
+              "content": "Créé en **1996**, le **Conseil de l'Arctique** constitue un outil original de gouvernance régionale qui réunit les États arctiques et associe les représentants des peuples autochtones autour de la recherche scientifique et de la protection de l'environnement. Ses limites sont toutefois évidentes : il ne traite pas des questions militaires et son fonctionnement est aujourd'hui fortement entravé par la dégradation des relations géopolitiques entre la Russie et les États occidentaux."
+            }
+          ],
+          "expectedDisplay": "Intérêt : coopération scientifique/environnementale incluant les autochtones ; limites : pas de pouvoir militaire et blocages géopolitiques."
+        }
+      ]
+    }
+  ]
+}

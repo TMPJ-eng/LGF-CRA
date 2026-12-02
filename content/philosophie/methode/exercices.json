@@ -1,0 +1,279 @@
+{
+  "subject": "philosophie",
+  "chapterSlug": "methode",
+  "exercices": [
+    {
+      "id": "methode-ex-1",
+      "title": "Dissertation guidée : « Peut-on tout dire ? »",
+      "notion": "Méthode de la dissertation et questions en « Peut-on ? »",
+      "difficulty": "bac",
+      "estimatedMinutes": 30,
+      "isAnnale": false,
+      "reflexeCle": "Face à un sujet en « Peut-on… ? », toujours déployer les 3 sens du verbe pouvoir (moral, politique, factuel) et construire un plan progressif — jamais un catalogue « pour / contre ».",
+      "context": "Sujet de dissertation : **« Peut-on tout dire ? »**\nVous allez construire pas à pas le brouillon, la problématique, le plan et l'introduction de cette dissertation en appliquant la méthode vue en cours.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Analyser le type de question",
+          "prompt": "Quelle est la première erreur à éviter lorsqu'on analyse un sujet formulé par « Peut-on… ? » ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Réduire « peut-on » à un seul sens (par exemple uniquement la liberté d'expression politique) en oubliant les dimensions morale et technique",
+            "Chercher des exemples concrets pour illustrer le sujet",
+            "Reformuler la question pour en dégager les enjeux",
+            "Définir ce qu'on entend par « dire »"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Rappelle-toi les trois sens du verbe « pouvoir » en français vus dans le cours."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Identifier la polysémie de « Peut-on ? »",
+              "content": "En français, « peut-on ? » signifie à la fois : 1) **Est-ce bien ?** (sens moral), 2) **En a-t-on le droit ?** (sens politique/juridique), et 3) **Est-ce possible ?** (sens factuel/technique)."
+            }
+          ],
+          "expectedDisplay": "Ne pas réduire « peut-on » à un seul sens : il faut distinguer les sens moral, politique et factuel."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Reformuler selon les trois sens",
+          "prompt": "Formulez au brouillon les **trois reformulations** précises du sujet « Peut-on tout dire ? » (morale, politique, possibilité) en associant à chacune un exemple pertinent.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Sens moral : pense au médecin face à un patient gravement malade.",
+            "Sens politique : pense à la démocratie et à la censure. Sens factuel : pense aux limites des mots."
+          ],
+          "solutionSteps": [
+            {
+              "title": "1. Sens moral (« Est-ce bien ? »)",
+              "content": "*Peut-on toujours dire la vérité ?* Exemple : un médecin qui sait que son patient va bientôt mourir doit-il tout lui révéler au risque de le briser ?"
+            },
+            {
+              "title": "2. Sens politique (« A-t-on le droit ? »)",
+              "content": "*En démocratie, toutes les opinions peuvent-elles s'exprimer ?* Exemple : le rôle de l'État et de la censure face aux propos haineux ou dangereux."
+            },
+            {
+              "title": "3. Sens factuel (« Est-ce possible ? »)",
+              "content": "*Le langage humain permet-il de tout exprimer ?* Comme « Peut-on sauter 30 mètres ? », il s'agit de savoir si les mots suffisent à traduire toute notre expérience."
+            }
+          ],
+          "expectedDisplay": "1) Moral : peut-on toujours dire la vérité ? (ex. le médecin) ; 2) Politique : toutes les opinions peuvent-elles s'exprimer en démocratie ? (censure) ; 3) Possible : le langage permet-il de tout exprimer ?"
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Formuler la thèse initiale et sa limite",
+          "prompt": "Parmi les propositions suivantes, laquelle constitue une **vraie problématique** (tension entre une thèse et sa critique) plutôt qu'un simple « pour ou contre » ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Si la liberté de parole et l'exigence de vérité semblent imposer de pouvoir tout dire, les responsabilités morales, les limites politiques et l'impuissance même des mots ne montrent-elles pas que l'expression humaine passe aussi par le silence, les actes ou l'art ?",
+            "Certains pensent qu'on peut tout dire et d'autres pensent qu'on ne peut pas tout dire : qui a raison ?",
+            "Tout dire est parfois bien et parfois mal, il faut donc trouver un juste milieu.",
+            "En France, la loi interdit certaines paroles donc la réponse est non."
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Une bonne problématique articule une première réponse et l'obstacle profond qui la remet en cause."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Distinguer thèse et critique",
+              "content": "La première proposition pose l'idéal du « tout dire » (vérité, liberté d'expression), puis fait surgir une triple limite (morale, politique et linguistique) qui ouvre sur une réflexion plus profonde."
+            }
+          ],
+          "expectedDisplay": "Articuler l'idéal de liberté/vérité (« tout dire ») avec ses limites morales, politiques et linguistiques."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Éviter le plan catalogue",
+          "prompt": "Pourquoi un plan « I. Oui, on peut tout dire / II. Non, on ne peut pas tout dire » est-il sanctionné en philosophie ?",
+          "inputMode": "self-eval",
+          "hints": [
+            "Demande-toi si la partie II approfondit le problème ou si elle se contente de contredire la partie I."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Critique du plan « pour / contre »",
+              "content": "Classer le pour et le contre est la plus mauvaise méthode car elle juxtapose des opinions opposées sans progression logique. Un plan philosophique doit montrer **pourquoi** la première thèse rencontre une limite et **comment** déplacer le problème."
+            }
+          ],
+          "expectedDisplay": "Parce qu'il juxtapose deux listes d'opinions contradictoires sans progression logique ni approfondissement du problème."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Construire un plan progressif en 3 parties",
+          "prompt": "Proposez un plan détaillé en **3 grandes parties** qui fasse progresser la réflexion des enjeux politiques et moraux jusqu'à la limite du langage et son alternative.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Pense à réserver la 3e partie au sens le plus radical : l'indicible et les alternatives aux mots (corps, actes, art)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "I. En démocratie et en morale, la parole libre et vraie est un idéal précieux mais encadré",
+              "content": "Exigence de liberté d'expression contre la censure arbitraire ; mais limites juridiques (protection d'autrui) et morales (ex. le médecin qui ménage un patient mourant)."
+            },
+            {
+              "title": "II. Plus profondément, le langage lui-même ne permet pas de tout dire",
+              "content": "Sens factuel de « peut-on » : les mots sont généraux et abstraits ; ils peinent à traduire la singularité d'une douleur, d'un amour ou d'une expérience intime."
+            },
+            {
+              "title": "III. L'alternative aux mots : exprimer l'indicible autrement",
+              "content": "Ce que les mots ne peuvent dire peut s'exprimer par des **actes**, des **gestes**, le **corps**, et surtout par **l'art** (qui touche la sensibilité au-delà du discours ordinaire)."
+            }
+          ],
+          "expectedDisplay": "I. Limites politiques et morales du « tout dire » ; II. Les limites internes du langage ; III. Les alternatives expressives (actes, gestes, corps, art)."
+        },
+        {
+          "id": "p6",
+          "label": "Étape 6 — Rédiger l'introduction complète",
+          "prompt": "Rédigez une **introduction complète** (analyse du sujet, reformulation, problématique et annonce de plan) pour « Peut-on tout dire ? » en 8 à 12 lignes.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Vérifie que tu as bien les 4 temps : analyse, reformulation, tension/problématique, annonce du plan."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Modèle d'introduction rédigée",
+              "content": "Demander si l'on « peut tout dire » suppose d'abord de lever l'ambiguïté du verbe *pouvoir*. Celui-ci renvoie à la fois au droit politique (la liberté d'expression face à la censure), à la légitimité morale (faut-il toujours dire la vérité, y compris lorsqu'elle blesse ?) et à la possibilité réelle (le langage humain est-il capable de tout formuler ?). À première vue, en démocratie comme dans la recherche de la vérité, pouvoir tout dire apparaît comme une exigence de liberté et de sincérité. Pourtant, non seulement la morale et la loi posent des limites légitimes à la parole, mais nos mots eux-mêmes semblent parfois impuissants à traduire certaines expériences intimes. Dès lors, ce qui empêche de tout dire tient-il uniquement à des interdits extérieurs, ou aux limites mêmes du langage — et comment exprimer alors ce qui résiste aux mots ? Nous examinerons d'abord les limites politiques et morales de la parole, puis l'incapacité du langage à tout saisir, avant d'explorer les alternatives offertes par les actes, le corps et l'art."
+            }
+          ],
+          "expectedDisplay": "Introduction structurée en 4 temps : analyse des 3 sens de « peut-on », thèse initiale, problématique, annonce des 3 parties."
+        }
+      ]
+    },
+    {
+      "id": "methode-ex-2",
+      "title": "Explication de texte guidée : Nietzsche et l'invention du libre arbitre",
+      "notion": "Méthode de l'explication de texte (texte non linéaire)",
+      "difficulty": "bac",
+      "estimatedMinutes": 30,
+      "isAnnale": false,
+      "reflexeCle": "Devant un texte dense et non linéaire comme celui de Nietzsche, ne pas le découper « comme un saucisson » : dégager les 2 ou 3 grandes idées directrices, le problème et la thèse.",
+      "context": "Extrait de référence étudié en méthode : **Friedrich Nietzsche**, *Crépuscule des idoles* (« Les quatre grandes erreurs », §7) : « Il ne nous reste aujourd'hui plus aucune espèce d'indulgence pour l'idée du \"libre arbitre\" : nous savons trop bien ce que c'est — le plus mal famé de tous les artifices de théologiens, qui a pour but de rendre l'humanité \"responsable\" à leur façon, c'est-à-dire de la rendre dépendante d'eux… Partout où l'on cherche des responsabilités, c'est d'ordinaire l'instinct de punir et de juger qui est à l'œuvre. On a dépouillé le devenir de son innocence… »",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Identifier le problème du texte",
+          "prompt": "À quel problème philosophique principal cet extrait de Nietzsche répond-il ?",
+          "inputMode": "mcq",
+          "choices": [
+            "D'où vient la croyance au libre arbitre et à quoi sert-elle réellement ?",
+            "Comment prouver scientifiquement l'existence de la liberté politique ?",
+            "Pourquoi les lois de l'État démocratique sont-elles préférables à la tyrannie ?",
+            "Comment définir la beauté dans l'art moderne ?"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Observe les mots clés : « libre arbitre », « artifices de théologiens », « a pour but »."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Formulation du problème",
+              "content": "Nietzsche ne se demande pas seulement si le libre arbitre est vrai ou faux ; il interroge son **origine** et sa **fonction cachée** : pourquoi a-t-on inventé l'idée de libre arbitre ?"
+            }
+          ],
+          "expectedDisplay": "Quelle est l'origine réelle de l'idée de libre arbitre et quelle fonction remplit-elle ?"
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Définir le vocabulaire clé",
+          "prompt": "Définissez précisément les termes **théologiens** et **devenir** tels qu'ils sont expliqués dans le cours de méthode.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Théologie = étude des textes sacrés. Devenir = opposé au destin fixe ou à la providence."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Théologiens",
+              "content": "La *théologie* est l'étude des textes sacrés ; les **théologiens** sont les prêtres, religieux et savants qui interprètent ces textes et définissent la morale religieuse."
+            },
+            {
+              "title": "Devenir",
+              "content": "Le **devenir** désigne le mouvement perpétuel de la vie, où tout change sans cesse et où le **hasard** joue un rôle majeur — contrairement à l'idée religieuse d'un destin ou d'une providence."
+            }
+          ],
+          "expectedDisplay": "Théologiens = prêtres/savants des textes sacrés ; Devenir = changement continuel de la vie soumis au hasard (sans providence)."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Dégager les 3 grandes idées (décomposition du texte)",
+          "prompt": "Comme ce texte ne suit pas une progression linéaire simple (à la différence de Spinoza), identifiez les **3 grandes idées** qui le structurent.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Demande-toi : 1) qui invente le libre arbitre ? 2) dans quel but ? 3) quelle conséquence sur notre vision de la vie (« le devenir ») ?"
+          ],
+          "solutionSteps": [
+            {
+              "title": "Idée 1 : L'origine religieuse du libre arbitre",
+              "content": "Le libre arbitre (« l'ancienne psychologie de la volonté ») n'est pas un fait naturel, mais une **invention** (« artifice ») des théologiens."
+            },
+            {
+              "title": "Idée 2 : Le but de cette invention (contrôle et punition)",
+              "content": "Ce concept sert à rendre les hommes **coupables** et responsables afin de pouvoir les juger, les **punir** et les maintenir sous contrôle."
+            },
+            {
+              "title": "Idée 3 : La perte de l'innocence du devenir",
+              "content": "En cherchant partout des coupables, on a « dépouillé le devenir de son innocence », niant la part de hasard et la dureté naturelle de la vie (souffrance, violence) qu'il faut pourtant affronter."
+            }
+          ],
+          "expectedDisplay": "1) Invention du libre arbitre par les théologiens ; 2) But : culpabiliser, punir et contrôler ; 3) Dépouiller le devenir de son innocence."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Expliquer la formule clé",
+          "prompt": "Que veut dire Nietzsche lorsqu'il écrit qu'« on a dépouillé le devenir de son innocence » ?",
+          "inputMode": "mcq",
+          "choices": [
+            "On a transformé les événements naturels et le hasard de la vie en fautes morales attribuées à une volonté coupable",
+            "On a empêché les enfants de jouer librement dans la nature",
+            "On a prouvé que les êtres humains ne changent jamais au cours de leur vie",
+            "On a supprimé tous les tribunaux et toutes les lois de la société"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Si tout événement est rapporté à une « faute » ou une « intention coupable », la vie n'est plus innocente."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Explication de l'expression",
+              "content": "Dans la nature et la vie, tout change constamment sous l'effet de causes nécessaires et du hasard : c'est cela, l'innocence du devenir (il n'y a ni bien ni mal inscrits dans les événements eux-mêmes). Les théologiens ont détruit cette innocence en projetant partout la faute et la responsabilité."
+            }
+          ],
+          "expectedDisplay": "On a moralisé le cours naturel et hasardeux de la vie en y projetant partout la faute et la culpabilité."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Rédiger l'introduction de l'explication",
+          "prompt": "Rédigez l'introduction de l'explication de ce texte (sans accroche artificielle) en présentant le problème, la thèse de Nietzsche et les 3 grandes idées du plan.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Garde à l'esprit le conseil du cours : l'accroche n'est pas indispensable ; sois direct, précis et structuré."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Modèle d'introduction",
+              "content": "Dans cet extrait du *Crépuscule des idoles*, Nietzsche s'interroge sur l'origine et la fonction réelle de la croyance au libre arbitre. Loin d'y voir une évidence psychologique ou un progrès moral, il soutient la thèse que le libre arbitre est une invention intéressée des théologiens destinée à culpabiliser et dominer les hommes. Pour montrer la portée de cette critique, nous analyserons successivement les trois grandes idées du texte : d'abord la dénonciation du libre arbitre comme artifice de « l'ancienne psychologie de la volonté » ; ensuite la mise au jour de son objectif caché — juger, punir et contrôler ; enfin la conséquence philosophique de cette erreur, qui a « dépouillé le devenir de son innocence »."
+            }
+          ],
+          "expectedDisplay": "Introduction directe présentant : problème (origine/fonction du libre arbitre), thèse (artifice de domination), plan en 3 grandes idées."
+        },
+        {
+          "id": "p6",
+          "label": "Étape 6 — Pertinence du commentaire critique",
+          "prompt": "Selon la méthode vue en cours, comment pouvez-vous conclure ou discuter pertinemment ce texte de Nietzsche à l'aide d'un autre auteur du programme ?",
+          "inputMode": "self-eval",
+          "hints": [
+            "Tu peux comparer Nietzsche à Spinoza (qui partage la critique du libre arbitre) ou lui opposer Kant (pour qui le libre arbitre reste nécessaire à la morale et au droit)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Mise en perspective philosophique",
+              "content": "On peut rapprocher Nietzsche de **Spinoza** (pour qui le libre arbitre est aussi une illusion, tout étant déterminé), tout en lui opposant **Kant** : même si le libre arbitre n'est pas démontrable scientifiquement, ne faut-il pas le **postuler** pour fonder la justice et la responsabilité morale, sans quoi aucun tribunal ne pourrait plus condamner un criminel ?"
+            }
+          ],
+          "expectedDisplay": "Rapprochement avec Spinoza (illusion du libre arbitre) et objection de Kant (postulat nécessaire à la morale et au droit)."
+        }
+      ]
+    }
+  ]
+}

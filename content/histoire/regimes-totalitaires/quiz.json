@@ -1,0 +1,198 @@
+{
+  "subject": "histoire",
+  "chapterSlug": "regimes-totalitaires",
+  "questions": [
+    {
+      "id": "tot-q01",
+      "type": "mcq",
+      "notion": "Définition du totalitarisme",
+      "difficulty": "facile",
+      "prompt": "Quels sont les trois régimes totalitaires instaurés en Europe entre 1917 et 1933 ?",
+      "choices": [
+        "L'URSS de Staline, l'Italie de Mussolini et l'Allemagne d'Hitler",
+        "La France de Blum, le Royaume-Uni de Churchill et les États-Unis de Roosevelt",
+        "L'Espagne de Franco, le Brésil de Vargas et le Japon d'Hirohito",
+        "L'Autriche, la Pologne et la Tchécoslovaquie"
+      ],
+      "correctIndex": 0,
+      "hint": "Pense aux trois dictatures européennes au cœur du chapitre.",
+      "explanation": "Entre 1917 et 1933, trois régimes totalitaires s'imposent en Europe : l'URSS stalinienne, l'Italie fasciste de Mussolini et l'Allemagne nazie d'Hitler."
+    },
+    {
+      "id": "tot-q02",
+      "type": "mcq",
+      "notion": "Idéologies",
+      "difficulty": "facile",
+      "prompt": "Quel philosophe allemand inspire l'idéologie communiste soviétique prônant une société sans classes et la propriété collective ?",
+      "choices": [
+        "John Maynard Keynes",
+        "Karl Marx",
+        "Paul Claudel",
+        "Adolf Hitler"
+      ],
+      "correctIndex": 1,
+      "hint": "Sa pensée est au fondement du marxisme et du projet de prolétariat soviétique.",
+      "explanation": "Le communisme soviétique s'inspire de Karl Marx, qui prône l'abolition de la propriété privée et l'avènement d'une société égalitaire sans classes."
+    },
+    {
+      "id": "tot-q03",
+      "type": "mcq",
+      "notion": "Nazisme",
+      "difficulty": "facile",
+      "prompt": "Dans quel ouvrage Adolf Hitler développe-t-il son idéologie raciste, antisémite, pangermaniste et son projet d'espace vital (Lebensraum) ?",
+      "choices": [
+        "Le Capital",
+        "Mein Kampf",
+        "La Charte de l'Atlantique",
+        "L'Estado Novo"
+      ],
+      "correctIndex": 1,
+      "hint": "Son titre signifie « Mon combat » en allemand.",
+      "explanation": "Dans Mein Kampf, Hitler expose son idéologie raciste, antisémite, eugéniste, pangermaniste et la nécessité de conquérir un Lebensraum (espace vital)."
+    },
+    {
+      "id": "tot-q04",
+      "type": "mcq",
+      "notion": "Culte du chef",
+      "difficulty": "moyen",
+      "prompt": "Quelle association associe correctement chaque dictateur à son titre officiel ?",
+      "choices": [
+        "Staline = Duce ; Mussolini = Führer ; Hitler = Vojd",
+        "Staline = Vojd ; Mussolini = Duce ; Hitler = Führer",
+        "Staline = Führer ; Mussolini = Vojd ; Hitler = Duce",
+        "Staline = Tsar ; Mussolini = Empereur ; Hitler = Président"
+      ],
+      "correctIndex": 1,
+      "hint": "Vojd signifie « Guide » en russe, Duce en italien, Führer en allemand.",
+      "explanation": "Le culte de la personnalité s'exprime à travers des titres spécifiques : Staline est le Vojd, Mussolini le Duce et Hitler le Führer."
+    },
+    {
+      "id": "tot-q05",
+      "type": "mcq",
+      "notion": "Embrigadement de la jeunesse",
+      "difficulty": "moyen",
+      "prompt": "Comment s'appelle le mouvement de jeunesse chargé d'embrigader les jeunes en URSS ?",
+      "choices": [
+        "Les Fils de la Louve",
+        "Le Komsomol",
+        "Les Jeunesses hitlériennes",
+        "La KdF"
+      ],
+      "correctIndex": 1,
+      "hint": "Les Fils de la Louve sont en Italie et les Jeunesses hitlériennes en Allemagne.",
+      "explanation": "En URSS, la jeunesse est encadrée par le Komsomol (tandis que les Fils de la Louve relèvent de l'Italie fasciste et les Jeunesses hitlériennes de l'Allemagne nazie)."
+    },
+    {
+      "id": "tot-q06",
+      "type": "mcq",
+      "notion": "Polices politiques",
+      "difficulty": "moyen",
+      "prompt": "Quelle est la police politique secrète de l'Italie fasciste ?",
+      "choices": [
+        "La Gestapo",
+        "Le NKVD",
+        "L'OVRA",
+        "La Milice"
+      ],
+      "correctIndex": 2,
+      "hint": "La Gestapo est allemande et le NKVD est soviétique.",
+      "explanation": "L'OVRA est la police politique de l'Italie fasciste (NKVD en URSS, Gestapo et SS en Allemagne nazie)."
+    },
+    {
+      "id": "tot-q07",
+      "type": "mcq",
+      "notion": "Grande Terreur",
+      "difficulty": "bac",
+      "prompt": "Quel est le bilan humain de la Grande Terreur organisée par Staline en URSS en 1937-1938 ?",
+      "choices": [
+        "100 000 exécutions et 100 000 déportations",
+        "750 000 exécutions et 800 000 déportations",
+        "2 000 exécutions et 50 000 déportations",
+        "6 millions d'exécutions"
+      ],
+      "correctIndex": 1,
+      "hint": "Deux chiffres très élevés autour de 750 000 et 800 000.",
+      "explanation": "La Grande Terreur (1937-1938) en URSS, menée contre les « ennemis de l'intérieur » (Koulaks, minorités, opposants supposés), se solde par 750 000 exécutions et 800 000 déportations au Goulag."
+    },
+    {
+      "id": "tot-q08",
+      "type": "mcq",
+      "notion": "Antisémitisme nazi",
+      "difficulty": "facile",
+      "prompt": "Que mettent en place les lois de Nuremberg adoptées en Allemagne en 1935 ?",
+      "choices": [
+        "La collectivisation des terres agricoles",
+        "La privation de la nationalité allemande pour les Juifs, l'interdiction de nombreux emplois et des mariages mixtes",
+        "Le rétablissement de la République de Weimar",
+        "La création de l'Axe Rome-Berlin"
+      ],
+      "correctIndex": 1,
+      "hint": "Elles institutionnalisent l'exclusion juridique et raciale des Juifs d'Allemagne.",
+      "explanation": "Les lois de Nuremberg (1935) privent les Juifs de la nationalité allemande, leur ferment de nombreux emplois et interdisent les mariages entre Juifs et citoyens allemands."
+    },
+    {
+      "id": "tot-q09",
+      "type": "mcq",
+      "notion": "Terreur antisémite",
+      "difficulty": "moyen",
+      "prompt": "Que se passe-t-il lors de la Nuit de Cristal du 9 au 10 novembre 1938 ?",
+      "choices": [
+        "L'assassinat des chefs des SA par les SS",
+        "Un pogrom antisémite organisé par l'État nazi dans toute l'Allemagne",
+        "Le bombardement de la ville basque de Guernica",
+        "La signature du Pacte d'Acier avec l'Italie"
+      ],
+      "correctIndex": 1,
+      "hint": "Ne pas confondre avec la Nuit des Longs Couteaux de juin 1934.",
+      "explanation": "Du 9 au 10 novembre 1938, la Nuit de Cristal est un pogrom orchestré par l'État nazi contre les Juifs dans toute l'Allemagne."
+    },
+    {
+      "id": "tot-q10",
+      "type": "mcq",
+      "notion": "Guerre d'Espagne",
+      "difficulty": "moyen",
+      "prompt": "Quel événement tragique du 26 avril 1937 illustre l'intervention allemande et italienne dans la guerre civile espagnole ?",
+      "choices": [
+        "Le bombardement de Guernica (plus de 2 000 morts civils)",
+        "L'invasion de l'Albanie",
+        "La remilitarisation de la Rhénanie",
+        "La signature des accords de Munich"
+      ],
+      "correctIndex": 0,
+      "hint": "Cette ville basque sert de terrain d'essai aux aviations allemande et italienne.",
+      "explanation": "Le 26 avril 1937, les aviations allemande et italienne testent leur matériel en bombardant Guernica, faisant plus de 2 000 morts civils."
+    },
+    {
+      "id": "tot-q11",
+      "type": "mcq",
+      "notion": "Marche à la guerre",
+      "difficulty": "bac",
+      "prompt": "Que désigne l'Anschluss réalisé par l'Allemagne nazie en mars 1938 ?",
+      "choices": [
+        "L'alliance militaire entre l'Allemagne et l'Italie",
+        "L'annexion de l'Autriche par l'Allemagne nazie",
+        "La remilitarisation de la Rhénanie",
+        "L'attaque de l'Éthiopie par Mussolini"
+      ],
+      "correctIndex": 1,
+      "hint": "Il s'inscrit dans le projet pangermaniste du Grand Reich.",
+      "explanation": "En mars 1938, l'Allemagne réalise l'Anschluss (annexion de l'Autriche), avant d'annexer les Sudètes puis la Bohême-Moravie."
+    },
+    {
+      "id": "tot-q12",
+      "type": "mcq",
+      "notion": "Marche à la guerre",
+      "difficulty": "facile",
+      "prompt": "Quel accord décisif est signé le 23 août 1939 entre l'Allemagne nazie et l'URSS ?",
+      "choices": [
+        "Le Pacte d'Acier",
+        "Le Pacte anti-Komintern",
+        "Le Pacte germano-soviétique de non-agression",
+        "Le Traité de Versailles"
+      ],
+      "correctIndex": 2,
+      "hint": "Il précède d'une semaine l'invasion de la Pologne le 1er septembre 1939.",
+      "explanation": "Le 23 août 1939, l'Allemagne et l'URSS signent le Pacte germano-soviétique de non-agression, qui lève le dernier obstacle à l'attaque allemande contre la Pologne."
+    }
+  ]
+}

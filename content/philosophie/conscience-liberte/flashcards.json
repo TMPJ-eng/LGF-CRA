@@ -1,0 +1,125 @@
+{
+  "subject": "philosophie",
+  "chapterSlug": "conscience-liberte",
+  "cards": [
+    {
+      "id": "conscience-liberte-f01",
+      "notion": "Conscience",
+      "category": "definition",
+      "front": "Étymologie et définition de la conscience",
+      "back": "Du latin *cum scientia* (« avec savoir ») : être **et savoir** que l'on est et ce que l'on fait (*« je suis et je sais que je suis au lycée »*)."
+    },
+    {
+      "id": "conscience-liberte-f02",
+      "notion": "Libre arbitre",
+      "category": "definition",
+      "front": "Définition du libre arbitre",
+      "back": "Capacité supposée de l'être humain de s'extraire des lois de la nature (instincts, pulsions), de son passé, de sa culture et de ses habitudes **par la seule force de sa volonté**."
+    },
+    {
+      "id": "conscience-liberte-f03",
+      "notion": "Regret",
+      "category": "repere",
+      "front": "Les 3 composantes philosophiques du regret",
+      "back": "1) **Conscience du passé** (images mentales intérieures) ; 2) **Conscience morale** (juger que c'est mal) ; 3) Conviction qu'on **aurait pu et dû agir autrement**."
+    },
+    {
+      "id": "conscience-liberte-f04",
+      "notion": "Types de conscience",
+      "category": "definition",
+      "front": "Conscience spontanée vs conscience réfléchie",
+      "back": "**Spontanée** : conscience immédiate du présent. **Réfléchie** : représentation de l'absent (passé, futur, irréel comme une licorne), conscience morale, **dédoublement** (conscience de soi) et concepts abstraits."
+    },
+    {
+      "id": "conscience-liberte-f05",
+      "notion": "Conscience animale",
+      "category": "piege",
+      "front": "Quels hors-sujets éviter sur la question « Les animaux ont-ils une conscience ? »",
+      "back": "Ne pas confondre conscience avec **intelligence** ni avec **sentiments** ; ne pas confondre **savoir** et **sentir** ; toujours distinguer les espèces (huître vs chimpanzé) et les degrés de conscience."
+    },
+    {
+      "id": "conscience-liberte-f06",
+      "notion": "Bergson",
+      "category": "formule",
+      "front": "Différence du souvenir chez le chien et chez l'homme (*L'Évolution créatrice*, 1907)",
+      "back": "Chez le chien, le souvenir reste **« captif de la perception »** et **« plutôt joué que pensé »** (réaction face à une scène analogue). L'homme évoque le souvenir à son gré, se le représente et le rêve."
+    },
+    {
+      "id": "conscience-liberte-f07",
+      "notion": "Liberté",
+      "category": "repere",
+      "front": "Les 3 niveaux de conditions de la liberté",
+      "back": "1) **Politique** (lois de l'État) ; 2) **Physique/matérielle** (ne pas être en prison, santé, papiers, argent) ; 3) **Psychologique/morale** (ne pas être esclave de la **peur** ni du **plaisir**)."
+    },
+    {
+      "id": "conscience-liberte-f08",
+      "notion": "Raison (Descartes)",
+      "category": "formule",
+      "front": "Définition de la raison selon Descartes",
+      "back": "*« La puissance de bien juger et de distinguer le vrai d'avec le faux. »* Elle permet de repérer les **contradictions** par soi-même (ex. Robinson chez M. Tournier, *Truman Show*)."
+    },
+    {
+      "id": "conscience-liberte-f09",
+      "notion": "Déterminisme",
+      "category": "piege",
+      "front": "Déterminisme en philosophie vs « être déterminé » dans le langage courant",
+      "back": "Dans la vie courante, « déterminé » = volontaire. En philosophie, le **déterminisme** désigne l'ensemble des **causes/conditions** (physiques, biologiques, sociales, psychologiques) qui expliquent un phénomène."
+    },
+    {
+      "id": "conscience-liberte-f10",
+      "notion": "Bourdieu",
+      "category": "repere",
+      "front": "Apport de Pierre Bourdieu (*Les Héritiers*, 1964 ; *La Distinction*)",
+      "back": "En plus du capital financier, nos choix et notre prise de conscience dépendent d'un **capital culturel** (déterminisme social et familial)."
+    },
+    {
+      "id": "conscience-liberte-f11",
+      "notion": "Spinoza",
+      "category": "formule",
+      "front": "Thèse de Spinoza dans la *Lettre à Schuller* (1675)",
+      "back": "*« L'homme n'est pas un empire dans un empire. »* Comme la **pierre consciente**, les hommes se croient libres car ils ont **conscience de leurs appétits** et **ignorent les causes** qui les déterminent."
+    },
+    {
+      "id": "conscience-liberte-f12",
+      "notion": "Spinoza",
+      "category": "repere",
+      "front": "Comment change-t-on de comportement selon Spinoza ?",
+      "back": "Par un **rapport de force entre désirs** (ex. femme enceinte alcoolique qui veut un enfant en bonne santé), et en cultivant les **bons désirs** (joie) via la raison, l'instruction et de bonnes fréquentations."
+    },
+    {
+      "id": "conscience-liberte-f13",
+      "notion": "Modernité / Postmodernité",
+      "category": "definition",
+      "front": "Modernité (Descartes) vs Postmodernité (Lyotard)",
+      "back": "**Modernité** (XVᵉ–XIXᵉ) : sciences/techniques (« maîtres et possesseurs de la nature ») et individu central. **Postmodernité** (*La Condition postmoderne*, Lyotard) : regard plus critique et méfiant envers l'État, la médecine, la religion."
+    },
+    {
+      "id": "conscience-liberte-f14",
+      "notion": "Maîtres du soupçon",
+      "category": "formule",
+      "front": "Les 3 maîtres du soupçon (Paul Ricœur) et leurs citations",
+      "back": "**Marx** (1859) : l'être social détermine la conscience. **Nietzsche** (1888) : le mensonge d'un monde idéal / libre arbitre inventé par les théologiens. **Freud** (1916) : *« Le moi n'est pas maître dans sa propre maison. »*"
+    },
+    {
+      "id": "conscience-liberte-f15",
+      "notion": "Révolution scientifique",
+      "category": "repere",
+      "front": "Cause efficiente vs finalité (XVIIᵉ siècle)",
+      "back": "La physique moderne (Galilée, Newton) abandonne la **finalité** (le but : le vent pour punir Ulysse) pour la **cause efficiente** (différence de pression) et les **lois physiques** (liens mathématiques entre phénomènes)."
+    },
+    {
+      "id": "conscience-liberte-f16",
+      "notion": "Kant",
+      "category": "formule",
+      "front": "Citation clé et solution de Kant (*Critique de la raison pure*, 1781)",
+      "back": "*« J'ai dû limiter la connaissance pour faire une place à la croyance. »* Le libre arbitre est un **postulat de la raison pratique** : indémontrable par la science, mais indispensable à la morale et au droit."
+    },
+    {
+      "id": "conscience-liberte-f17",
+      "notion": "Kant",
+      "category": "definition",
+      "front": "Raison théorique vs Raison pratique (Kant)",
+      "back": "**Raison théorique** : réflexion pour **connaître le monde** (limitée aux phénomènes et à la causalité). **Raison pratique** : réflexion qui concerne **nos actions** (morale, devoir, droit)."
+    }
+  ]
+}

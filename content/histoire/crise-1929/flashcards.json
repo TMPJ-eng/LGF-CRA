@@ -1,0 +1,125 @@
+{
+  "subject": "histoire",
+  "chapterSlug": "crise-1929",
+  "cards": [
+    {
+      "id": "crise-f01",
+      "notion": "Définitions",
+      "category": "definition",
+      "front": "Différence entre **crise** et **dépression**",
+      "back": "**Crise** : ralentissement brutal et ponctuel de l'activité économique. **Dépression** : phénomène de longue durée qui suit la crise (repli durable de l'activité et maintien d'un chômage élevé)."
+    },
+    {
+      "id": "crise-f02",
+      "notion": "Mécanisme boursier",
+      "category": "definition",
+      "front": "Qu'est-ce qu'une **bulle spéculative** et un **krach boursier** ?",
+      "back": "**Bulle spéculative** : hausse démesurée du cours des actions sans lien avec la croissance réelle de l'économie. **Krach boursier** : effondrement brutal du cours des actions lorsque la bulle éclate."
+    },
+    {
+      "id": "crise-f03",
+      "notion": "Repère chronologique",
+      "category": "repere",
+      "front": "24 octobre 1929 (« jeudi noir »)",
+      "back": "Krach boursier à Wall Street (New York) : plus de **12 millions d'actions** vendues dans la panique ; point de départ de la Grande Dépression."
+    },
+    {
+      "id": "crise-f04",
+      "notion": "Chiffres États-Unis",
+      "category": "formule",
+      "front": "Les 4 indicateurs clés de la crise aux États-Unis (1929-1933)",
+      "back": "- **PNB** : baisse de près de 48 milliards de dollars\n- **Chômage** : de 3,2 % à 24,9 %\n- **Investissements** : baisse de 14,8 milliards de dollars\n- **Revenus agricoles** : de 11,3 à 5,5 milliards de dollars (production industrielle : -50 %)."
+    },
+    {
+      "id": "crise-f05",
+      "notion": "Diffusion mondiale",
+      "category": "repere",
+      "front": "Loi **Hawley-Smoot** (1930)",
+      "back": "Loi protectionniste étasunienne augmentant fortement les droits de douane pour freiner les importations. Avec le rapatriement des capitaux américains, elle internationalise la crise."
+    },
+    {
+      "id": "crise-f06",
+      "notion": "Crise en Europe",
+      "category": "repere",
+      "front": "Banque **Kreditanstalt** et crise en Allemagne",
+      "back": "En Autriche et en Allemagne, de grandes banques comme la Kreditanstalt font faillite. En Allemagne, le chômage passe de **6 % (1929) à 17 % (1932)** et les exportations chutent de l'indice **92 à 51**."
+    },
+    {
+      "id": "crise-f07",
+      "notion": "Crise en Amérique latine",
+      "category": "repere",
+      "front": "L'impact de la crise au **Brésil**",
+      "back": "Premier exportateur mondial de café, le Brésil subit une baisse de **45 % du prix du café** : les stocks s'accumulent (le café sert de combustible aux locomotives) et les États se retrouvent en cessation de paiement."
+    },
+    {
+      "id": "crise-f08",
+      "notion": "Conséquences sociales",
+      "category": "definition",
+      "front": "Que sont les **Hoovervilles** ?",
+      "back": "Des bidonvilles insalubres (comme à Central Park à New York) où s'entassent les chômeurs et fermiers expropriés, baptisés en référence critique au président Herbert Hoover."
+    },
+    {
+      "id": "crise-f09",
+      "notion": "Témoignage social",
+      "category": "repere",
+      "front": "Rôle de **Dorothea Lange** dans les années 1930",
+      "back": "Photographe américaine qui a immortalisé la misère des centaines de milliers de fermiers expropriés dans les campagnes (notamment sa rencontre en 1936 avec une mère migrante de 32 ans)."
+    },
+    {
+      "id": "crise-f10",
+      "notion": "Conséquences politiques",
+      "category": "repere",
+      "front": "30 janvier 1933",
+      "back": "Dans une République de Weimar fragilisée par le chômage de masse, **Adolf Hitler** (chef du NSDAP) est nommé chancelier d'Allemagne."
+    },
+    {
+      "id": "crise-f11",
+      "notion": "Amérique latine",
+      "category": "repere",
+      "front": "**Getulio Vargas** et l'**Estado Novo** (1937)",
+      "back": "Au Brésil, Getulio Vargas concentre les pleins pouvoirs et instaure un régime autoritaire, l'Estado Novo (« État nouveau »), illustrant la vague de dictatures en Amérique latine dans les années 1930."
+    },
+    {
+      "id": "crise-f12",
+      "notion": "Coopération internationale",
+      "category": "repere",
+      "front": "Conférence économique mondiale de Londres (juin 1933)",
+      "back": "Son échec montre l'incapacité des États à s'entendre face à la crise et pousse chaque pays à chercher une solution nationale (interventionnisme ou autarcie)."
+    },
+    {
+      "id": "crise-f13",
+      "notion": "New Deal",
+      "category": "formule",
+      "front": "Les 3 piliers du **New Deal** de Roosevelt (inspiré par Keynes)",
+      "back": "1) **Accroissement des dépenses de l'État** (relance, grands travaux) ; 2) **Dévaluation monétaire** ; 3) **Bases d'un État-providence** (assurance chômage et assurance vieillesse)."
+    },
+    {
+      "id": "crise-f14",
+      "notion": "Front populaire",
+      "category": "repere",
+      "front": "**Accords Matignon** et lois sociales de **juin 1936**",
+      "back": "Signés sous le gouvernement du Front populaire de **Léon Blum** lors des grandes grèves : deux lois instaurent **15 jours de congés payés** par an et la semaine légale de **40 heures**."
+    },
+    {
+      "id": "crise-f15",
+      "notion": "Régimes autoritaires",
+      "category": "definition",
+      "front": "**Autarcie** et **économie de guerre**",
+      "back": "**Autarcie** : politique visant à réduire au maximum les échanges avec l'étranger. **Économie de guerre** : mobilisation de l'économie pour répondre aux besoins d'un conflit."
+    },
+    {
+      "id": "crise-f16",
+      "notion": "Piège",
+      "category": "piege",
+      "front": "Le New Deal a-t-il totalement sorti les États-Unis de la crise avant 1939 ?",
+      "back": "**Non.** Le New Deal est un **demi-succès** : il améliore la situation sociale et redonne confiance, mais ne suffit pas à résorber totalement la crise avant la Seconde Guerre mondiale."
+    },
+    {
+      "id": "crise-f17",
+      "notion": "Méthode Bac",
+      "category": "methode",
+      "front": "Comment analyser un sujet de question problématisée ?",
+      "back": "Repérer le mot interrogatif (*Comment*, *Pourquoi*), définir les bornes chronologiques et spatiales, puis organiser un plan structuré en 2 ou 3 parties illustrées de dates, chiffres et exemples précis."
+    }
+  ]
+}

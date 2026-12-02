@@ -1,0 +1,182 @@
+{
+  "subject": "histoire",
+  "chapterSlug": "mers-oceans-mondialisation",
+  "questions": [
+    {
+      "id": "mom-q01",
+      "type": "mcq",
+      "notion": "Ressources halieutiques",
+      "difficulty": "facile",
+      "prompt": "Quelle part de la surface terrestre les mers et océans recouvrent-ils, et quel volume de poissons est pêché ou élevé en mer chaque année ?",
+      "choices": [
+        "50 % de la surface terrestre et 20 millions de tonnes par an",
+        "71 % de la surface terrestre et plus de 100 millions de tonnes par an",
+        "85 % de la surface terrestre et 500 millions de tonnes par an",
+        "60 % de la surface terrestre et 10 millions de tonnes par an"
+      ],
+      "correctIndex": 1,
+      "hint": "Ces ressources nourrissent plus d'un milliard d'hommes dans le monde.",
+      "explanation": "Les océans couvrent 71 % de la surface terrestre et fournissent chaque année plus de 100 millions de tonnes de poissons pêchés ou élevés en mer."
+    },
+    {
+      "id": "mom-q02",
+      "type": "mcq",
+      "notion": "Surpêche",
+      "difficulty": "moyen",
+      "prompt": "Comment a évolué la part des stocks de poissons surexploités entre 1974 et 2018 ?",
+      "choices": [
+        "Elle a diminué de 32 % à 10 %",
+        "Elle est passée de 10 % en 1974 à 32 % en 2018",
+        "Elle est restée stable autour de 5 %",
+        "Elle atteint 90 % en 2018"
+      ],
+      "correctIndex": 1,
+      "hint": "L'industrialisation de la pêche et les navires-usines ont fortement aggravé la surpêche.",
+      "explanation": "En raison de la pêche industrielle et des navires-usines, la part des stocks surexploités a plus que triplé, passant de 10 % en 1974 à 32 % en 2018."
+    },
+    {
+      "id": "mom-q03",
+      "type": "mcq",
+      "notion": "Ressources énergétiques",
+      "difficulty": "facile",
+      "prompt": "Quelle part de la production mondiale d'hydrocarbures provient des gisements offshore ?",
+      "choices": [
+        "5 %",
+        "30 %",
+        "75 %",
+        "90 %"
+      ],
+      "correctIndex": 1,
+      "hint": "Les réserves offshore représentent environ 28 % des réserves mondiales.",
+      "explanation": "Les gisements offshore (golfe du Mexique, Norvège, Afrique de l'Ouest…) assurent 30 % de la production mondiale d'hydrocarbures."
+    },
+    {
+      "id": "mom-q04",
+      "type": "mcq",
+      "notion": "Commerce maritime",
+      "difficulty": "facile",
+      "prompt": "Quelle part des flux commerciaux mondiaux s'effectue par voie maritime ?",
+      "choices": [
+        "40 %",
+        "60 %",
+        "90 %",
+        "99 %"
+      ],
+      "correctIndex": 2,
+      "hint": "Ne pas confondre avec les 99 % des flux immatériels transitant par câbles sous-marins.",
+      "explanation": "Grâce à la liberté de circulation, aux faibles coûts et à la conteneurisation, 90 % des flux commerciaux mondiaux sont maritimes."
+    },
+    {
+      "id": "mom-q05",
+      "type": "mcq",
+      "notion": "Flux immatériels",
+      "difficulty": "moyen",
+      "prompt": "Quelle part des flux immatériels (internet, données, capitaux) transite par les câbles sous-marins, et quelle est leur longueur totale ?",
+      "choices": [
+        "50 % via 200 000 km de câbles",
+        "99 % via 1,3 million de km de câbles sous-marins",
+        "90 % via 500 000 km de câbles",
+        "30 % via 5 millions de km de câbles"
+      ],
+      "correctIndex": 1,
+      "hint": "Cela représente 32 fois le tour de la Terre.",
+      "explanation": "Près de 99 % des flux immatériels utilisent 1,3 million de km de câbles sous-marins reliant la triade élargie aux pays émergents."
+    },
+    {
+      "id": "mom-q06",
+      "type": "mcq",
+      "notion": "Acteurs du numérique",
+      "difficulty": "moyen",
+      "prompt": "Quel exemple du cours illustre le rôle des GAFAM (40 % des commandes de câbles sous-marins) ?",
+      "choices": [
+        "Le canal de Suez élargi en 2015",
+        "Le câble Marea (2018) entre l'Europe et les États-Unis, financé par Microsoft et Facebook",
+        "Le port de Tanger Med au Maroc",
+        "L'usine marémotrice de la Rance"
+      ],
+      "correctIndex": 1,
+      "hint": "Ce câble transatlantique a été mis en service en 2018.",
+      "explanation": "Les GAFAM représentent 40 % des commandes de câbles sous-marins, à l'image du câble Marea (2018) entre l'Europe et les États-Unis financé par Microsoft et Facebook."
+    },
+    {
+      "id": "mom-q07",
+      "type": "mcq",
+      "notion": "Façades maritimes",
+      "difficulty": "facile",
+      "prompt": "Quelles sont les quatre grandes façades maritimes mondiales ?",
+      "choices": [
+        "Asie orientale, Northern Range européen, côte Est et côte Pacifique d'Amérique du Nord",
+        "Afrique de l'Ouest, Amérique du Sud, Océanie et Arctique",
+        "Méditerranée, mer Rouge, mer Noire et mer Baltique",
+        "Brésil, Côte d'Ivoire, Tunisie et Maroc"
+      ],
+      "correctIndex": 0,
+      "hint": "Elles bordent les trois grands pôles de la triade élargie.",
+      "explanation": "La compétition mondiale oppose quatre grandes façades maritimes : l'Asie orientale, la Northern Range européenne, la côte Est et la côte Pacifique d'Amérique du Nord."
+    },
+    {
+      "id": "mom-q08",
+      "type": "mcq",
+      "notion": "Points de passage stratégiques",
+      "difficulty": "moyen",
+      "prompt": "Par quel détroit transite environ 40 % du trafic mondial de pétrole ?",
+      "choices": [
+        "Le détroit de Gibraltar",
+        "Le détroit d'Ormuz",
+        "Le détroit de Béring",
+        "Le canal de Panama"
+      ],
+      "correctIndex": 1,
+      "hint": "Il ouvre le golfe Persique sur l'océan Indien.",
+      "explanation": "Le détroit d'Ormuz est un verrou énergétique majeur par lequel transite environ 40 % du trafic mondial de pétrole."
+    },
+    {
+      "id": "mom-q09",
+      "type": "mcq",
+      "notion": "Canaux stratégiques",
+      "difficulty": "bac",
+      "prompt": "Quel facteur géopolitique a récemment fortement limité le passage des navires par le détroit de Bab el-Mandeb et le canal de Suez ?",
+      "choices": [
+        "La fermeture définitive du canal de Panama",
+        "Le conflit impliquant les Houthis près de la mer Rouge",
+        "L'interdiction des porte-conteneurs en Méditerranée",
+        "La fonte des icebergs en mer Rouge"
+      ],
+      "correctIndex": 1,
+      "hint": "Ce conflit menace la sécurité maritime à l'entrée sud de la mer Rouge.",
+      "explanation": "Malgré l'élargissement du canal de Suez en 2015 (jusqu'à 97 navires/jour contre 49 auparavant), le conflit impliquant les Houthis et l'Arabie saoudite perturbe fortement le transit par Bab el-Mandeb et Suez."
+    },
+    {
+      "id": "mom-q10",
+      "type": "mcq",
+      "notion": "Essor chinois",
+      "difficulty": "facile",
+      "prompt": "Combien des 20 plus grands ports mondiaux sont aujourd'hui chinois, et quel projet Xi Jinping a-t-il lancé en 2013 ?",
+      "choices": [
+        "4 sur 20 ; le Victory Program",
+        "15 sur 20 ; les Nouvelles routes de la soie",
+        "10 sur 20 ; la Northern Range",
+        "20 sur 20 ; la convention de Montego Bay"
+      ],
+      "correctIndex": 1,
+      "hint": "En 2000, la Chine ne comptait encore que 4 des 20 plus grands ports mondiaux.",
+      "explanation": "Aujourd'hui, 15 des 20 plus grands ports mondiaux sont chinois (contre 4 en 2000). Depuis 2013, Xi Jinping déploie les Nouvelles routes de la soie pour affirmer la Chine comme première puissance commerciale maritime."
+    },
+    {
+      "id": "mom-q11",
+      "type": "mcq",
+      "notion": "Routes arctiques",
+      "difficulty": "bac",
+      "prompt": "Quel est l'avantage potentiel des routes arctiques (Nord-Est et Nord-Ouest) entre l'Asie et l'Europe, et quelle est leur limite actuelle ?",
+      "choices": [
+        "Un gain de temps de 40 %, mais elles ne sont praticables qu'en été et restent dangereuses à cause des icebergs",
+        "Elles sont déjà ouvertes toute l'année et remplacent totalement Suez",
+        "Elles permettent d'éviter les câbles sous-marins mais allongent le trajet de 40 %",
+        "Elles relient uniquement l'Afrique à l'Amérique du Sud"
+      ],
+      "correctIndex": 0,
+      "hint": "Pense à la fois au gain de temps et aux contraintes climatiques persistantes.",
+      "explanation": "Les routes du Nord-Est et du Nord-Ouest permettraient de gagner 40 % de temps de transport entre l'Asie et l'Europe, mais elles ne sont praticables qu'en été et demeurent dangereuses à cause des icebergs."
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "subject": "histoire",
+  "chapterSlug": "mers-oceans-mondialisation",
+  "exercices": [
+    {
+      "id": "mom-ex-1",
+      "title": "Question problématisée guidée : mers et océans, vecteurs essentiels mais inégaux de la mondialisation",
+      "notion": "Maritimisation, flux, façades et recompositions",
+      "difficulty": "bac",
+      "estimatedMinutes": 35,
+      "isAnnale": false,
+      "reflexeCle": "Montrer d'abord pourquoi les mers et océans sont essentiels (ressources + 90 % du commerce + 99 % des flux immatériels + flux humains), puis démontrer qu'ils sont très inégalement intégrés (4 façades dominantes, verrous stratégiques, marges) et en pleine recomposition (Chine, Arctique).",
+      "context": "**Sujet (problématique du cours)** : *Pourquoi les mers et les océans sont-ils des vecteurs essentiels mais inégaux au sein de la mondialisation ?*\n\nConstruisez cette question problématisée en 6 étapes : analyse du sujet, plan, rédaction des grandes parties avec chiffres exacts et exemples localisés, puis conclusion.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Décrypter la problématique",
+          "prompt": "Quelle tension centrale l'expression « vecteurs essentiels mais inégaux » impose-t-elle de démontrer ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Montrer que tous les océans connaissent exactement la même intensité de trafic",
+            "Montrer que les mers et océans sont indispensables aux ressources et aux échanges mondiaux, tout en étant fortement hiérarchisés entre façades majeures, passages stratégiques et marges",
+            "Parler uniquement de la pêche industrielle et de l'aquaculture",
+            "Limiter la copie à l'océan Arctique"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Fais attention au connecteur « mais » : il y a deux faces à démontrer."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Double démonstration attendue",
+              "content": "La copie doit démontrer à la fois le **rôle vital** des espaces maritimes (ressources, flux matériels, immatériels et humains) et leur **profonde inégalité d'intégration** (hiérarchie des façades, dépendance aux détroits/canaux, marginalisation de l'Afrique et de l'Amérique du Sud, recompositions récentes)."
+            }
+          ],
+          "expectedDisplay": "Articuler le rôle vital (ressources et flux) et l'inégale intégration spatiale (façades dominantes vs marges, verrous et recompositions)."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Choisir le plan",
+          "prompt": "Quel plan en trois parties suit le plus efficacement la logique géographique du sujet ?",
+          "inputMode": "mcq",
+          "choices": [
+            "I. L'océan Atlantique / II. L'océan Pacifique / III. L'océan Indien",
+            "I. Des réservoirs de ressources majeurs / II. Les supports indispensables de flux matériels, immatériels et humains / III. Une intégration fortement hiérarchisée et en recomposition",
+            "I. Les GAFAM / II. Les Houthis / III. Les icebergs",
+            "I. La pêche / II. Les croisières / III. Les migrations"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Évite un découpage par océan ; privilégie une progression thématique et scalaire."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Plan en trois temps",
+              "content": "**I. Des espaces riches en ressources halieutiques, énergétiques et minérales.** **II. Des vecteurs majeurs de la mondialisation (flux matériels, immatériels et humains).** **III. Une inégale intégration marquée par la hiérarchie des façades, les points de passage stratégiques et de nouvelles recompositions.**"
+            }
+          ],
+          "expectedDisplay": "I. Ressources / II. Flux variés (matériels, immatériels, humains) / III. Hiérarchies spatiales, verrous et recompositions."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Mobiliser les chiffres des ressources (Partie I)",
+          "prompt": "Rédigez en 4 à 5 lignes la partie **I** sur les ressources maritimes en intégrant au moins 4 chiffres exacts du cours et un exemple localisé.",
+          "inputMode": "self-eval",
+          "hints": [
+            "71 % de la surface terrestre, > 100 millions de tonnes de poissons/an, surpêche de 10 % (1974) à 32 % (2018), aquaculture/algoculture.",
+            "Offshore : 30 % de la production et 28 % des réserves d'hydrocarbures (golfe du Mexique, Norvège, Afrique de l'Ouest) ; énergies renouvelables (usine marémotrice de la Rance) ; nodules polymétalliques."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Partie I)",
+              "content": "Couvrant **71 % de la surface terrestre**, les mers et océans recèlent d'immenses ressources. Les ressources halieutiques nourrissent plus d'**1 milliard d'hommes** grâce à plus de **100 millions de tonnes** de poissons pêchés ou élevés chaque année, mais l'industrialisation provoque une surpêche inquiétante (**32 % des stocks surexploités en 2018**, contre 10 % en 1974), encourageant l'essor de l'aquaculture en Asie. Sur le plan énergétique, les gisements **offshore** (golfe du Mexique, Norvège, Afrique de l'Ouest) fournissent **30 % de la production mondiale d'hydrocarbures** (28 % des réserves), tandis que se développent les énergies renouvelables marines (éolien offshore, **usine marémotrice de la Rance** en Bretagne) et l'intérêt pour les **nodules polymétalliques**."
+            }
+          ],
+          "expectedDisplay": "71 % surface, > 100 M t pêche, 32 % surpêche, 30 % hydrocarbures offshore (golfe du Mexique/Norvège), Rance, nodules polymétalliques."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Les flux matériels et immatériels (Partie II)",
+          "prompt": "Quelle affirmation résume le plus exactement le rôle des océans dans les flux matériels et immatériels ?",
+          "inputMode": "mcq",
+          "choices": [
+            "90 % du commerce mondial (conteneurisation, gigantisme jusqu'à 21 000 conteneurs) et 99 % des flux immatériels via 1,3 million de km de câbles sous-marins (dont 40 % commandés par les GAFAM, ex. Marea)",
+            "50 % du commerce mondial et 10 % des flux immatériels, le reste passant par satellites",
+            "Les flux matériels évitent les trois grands pôles économiques",
+            "Les GAFAM n'investissent pas dans les infrastructures sous-marines"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Vérifie les deux pourcentages majeurs : 90 % et 99 %."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Double circulation matérielle et immatérielle",
+              "content": "Les océans supportent **90 % du commerce mondial** (conteneurisation, navires géants jusqu'à 21 000 conteneurs) et **99 % des flux immatériels** via **1,3 million de km de câbles sous-marins** (40 % des commandes par les GAFAM, comme le câble **Marea** de 2018)."
+            }
+          ],
+          "expectedDisplay": "90 % du commerce mondial + 99 % des flux immatériels (1,3 M km de câbles, GAFAM 40 %, Marea)."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Hiérarchies et recompositions (Partie III)",
+          "prompt": "Rédigez en 6 à 7 lignes la partie **III** montrant l'inégale intégration des espaces maritimes et les deux grandes recompositions actuelles (Chine et Arctique).",
+          "inputMode": "self-eval",
+          "hints": [
+            "Citez les 4 façades (Asie orientale, Northern Range, côte Est et côte Pacifique nord-américaines), les marges (Afrique, Amérique du Sud, mais modernisation comme San Pedro ou Tanger) et les verrous (Ormuz 40 % du pétrole, Malacca, Bab el-Mandeb/Houthis, Suez 2015).",
+            "Citez la Chine (15/20 plus grands ports, Xi Jinping 2013 Nouvelles routes de la soie) et les routes arctiques (Nord-Est et Nord-Ouest, -40 % de temps, limite des icebergs/été)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Partie III)",
+              "content": "L'intégration maritime est fortement hiérarchisée autour de **quatre grandes façades maritimes** (**Asie orientale**, **Northern Range** européen, côtes **Est** et **Pacifique** d'Amérique du Nord) et de points de passage stratégiques (détroits d'**Ormuz** pour 40 % du pétrole, **Malacca**, **Bab el-Mandeb**, canaux de **Panama** et de **Suez** élargi en 2015 mais perturbé par le conflit impliquant les Houthis). À l'inverse, l'Afrique et l'Amérique du Sud restent en marge malgré la modernisation de ports comme **Tanger** ou **San Pedro**. Enfin, deux recompositions majeures redessinent la carte maritime : l'essor fulgurant de la **Chine**, qui concentre désormais **15 des 20 plus grands ports mondiaux** (contre 4 en 2000) et déploie depuis **2013** les **Nouvelles routes de la soie** voulues par **Xi Jinping** ; et la perspective des **routes arctiques du Nord-Est et du Nord-Ouest**, qui réduiraient de **40 %** le temps de trajet Asie-Europe, bien qu'elles restent limitées à l'été et dangereuses à cause des icebergs."
+            }
+          ],
+          "expectedDisplay": "4 façades vs marges (Afrique/Amérique du Sud) + verrous (Ormuz, Suez/Bab el-Mandeb) + essor chinois (15/20 ports, Xi Jinping 2013) + routes arctiques (-40 %)."
+        },
+        {
+          "id": "p6",
+          "label": "Étape 6 — Conclusion",
+          "prompt": "Rédigez une conclusion en 3 phrases synthétisant le sujet et ouvrant sur les tensions géopolitiques et environnementales (chapitre suivant).",
+          "inputMode": "self-eval",
+          "hints": [
+            "Rappelez la maritimisation croissante, les inégalités spatiales et ouvrez sur l'appropriation et la protection des mers (Montego Bay, ZEE)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Conclusion)",
+              "content": "Ainsi, la maritimisation de l'économie fait des mers et océans des vecteurs vitaux de la mondialisation, indispensables tant pour leurs ressources que pour la circulation des marchandises, des informations et des hommes. Cette intégration demeure toutefois très sélective, polarisée par les façades de la triade élargie et aujourd'hui recomposée par la montée en puissance chinoise et le changement climatique en Arctique. L'importance stratégique de ces espaces nourrit en retour des rivalités d'appropriation et des enjeux urgents de protection."
+            }
+          ],
+          "expectedDisplay": "Synthèse maritimisation + inégalités/recompositions + ouverture sur appropriation et protection des mers."
+        }
+      ]
+    },
+    {
+      "id": "mom-ex-2",
+      "title": "Étude critique de cartes et croquis guidé : la maritimisation de l'économie mondiale",
+      "notion": "Lecture cartographique et langage graphique",
+      "difficulty": "moyen",
+      "estimatedMinutes": 25,
+      "isAnnale": false,
+      "reflexeCle": "En géographie, toujours passer de l'observation précise de la carte (localisation des routes, ports, verrous) à l'explication géographique (maritimisation, polarisation, corrélation entre flux matériels et immatériels).",
+      "context": "**Corpus cartographique (inspiré de l'étude p. 44 du cours)** :\n- **Carte 1** : Routes maritimes mondiales, principaux ports à conteneurs (dont 15 chinois dans le top 20) et points de passage stratégiques (Suez, Panama, Malacca, Ormuz, Bab el-Mandeb).\n- **Carte 2** : Réseau mondial des 1,3 million de km de câbles sous-marins reliant l'Amérique du Nord, l'Europe et l'Asie-Pacifique.\n\n**Consigne** : Analysez ce corpus cartographique puis préparez la légende structurée d'un croquis de synthèse.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Lire la Carte 1 (Maritimisation)",
+          "prompt": "Quels trois éléments visibles sur la Carte 1 traduisent concrètement la maritimisation de l'économie mondiale ?",
+          "inputMode": "self-eval",
+          "hints": [
+            "Observez les routes maritimes entre grands pôles, la concentration des ports géants à conteneurs (surtout en Asie) et les points de passage obligés."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé",
+              "content": "La Carte 1 traduit la maritimisation par trois éléments majeurs : (1) l'intensité des **routes maritimes** reliant les grands pôles économiques (Amérique du Nord, Europe, Asie-Pacifique) ; (2) la concentration de **ports à conteneurs géants** sur les façades littorales, largement dominées par l'Asie orientale (15 des 20 plus grands ports mondiaux sont chinois) ; (3) le rôle vital des **passages stratégiques** (canaux de Suez et de Panama, détroits de Malacca, d'Ormuz et de Bab el-Mandeb) par où transite l'essentiel du commerce mondial."
+            }
+          ],
+          "expectedDisplay": "Intensité des routes entre grands pôles + concentration des ports géants (Asie) + rôle vital des détroits et canaux stratégiques."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Croiser Carte 1 et Carte 2",
+          "prompt": "Quelle conclusion majeure tire-t-on en comparant la Carte 1 (trafic maritime) et la Carte 2 (câbles sous-marins) ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Les câbles sous-marins évitent totalement les grandes routes commerciales",
+            "Les flux matériels (marchandises) et immatériels (informations et capitaux) empruntent exactement les mêmes routes maritimes et relient les mêmes grands pôles",
+            "L'Afrique concentre la majorité des câbles sous-marins mondiaux",
+            "Les câbles sous-marins ne relient que l'Europe et l'Arctique"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Relis la question 2 p. 44 du cours."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Superposition des flux",
+              "content": "La comparaison montre que les **flux matériels** (90 % du commerce) et les **flux immatériels** (99 % via 1,3 million de km de câbles sous-marins) suivent les mêmes axes et connectent les mêmes pôles de la triade élargie, confirmant que les océans sont le support global de la mondialisation."
+            }
+          ],
+          "expectedDisplay": "Superposition quasi parfaite des flux matériels et immatériels le long des mêmes axes entre grands pôles."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Choisir les figurés du croquis",
+          "prompt": "Pour représenter les **routes maritimes majeures**, les **façades maritimes** et les **détroits/canaux stratégiques** sur un croquis, quels figurés géographiques sont les plus adaptés ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Routes = flèches linéaires épaisses ; Façades = traits littoraux épais/cercles portuaires ; Détroits et canaux = figurés ponctuels géométriques (triangles ou doubles barres)",
+            "Routes = aplats de couleur ; Façades = points minuscules ; Détroits = flèches en pointillés",
+            "Tout représenter avec la même couleur bleue sans hiérarchie",
+            "Ne mettre aucune légende et écrire des paragraphes sur la carte"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Respecte la sémiologie graphique : linéaire pour les flux, ponctuel pour les verrous et ports."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Sémiologie graphique rigoureuse",
+              "content": "On utilise des **figurés linéaires** (flèches hiérarchisées) pour les routes maritimes, des **figurés ponctuels/linéaires littoraux** pour les façades et grands ports, et des **figurés ponctuels géométriques** (ex. triangles ou pinces) pour les détroits et canaux stratégiques."
+            }
+          ],
+          "expectedDisplay": "Figurés linéaires (routes), littoraux/ponctuels proportionnels (façades et ports) et ponctuels géométriques (verrous)."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Intégrer les recompositions sur le croquis",
+          "prompt": "Comment représenter et expliquer en 3 à 4 lignes les deux grandes recompositions (Nouvelles routes de la soie chinoises et routes arctiques) dans la légende du croquis ?",
+          "inputMode": "self-eval",
+          "hints": [
+            "Distinguez les routes établies (trait plein) des routes arctiques potentielles/saisonnières (trait en pointillés) en précisant le gain de temps (-40 %) et la contrainte des icebergs.",
+            "Soulignez le poids de la façade chinoise (15/20 ports, Xi Jinping 2013)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé",
+              "content": "Dans une troisième partie de légende intitulée *« Des espaces en recomposition »*, on distingue par une couleur spécifique la **façade chinoise** (première au monde avec 15 des 20 plus grands ports) et le tracé des **Nouvelles routes de la soie** (2013). On trace enfin en **flèches pointillées** les **routes arctiques du Nord-Est et du Nord-Ouest** afin de signifier leur caractère encore saisonnier (été uniquement, danger des icebergs) malgré un gain de temps potentiel de **40 %** entre l'Asie et l'Europe."
+            }
+          ],
+          "expectedDisplay": "Façade chinoise et Nouvelles routes de la soie mises en valeur + routes arctiques en pointillés (saisonnières, -40 % de temps)."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Regard critique : ce que les cartes ne montrent pas",
+          "prompt": "En 3 à 4 lignes, indiquez deux enjeux majeurs liés aux mers et océans qui n'apparaissent pas directement sur une simple carte des flux commerciaux et des câbles.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Pensez aux enjeux environnementaux (surpêche à 32 %) et aux flux humains dramatiques (migrations dangereuses en Méditerranée et Caraïbes) ou tensions géopolitiques (Houthis à Bab el-Mandeb)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé",
+              "content": "Une carte centrée sur les flux commerciaux et numériques laisse dans l'ombre plusieurs réalités majeures : d'une part les **menaces environnementales** comme la surpêche (32 % des stocks surexploités en 2018) ; d'autre part les **flux humains illégaux et meurtriers** (migrations par bateau en mer Méditerranée ou dans les Caraïbes) ainsi que les **crises géopolitiques** capables de bloquer un verrou stratégique comme le détroit de Bab el-Mandeb."
+            }
+          ],
+          "expectedDisplay": "Limites de la carte : invisibilité de la surpêche (32 %), des flux migratoires dangereux et des tensions géopolitiques locales."
+        }
+      ]
+    }
+  ]
+}

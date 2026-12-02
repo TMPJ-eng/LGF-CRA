@@ -1,0 +1,182 @@
+{
+  "subject": "philosophie",
+  "chapterSlug": "methode",
+  "questions": [
+    {
+      "id": "methode-q01",
+      "type": "mcq",
+      "notion": "Explication de texte",
+      "difficulty": "facile",
+      "prompt": "Au brouillon d'une explication de texte philosophique, quels sont les trois éléments prioritaires à identifier ?",
+      "choices": [
+        "La thèse, le problème et le plan (2 ou 3 mouvements)",
+        "La biographie de l'auteur, une accroche originale et la liste des figures de style",
+        "Les arguments pour, les arguments contre et une ouverture sur l'actualité",
+        "La date exacte de publication, le nombre de lignes et les citations latines"
+      ],
+      "correctIndex": 0,
+      "hint": "Pense à ce qui structure la logique interne du texte avant toute rédaction.",
+      "explanation": "En explication de texte, le brouillon vise d'abord à dégager le **problème**, la **thèse** (réponse de l'auteur) et le **plan** (les 2 ou 3 grands mouvements ou arguments). L'accroche n'est pas indispensable."
+    },
+    {
+      "id": "methode-q02",
+      "type": "mcq",
+      "notion": "Explication de texte",
+      "difficulty": "facile",
+      "prompt": "Que signifie la formule du cours « Le texte n'est pas un saucisson » ?",
+      "choices": [
+        "Il ne faut pas découper le texte mécaniquement phrase par phrase en perdant sa logique d'ensemble",
+        "Il ne faut jamais citer le texte dans son explication",
+        "Il faut toujours rédiger une explication en exactement quatre parties",
+        "Il faut éviter les textes trop courts au baccalauréat"
+      ],
+      "correctIndex": 0,
+      "hint": "Cette image critique une manière mécanique et superficielle d'expliquer un texte.",
+      "explanation": "Dire que « le texte n'est pas un saucisson » rappelle qu'on ne doit pas le trancher artificiellement bout par bout : il faut saisir son unité et ses **2 ou 3 grands mouvements argumentatifs**."
+    },
+    {
+      "id": "methode-q03",
+      "type": "mcq",
+      "notion": "Explication de texte",
+      "difficulty": "moyen",
+      "prompt": "Pourquoi le texte de Nietzsche sur le libre arbitre est-il présenté en cours comme plus difficile à découper que celui de Spinoza ?",
+      "choices": [
+        "Parce que ses étapes ne suivent pas un ordre linéaire strict : il faut en dégager 2 ou 3 grandes idées",
+        "Parce qu'il ne contient aucune thèse philosophique identifiable",
+        "Parce qu'il a été écrit en latin classique",
+        "Parce qu'il défend exactement la position des théologiens"
+      ],
+      "correctIndex": 0,
+      "hint": "Compare la construction géométrique/linéaire de Spinoza à l'écriture plus ramassée et polémique de Nietzsche.",
+      "explanation": "Contrairement au texte très progressif de Spinoza, le texte de Nietzsche n'avance pas selon des étapes linéaires évidentes : il faut le **décomposer** pour faire ressortir ses 2 ou 3 grandes idées."
+    },
+    {
+      "id": "methode-q04",
+      "type": "mcq",
+      "notion": "Libre arbitre et devenir (Nietzsche)",
+      "difficulty": "moyen",
+      "prompt": "Dans le texte étudié en méthode, quel est selon Nietzsche le véritable but de l'invention du libre arbitre par les théologiens ?",
+      "choices": [
+        "Rendre les hommes coupables et responsables afin de pouvoir les punir et les contrôler",
+        "Permettre le développement des sciences mathématiques modernes",
+        "Libérer les individus de toute souffrance physique",
+        "Prouver que le hasard gouverne entièrement la nature"
+      ],
+      "correctIndex": 0,
+      "hint": "Pense au lien entre responsabilité morale, culpabilité et pouvoir religieux chez Nietzsche.",
+      "explanation": "Selon Nietzsche, « l'ancienne psychologie de la volonté » est une invention des théologiens destinée à rendre les individus **coupables**, donc punissables et contrôlables."
+    },
+    {
+      "id": "methode-q05",
+      "type": "mcq",
+      "notion": "Libre arbitre et devenir (Nietzsche)",
+      "difficulty": "bac",
+      "prompt": "Que désigne « le devenir » dans la formule de Nietzsche : « On a dépouillé le devenir de son innocence » ?",
+      "choices": [
+        "Le fait que tout change sans cesse dans la vie et que le hasard y joue un rôle majeur, sans destin ni providence",
+        "L'avenir politique idéal promis par les religions monothéistes",
+        "La capacité humaine à prévoir scientifiquement tous les événements futurs",
+        "Le passage obligatoire de l'enfance à l'âge adulte"
+      ],
+      "correctIndex": 0,
+      "hint": "Oppose le « devenir » à l'idée religieuse de destin ou de providence.",
+      "explanation": "Le **devenir** désigne le changement perpétuel de la vie où le **hasard** occupe une grande place, contre l'idée d'une providence ou d'un destin moral qui distribuerait fautes et châtiments."
+    },
+    {
+      "id": "methode-q06",
+      "type": "mcq",
+      "notion": "Explication de texte",
+      "difficulty": "facile",
+      "prompt": "Dans l'extrait étudié en cours sur le travail et l'écœurement, pourquoi le travail engendre-t-il lassitude et ennui ?",
+      "choices": [
+        "Parce que l'homme agit par désir, alors que le travail par nécessité le fait tourner en rond comme un écureuil",
+        "Parce que le travail est toujours trop court pour satisfaire les besoins",
+        "Parce que l'homme n'a aucun désir dans sa vie quotidienne",
+        "Parce que le travail est réservé aux artistes"
+      ],
+      "correctIndex": 0,
+      "hint": "Relie le 1er temps (nécessité/besoin) au 2e temps (désir/répétition).",
+      "explanation": "Le texte oppose la **nécessité** (besoin vital) au **désir** : dans le travail répétitif, l'homme tourne en rond « comme un écureuil », ce qui provoque lassitude, ennui et écœurement."
+    },
+    {
+      "id": "methode-q07",
+      "type": "mcq",
+      "notion": "Dissertation",
+      "difficulty": "facile",
+      "prompt": "Quelle est, selon le cours, la plus mauvaise méthode pour bâtir un plan de dissertation ?",
+      "choices": [
+        "Classer simplement les arguments « pour » d'un côté et les arguments « contre » de l'autre",
+        "Préciser le sens du sujet avant de formuler une thèse",
+        "Distinguer clairement sa thèse initiale de la critique qu'on peut lui adresser",
+        "Analyser les différents sens d'un mot ambigu du sujet"
+      ],
+      "correctIndex": 0,
+      "hint": "Une dissertation n'est pas un débat télévisé en deux colonnes.",
+      "explanation": "Un plan « pour / contre » juxtaposedes avis sans véritable progression. Une bonne dissertation part d'une **thèse précise**, en examine les **limites**, et approfondit le problème d'étape en étape."
+    },
+    {
+      "id": "methode-q08",
+      "type": "mcq",
+      "notion": "Questions en « Peut-on ? »",
+      "difficulty": "moyen",
+      "prompt": "Quels sont les trois sens possibles d'une question commençant par « Peut-on… ? » (comme « Peut-on tout dire ? ») ?",
+      "choices": [
+        "Sens moral (est-ce bien ?), sens politique/juridique (a-t-on le droit / censure ?), sens factuel (est-ce possible ?)",
+        "Sens passé, sens présent et sens futur",
+        "Sens scientifique, sens religieux et sens mathématique",
+        "Sens subjectif, sens esthétique et sens économique"
+      ],
+      "correctIndex": 0,
+      "hint": "Pense à l'exemple du médecin, de la démocratie, et du saut de 30 mètres.",
+      "explanation": "En français, « peut-on ? » recouvre : 1) la **morale** (est-ce bien ?), 2) la **politique** (la loi/la censure l'autorisent-elles ?), 3) la **possibilité** (est-ce matériellement ou linguistiquement faisable ?)."
+    },
+    {
+      "id": "methode-q09",
+      "type": "mcq",
+      "notion": "Questions en « Peut-on ? »",
+      "difficulty": "moyen",
+      "prompt": "Dans le sujet « Peut-on tout dire ? », quel exemple du cours illustre le **sens moral** de la question ?",
+      "choices": [
+        "Un médecin qui sait que son patient va bientôt mourir doit-il toujours lui dire la vérité ?",
+        "Un athlète peut-il sauter 30 mètres en longueur ?",
+        "Un État démocratique doit-il censurer certaines opinions ?",
+        "Un peintre exprime-t-il ses émotions par les couleurs plutôt que par les mots ?"
+      ],
+      "correctIndex": 0,
+      "hint": "Le sens moral correspond à la reformulation : « Peut-on toujours dire la vérité ? »",
+      "explanation": "L'exemple du médecin face à un patient en fin de vie pose la question morale : dire la vérité est-il toujours bien, ou peut-il nuire à autrui ?"
+    },
+    {
+      "id": "methode-q10",
+      "type": "mcq",
+      "notion": "Questions en « Peut-on ? »",
+      "difficulty": "bac",
+      "prompt": "Dans l'analyse de « Peut-on tout dire ? » au sens de la possibilité (« le langage permet-il de tout exprimer ? »), quelle **alternative** le cours suggère-t-il pour ce qui échappe aux mots ?",
+      "choices": [
+        "Les actes, les gestes, le corps et aussi l'art",
+        "Uniquement les équations mathématiques",
+        "La censure exercée par l'État",
+        "Le silence absolu sans aucune forme d'expression"
+      ],
+      "correctIndex": 0,
+      "hint": "Comment exprimer une émotion ou une expérience que les mots ne suffisent pas à traduire ?",
+      "explanation": "Si le langage verbal ne peut pas tout exprimer, l'alternative passe par les **actes**, les **gestes**, le **corps**, et **l'art**."
+    },
+    {
+      "id": "methode-q11",
+      "type": "mcq",
+      "notion": "Analyse du sujet",
+      "difficulty": "facile",
+      "prompt": "Dans l'exercice d'introduction sur « L'art n'est-il qu'un jeu ? », quelle définition simple de l'art le cours propose-t-il ?",
+      "choices": [
+        "Toutes les productions humaines qui touchent notre sensibilité et nous procurent un certain plaisir",
+        "Toute activité pratiquée pour gagner de l'argent",
+        "Uniquement la peinture et la sculpture exposées dans les musées",
+        "L'ensemble des règles scientifiques permettant de démontrer une vérité"
+      ],
+      "correctIndex": 0,
+      "hint": "Pense aux deux éléments clés : la sensibilité et le plaisir.",
+      "explanation": "Pour ouvrir efficacement l'analyse, le cours définit simplement l'art comme l'ensemble des **productions humaines qui touchent notre sensibilité et nous procurent un certain plaisir**."
+    }
+  ]
+}

@@ -66,7 +66,7 @@ export const SUBJECTS: Record<SubjectId, SubjectMeta> = {
     label: 'Philosophie',
     shortLabel: 'Philo',
     trackLabel: 'Tronc commun',
-    description: '17 notions, 31 repères conceptuels, méthodologie dissertation et explication.',
+    description: 'Méthodologie Bac, conscience et liberté, bonheur, désir et repères conceptuels (cours LGF).',
     iconName: 'Scale',
     colors: {
       lightHex: '#D97706',
@@ -80,10 +80,10 @@ export const SUBJECTS: Record<SubjectId, SubjectMeta> = {
   },
   histoire: {
     id: 'histoire',
-    label: 'Histoire',
-    shortLabel: 'Histoire',
+    label: 'Histoire-Géographie',
+    shortLabel: 'Histoire-Géo',
     trackLabel: 'Tronc commun',
-    description: 'Relations entre puissances et opposition des modèles politiques (1929–nos jours).',
+    description: 'Crise de 1929, régimes totalitaires, Seconde Guerre mondiale, mers et océans (cours LGF).',
     iconName: 'Landmark',
     colors: {
       lightHex: '#E11D48',

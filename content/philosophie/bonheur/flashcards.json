@@ -1,0 +1,125 @@
+{
+  "subject": "philosophie",
+  "chapterSlug": "bonheur",
+  "cards": [
+    {
+      "id": "bonheur-f01",
+      "notion": "Plaisir vs Bonheur",
+      "category": "definition",
+      "front": "Différence entre plaisir et bonheur (Aristote et allégorie de la maison)",
+      "back": "**Plaisir** = ponctuel, éphémère (une brique). **Bonheur** = global, durable, satisfaction générale de sa vie (la maison). Aristote : *« Une hirondelle ne fait pas le printemps. »*"
+    },
+    {
+      "id": "bonheur-f02",
+      "notion": "Bonheur (Kant)",
+      "category": "definition",
+      "front": "Définition du bonheur selon Kant",
+      "back": "La **satisfaction complète de son état** pour le **présent**, mais aussi dans le **futur**."
+    },
+    {
+      "id": "bonheur-f03",
+      "notion": "Étymologie",
+      "category": "repere",
+      "front": "Étymologie du mot « bonheur » et problème qu'elle soulève",
+      "back": "Du latin *bonum augurium* = « de bon augure », c'est-à-dire un **hasard favorable**. Problème : être heureux dépend-il du hasard ou d'un **savoir** ?"
+    },
+    {
+      "id": "bonheur-f04",
+      "notion": "Kant",
+      "category": "formule",
+      "front": "Citation clé de Kant sur le bonheur (1785)",
+      "back": "*« Le bonheur est un idéal, non de la raison, mais de l'imagination. »* C'est un concept **empirique** : il faut en faire l'expérience."
+    },
+    {
+      "id": "bonheur-f05",
+      "notion": "Kant",
+      "category": "piege",
+      "front": "Piège sur la formule de Kant « idéal de l'imagination »",
+      "back": "Cela ne veut **pas** dire que le bonheur est imaginaire (qu'il n'existe pas) : Kant n'est pas pessimiste. Il veut dire qu'on ne peut pas **prouver à l'avance** ce qui nous rendra heureux (ex. richesse, connaissances)."
+    },
+    {
+      "id": "bonheur-f06",
+      "notion": "Sciences vs Morale",
+      "category": "repere",
+      "front": "Degrés de certitude : mathématiques, sciences expérimentales, morale",
+      "back": "**Maths** : certitude par démonstration. **Physique** : lois évolutives, certitude surtout sur ce qui est faux (physique d'Aristote). **Morale** : Kant cherche un fondement universel (liberté)."
+    },
+    {
+      "id": "bonheur-f07",
+      "notion": "Impératif catégorique",
+      "category": "formule",
+      "front": "Formule de l'impératif catégorique de Kant (1785)",
+      "back": "*« Agis toujours de telle sorte que tu traites l'humanité, dans ta personne comme dans celle d'autrui, jamais simplement comme un moyen, mais toujours en même temps comme une fin. »*"
+    },
+    {
+      "id": "bonheur-f08",
+      "notion": "Personne vs Objet",
+      "category": "definition",
+      "front": "Personne vs Objet chez Kant (ex. taxi, Iqbal Masih)",
+      "back": "Un **objet** a pour seule fin de servir. Une **personne** a une dignité propre : on peut recourir à un service (chauffeur de taxi), mais jamais utiliser autrui *simplement* comme un moyen."
+    },
+    {
+      "id": "bonheur-f09",
+      "notion": "Vocabulaire",
+      "category": "definition",
+      "front": "Paradoxe (étymologie)",
+      "back": "Du grec *para* (contre) + *doxa* (opinion générale) : une thèse qui va à l'encontre de l'opinion commune (ex. pour Kant, la morale peut être universelle)."
+    },
+    {
+      "id": "bonheur-f10",
+      "notion": "Schopenhauer",
+      "category": "definition",
+      "front": "Pourquoi parle-t-on de « pessimisme métaphysique » chez Schopenhauer ?",
+      "back": "Parce que c'est l'**essence même du réel et de la vie** (désir = besoin = manque = souffrance) qui rend le bonheur positif illusoire. Léo Ferré : *« Le bonheur, c'est du chagrin qui se repose. »*"
+    },
+    {
+      "id": "bonheur-f11",
+      "notion": "Schopenhauer",
+      "category": "formule",
+      "front": "Les 3 citations clés de Schopenhauer sur le bonheur",
+      "back": "1) Le bonheur n'est *« rien que de négatif »* (absence de souffrance) ; 2) *« La souffrance est la condition préliminaire de toute jouissance »* ; 3) *« La vie oscille, comme un pendule, de la souffrance à l'ennui. »*"
+    },
+    {
+      "id": "bonheur-f12",
+      "notion": "Hubris",
+      "category": "definition",
+      "front": "L'*hubris* du désir et son explication chez Schopenhauer",
+      "back": "*Hubris* = démesure du désir (« on n'est jamais satisfait »). Au-delà du désir mimétique (comparaison aux autres), Schopenhauer l'explique par le vide de l'état zéro : sitôt un désir comblé, il faut un autre manque."
+    },
+    {
+      "id": "bonheur-f13",
+      "notion": "Conscience indirecte",
+      "category": "repere",
+      "front": "Pourquoi ne remarque-t-on le bonheur qu'une fois perdu ?",
+      "back": "Comme il est seulement l'absence de souffrance, on le perçoit **indirectement** par sa perte (perdre la vue, guerre). **Henri Barbusse** (*Le Feu*) : *« le bonheur, cette chose qui n'existe pas et qui un jour n'est plus »*."
+    },
+    {
+      "id": "bonheur-f14",
+      "notion": "Critique de Schopenhauer",
+      "category": "methode",
+      "front": "Les 3 hypothèses testées pour critiquer Schopenhauer",
+      "back": "1) **Cadeau/surprise** (insuffisant : dépend du désir, ex. livre vs PS5) ; 2) **Plaisir esthétique** désintéressé (Taj Mahal, Versailles ; Kant) ; 3) **Plaisir dans le désir lui-même** (Rousseau)."
+    },
+    {
+      "id": "bonheur-f15",
+      "notion": "Plaisir esthétique",
+      "category": "repere",
+      "front": "Pourquoi le plaisir esthétique échappe-t-il au manque (Kant / Schopenhauer) ?",
+      "back": "Il est **désintéressé** : admirer le château de Versailles ou le Taj Mahal n'implique ni désir d'y habiter ni désir de les posséder (exclusion du côté pratique/fonctionnel)."
+    },
+    {
+      "id": "bonheur-f16",
+      "notion": "Rousseau",
+      "category": "formule",
+      "front": "Désir et inquiétude chez Rousseau (*La Nouvelle Héloïse*)",
+      "back": "*« Tant qu'on désire, on peut se passer d'être heureux. »* Le désir crée une **inquiétude** (absence de *quiétude* / calme) vivante, nourrie par l'**imagination**."
+    },
+    {
+      "id": "bonheur-f17",
+      "notion": "Épicure",
+      "category": "repere",
+      "front": "Comment Épicure répond-il au hasard et au pessimisme ?",
+      "back": "En classant rationnellement nos désirs (privilégier les désirs **naturels et nécessaires**, écarter les désirs vains) pour limiter l'emprise du hasard et atteindre un plaisir stable (*aponie* et *ataraxie*)."
+    }
+  ]
+}

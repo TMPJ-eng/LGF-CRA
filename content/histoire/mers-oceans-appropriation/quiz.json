@@ -1,0 +1,166 @@
+{
+  "subject": "histoire",
+  "chapterSlug": "mers-oceans-appropriation",
+  "questions": [
+    {
+      "id": "moa-q01",
+      "type": "mcq",
+      "notion": "Droit de la mer",
+      "difficulty": "facile",
+      "prompt": "Quel texte fondamental adopté sous l'égide de l'ONU en 1982 définit le droit international de la mer ?",
+      "choices": [
+        "La Convention de Montego Bay",
+        "Les accords Matignon",
+        "La Charte de l'Atlantique",
+        "Le traité de Versailles"
+      ],
+      "correctIndex": 0,
+      "hint": "Elle porte le nom d'une ville de Jamaïque.",
+      "explanation": "La Convention des Nations unies sur le droit de la mer de Montego Bay (1982) établit les limites de souveraineté et d'exploitation des espaces maritimes."
+    },
+    {
+      "id": "moa-q02",
+      "type": "mcq",
+      "notion": "Eaux territoriales",
+      "difficulty": "facile",
+      "prompt": "Quelle est l'étendue des eaux territoriales et quel type de souveraineté l'État riverain y exerce-t-il ?",
+      "choices": [
+        "12 milles nautiques ; souveraineté totale de l'État riverain",
+        "200 milles nautiques ; souveraineté totale",
+        "12 milles nautiques ; aucune souveraineté",
+        "350 milles nautiques ; souveraineté uniquement sur la pêche"
+      ],
+      "correctIndex": 0,
+      "hint": "12 milles nautiques correspondent à environ 22 km depuis les côtes.",
+      "explanation": "Dans ses eaux territoriales (jusqu'à 12 milles nautiques), l'État riverain exerce une souveraineté totale (avec droit de passage inoffensif)."
+    },
+    {
+      "id": "moa-q03",
+      "type": "mcq",
+      "notion": "ZEE",
+      "difficulty": "facile",
+      "prompt": "Que signifie le sigle ZEE et quelle est son étendue maximale standard depuis le littoral ?",
+      "choices": [
+        "Zone d'Échanges Européens — 12 milles nautiques",
+        "Zone Économique Exclusive — 200 milles nautiques",
+        "Zone Écologique d'Exploitation — 50 milles nautiques",
+        "Zone d'Enclavement Étatique — 500 milles nautiques"
+      ],
+      "correctIndex": 1,
+      "hint": "Elle s'étend jusqu'à environ 370 km des côtes.",
+      "explanation": "La ZEE (Zone économique exclusive) s'étend jusqu'à 200 milles nautiques des côtes et confère à l'État riverain une souveraineté économique sur l'exploitation des ressources."
+    },
+    {
+      "id": "moa-q04",
+      "type": "mcq",
+      "notion": "Statut de la ZEE",
+      "difficulty": "moyen",
+      "prompt": "Dans la ZEE d'un État riverain, quel droit les navires étrangers conservent-ils ?",
+      "choices": [
+        "Le droit de pêcher librement sans autorisation",
+        "Le droit d'exploiter les gisements pétroliers offshore",
+        "La liberté de circulation (navigation et pose de câbles sous-marins)",
+        "Aucun droit : la ZEE est strictement fermée aux navires étrangers"
+      ],
+      "correctIndex": 2,
+      "hint": "Ne confonds pas souveraineté économique et interdiction de passage.",
+      "explanation": "Dans la ZEE, l'État riverain dispose du monopole économique sur les ressources, mais la liberté de circulation maritime reste garantie pour tous les navires."
+    },
+    {
+      "id": "moa-q05",
+      "type": "mcq",
+      "notion": "Haute mer",
+      "difficulty": "moyen",
+      "prompt": "Quel est le statut des eaux situées au-delà de la ZEE (haute mer / eaux internationales) ?",
+      "choices": [
+        "Elles appartiennent exclusivement aux États-Unis et à la Chine",
+        "Ce sont des espaces de libre circulation dont l'exploitation des fonds marins est réglementée par l'ONU",
+        "Toute navigation commerciale y est interdite",
+        "Elles relèvent de la souveraineté totale du pays le plus proche"
+      ],
+      "correctIndex": 1,
+      "hint": "Aucun État n'y exerce de souveraineté.",
+      "explanation": "Au-delà de la ZEE, la haute mer (eaux internationales) est un espace de libre circulation où l'exploitation des fonds marins est réglementée par l'ONU."
+    },
+    {
+      "id": "moa-q06",
+      "type": "mcq",
+      "notion": "Définitions",
+      "difficulty": "facile",
+      "prompt": "Comment définit-on la « protection » des espaces maritimes dans le cours ?",
+      "choices": [
+        "La prise de possession militaire d'un détroit par un État",
+        "L'adoption de mesures pour limiter ou supprimer l'impact négatif des activités humaines sur l'environnement marin",
+        "La construction de nouveaux porte-conteneurs géants",
+        "L'interdiction de tout échange maritime mondial"
+      ],
+      "correctIndex": 1,
+      "hint": "Elle passe notamment par les Aires marines protégées (AMP) et les quotas de pêche.",
+      "explanation": "La protection consiste à adopter des mesures destinées à limiter ou supprimer l'impact négatif des activités humaines sur l'environnement marin."
+    },
+    {
+      "id": "moa-q07",
+      "type": "mcq",
+      "notion": "Étude de cas Arctique",
+      "difficulty": "moyen",
+      "prompt": "Quels sont les cinq États riverains de l'océan Arctique ?",
+      "choices": [
+        "Russie, Canada, États-Unis, Norvège et Danemark (via le Groenland)",
+        "France, Royaume-Uni, Chine, Japon et Brésil",
+        "Russie, Chine, Inde, Australie et Afrique du Sud",
+        "États-Unis, Mexique, Espagne, Italie et Maroc"
+      ],
+      "correctIndex": 0,
+      "hint": "Quatre grands pays circumpolaires plus le pays dont dépend le Groenland.",
+      "explanation": "Les cinq États riverains de l'océan Arctique sont la Russie, le Canada, les États-Unis (Alaska), la Norvège et le Danemark (via le Groenland)."
+    },
+    {
+      "id": "moa-q08",
+      "type": "mcq",
+      "notion": "Étude de cas Arctique",
+      "difficulty": "moyen",
+      "prompt": "Pourquoi l'océan Arctique est-il aujourd'hui au cœur de stratégies d'acteurs concurrentes ?",
+      "choices": [
+        "En raison du réchauffement climatique qui facilite l'accès aux hydrocarbures/minerais et l'ouverture saisonnière des routes du Nord-Est et du Nord-Ouest",
+        "Parce qu'il concentre déjà 90 % du commerce maritime mondial",
+        "Parce qu'il est entièrement soumis à la souveraineté de la Chine",
+        "Parce qu'il n'abrite aucun écosystème fragile ni population autochtone"
+      ],
+      "correctIndex": 0,
+      "hint": "Relie changement climatique, ressources et nouvelles routes maritimes.",
+      "explanation": "La fonte de la banquise ouvre l'accès à d'importantes ressources (hydrocarbures, minerais, pêche) et aux routes maritimes du Nord-Est et du Nord-Ouest (-40 % de temps Asie-Europe)."
+    },
+    {
+      "id": "moa-q09",
+      "type": "mcq",
+      "notion": "Gouvernance de l'Arctique",
+      "difficulty": "bac",
+      "prompt": "Quelle instance internationale créée en 1996 encadre la coopération scientifique et environnementale dans l'océan Arctique ?",
+      "choices": [
+        "Le Conseil de l'Arctique",
+        "La Société des Nations (SDN)",
+        "L'Axe polaire",
+        "La Northern Range"
+      ],
+      "correctIndex": 0,
+      "hint": "Il réunit les États arctiques et des représentants des peuples autochtones.",
+      "explanation": "Créé en 1996, le Conseil de l'Arctique est le principal forum de coopération environnementale et scientifique dans la région, bien qu'il soit fragilisé par les tensions géopolitiques."
+    },
+    {
+      "id": "moa-q10",
+      "type": "mcq",
+      "notion": "Protection environnementale",
+      "difficulty": "bac",
+      "prompt": "Pourquoi la protection de la biodiversité en haute mer est-elle plus complexe que dans les ZEE ?",
+      "choices": [
+        "Parce que la haute mer ne contient aucune ressource biologique",
+        "Parce qu'aucun État n'y exerce de souveraineté nationale : sa protection dépend d'accords internationaux difficiles à faire respecter",
+        "Parce que la Convention de Montego Bay interdit toute protection écologique",
+        "Parce que la haute mer est exclusivement réservée aux sous-marins"
+      ],
+      "correctIndex": 1,
+      "hint": "Compare la capacité de contrôle d'un État dans sa ZEE et la gouvernance collective en eaux internationales.",
+      "explanation": "Faute de souveraineté étatique en haute mer, la lutte contre la surpêche et les pollutions repose sur la coopération internationale sous l'égide de l'ONU, plus difficile à contrôler."
+    }
+  ]
+}

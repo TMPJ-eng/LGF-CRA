@@ -1,0 +1,182 @@
+{
+  "subject": "philosophie",
+  "chapterSlug": "bonheur",
+  "questions": [
+    {
+      "id": "bonheur-q01",
+      "type": "mcq",
+      "notion": "Plaisir vs Bonheur",
+      "difficulty": "facile",
+      "prompt": "Que signifie la citation d'**Aristote** : *« Une hirondelle ne fait pas le printemps »*, appliquée au bonheur ?",
+      "choices": [
+        "Un plaisir isolé et passager ne suffit pas à constituer le bonheur, qui est un état global et durable",
+        "On ne peut être heureux qu'au printemps et en été",
+        "Le plaisir et le bonheur sont exactement synonymes",
+        "Les animaux sont plus heureux que les êtres humains"
+      ],
+      "correctIndex": 0,
+      "hint": "Pense aussi à l'allégorie de la maison et des briques vue en cours.",
+      "explanation": "Comme une brique ne fait pas toute la maison, un **plaisir** ponctuel ne fait pas le **bonheur**, qui suppose une satisfaction globale et durable de sa vie."
+    },
+    {
+      "id": "bonheur-q02",
+      "type": "mcq",
+      "notion": "Étymologie du bonheur",
+      "difficulty": "facile",
+      "prompt": "Que révèle l'étymologie latine du mot *bonheur* (*bonum augurium*) sur le problème posé par le sujet ?",
+      "choices": [
+        "Elle renvoie à un « bon augure », donc au rôle du hasard favorable, ce qui questionne la possibilité de savoir comment être heureux",
+        "Elle signifie « science exacte », prouvant que le bonheur se démontre comme un théorème",
+        "Elle signifie « obéissance aux lois », liant directement bonheur et politique",
+        "Elle signifie « absence de plaisir », annonçant le rejet de toute jouissance"
+      ],
+      "correctIndex": 0,
+      "hint": "Relie *augurium* (augure, présage) à la notion de chance ou de hasard.",
+      "explanation": "*Bonum augurium* (« bon augure ») désigne un **hasard favorable**. D'où le problème : le bonheur dépend-il seulement de la chance, ou y a-t-il des choses à **savoir** ?"
+    },
+    {
+      "id": "bonheur-q03",
+      "type": "mcq",
+      "notion": "Idéal de l'imagination (Kant)",
+      "difficulty": "moyen",
+      "prompt": "Quel **contresens** faut-il éviter face à la phrase de **Kant** : *« Le bonheur est un idéal, non de la raison, mais de l'imagination »* ?",
+      "choices": [
+        "Croire que Kant affirme que le bonheur est imaginaire et n'existe pas, alors qu'il veut dire qu'on ne peut pas démontrer à l'avance avec certitude ce qui nous rendra heureux",
+        "Croire que Kant distingue le bonheur et le plaisir",
+        "Croire que le bonheur est un concept empirique qui dépend de l'expérience",
+        "Croire que Kant cite l'exemple de la richesse et des connaissances"
+      ],
+      "correctIndex": 0,
+      "hint": "Rappelle-toi la remarque du cours : « Kant n'est pas pessimiste. Le bonheur existe. »",
+      "explanation": "Pour Kant, le bonheur est un concept **empirique** : on *imagine* ce qui nous rendra heureux (richesse, savoir…), mais seul l'expérience — jamais une démonstration de la raison — peut le vérifier."
+    },
+    {
+      "id": "bonheur-q04",
+      "type": "mcq",
+      "notion": "Idéal de l'imagination (Kant)",
+      "difficulty": "facile",
+      "prompt": "Dans le cours, quel exemple illustre le fait que désirer « plus de connaissances et de lumières » (Kant) ne garantit pas le bonheur ?",
+      "choices": [
+        "Une personne adoptée à la naissance qui cherche ses parents biologiques en croyant être plus heureuse et risque de découvrir des choses horribles",
+        "Un élève qui révise son baccalauréat de philosophie et obtient une bonne note",
+        "Un scientifique qui découvre la loi de la chute des corps",
+        "Un voyageur qui admire le Taj Mahal"
+      ],
+      "correctIndex": 0,
+      "hint": "Pense à la recherche de ses origines familiales évoquée dans le I du cours.",
+      "explanation": "L'exemple de la personne adoptée recherchant ses parents biologiques montre que le savoir n'apporte pas nécessairement le bonheur : on ne peut pas prévoir l'effet d'une vérité avant d'en faire l'expérience."
+    },
+    {
+      "id": "bonheur-q05",
+      "type": "mcq",
+      "notion": "Impératif catégorique (Kant)",
+      "difficulty": "bac",
+      "prompt": "Dans l'**impératif catégorique** de Kant (*« traiter l'humanité… jamais simplement comme un moyen, mais toujours en même temps comme une fin »*), pourquoi le mot **« simplement »** est-il essentiel ?",
+      "choices": [
+        "Parce qu'en société on utilise inévitablement autrui comme moyen (ex. un chauffeur de taxi), mais on doit toujours en même temps le respecter comme personne libre",
+        "Parce qu'il est interdit d'entrer en relation économique ou sociale avec autrui",
+        "Parce qu'une personne peut être traitée comme un simple objet si elle est payée",
+        "Parce que cette règle ne s'applique qu'aux autres et non à soi-même"
+      ],
+      "correctIndex": 0,
+      "hint": "Pense à l'exemple du chauffeur de taxi et à l'histoire d'Iqbal Masih.",
+      "explanation": "Kant sait que la vie sociale implique de recourir aux services d'autrui (un taxi est un moyen de transport), mais il interdit de réduire une **personne** au statut d'**objet** — c'est-à-dire de l'utiliser *simplement* comme un moyen."
+    },
+    {
+      "id": "bonheur-q06",
+      "type": "mcq",
+      "notion": "Morale universelle (Kant)",
+      "difficulty": "moyen",
+      "prompt": "Pourquoi le cours qualifie-t-il de **paradoxale** la thèse de Kant selon laquelle la morale peut être universelle ?",
+      "choices": [
+        "Parce qu'étymologiquement *paradoxe* (*para-doxa*) signifie « contre l'opinion générale », qui tend à croire que la morale est purement relative",
+        "Parce que la thèse de Kant contient une contradiction logique absurde",
+        "Parce que Kant refuse les droits de l'homme de 1789",
+        "Parce que Kant fonde la morale uniquement sur la recherche du plaisir"
+      ],
+      "correctIndex": 0,
+      "hint": "Décompose le grec *para* (contre) + *doxa* (opinion).",
+      "explanation": "Affirmer que la morale peut être **universelle** (fondée sur la liberté et la raison, comme dans la Déclaration de 1789) va *contre l'opinion commune* (*para-doxa*) selon laquelle tout dépend des cultures ou des goûts."
+    },
+    {
+      "id": "bonheur-q07",
+      "type": "mcq",
+      "notion": "Pessimisme métaphysique (Schopenhauer)",
+      "difficulty": "moyen",
+      "prompt": "Que signifie le mot **« négatif »** lorsque **Schopenhauer** affirme que le bonheur *« n'est au propre et dans son essence rien que de négatif »* ?",
+      "choices": [
+        "Il signifie « négation » : le bonheur se définit uniquement par l'absence de souffrance (retour à l'état zéro), non par la présence d'un bien positif",
+        "Il signifie que le bonheur est moralement mauvais et condamnable",
+        "Il signifie que personne ne ressent jamais aucun soulagement dans sa vie",
+        "Il signifie que la souffrance est moins réelle que le plaisir"
+      ],
+      "correctIndex": 0,
+      "hint": "Pense à la phrase de Léo Ferré : « Le bonheur, c'est du chagrin qui se repose. »",
+      "explanation": "Chez Schopenhauer, **négatif** = absence / négation : seule la souffrance (le manque) est positive et ressentie directement ; le plaisir n'est que la suppression momentanée d'un manque."
+    },
+    {
+      "id": "bonheur-q08",
+      "type": "mcq",
+      "notion": "Pendule souffrance-ennui (Schopenhauer)",
+      "difficulty": "facile",
+      "prompt": "Entre quels deux pôles la vie humaine oscille-t-elle « comme un pendule » selon **Schopenhauer** ?",
+      "choices": [
+        "De la souffrance (du manque) à l'ennui (une fois le désir satisfait)",
+        "De la richesse à la pauvreté",
+        "Du devoir moral à la science mathématique",
+        "De l'enfance à la vieillesse"
+      ],
+      "correctIndex": 0,
+      "hint": "Que se passe-t-il dès que le désir est comblé et que le manque disparaît ?",
+      "explanation": "Tant que le désir n'est pas satisfait, nous souffrons du manque ; une fois satisfait, nous retombons aussitôt dans l'**ennui** — d'où l'oscillation perpétuelle du pendule."
+    },
+    {
+      "id": "bonheur-q09",
+      "type": "mcq",
+      "notion": "Conscience indirecte du bonheur (Schopenhauer)",
+      "difficulty": "moyen",
+      "prompt": "Comment **Schopenhauer** (et **Henri Barbusse** dans *Le Feu*) explique-t-il que nous ne nous rendions pas compte du bonheur quand il est là ?",
+      "choices": [
+        "Parce que, le bonheur étant simplement l'absence de souffrance (état zéro), nous n'en prenons conscience qu'indirectement une fois qu'il est perdu (ex. perdre la vue, la guerre)",
+        "Parce que nous avons trop de plaisirs positifs pour pouvoir les compter",
+        "Parce que le bonheur n'existe que dans les livres de littérature",
+        "Parce que nous oublions toujours nos souffrances passées"
+      ],
+      "correctIndex": 0,
+      "hint": "Rappelle-toi la citation de Barbusse : « Le bonheur, cette chose qui n'existe pas et qui un jour n'est plus. »",
+      "explanation": "On ne sent pas la santé tant qu'on n'est pas malade : de même, le bonheur comme absence de douleur ne se révèle qu'**indirectement**, par la souffrance de sa perte."
+    },
+    {
+      "id": "bonheur-q10",
+      "type": "mcq",
+      "notion": "Critique de Schopenhauer",
+      "difficulty": "bac",
+      "prompt": "Pourquoi le **plaisir esthétique** (ex. contempler le château de Versailles ou le Taj Mahal) constitue-t-il une objection sérieuse à la thèse de Schopenhauer ?",
+      "choices": [
+        "Parce qu'il s'agit d'un pur plaisir désintéressé, qui exclut tout désir de possession et ne suppose aucune souffrance préalable",
+        "Parce que la visite d'un monument coûte de l'argent et crée un manque financier",
+        "Parce que tout le monde désire acheter le Taj Mahal pour y habiter",
+        "Parce que le plaisir esthétique dure exactement autant que la faim"
+      ],
+      "correctIndex": 0,
+      "hint": "Pense à la théorie du beau désintéressé chez Kant (*Critique de la faculté de juger*).",
+      "explanation": "Le plaisir esthétique est **désintéressé** : on admire le Taj Mahal ou Versailles sans vouloir les posséder ni les utiliser. Il échappe donc au cycle désir-manque-souffrance."
+    },
+    {
+      "id": "bonheur-q11",
+      "type": "mcq",
+      "notion": "Désir et inquiétude (Rousseau)",
+      "difficulty": "bac",
+      "prompt": "Que met en évidence **Jean-Jacques Rousseau** avec la formule : *« Tant qu'on désire, on peut se passer d'être heureux »* ?",
+      "choices": [
+        "Que le désir lui-même, par l'imagination et l'inquiétude vivante qu'il suscite, peut être une source de plaisir avant même d'être satisfait",
+        "Que le désir est exclusivement une douleur insupportable qu'il faut supprimer totalement",
+        "Que seule la quiétude absolue (ne rien désirer) rend la vie supportable",
+        "Que le bonheur est garanti dès que tous nos désirs sont immédiatement réalisés"
+      ],
+      "correctIndex": 0,
+      "hint": "Rappelle-toi le sens étymologique d'« inquiétude » (opposé à la *quiétude*) analysé en cours.",
+      "explanation": "Contre Schopenhauer, Rousseau montre que le manque lui-même peut être agréable : dans le désir, l'**imagination** nous fait goûter d'avance le bonheur, et cette **inquiétude** nous tient en vie."
+    }
+  ]
+}

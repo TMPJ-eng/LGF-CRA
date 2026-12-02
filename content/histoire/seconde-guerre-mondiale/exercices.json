@@ -1,0 +1,252 @@
+{
+  "subject": "histoire",
+  "chapterSlug": "seconde-guerre-mondiale",
+  "exercices": [
+    {
+      "id": "sgm-ex-1",
+      "title": "Question problématisée guidée : une guerre totale et d'anéantissement (1939-1945)",
+      "notion": "Guerre totale, violences de masse et génocides",
+      "difficulty": "bac",
+      "estimatedMinutes": 35,
+      "isAnnale": false,
+      "reflexeCle": "Toujours distinguer et articuler les deux dimensions du conflit : (1) la guerre totale (mobilisation économique, industrielle et technologique à l'échelle planétaire, ciblage des civils) et (2) la guerre d'anéantissement (idéologie raciale nazie, crimes de masse et génocides des Juifs et des Tziganes).",
+      "context": "**Sujet (type Bac)** : *En quoi la Seconde Guerre mondiale est-elle à la fois une guerre totale et une guerre d'anéantissement ?*\n\nConstruisez cette question problématisée en 6 étapes : analyse des concepts, plan détaillé, rédaction de chaque grande dimension avec dates et chiffres exacts, puis conclusion.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Définir les deux concepts clés",
+          "prompt": "Quelle différence fondamentale faut-il poser dès l'introduction entre « guerre totale » et « guerre d'anéantissement » ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Ce sont deux synonymes désignant uniquement l'usage de la bombe atomique",
+            "La guerre totale mobilise tous les moyens et toute la population ; la guerre d'anéantissement vise en plus la destruction physique de populations entières pour des motifs idéologiques et raciaux",
+            "La guerre totale concerne l'Europe et la guerre d'anéantissement uniquement le Pacifique",
+            "La guerre d'anéantissement ne concerne que les soldats sur le champ de bataille"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Relis les deux définitions de l'introduction du chapitre."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Distinction conceptuelle",
+              "content": "Une **guerre totale** mobilise l'ensemble des ressources économiques, scientifiques et humaines des belligérants. Une **guerre d'anéantissement** franchit un seuil supplémentaire : l'objectif n'est plus seulement de vaincre l'ennemi, mais d'exterminer des groupes humains entiers au nom d'une idéologie raciste et eugéniste."
+            }
+          ],
+          "expectedDisplay": "Guerre totale = mobilisation intégrale ; guerre d'anéantissement = destruction physique de populations pour des motifs idéologiques et raciaux."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Choisir le plan",
+          "prompt": "Quel plan en trois parties permet de traiter l'ensemble du sujet de façon équilibrée ?",
+          "inputMode": "mcq",
+          "choices": [
+            "I. La drôle de guerre / II. Le débarquement de Normandie / III. La Libération de Paris",
+            "I. Une guerre totale planétaire mobilisant économies, sciences et civils / II. Une guerre d'anéantissement et de crimes de masse en Europe et en Asie / III. Le paroxysme de la violence : la Shoah et le génocide des Tziganes",
+            "I. Le régime de Vichy / II. La Résistance / III. Le STO",
+            "I. Stalingrad / II. Midway / III. El-Alamein"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Veille à aller crescendo : de la mobilisation totale aux crimes de masse puis aux génocides."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Plan progressif en 3 parties",
+              "content": "**I. Une guerre totale à l'échelle planétaire** (mobilisation économique, Victory Program, technologies et bombardements stratégiques). **II. Une guerre d'anéantissement et de crimes de masse** (front de l'Est / Barbarossa, non-respect des lois de la guerre en Europe et en Asie). **III. Le paroxysme idéologique : deux génocides** (Shoah et génocide des Tziganes)."
+            }
+          ],
+          "expectedDisplay": "I. Guerre totale planétaire / II. Guerre d'anéantissement et crimes de masse / III. Les deux génocides (Shoah et Tziganes)."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Rédiger la Partie I (Guerre totale)",
+          "prompt": "Rédigez en 5 à 6 lignes la partie **I** montrant comment la Seconde Guerre mondiale est une guerre totale (citez le Victory Program, les bombardements stratégiques et l'arme nucléaire).",
+          "inputMode": "self-eval",
+          "hints": [
+            "Mentionnez la mondialisation (Pearl Harbor, 7 déc. 1941), le Victory Program (janvier 1942, « grand arsenal des démocraties »).",
+            "Mentionnez la disparition de la distinction civil/militaire : Blitz (1940-1941), Dresde, kamikazes, bombes atomiques sur Hiroshima (6 août 1945) et Nagasaki (9 août 1945)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Partie I)",
+              "content": "Devenue planétaire après l'attaque japonaise de **Pearl Harbor (7 décembre 1941)**, la Seconde Guerre mondiale mobilise intégralement les économies et les sociétés. Dès **janvier 1942**, le président Roosevelt lance le **Victory Program**, faisant des États-Unis le « grand arsenal des démocraties » grâce à une production massive d'armements. Cette guerre totale repose aussi sur des innovations technologiques décisives et efface la frontière entre militaires et civils : les **bombardements stratégiques**, initiés par l'Allemagne lors du **Blitz** sur le Royaume-Uni (1940-1941), se généralisent à toute l'Europe (comme à **Dresde**) et culminent avec l'emploi américain de l'arme nucléaire sur **Hiroshima (6 août 1945)** et **Nagasaki (9 août 1945)**."
+            }
+          ],
+          "expectedDisplay": "Mondialisation (Pearl Harbor) + mobilisation industrielle (Victory Program) + ciblage des civils (Blitz, Dresde, Hiroshima et Nagasaki)."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Crimes de masse en Europe et en Asie (Partie II)",
+          "prompt": "Quel ensemble d'exemples illustre le mieux les crimes de masse hors génocides en Europe et en Asie ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Les 15 millions de civils soviétiques morts, Katyn (22 000 officiers polonais), plus de 2 millions de prisonniers soviétiques assassinés, Nankin (1937) et les 200 000 « femmes de réconfort »",
+            "Les accords Matignon et le New Deal",
+            "La Charte de l'Atlantique et la conférence de Téhéran",
+            "La ligne Maginot et l'évacuation de Dunkerque"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Repère les exemples précis de violation des lois de la guerre sur le front de l'Est et en Asie."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Exemples précis de crimes de masse",
+              "content": "Sur le front de l'Est (Barbarossa), l'idéologie nazie provoque la mort d'environ **15 millions de civils soviétiques** et de plus de **2 millions de prisonniers de l'Armée rouge**. Les Soviétiques exécutent **22 000 officiers polonais à Katyn (1940)**. En Asie, le Japon multiplie les atrocités depuis le **massacre de Nankin (1937)** (travail forcé, expériences chimiques, plus de **200 000 « femmes de réconfort »**)."
+            }
+          ],
+          "expectedDisplay": "15 M civils soviétiques, > 2 M prisonniers de l'Armée rouge, Katyn (22 000 officiers), Nankin (1937) et > 200 000 « femmes de réconfort »."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Rédiger la Partie III (Les deux génocides)",
+          "prompt": "Rédigez en 6 à 7 lignes la partie **III** en présentant les étapes de la Shoah et le génocide des Tziganes (dates, lieux, méthodes et bilan chiffré).",
+          "inputMode": "self-eval",
+          "hints": [
+            "1939-1940 : ghettos en Pologne ; août 1941 : Einsatzgruppen en URSS ; 20 janvier 1942 : conférence de Wannsee (« Solution finale ») ; Auschwitz-Birkenau (chambres à gaz, travaux forcés).",
+            "Bilan : 6 millions de Juifs d'Europe ; Tziganes déportés et gazés en 1944."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Partie III)",
+              "content": "La guerre d'anéantissement culmine avec deux génocides perpétrés par l'Allemagne nazie. Après l'enfermement des Juifs polonais dans des **ghettos** (1939-1940), l'offensive en URSS marque une rupture : dès **août 1941**, les unités mobiles de tuerie (**Einsatzgruppen**) fusillent systématiquement les populations juives, inaugurant la **Shoah**. Le **20 janvier 1942**, lors de la **conférence de Wannsee**, les autorités nazies organisent la **« Solution finale »** : les Juifs de toute l'Europe sont déportés vers des camps de travail et d'extermination comme **Auschwitz-Birkenau**, où les personnes jugées inaptes au travail sont immédiatement gazées et les autres soumises au travail forcé jusqu'à la mort. Au total, **6 millions de Juifs d'Europe** périssent. Les **Tziganes**, considérés comme impurs, sont eux aussi victimes d'un génocide (déportés, regroupés et gazés en 1944)."
+            }
+          ],
+          "expectedDisplay": "Ghettos (1939-40) → Einsatzgruppen (août 1941) → Wannsee (20 janv. 1942) → Auschwitz-Birkenau → 6 millions de Juifs + génocide des Tziganes."
+        },
+        {
+          "id": "p6",
+          "label": "Étape 6 — Conclusion",
+          "prompt": "Rédigez une conclusion en 3 phrases rappelant le bilan global du conflit et répondant à la problématique.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Rappelez le chiffre de 60 millions de morts et la double nature (totale + anéantissement)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Conclusion)",
+              "content": "Avec **60 millions de morts**, la Seconde Guerre mondiale représente un franchissement inédit de la violence dans l'histoire contemporaine. Mobilisant l'ensemble des économies et des technologies à l'échelle planétaire, elle est aussi une guerre d'anéantissement où l'idéologie nazie débouche sur les génocides des Juifs et des Tziganes. Ce traumatisme profond conduit dès 1945 les vainqueurs à juger les crimes contre l'humanité et à tenter de refonder l'ordre international."
+            }
+          ],
+          "expectedDisplay": "60 millions de morts, double nature (totale + anéantissement) et traumatisme fondateur de l'après-1945."
+        }
+      ]
+    },
+    {
+      "id": "sgm-ex-2",
+      "title": "Étude critique de documents : la France entre Vichy et la Résistance (1940-1944)",
+      "notion": "Collaboration d'État et Résistance en France",
+      "difficulty": "moyen",
+      "estimatedMinutes": 25,
+      "isAnnale": false,
+      "reflexeCle": "Opposer systématiquement les deux choix politiques nés de la défaite de juin 1940 : l'acceptation de la défaite et la collaboration d'État (Vichy) face au refus de la défaite et au combat pour la liberté et la République (France libre et Résistance intérieure).",
+      "context": "**Documents croisés (juin – octobre 1940)** :\n- **Document 1** : Le **18 juin 1940**, au micro de la BBC à Londres, le général **Charles de Gaulle** appelle les Français à refuser l'armistice et à poursuivre le combat aux côtés des Alliés.\n- **Document 2** : Le **22 juin 1940**, le maréchal **Philippe Pétain** signe l'armistice à Rethondes. Après avoir obtenu les pleins pouvoirs le **10 juillet 1940**, il instaure à Vichy la *Révolution nationale* (*« Travail, Famille, Patrie »*) et engage la France dans la collaboration d'État lors de l'entrevue de **Montoire (octobre 1940)**.\n\n**Consigne** : En vous appuyant sur ces deux repères et vos connaissances, analysez la fracture politique et morale qui divise la France entre 1940 et 1944.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Contextualiser juin 1940",
+          "prompt": "Quel est le bilan immédiat de la défaite militaire française de mai-juin 1940 ?",
+          "inputMode": "mcq",
+          "choices": [
+            "60 000 soldats morts, 2 millions de prisonniers et 8 millions de Français sur les routes de l'exode",
+            "15 millions de civils morts et l'effondrement de la ligne Maginot dès 1939",
+            "Aucune perte civile, uniquement la perte de Paris",
+            "La libération immédiate du pays grâce au débarquement de Normandie"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Reprends les trois grands chiffres du choc de 1940 dans la partie III.A du cours."
+          ],
+          "solutionSteps": [
+            {
+              "title": "L'ampleur du choc de 1940",
+              "content": "La Blitzkrieg de mai 1940 provoque un effondrement foudroyant : **60 000 soldats morts**, **2 millions de prisonniers** (envoyés travailler en Allemagne) et **8 millions de civils** fuyant vers le sud et l'ouest lors de l'**exode**."
+            }
+          ],
+          "expectedDisplay": "60 000 soldats morts, 2 millions de prisonniers et 8 millions de civils en exode."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Analyser la nature du régime de Vichy",
+          "prompt": "Rédigez en 4 à 5 lignes les caractéristiques politiques du régime de Vichy et les principales manifestations de la collaboration d'État entre 1940 et 1943.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Révolution nationale (« Travail, Famille, Patrie »), régime autoritaire et antirépublicain, culte de Pétain.",
+            "Montoire (oct. 1940), statut des Juifs (1940), rafle du Vel' d'Hiv (16 juillet 1942, ~13 000 Juifs), Milice (janvier 1943), STO (février 1943)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé",
+              "content": "Issu du vote des pleins pouvoirs le **10 juillet 1940**, le régime de Vichy rompt avec la République : il supprime les élections et les libertés, contrôle la presse et la radio et impose la **Révolution nationale** (*« Travail, Famille, Patrie »*). Dès **octobre 1940 (Montoire)**, Pétain engage la France dans la **collaboration d'État** et mène une politique antisémite (statut des Juifs dès 1940, **rafle du Vel' d'Hiv le 16 juillet 1942** touchant près de 13 000 Juifs étrangers déportés à Auschwitz). En 1943, **Pierre Laval** radicalise la collaboration en créant la **Milice (janvier 1943)** et le **STO (février 1943)**."
+            }
+          ],
+          "expectedDisplay": "Régime autoritaire antirépublicain + collaboration d'État (Montoire, statut des Juifs, Vel' d'Hiv 1942, Milice et STO en 1943)."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — L'essor de la Résistance",
+          "prompt": "Quels deux événements majeurs de 1941 et 1943 renforcent considérablement les rangs de la Résistance intérieure ?",
+          "inputMode": "mcq",
+          "choices": [
+            "L'invasion de l'URSS par l'Allemagne (entrée des communistes en Résistance) et l'instauration du STO en février 1943 (afflux de jeunes réfractaires)",
+            "La signature des accords Matignon et la conférence de Londres",
+            "La bataille d'Angleterre et la Charte de l'Atlantique",
+            "Le bombardement de Guernica et l'Anschluss"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Pense aux deux grandes vagues d'engagement mentionnées dans le cours (III.C)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Deux tournants dans le recrutement résistant",
+              "content": "L'invasion de l'URSS par l'Allemagne (juin 1941) entraîne l'engagement massif des **communistes** dans la Résistance ; à partir de février 1943, l'instauration du **STO** pousse de nombreux jeunes réfractaires à rejoindre les mouvements et maquis."
+            }
+          ],
+          "expectedDisplay": "L'invasion de l'URSS en 1941 (communistes) et l'instauration du STO en 1943 (jeunes réfractaires)."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — L'unification et la Libération",
+          "prompt": "Rédigez en 4 à 5 lignes comment la Résistance extérieure et la Résistance intérieure s'unifient puis rétablissent la République en août 1944.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Citez de Gaulle (France libre, FFL, Comité national français en sept. 1941), Jean Moulin et le CNR.",
+            "Citez la Libération de Paris (août 1944, résistants + division Leclerc), le GPRF et le sort judiciaire de Laval et Pétain."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé",
+              "content": "À Londres, le général **de Gaulle** structure la **France libre**, les **Forces françaises libres (FFL)** puis le Comité national français (septembre 1941). Pour coordonner le combat avec la Résistance intérieure (renseignement, sabotages, attentats), il missionne **Jean Moulin**, qui unifie les mouvements et crée le **Conseil national de la Résistance (CNR)**. En **août 1944**, Paris est libéré conjointement par les résistants et la division blindée du général **Leclerc**. Le **Gouvernement provisoire de la République française (GPRF)** dirigé par de Gaulle rétablit la République ; à la Libération, Laval est jugé et condamné à mort tandis que Pétain est gracié."
+            }
+          ],
+          "expectedDisplay": "France libre/FFL + unification par Jean Moulin (CNR) → Libération de Paris (août 1944, Leclerc) et rétablissement de la République (GPRF)."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Regard critique sur l'année 1940",
+          "prompt": "Quelle nuance historique importante doit-on souligner sur le rapport de forces entre Vichy et la Résistance à l'été 1940 ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Dès le 18 juin 1940, la quasi-totalité des Français rejoint immédiatement de Gaulle",
+            "En juin 1940, la Résistance est encore très minoritaire tandis que le maréchal Pétain bénéficie initialement du soutien d'une large partie de la population choquée par la défaite",
+            "Vichy et la Résistance collaborent ensemble contre les États-Unis",
+            "De Gaulle dirigeait déjà le GPRF depuis Paris en juin 1940"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Évite l'anachronisme : l'appel du 18 juin est peu entendu sur le moment et la Résistance se construit progressivement."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Nuance chronologique essentielle",
+              "content": "À l'été 1940, le choc de la défaite et de l'exode conduit une majorité de Français à accepter l'armistice et à faire confiance au maréchal Pétain ; la Résistance est d'abord le fait d'une minorité qui s'élargit progressivement face à la collaboration, aux pénuries et au STO."
+            }
+          ],
+          "expectedDisplay": "En 1940, la Résistance est minoritaire ; elle grandit progressivement face à la collaboration, aux pénuries et au STO."
+        }
+      ]
+    }
+  ]
+}

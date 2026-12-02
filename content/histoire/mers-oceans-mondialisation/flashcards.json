@@ -1,0 +1,118 @@
+{
+  "subject": "histoire",
+  "chapterSlug": "mers-oceans-mondialisation",
+  "cards": [
+    {
+      "id": "mom-f01",
+      "notion": "Définitions",
+      "category": "definition",
+      "front": "**Maritimisation** et **mondialisation**",
+      "back": "**Mondialisation** : intensification des échanges à l'échelle planétaire. **Maritimisation** : degré de dépendance croissant d'une économie vis-à-vis des mers et des océans."
+    },
+    {
+      "id": "mom-f02",
+      "notion": "Ressources halieutiques",
+      "category": "formule",
+      "front": "Chiffres clés des **ressources halieutiques** et de la **surpêche**",
+      "back": "- **71 %** de la surface terrestre\n- **> 100 millions de tonnes** de poissons pêchés ou élevés/an (> 1 milliard d'hommes nourris)\n- Stocks surexploités : **10 % (1974) → 32 % (2018)** → essor de l'aquaculture et de l'algoculture."
+    },
+    {
+      "id": "mom-f03",
+      "notion": "Ressources énergétiques",
+      "category": "definition",
+      "front": "Qu'est-ce que l'**offshore** et quelle est sa part dans les hydrocarbures ?",
+      "back": "« Au large des côtes » : exploitation en mer de gisements d'hydrocarbures (golfe du Mexique, Norvège, Afrique de l'Ouest) ou d'éoliennes. Représente **30 %** de la production et **28 %** des réserves mondiales d'hydrocarbures."
+    },
+    {
+      "id": "mom-f04",
+      "notion": "Énergies et minéraux",
+      "category": "repere",
+      "front": "**Usine marémotrice de la Rance** et **nodules polymétalliques**",
+      "back": "La Rance (Bretagne) illustre les énergies marines renouvelables (hydrolien/marémoteur). Les **nodules polymétalliques** des grands fonds constituent des ressources minérales nécessitant une coopération internationale."
+    },
+    {
+      "id": "mom-f05",
+      "notion": "Transport maritime",
+      "category": "definition",
+      "front": "Les 3 révolutions du transport maritime depuis les années 1960",
+      "back": "1) **Conteneurisation** (conteneurs métalliques standardisés) ; 2) **Gigantisme des navires** (500 à 21 000 conteneurs) ; 3) **Spécialisation** (porte-conteneurs, tankers…). Résultat : **90 % du commerce mondial** passe par mer."
+    },
+    {
+      "id": "mom-f06",
+      "notion": "Flux immatériels",
+      "category": "formule",
+      "front": "Câbles sous-marins, **GAFAM** et câble **Marea**",
+      "back": "**99 % des flux immatériels** (internet, capitaux) passent par **1,3 million de km** de câbles sous-marins (32 fois le tour de la Terre). Les **GAFAM** commandent **40 %** des câbles (ex. **Marea**, 2018, Microsoft et Facebook)."
+    },
+    {
+      "id": "mom-f07",
+      "notion": "Flux humains",
+      "category": "repere",
+      "front": "Tourisme maritime et flux migratoires",
+      "back": "**Tourisme** : croisières (MSC, Royal Caribbean ; **28 millions** de croisiéristes en 2018) et tourisme balnéaire (Caraïbes, Méditerranée, océan Indien, Océanie). **Migrations** : traversées illégales et dangereuses (Méditerranée, Caraïbes)."
+    },
+    {
+      "id": "mom-f08",
+      "notion": "Ports",
+      "category": "definition",
+      "front": "Qu'est-ce qu'une **ZIP** ? Exemple de **Tanger**",
+      "back": "**ZIP** = Zone industrialo-portuaire. Le port de **Tanger** (Maroc) est un hub régional doté d'une zone franche (réductions fiscales)."
+    },
+    {
+      "id": "mom-f09",
+      "notion": "Façades maritimes",
+      "category": "formule",
+      "front": "Les **4 grandes façades maritimes** mondiales",
+      "back": "1) **Asie orientale** (1re mondiale) · 2) **Northern Range** européen · 3) **Côte Est** d'Amérique du Nord · 4) **Côte Pacifique** d'Amérique du Nord."
+    },
+    {
+      "id": "mom-f10",
+      "notion": "Marges",
+      "category": "repere",
+      "front": "Quels continents sont en marge de la maritimisation ?",
+      "back": "L'**Afrique** et l'**Amérique du Sud** ne possèdent pas de grande façade maritime mondiale, même si certains ports se modernisent (ex. **San Pedro** en Côte d'Ivoire)."
+    },
+    {
+      "id": "mom-f11",
+      "notion": "Détroits stratégiques",
+      "category": "formule",
+      "front": "Chiffres clés des **détroits** (Malacca, Ormuz, Bab el-Mandeb, Gibraltar)",
+      "back": "**30 %** du commerce mondial et **90 %** du commerce chinois passent par des détroits ; **40 %** du trafic mondial de pétrole transite par le **détroit d'Ormuz**."
+    },
+    {
+      "id": "mom-f12",
+      "notion": "Canaux stratégiques",
+      "category": "repere",
+      "front": "Modernisation du **canal de Suez (2015)** et vulnérabilité géopolitique",
+      "back": "Le nouveau canal de Suez (2015) peut accueillir jusqu'à **97 navires/jour** (contre 49 avant). Mais le conflit impliquant les Houthis près de **Bab el-Mandeb** limite fortement le passage."
+    },
+    {
+      "id": "mom-f13",
+      "notion": "Essor chinois",
+      "category": "repere",
+      "front": "La façade maritime chinoise et les **Nouvelles routes de la soie** (2013)",
+      "back": "**15 des 20 plus grands ports mondiaux** sont chinois (contre 4 en 2000). En **2013**, **Xi Jinping** lance les Nouvelles routes de la soie pour faire de la Chine la première puissance économique et commerciale maritime."
+    },
+    {
+      "id": "mom-f14",
+      "notion": "Arctique",
+      "category": "repere",
+      "front": "**Routes du Nord-Est** et du **Nord-Ouest**",
+      "back": "Deux nouvelles routes arctiques qui permettraient un **gain de temps de 40 %** entre l'Asie et l'Europe, mais praticables seulement en été et encore trop dangereuses à cause des **icebergs**."
+    },
+    {
+      "id": "mom-f15",
+      "notion": "Piège",
+      "category": "piege",
+      "front": "La Chine est-elle la première puissance militaire maritime mondiale ?",
+      "back": "**Non.** La Chine est aujourd'hui la première puissance **commerciale** maritime mondiale, mais les **États-Unis** restent la première puissance **militaire** maritime."
+    },
+    {
+      "id": "mom-f16",
+      "notion": "Méthode",
+      "category": "methode",
+      "front": "Que révèle la comparaison entre la carte du trafic maritime et celle des câbles sous-marins ?",
+      "back": "Les flux matériels (marchandises) et immatériels (informations, capitaux) empruntent exactement les mêmes routes maritimes et relient les mêmes grands pôles économiques."
+    }
+  ]
+}

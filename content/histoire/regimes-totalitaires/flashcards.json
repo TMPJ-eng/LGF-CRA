@@ -1,0 +1,125 @@
+{
+  "subject": "histoire",
+  "chapterSlug": "regimes-totalitaires",
+  "cards": [
+    {
+      "id": "tot-f01",
+      "notion": "Définition",
+      "category": "definition",
+      "front": "Qu'est-ce qu'un **régime totalitaire** ?",
+      "back": "Un régime fondé sur la **toute-puissance de l'État**, un **parti unique**, un **culte du chef**, l'embrigadement total de la société et la **terreur de masse**."
+    },
+    {
+      "id": "tot-f02",
+      "notion": "Homme nouveau",
+      "category": "definition",
+      "front": "Le mythe de l'**Homme nouveau** dans les 3 régimes",
+      "back": "- **URSS** : le prolétaire (ouvrier/kolkhozien) dévoué au travail productif.\n- **Italie** : le guerrier viril et discipliné au service de la grandeur romaine.\n- **Allemagne** : l'Aryen de la « race supérieure » (famille rurale patriarcale, « le sang et le sol »)."
+    },
+    {
+      "id": "tot-f03",
+      "notion": "Idéologie soviétique",
+      "category": "definition",
+      "front": "Ennemis désignés et projet du **communisme** (URSS)",
+      "back": "Inspiré de **Karl Marx** : abolir la propriété privée pour bâtir une société sans classes fondée sur la propriété collective. Ennemis désignés : la **bourgeoisie** et les **Koulaks**."
+    },
+    {
+      "id": "tot-f04",
+      "notion": "Idéologie nazie",
+      "category": "definition",
+      "front": "***Mein Kampf***, **pangermanisme** et **Lebensraum**",
+      "back": "Dans *Mein Kampf*, Hitler expose une idéologie raciste, antisémite et eugéniste : réunir tous les peuples germaniques (**pangermanisme**) et conquérir un espace vital (**Lebensraum**)."
+    },
+    {
+      "id": "tot-f05",
+      "notion": "Culte du chef",
+      "category": "formule",
+      "front": "Les titres des chefs et les partis uniques des 3 régimes",
+      "back": "- **Staline** = Vojd (**PCUS**)\n- **Mussolini** = Duce (**PNF**)\n- **Hitler** = Führer (**NSDAP**)"
+    },
+    {
+      "id": "tot-f06",
+      "notion": "Embrigadement",
+      "category": "formule",
+      "front": "Les mouvements de jeunesse et polices politiques des 3 régimes",
+      "back": "- **URSS** : Komsomol / **NKVD**\n- **Italie** : Fils de la Louve / **OVRA**\n- **Allemagne** : Jeunesses hitlériennes / **Gestapo et SS**"
+    },
+    {
+      "id": "tot-f07",
+      "notion": "Propagande",
+      "category": "definition",
+      "front": "Qu'est-ce qu'un **autodafé** et la **KdF** ?",
+      "back": "**Autodafé** : destruction publique par le feu de livres interdits par le régime nazi. **KdF** : organisation encadrant les loisirs des Allemands (politisation de la vie quotidienne)."
+    },
+    {
+      "id": "tot-f08",
+      "notion": "Économie",
+      "category": "repere",
+      "front": "L'interventionnisme économique en Allemagne nazie",
+      "back": "Politique de grands travaux et réarmement permettant de faire baisser le chômage de **6 millions en 1932 à 400 000 en 1938**."
+    },
+    {
+      "id": "tot-f09",
+      "notion": "Terreur nazie",
+      "category": "repere",
+      "front": "**Nuit des Longs Couteaux** (juin 1934)",
+      "back": "Purge interne au parti nazi : Hitler fait assassiner les chefs des SA pour éliminer toute rivalité interne."
+    },
+    {
+      "id": "tot-f10",
+      "notion": "Grande Terreur",
+      "category": "repere",
+      "front": "**Grande Terreur** en URSS (**1937-1938**)",
+      "back": "Purges politiques massives organisées par Staline via des **troïkas** contre les « ennemis de l'intérieur » (Koulaks, minorités…). Bilan : **750 000 exécutions** et **800 000 déportations** au Goulag."
+    },
+    {
+      "id": "tot-f11",
+      "notion": "Antisémitisme nazi",
+      "category": "repere",
+      "front": "**Lois de Nuremberg** (**1935**)",
+      "back": "Lois antisémites nazies privant les Juifs de la nationalité allemande, de nombreux emplois et interdisant les mariages entre Juifs et citoyens allemands."
+    },
+    {
+      "id": "tot-f12",
+      "notion": "Antisémitisme nazi",
+      "category": "repere",
+      "front": "**Nuit de Cristal** (**9-10 novembre 1938**)",
+      "back": "Pogrom antisémite organisé par l'État nazi dans toute l'Allemagne, marquant une escalade décisive de la persécution."
+    },
+    {
+      "id": "tot-f13",
+      "notion": "Expansionnisme",
+      "category": "repere",
+      "front": "Remise en cause du traité de Versailles par Hitler (1933-1936)",
+      "back": "Départ de la **SDN (1933)**, rétablissement du **service militaire obligatoire (1935)**, remilitarisation de la **Rhénanie (1936)**, puis **Axe Rome-Berlin (1936)**."
+    },
+    {
+      "id": "tot-f14",
+      "notion": "Guerre d'Espagne",
+      "category": "repere",
+      "front": "Bombardement de **Guernica** (**26 avril 1937**)",
+      "back": "Pendant la guerre civile espagnole (1936-1939, 600 000 morts), les aviations allemande et italienne soutenant Franco bombardent Guernica (> **2 000 morts civils**)."
+    },
+    {
+      "id": "tot-f15",
+      "notion": "Marche à la guerre",
+      "category": "repere",
+      "front": "Annexions nazies (1938-1939) et **Pacte germano-soviétique** (23 août 1939)",
+      "back": "**Anschluss** (mars 1938), **Sudètes**, **Bohême-Moravie**, **Pacte d'Acier** (mai 1939), puis **Pacte germano-soviétique** de non-agression le **23 août 1939**."
+    },
+    {
+      "id": "tot-f16",
+      "notion": "Piège",
+      "category": "piege",
+      "front": "L'URSS mène-t-elle la même politique guerrière que l'Axe dans les années 1930 ?",
+      "back": "**Non.** Sur les 3 régimes totalitaires, seuls l'Allemagne nazie et l'Italie fasciste exaltent la guerre de conquête dans les années 1930 ; l'URSS ne manifeste pas de velléité guerrière avant 1939."
+    },
+    {
+      "id": "tot-f17",
+      "notion": "Méthode Bac",
+      "category": "methode",
+      "front": "Quel type de plan choisir pour comparer les régimes totalitaires ?",
+      "back": "Un **plan thématique** (origines et idéologies / encadrement et terreur / impact sur l'ordre européen), jamais un plan par pays qui empêcherait la comparaison."
+    }
+  ]
+}

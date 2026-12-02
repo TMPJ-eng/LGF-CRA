@@ -1,0 +1,253 @@
+{
+  "subject": "histoire",
+  "chapterSlug": "crise-1929",
+  "exercices": [
+    {
+      "id": "crise-ex-1",
+      "title": "Question problématisée guidée : de la crise de 1929 à la dépression mondiale",
+      "notion": "Propagation et impacts de la crise de 1929",
+      "difficulty": "bac",
+      "estimatedMinutes": 35,
+      "isAnnale": false,
+      "reflexeCle": "Toujours montrer l'enchaînement des mécanismes : krach boursier → crise bancaire → dépression économique et sociale aux États-Unis → canaux de diffusion mondiale (rapatriement des capitaux + protectionnisme) → diversité des espaces touchés (Europe, Amérique latine) et exception soviétique.",
+      "context": "**Sujet (type Bac, issu du cours de méthode)** : *Comment la crise de 1929 aux États-Unis se transforme-t-elle en dépression puis se propage-t-elle au reste du monde ?*\n\nVous allez construire cette question problématisée étape par étape : analyse du sujet, choix du plan, mobilisation des chiffres-clés, rédaction d'une sous-partie et conclusion.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Analyse des mots-clés",
+          "prompt": "Dans l'intitulé « Comment la crise de 1929 aux États-Unis se transforme-t-elle en dépression puis se propage-t-elle au reste du monde ? », quelle démarche le sujet attend-il en priorité ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Décrire uniquement les mesures du New Deal et du Front populaire",
+            "Expliquer les mécanismes du passage d'un krach ponctuel à une dépression durable aux États-Unis, puis les canaux de sa diffusion internationale",
+            "Comparer uniquement l'économie de l'URSS et celle du Brésil",
+            "Raconter chronologiquement la Seconde Guerre mondiale"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Le verbe « Comment » invite à expliquer un processus et des mécanismes en deux temps."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Décryptage de la consigne",
+              "content": "Le sujet comporte deux dynamiques articulées : (1) la transformation interne aux États-Unis d'une crise boursière en dépression économique et sociale ; (2) les canaux et les effets de sa propagation au reste du monde."
+            }
+          ],
+          "expectedDisplay": "Expliquer les mécanismes du passage du krach à la dépression aux États-Unis, puis sa diffusion internationale."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Structure du plan",
+          "prompt": "Quel plan en deux grandes parties répond le plus rigoureusement au sujet ?",
+          "inputMode": "mcq",
+          "choices": [
+            "I. Le Front populaire en France / II. Le New Deal aux États-Unis",
+            "I. Une crise née aux États-Unis qui devient une dépression économique et sociale / II. La propagation de la crise au reste du monde",
+            "I. La Première Guerre mondiale / II. La Seconde Guerre mondiale",
+            "I. L'exception de l'URSS / II. Le café au Brésil"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Reprends les deux grandes articulations chronologiques et spatiales de l'énoncé."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Un plan logique et progressif",
+              "content": "**I. Une crise née aux États-Unis** (A. Le krach boursier de Wall Street ; B. La dépression économique ; C. Une crise qui devient sociale). **II. La propagation au reste du monde** (A. Rapatriement des capitaux et protectionnisme ; B. L'Europe frappée à son tour ; C. L'effondrement des économies latino-américaines et l'exception soviétique)."
+            }
+          ],
+          "expectedDisplay": "I. Une crise née aux États-Unis (krach, dépression économique, crise sociale) / II. La propagation au reste du monde."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Mobiliser les mécanismes américains",
+          "prompt": "Rédigez en 5 à 6 lignes la sous-partie **I.A et I.B** expliquant comment le krach d'octobre 1929 se transforme en dépression économique aux États-Unis (intégrez au moins 3 chiffres précis du cours).",
+          "inputMode": "self-eval",
+          "hints": [
+            "Mentionnez la bulle spéculative, le 24 octobre 1929 (> 12 millions d'actions), la faillite de la moitié des banques.",
+            "Appuyez-vous sur les indicateurs 1929-1933 : PNB (-48 milliards de dollars), production industrielle (-50 %), chômage (3,2 % à 24,9 %), revenus agricoles (11,3 à 5,5 milliards de dollars)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (I.A et I.B)",
+              "content": "Dans les années 1920, la prospérité américaine repose en partie sur le crédit et la spéculation boursière. Le **jeudi 24 octobre 1929**, l'éclatement de la bulle spéculative provoque un krach à Wall Street : pris de panique, les actionnaires vendent plus de **12 millions d'actions** dont la valeur s'effondre. Incapables de récupérer les prêts accordés aux spéculateurs ruinés et confrontées au retrait massif des épargnants, **la moitié des banques étasuniennes font faillite**. Privées de crédit, des milliers d'entreprises ferment : dès 1930, la production industrielle chute de **50 %**. Entre 1929 et 1933, le pays s'enfonce dans la Grande Dépression : le PNB recule de près de **48 milliards de dollars**, les revenus agricoles tombent de **11,3 à 5,5 milliards de dollars** et le chômage bondit de **3,2 % à 24,9 %** de la population active."
+            }
+          ],
+          "expectedDisplay": "Enchaînement krach (24 oct. 1929, > 12 M d'actions) → faillite de 50 % des banques → effondrement du PNB (-48 Md de dollars), de la production (-50 %) et explosion du chômage (24,9 %)."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — La dimension sociale aux États-Unis",
+          "prompt": "Quels exemples précis permettent d'illustrer la sous-partie **I.C (La crise devient sociale)** ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Les Hoovervilles (comme à Central Park), la soupe populaire et les photographies de fermiers migrants de Dorothea Lange",
+            "Les accords Matignon et les 15 jours de congés payés",
+            "La loi Hawley-Smoot et la faillite de la Kreditanstalt",
+            "L'Estado Novo et la conférence de Londres"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Cherche les manifestations concrètes de la paupérisation dans les villes et campagnes américaines."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Exemples sociaux précis",
+              "content": "En l'absence de protection sociale, les chômeurs ruinés dépendent de la soupe populaire et s'entassent dans des bidonvilles appelés **Hoovervilles** (comme à Central Park à New York). Dans les campagnes, la photographe **Dorothea Lange** documente la détresse des fermiers expropriés."
+            }
+          ],
+          "expectedDisplay": "Hoovervilles (Central Park), soupe populaire et photographies de Dorothea Lange."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Les canaux de diffusion mondiale",
+          "prompt": "Rédigez en 6 à 8 lignes la partie **II** expliquant comment et où la crise se propage dans le monde (mentionnez les deux mécanismes de diffusion, l'Europe, l'Amérique latine et l'exception soviétique).",
+          "inputMode": "self-eval",
+          "hints": [
+            "Mécanismes : rapatriement des capitaux par les banques américaines + loi protectionniste Hawley-Smoot (1930).",
+            "Exemples : faillite de la Kreditanstalt, chômage en Allemagne (6 % à 17 %), arrivée plus tardive en France (1931-1932), baisse de 45 % du prix du café au Brésil, exception de l'URSS."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Partie II)",
+              "content": "Deux décisions accélèrent l'internationalisation de la crise : les banques étasuniennes **rapatrient leurs capitaux** placés à l'étranger pour assurer leurs paiements, et le Congrès vote en **1930** la **loi protectionniste Hawley-Smoot**, qui relève fortement les droits de douane et contracte le commerce mondial. En **Europe**, la crise financière provoque de grandes faillites bancaires, comme la **Kreditanstalt** en Autriche. En Allemagne, le chômage grimpe de **6 % en 1929 à 17 % en 1932** et les exportations chutent de l'indice 92 à 51 ; la France, moins ouverte, est frappée plus tardivement (1931-1932) mais durablement. En **Amérique latine**, l'effondrement des échanges fait chuter le prix des matières premières : le prix du café baisse de **45 %** au Brésil, où les stocks invendus servent de combustible aux locomotives et où les États se retrouvent en cessation de paiement. Seule l'**URSS**, dotée d'une économie planifiée fermée, semble échapper à la tourmente."
+            }
+          ],
+          "expectedDisplay": "Rapatriement des capitaux + loi Hawley-Smoot (1930) → faillites en Europe (Kreditanstalt, Allemagne, France) + chute des matières premières en Amérique latine (café -45 % au Brésil) ; exception de l'URSS."
+        },
+        {
+          "id": "p6",
+          "label": "Étape 6 — Rédiger la conclusion",
+          "prompt": "Rédigez une conclusion en 3 à 4 phrases répondant à la problématique et ouvrant sur les conséquences politiques de la crise.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Résumez le passage d'un krach local à une Grande Dépression planétaire.",
+            "Ouvrez sur le renforcement du rôle de l'État (New Deal, Front populaire) et la fragilisation des démocraties (arrivée d'Hitler en 1933)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé (Conclusion)",
+              "content": "Ainsi, né d'un krach boursier à Wall Street le 24 octobre 1929, l'effondrement financier s'est rapidement mué en une profonde dépression économique et sociale aux États-Unis, avant de se propager au monde entier par le retrait des capitaux et le repli protectionniste. Face à l'échec des remèdes libéraux et de la coopération internationale (conférence de Londres en 1933), les États renforcent partout leur intervention dans l'économie. Cette Grande Dépression ouvre toutefois une grave crise politique qui fragilise les démocraties et favorise l'essor de régimes autoritaires et totalitaires, à l'image de l'Allemagne nazie."
+            }
+          ],
+          "expectedDisplay": "Synthèse du passage krach → dépression mondiale + ouverture sur l'interventionnisme étatique et la fragilisation des démocraties."
+        }
+      ]
+    },
+    {
+      "id": "crise-ex-2",
+      "title": "Étude critique de document : politiques anti-crise et fragilisation des démocraties",
+      "notion": "Réponses à la crise et conséquences politiques",
+      "difficulty": "moyen",
+      "estimatedMinutes": 25,
+      "isAnnale": false,
+      "reflexeCle": "Toujours présenter le document (nature, auteur, date, contexte), citer ou prélever des éléments précis, les expliquer à l'aide du cours, puis montrer les limites ou la portée critique du document.",
+      "context": "**Document — Extraits croisés de repères historiques (1932-1936)** :\n- **Repère A** : Affiche électorale du NSDAP (Allemagne, 1932) : *« Unsere letzte Hoffnung : Hitler »* (« Notre dernier espoir : Hitler »), représentant une foule d'hommes et de femmes aux traits tirés et au regard vide.\n- **Repère B** : En 1933, le président américain Franklin D. Roosevelt lance le *New Deal* (grands travaux, dévaluation, assurances chômage et vieillesse). En juin 1936, en France, le gouvernement du Front populaire de Léon Blum signe les accords Matignon (15 jours de congés payés, semaine de 40 heures).\n\n**Consigne** : En vous appuyant sur ces repères et vos connaissances, montrez comment la crise de 1929 provoque des réponses politiques opposées dans les années 1930.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Nature et contexte du Repère A",
+          "prompt": "Quelle est la nature exacte du Repère A et dans quel contexte précis s'inscrit-il ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Un document administratif neutre publié par la République de Weimar en 1929",
+            "Une affiche de propagande électorale du NSDAP publiée en 1932 au cœur du chômage de masse en Allemagne",
+            "Une photographie journalistique de Dorothea Lange aux États-Unis",
+            "Un discours officiel prononcé après l'entrée en guerre de 1939"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Observe le slogan (« Notre dernier espoir : Hitler ») et l'année (1932, pic du chômage allemand à 17 %)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Identification critique",
+              "content": "Le Repère A est une **affiche de propagande** du parti nazi (NSDAP) pour les élections de **1932**, en plein pic du chômage allemand (17 % de la population active) et de discrédit des partis démocratiques de la République de Weimar."
+            }
+          ],
+          "expectedDisplay": "Affiche de propagande électorale du NSDAP (1932) dans le contexte du chômage de masse en Allemagne."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Analyse de la propagande nazie",
+          "prompt": "Expliquez en 3 à 4 lignes comment l'affiche du Repère A cherche à séduire l'électorat allemand en 1932.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Reliez l'image (foule malheureuse, regards vides) au slogan (« Notre dernier espoir : Hitler »).",
+            "Expliquez que le NSDAP présente Hitler comme l'unique homme providentiel capable de sortir l'Allemagne de la crise."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé",
+              "content": "L'affiche met en scène une population accablée par la misère, aux traits tirés et aux regards vides, afin que les millions de chômeurs allemands s'y identifient. En associant cette détresse au slogan *« Notre dernier espoir : Hitler »*, la propagande nazie discrédite implicitement la République de Weimar et présente Hitler comme le seul recours capable de sortir le pays de la dépression. Cette stratégie porte ses fruits puisqu'Hitler devient chancelier le **30 janvier 1933**."
+            }
+          ],
+          "expectedDisplay": "Mise en scène du désespoir social + présentation d'Hitler comme unique recours face à l'impuissance de la République de Weimar."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Comparer les réponses démocratiques",
+          "prompt": "Quel point commun majeur relie le New Deal de Roosevelt (1933) et le Front populaire de Léon Blum (1936) ?",
+          "inputMode": "mcq",
+          "choices": [
+            "L'abandon des élections libres et la suppression des syndicats",
+            "L'intervention active de l'État dans l'économie et l'instauration d'avancées sociales tout en préservant le cadre démocratique",
+            "La préparation immédiate d'une guerre de conquête",
+            "Le maintien strict du libéralisme classique sans dépenses publiques"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Compare la rupture avec les politiques libérales de Hoover ou de déflation."
+          ],
+          "solutionSteps": [
+            {
+              "title": "L'interventionnisme démocratique",
+              "content": "Aux États-Unis comme en France, les gouvernements rompent avec les politiques libérales inefficaces : l'État intervient dans l'économie et instaure des avancées sociales majeures (assurances chômage/vieillesse du New Deal ; 15 jours de congés payés et semaine de 40 heures des accords Matignon) dans le respect de la démocratie."
+            }
+          ],
+          "expectedDisplay": "Interventionnisme économique et avancées sociales dans un cadre démocratique."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Compléter avec les régimes autoritaires",
+          "prompt": "En vous appuyant sur le cours, expliquez en 4 à 5 lignes quelle réponse économique les régimes autoritaires (en Europe et en Amérique latine) apportent à la crise, et quelles en sont les conséquences géopolitiques en Europe.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Citez l'autarcie, le remplacement des importations et les grands travaux (ex. autoroutes).",
+            "Mentionnez Getulio Vargas au Brésil (Estado Novo, 1937) et, en Europe, l'évolution vers les revendications territoriales et l'économie de guerre."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Corrigé rédigé",
+              "content": "Dans les régimes autoritaires d'Amérique latine (comme l'**Estado Novo** de Getulio Vargas au Brésil en 1937) et les dictatures européennes (Allemagne nazie, Italie fasciste), les dirigeants privilégient l'**autarcie** pour réduire la dépendance aux importations et lancent de **grands travaux** (comme les autoroutes) afin de résorber le chômage. En Europe, les limites économiques de l'autarcie poussent toutefois les régimes totalitaires à revendiquer de nouveaux territoires et à basculer dans une **économie de guerre**, préparant le second conflit mondial."
+            }
+          ],
+          "expectedDisplay": "Autarcie + grands travaux (autoroutes) → limites poussant les dictatures européennes vers l'économie de guerre et l'expansionnisme."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Regard critique sur les limites",
+          "prompt": "Quelle limite majeure doit-on rappeler dans une étude critique concernant le bilan du New Deal ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Il n'a jamais été appliqué par Roosevelt",
+            "C'est un demi-succès qui ne suffit pas à sortir totalement les États-Unis de la crise avant la Seconde Guerre mondiale",
+            "Il a provoqué la chute immédiate de la démocratie américaine",
+            "Il a été financé par la conférence économique de Londres"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "Relis la phrase de bilan du cours sur le New Deal."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Nuance critique indispensable",
+              "content": "S'il pose les bases de l'État-providence et restaure la confiance, le New Deal demeure un **demi-succès** : les États-Unis ne sortent véritablement de la Grande Dépression qu'avec la mobilisation industrielle de la Seconde Guerre mondiale."
+            }
+          ],
+          "expectedDisplay": "Le New Deal est un demi-succès qui ne sort pas totalement les États-Unis de la crise avant la Seconde Guerre mondiale."
+        }
+      ]
+    }
+  ]
+}

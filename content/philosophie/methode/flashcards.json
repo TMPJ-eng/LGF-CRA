@@ -1,0 +1,118 @@
+{
+  "subject": "philosophie",
+  "chapterSlug": "methode",
+  "cards": [
+    {
+      "id": "methode-f01",
+      "notion": "Explication de texte",
+      "category": "methode",
+      "front": "Les 3 éléments à chercher au brouillon en explication de texte",
+      "back": "1) Le **problème** (la question posée), 2) la **thèse** (la réponse de l'auteur), 3) le **plan** (les 2 ou 3 grands mouvements / arguments)."
+    },
+    {
+      "id": "methode-f02",
+      "notion": "Explication de texte",
+      "category": "piege",
+      "front": "L'accroche est-elle obligatoire en introduction d'explication de texte ?",
+      "back": "**Non**, l'accroche n'est pas indispensable. Mieux vaut entrer directement et clairement dans le problème, la thèse et le plan du texte."
+    },
+    {
+      "id": "methode-f03",
+      "notion": "Explication de texte",
+      "category": "piege",
+      "front": "Que signifie la règle « Le texte n'est pas un saucisson » ?",
+      "back": "Il ne faut pas découper le texte mécaniquement phrase par phrase ni le paraphraser : il faut dégager son unité et ses **2 ou 3 grands mouvements logiques**."
+    },
+    {
+      "id": "methode-f04",
+      "notion": "Explication de texte",
+      "category": "methode",
+      "front": "Comment aborder un texte non linéaire (ex. Nietzsche) ?",
+      "back": "Lorsque les étapes ne suivent pas un ordre linéaire strict (contrairement à Spinoza), il faut **décomposer le texte** pour en dégager les **2 ou 3 grandes idées** directrices."
+    },
+    {
+      "id": "methode-f05",
+      "notion": "Vocabulaire",
+      "category": "definition",
+      "front": "Théologie / Théologiens",
+      "back": "**Théologie** : étude des textes sacrés et des questions religieuses. **Théologiens** : prêtres, religieux ou savants spécialistes de théologie."
+    },
+    {
+      "id": "methode-f06",
+      "notion": "Libre arbitre (Nietzsche)",
+      "category": "repere",
+      "front": "Les 3 grandes idées du texte de Nietzsche sur le libre arbitre",
+      "back": "1) L'invention du libre arbitre par les théologiens (« l'ancienne psychologie de la volonté ») ; 2) Le but : rendre les hommes coupables pour les punir et les contrôler ; 3) « On a dépouillé le devenir de son innocence »."
+    },
+    {
+      "id": "methode-f07",
+      "notion": "Devenir (Nietzsche)",
+      "category": "definition",
+      "front": "Le « devenir » chez Nietzsche",
+      "back": "Le fait que **tout change tout le temps** dans la vie et que le **hasard** y joue un rôle majeur (contrairement à l'idée religieuse de destin ou de providence)."
+    },
+    {
+      "id": "methode-f08",
+      "notion": "Explication de texte",
+      "category": "repere",
+      "front": "Structure du texte sur le travail et l'écœurement",
+      "back": "1er temps (l. 1–7) : l'homme travaille par nécessité (besoin). 2e temps (l. 7–fin) : l'homme agit par désir, or dans le travail il tourne en rond comme un écureuil → lassitude, ennui, écœurement."
+    },
+    {
+      "id": "methode-f09",
+      "notion": "Explication de texte",
+      "category": "methode",
+      "front": "Quand faire un commentaire critique dans une explication de texte ?",
+      "back": "Le commentaire critique n'est **pas systématique** : on l'introduit seulement quand une objection personnelle pertinente ou une comparaison utile avec un auteur du cours s'impose."
+    },
+    {
+      "id": "methode-f10",
+      "notion": "Dissertation",
+      "category": "methode",
+      "front": "Les 3 étapes du brouillon en dissertation",
+      "back": "1) **Préciser le sujet** (définir les termes et le type de question) ; 2) **Trouver rapidement une thèse** (une réponse) ; 3) **Distinguer la critique / limite** pour faire naître la problématique."
+    },
+    {
+      "id": "methode-f11",
+      "notion": "Dissertation",
+      "category": "piege",
+      "front": "Quelle est la plus mauvaise méthode de plan en dissertation ?",
+      "back": "**Classer le « pour » et le « contre ».** Un plan philosophique doit progresser en surmontant les limites de chaque étape, pas juxtaposer deux listes d'opinions."
+    },
+    {
+      "id": "methode-f12",
+      "notion": "Analyse du sujet",
+      "category": "definition",
+      "front": "Définition simple de l'art (sujet « L'art n'est-il qu'un jeu ? »)",
+      "back": "Toutes les **productions humaines qui touchent notre sensibilité** et nous procurent un certain **plaisir**."
+    },
+    {
+      "id": "methode-f13",
+      "notion": "Questions en « Peut-on ? »",
+      "category": "formule",
+      "front": "Les 3 sens de « Peut-on ? » en français",
+      "back": "1) **Moral** : est-ce bien ? 2) **Politique / juridique** : a-t-on le droit (État, censure) ? 3) **Factuel / technique** : est-ce possible (capacité) ?"
+    },
+    {
+      "id": "methode-f14",
+      "notion": "Questions en « Peut-on ? »",
+      "category": "repere",
+      "front": "Reformulations des 3 sens sur « Peut-on tout dire ? »",
+      "back": "1) Moral : *Peut-on toujours dire la vérité ?* (ex. le médecin) ; 2) Politique : *En démocratie, toutes les opinions peuvent-elles s'exprimer ?* ; 3) Possible : *Le langage humain permet-il de tout exprimer ?*"
+    },
+    {
+      "id": "methode-f15",
+      "notion": "Langage et expression",
+      "category": "repere",
+      "front": "Si l'on ne peut pas tout dire avec des mots, quelle est l'alternative ?",
+      "back": "Exprimer ce qui échappe aux mots par des **actes**, des **gestes**, le **corps**, et aussi par **l'art**."
+    },
+    {
+      "id": "methode-f16",
+      "notion": "Dissertation",
+      "category": "methode",
+      "front": "Les 4 étapes d'une introduction de dissertation",
+      "back": "1) Préciser le sens du sujet ; 2) Reformuler la question ; 3) Proposer une première thèse puis évoquer ses limites/problèmes (problématique) ; 4) Annoncer le plan."
+    }
+  ]
+}

@@ -427,6 +427,307 @@ const VISUAL_EXAMPLES: Record<string, VisualExampleSpec> = {
       },
     ],
   },
+  methode: {
+    title: 'Schéma méthode : construire une problématique (éviter le « pour / contre »)',
+    caption:
+      'En dissertation comme en explication de texte, on part d’une analyse précise des termes pour dégager un paradoxe, puis une progression en 3 temps.',
+    svg: (
+      <svg viewBox="0 0 340 190" className="w-full max-w-md text-ink" role="img" aria-label="Schéma de progression philosophique en 3 temps">
+        <rect x="15" y="16" width="310" height="36" rx="8" fill="#D97706" fillOpacity="0.12" stroke="#D97706" strokeWidth="1.4" />
+        <text x="170" y="38" textAnchor="middle" fontSize="10.5" fontWeight="bold" fill="currentColor">Analyse du sujet (ex : « Peut-on » = Morale / Politique / Possible)</text>
+        <line x1="170" y1="52" x2="170" y2="70" stroke="currentColor" strokeOpacity="0.5" strokeWidth="1.4" />
+        <rect x="18" y="72" width="92" height="52" rx="8" fill="currentColor" fillOpacity="0.06" stroke="currentColor" strokeOpacity="0.35" />
+        <text x="64" y="92" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#D97706">I. Thèse</text>
+        <text x="64" y="109" textAnchor="middle" fontSize="8.5" fill="currentColor">Réponse évidente</text>
+        <rect x="124" y="72" width="92" height="52" rx="8" fill="currentColor" fillOpacity="0.06" stroke="currentColor" strokeOpacity="0.35" />
+        <text x="170" y="92" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#D97706">II. Limites</text>
+        <text x="170" y="109" textAnchor="middle" fontSize="8.5" fill="currentColor">Objections précises</text>
+        <rect x="230" y="72" width="92" height="52" rx="8" fill="currentColor" fillOpacity="0.06" stroke="currentColor" strokeOpacity="0.35" />
+        <text x="276" y="92" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#D97706">III. Dépassement</text>
+        <text x="276" y="109" textAnchor="middle" fontSize="8.5" fill="currentColor">Distinction / nuance</text>
+        <path d="M110 98 L122 98 M216 98 L228 98" stroke="#D97706" strokeWidth="1.6" />
+        <rect x="45" y="142" width="250" height="32" rx="8" fill="#0D9488" fillOpacity="0.12" stroke="#0D9488" strokeWidth="1.2" />
+        <text x="170" y="162" textAnchor="middle" fontSize="9.5" fill="currentColor">Explication de texte : Thèse + Problème + 2–3 mouvements (pas un saucisson !)</text>
+      </svg>
+    ),
+    steps: [
+      {
+        label: '1. Analyser les sens du sujet',
+        text: 'Sur « Peut-on tout dire ? », distinguer les 3 sens de *pouvoir* : moral (est-ce bien ?), politique (censure / démocratie), et technique (le langage peut-il tout exprimer, ou faut-il l’art ?).',
+      },
+      {
+        label: '2. Ne jamais faire un plan catalogue',
+        text: 'On ne classe pas un « pour » puis un « contre » : chaque partie répond à la limite soulevée par la précédente en s’appuyant sur des exemples concrets et des auteurs.',
+      },
+    ],
+  },
+  'conscience-liberte': {
+    title: 'Schéma conceptuel : Libre arbitre vs Déterminisme (Descartes, Spinoza, Kant)',
+    caption:
+      'La conscience nous rend-elle libres de nos choix, ou n’est-elle que l’illusion de la pierre qui ignore la cause qui la pousse ?',
+    svg: (
+      <svg viewBox="0 0 340 190" className="w-full max-w-md text-ink" role="img" aria-label="Opposition Descartes, Spinoza et dépassement par Kant">
+        <rect x="14" y="16" width="144" height="72" rx="8" fill="#4F46E5" fillOpacity="0.1" stroke="#4F46E5" strokeWidth="1.4" />
+        <text x="86" y="34" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#4F46E5">I. Libre arbitre (Descartes)</text>
+        <text x="86" y="51" textAnchor="middle" fontSize="8.5" fill="currentColor">Conscience réfléchie + Raison</text>
+        <text x="86" y="66" textAnchor="middle" fontSize="8.5" fill="currentColor">+ Volonté → Responsabilité</text>
+        <rect x="182" y="16" width="144" height="72" rx="8" fill="#E11D48" fillOpacity="0.1" stroke="#E11D48" strokeWidth="1.4" />
+        <text x="254" y="34" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#E11D48">II. Déterminisme (Spinoza)</text>
+        <text x="254" y="51" textAnchor="middle" fontSize="8.5" fill="currentColor">La pierre qui croit vouloir</text>
+        <text x="254" y="66" textAnchor="middle" fontSize="8.5" fill="currentColor">Maîtres du soupçon (Marx, Freud)</text>
+        <line x1="158" y1="52" x2="182" y2="52" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 2" />
+        <path d="M86 88 L150 118 M254 88 L190 118" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.4" />
+        <rect x="34" y="118" width="272" height="58" rx="8" fill="#D97706" fillOpacity="0.12" stroke="#D97706" strokeWidth="1.4" />
+        <text x="170" y="138" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#D97706">III. Sortir de l’impasse (Spinoza & Kant)</text>
+        <text x="170" y="155" textAnchor="middle" fontSize="8.5" fill="currentColor">Spinoza : connaître les causes pour cultiver la joie</text>
+        <text x="170" y="168" textAnchor="middle" fontSize="8.5" fill="currentColor">Kant : Postulat de la raison pratique (indémontrable, mais nécessaire)</text>
+      </svg>
+    ),
+    steps: [
+      {
+        label: '1. La distinction clé : conscience spontanée vs réfléchie',
+        text: 'La conscience spontanée perçoit le présent immédiat ; la conscience réfléchie permet le recul (passé, futur, regret, bien/mal) qui fonde la responsabilité au tribunal.',
+      },
+      {
+        label: '2. L’argument décisif de Kant (1781)',
+        text: 'La science ne connaît que les phénomènes régis par la causalité : elle ne peut ni prouver ni réfuter le libre arbitre. Il faut donc le **postuler** pour fonder la morale et le droit.',
+      },
+    ],
+  },
+  bonheur: {
+    title: 'Schéma du cours : la pendule de Schopenhauer vs Kant & Épicure',
+    caption:
+      'Pour Schopenhauer, le désir est un manque (souffrance) et sa satisfaction un simple retour à l’état zéro suivi de l’ennui.',
+    svg: (
+      <svg viewBox="0 0 340 190" className="w-full max-w-md text-ink" role="img" aria-label="Oscillation entre souffrance et ennui selon Schopenhauer">
+        {/* Horizontal axis: État zéro */}
+        <line x1="25" y1="88" x2="315" y2="88" stroke="currentColor" strokeOpacity="0.45" strokeDasharray="4 3" strokeWidth="1.2" />
+        <text x="312" y="82" textAnchor="end" fontSize="8.5" fill="currentColor" opacity="0.7">État zéro (neutre)</text>
+        {/* Curve: descent into lack/suffering then relief back to zero */}
+        <path d="M35 88 Q 100 165, 165 88 Q 225 45, 290 88" fill="none" stroke="#E11D48" strokeWidth="2.2" />
+        <circle cx="100" cy="126" r="4" fill="#E11D48" />
+        <text x="100" y="148" textAnchor="middle" fontSize="9.5" fontWeight="bold" fill="#E11D48">Manque / Souffrance</text>
+        <circle cx="165" cy="88" r="4" fill="#0D9488" />
+        <text x="165" y="106" textAnchor="middle" fontSize="8.5" fontWeight="bold" fill="#0D9488">Plaisir = fin de souffrance</text>
+        <circle cx="228" cy="66" r="4" fill="#D97706" />
+        <text x="228" y="54" textAnchor="middle" fontSize="9.5" fontWeight="bold" fill="#D97706">Ennui (autre souffrance)</text>
+        <rect x="25" y="160" width="290" height="22" rx="6" fill="#4F46E5" fillOpacity="0.1" />
+        <text x="170" y="175" textAnchor="middle" fontSize="8.5" fill="currentColor">Objections : plaisir esthétique désintéressé (Kant) & désir imaginatif (Rousseau)</text>
+      </svg>
+    ),
+    steps: [
+      {
+        label: '1. Plaisir négatif & hubris (Schopenhauer)',
+        text: 'Le plaisir est proportionnel au manque qui le précède : une fois comblé, on retombe dans l’ennui, d’où la démesure sans fin du désir (*hubris*).',
+      },
+      {
+        label: '2. Les limites du pessimisme',
+        text: 'Face à Schopenhauer, on peut opposer le **plaisir esthétique désintéressé** (contempler le Taj Mahal sans vouloir le posséder), la joie d’imaginer le désir (Rousseau) et la prudence (Épicure).',
+      },
+    ],
+  },
+  'crise-1929': {
+    title: 'Schéma de l’engrenage : du krach de Wall Street (1929) à la crise mondiale',
+    caption:
+      'Une crise boursière américaine devient bancaire, puis économique, sociale et politique à l’échelle planétaire.',
+    svg: (
+      <svg viewBox="0 0 340 190" className="w-full max-w-md text-ink" role="img" aria-label="Engrenage de la crise de 1929">
+        <rect x="12" y="18" width="96" height="48" rx="7" fill="#E11D48" fillOpacity="0.12" stroke="#E11D48" strokeWidth="1.3" />
+        <text x="60" y="38" textAnchor="middle" fontSize="9.5" fontWeight="bold" fill="#E11D48">24 oct. 1929</text>
+        <text x="60" y="53" textAnchor="middle" fontSize="8" fill="currentColor">Krach Wall Street</text>
+        <rect x="122" y="18" width="96" height="48" rx="7" fill="#D97706" fillOpacity="0.12" stroke="#D97706" strokeWidth="1.3" />
+        <text x="170" y="38" textAnchor="middle" fontSize="9.5" fontWeight="bold" fill="#D97706">Crise bancaire</text>
+        <text x="170" y="53" textAnchor="middle" fontSize="8" fill="currentColor">50 % banques US</text>
+        <rect x="232" y="18" width="96" height="48" rx="7" fill="#4F46E5" fillOpacity="0.12" stroke="#4F46E5" strokeWidth="1.3" />
+        <text x="280" y="38" textAnchor="middle" fontSize="9.5" fontWeight="bold" fill="#4F46E5">Mondialisation</text>
+        <text x="280" y="53" textAnchor="middle" fontSize="8" fill="currentColor">Hawley-Smoot 1930</text>
+        <path d="M108 42 L120 42 M218 42 L230 42 M280 66 L280 88" stroke="currentColor" strokeWidth="1.5" />
+        <rect x="16" y="90" width="146" height="42" rx="7" fill="currentColor" fillOpacity="0.06" stroke="currentColor" strokeOpacity="0.3" />
+        <text x="89" y="108" textAnchor="middle" fontSize="9" fontWeight="bold" fill="currentColor">Choc social</text>
+        <text x="89" y="122" textAnchor="middle" fontSize="8" fill="currentColor">24,9 % chômage US, Hoovervilles</text>
+        <rect x="178" y="90" width="146" height="42" rx="7" fill="currentColor" fillOpacity="0.06" stroke="currentColor" strokeOpacity="0.3" />
+        <text x="251" y="108" textAnchor="middle" fontSize="9" fontWeight="bold" fill="currentColor">Réponses d’État</text>
+        <text x="251" y="122" textAnchor="middle" fontSize="8" fill="currentColor">New Deal, Front pop., dictatures</text>
+        <rect x="42" y="148" width="256" height="28" rx="6" fill="#0D9488" fillOpacity="0.12" />
+        <text x="170" y="166" textAnchor="middle" fontSize="8.5" fill="currentColor">Seule l’URSS (économie fermée et planifiée) échappe à la dépression</text>
+      </svg>
+    ),
+    steps: [
+      {
+        label: '1. Mécanisme de propagation internationale',
+        text: 'Les banques américaines rapatrient leurs capitaux (faillites en Autriche/Allemagne : *Kreditanstalt*) et la loi protectionniste **Hawley-Smoot (1930)** paralyse le commerce mondial et effondre les prix agricoles (café brésilien -45 %).',
+      },
+      {
+        label: '2. Trois types de réponses politiques',
+        text: 'Interventionnisme démocratique (**New Deal** keynésien de Roosevelt, **Front populaire** et accords Matignon de juin 1936) vs repli autoritaire/autarcique (**Hitler** 1933, **Vargas** *Estado Novo* 1937).',
+      },
+    ],
+  },
+  'regimes-totalitaires': {
+    title: 'Schéma comparatif : les 4 piliers communs aux régimes totalitaires',
+    caption:
+      'Malgré des idéologies opposées (communisme en URSS, fascisme en Italie, nazisme en Allemagne), les pratiques de domination convergent.',
+    svg: (
+      <svg viewBox="0 0 340 190" className="w-full max-w-md text-ink" role="img" aria-label="Les 4 piliers des régimes totalitaires">
+        <circle cx="170" cy="95" r="36" fill="#E11D48" fillOpacity="0.14" stroke="#E11D48" strokeWidth="1.6" />
+        <text x="170" y="92" textAnchor="middle" fontSize="9.5" fontWeight="bold" fill="#E11D48">ÉTAT</text>
+        <text x="170" y="105" textAnchor="middle" fontSize="8.5" fontWeight="bold" fill="#E11D48">TOTALITAIRE</text>
+        <rect x="10" y="14" width="122" height="44" rx="7" fill="currentColor" fillOpacity="0.06" stroke="currentColor" strokeOpacity="0.3" />
+        <text x="71" y="32" textAnchor="middle" fontSize="9" fontWeight="bold" fill="currentColor">1. Chef & Parti unique</text>
+        <text x="71" y="46" textAnchor="middle" fontSize="7.8" fill="currentColor">Vojd / Duce / Führer</text>
+        <rect x="208" y="14" width="122" height="44" rx="7" fill="currentColor" fillOpacity="0.06" stroke="currentColor" strokeOpacity="0.3" />
+        <text x="269" y="32" textAnchor="middle" fontSize="9" fontWeight="bold" fill="currentColor">2. Homme nouveau</text>
+        <text x="269" y="46" textAnchor="middle" fontSize="7.8" fill="currentColor">Prolétaire / Guerrier / Aryen</text>
+        <rect x="10" y="132" width="122" height="44" rx="7" fill="currentColor" fillOpacity="0.06" stroke="currentColor" strokeOpacity="0.3" />
+        <text x="71" y="150" textAnchor="middle" fontSize="9" fontWeight="bold" fill="currentColor">3. Embrigadement</text>
+        <text x="71" y="164" textAnchor="middle" fontSize="7.8" fill="currentColor">Jeunesses, propagande, KdF</text>
+        <rect x="208" y="132" width="122" height="44" rx="7" fill="currentColor" fillOpacity="0.06" stroke="currentColor" strokeOpacity="0.3" />
+        <text x="269" y="150" textAnchor="middle" fontSize="9" fontWeight="bold" fill="currentColor">4. Terreur de masse</text>
+        <text x="269" y="164" textAnchor="middle" fontSize="7.8" fill="currentColor">NKVD/Goulag · Gestapo/SS</text>
+        <path d="M132 48 L146 68 M208 48 L194 68 M132 142 L146 122 M208 142 L194 122" stroke="#E11D48" strokeOpacity="0.6" strokeWidth="1.4" />
+      </svg>
+    ),
+    steps: [
+      {
+        label: '1. Points communs vs spécificités',
+        text: 'Tous détruisent les libertés et instaurent un parti unique, mais l’URSS cible des ennemis de classe (*koulaks*, bourgeois), tandis que le nazisme repose sur un racisme biologique antisémite (*Mein Kampf*, lois de Nuremberg 1935).',
+      },
+      {
+        label: '2. Marche à la guerre (1936–1939)',
+        text: 'Remilitarisation de la Rhénanie (1936), guerre d’Espagne (Guernica, avril 1937), *Anschluss* et Sudètes (1938), puis pacte germano-soviétique du 23 août 1939.',
+      },
+    ],
+  },
+  'seconde-guerre-mondiale': {
+    title: 'Frise chronologique : les 3 phases et le tournant de 1942–1943',
+    caption:
+      'Un conflit mondialisé en 1941 (Barbarossa + Pearl Harbor), renversé par le « grand arsenal des démocraties » et Stalingrad.',
+    svg: (
+      <svg viewBox="0 0 340 190" className="w-full max-w-md text-ink" role="img" aria-label="Frise des 3 phases de la Seconde Guerre mondiale">
+        <line x1="20" y1="82" x2="320" y2="82" stroke="currentColor" strokeWidth="2" />
+        {/* Phase 1 */}
+        <rect x="20" y="24" width="100" height="44" rx="6" fill="#E11D48" fillOpacity="0.14" stroke="#E11D48" />
+        <text x="70" y="42" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#E11D48">1939 – 1942</text>
+        <text x="70" y="56" textAnchor="middle" fontSize="7.8" fill="currentColor">Victoires de l’Axe</text>
+        {/* Phase 2 */}
+        <rect x="128" y="24" width="84" height="44" rx="6" fill="#D97706" fillOpacity="0.16" stroke="#D97706" />
+        <text x="170" y="42" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#D97706">1942 – 1943</text>
+        <text x="170" y="56" textAnchor="middle" fontSize="7.8" fill="currentColor">Tournant mondial</text>
+        {/* Phase 3 */}
+        <rect x="220" y="24" width="100" height="44" rx="6" fill="#0D9488" fillOpacity="0.14" stroke="#0D9488" />
+        <text x="270" y="42" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#0D9488">1943 – 1945</text>
+        <text x="270" y="56" textAnchor="middle" fontSize="7.8" fill="currentColor">Victoires Alliées</text>
+        {/* Key markers below */}
+        <circle cx="38" cy="82" r="3.5" fill="#E11D48" />
+        <text x="38" y="100" textAnchor="middle" fontSize="7.5" fill="currentColor">1er sept. 39</text>
+        <text x="38" y="112" textAnchor="middle" fontSize="7" fill="currentColor">Pologne</text>
+        <circle cx="96" cy="82" r="3.5" fill="#E11D48" />
+        <text x="96" y="100" textAnchor="middle" fontSize="7.5" fill="currentColor">1941</text>
+        <text x="96" y="112" textAnchor="middle" fontSize="7" fill="currentColor">Barbarossa/Pearl H.</text>
+        <circle cx="170" cy="82" r="4" fill="#D97706" />
+        <text x="170" y="100" textAnchor="middle" fontSize="7.5" fontWeight="bold" fill="#D97706">Midway / Stalingrad</text>
+        <text x="170" y="112" textAnchor="middle" fontSize="7" fill="currentColor">El-Alamein (nov. 42)</text>
+        <circle cx="248" cy="82" r="3.5" fill="#0D9488" />
+        <text x="248" y="100" textAnchor="middle" fontSize="7.5" fill="currentColor">6 juin 44</text>
+        <text x="248" y="112" textAnchor="middle" fontSize="7" fill="currentColor">Overlord</text>
+        <circle cx="305" cy="82" r="3.5" fill="#0D9488" />
+        <text x="305" y="100" textAnchor="middle" fontSize="7.5" fill="currentColor">8 mai / 2 sept. 45</text>
+        <text x="305" y="112" textAnchor="middle" fontSize="7" fill="currentColor">Capitulations</text>
+        <rect x="20" y="136" width="300" height="38" rx="6" fill="currentColor" fillOpacity="0.06" />
+        <text x="170" y="152" textAnchor="middle" fontSize="8.5" fontWeight="bold" fill="currentColor">Guerre d’anéantissement : Shoah (6 M) & génocide tzigane</text>
+        <text x="170" y="166" textAnchor="middle" fontSize="8" fill="currentColor">France : Armistice 22 juin 40 · Vichy (collaboration) vs Résistance (De Gaulle, CNR)</text>
+      </svg>
+    ),
+    steps: [
+      {
+        label: '1. Distinguer guerre totale et guerre d’anéantissement',
+        text: '**Guerre totale** : mobilisation de toutes les ressources (ex : *Victory Program*). **Guerre d’anéantissement** : effacement de la distinction civil/militaire et extermination idéologique (Einsatzgruppen 1941, Wannsee janv. 1942, Auschwitz-Birkenau).',
+      },
+      {
+        label: '2. La France déchirée (1940–1944)',
+        text: 'Régime autoritaire de Vichy (collaboration de Montoire, statut des Juifs, Vel’ d’Hiv 1942, Milice, STO 1943) face à la France libre (18 juin 1940) et au CNR unifié par Jean Moulin.',
+      },
+    ],
+  },
+  'mers-oceans-mondialisation': {
+    title: 'Schéma géo : la grande route maritime circumterrestre & ses verrous',
+    caption:
+      '90 % du commerce mondial et 99 % des flux numériques (1,3 million de km de câbles) relient les pôles de la Triade via des détroits et canaux clés.',
+    svg: (
+      <svg viewBox="0 0 340 190" className="w-full max-w-md text-ink" role="img" aria-label="Route maritime mondiale, façades et passages stratégiques">
+        {/* Main maritime route */}
+        <path d="M25 102 C 75 95, 115 110, 170 98 C 225 86, 265 106, 315 96" fill="none" stroke="#0D9488" strokeWidth="2.6" />
+        {/* Arctic route */}
+        <path d="M135 58 C 195 28, 255 32, 305 64" fill="none" stroke="#4F46E5" strokeWidth="1.6" strokeDasharray="4 3" />
+        <text x="225" y="28" textAnchor="middle" fontSize="8" fontWeight="bold" fill="#4F46E5">Route arctique NE (-40 % temps, été)</text>
+        {/* 3 poles */}
+        <rect x="14" y="64" width="68" height="28" rx="6" fill="#0D9488" fillOpacity="0.14" stroke="#0D9488" />
+        <text x="48" y="81" textAnchor="middle" fontSize="8.5" fontWeight="bold" fill="currentColor">Am. Nord</text>
+        <rect x="112" y="60" width="76" height="28" rx="6" fill="#0D9488" fillOpacity="0.14" stroke="#0D9488" />
+        <text x="150" y="77" textAnchor="middle" fontSize="8.5" fontWeight="bold" fill="currentColor">Northern Range</text>
+        <rect x="252" y="64" width="74" height="28" rx="6" fill="#E11D48" fillOpacity="0.14" stroke="#E11D48" />
+        <text x="289" y="81" textAnchor="middle" fontSize="8.5" fontWeight="bold" fill="#E11D48">Asie orient.</text>
+        {/* Chokepoints */}
+        <circle cx="88" cy="102" r="4" fill="#D97706" />
+        <text x="88" y="120" textAnchor="middle" fontSize="7.5" fill="currentColor">Panama</text>
+        <circle cx="178" cy="96" r="4" fill="#D97706" />
+        <text x="178" y="114" textAnchor="middle" fontSize="7.5" fill="currentColor">Suez / Bab el-M.</text>
+        <circle cx="222" cy="94" r="4" fill="#D97706" />
+        <text x="222" y="125" textAnchor="middle" fontSize="7.5" fill="currentColor">Ormuz (40% pétrole)</text>
+        <circle cx="262" cy="98" r="4" fill="#D97706" />
+        <text x="262" y="114" textAnchor="middle" fontSize="7.5" fill="currentColor">Malacca</text>
+        <rect x="20" y="144" width="300" height="32" rx="6" fill="currentColor" fillOpacity="0.06" />
+        <text x="170" y="158" textAnchor="middle" fontSize="8.5" fontWeight="bold" fill="currentColor">15 des 20 premiers ports mondiaux sont chinois</text>
+        <text x="170" y="170" textAnchor="middle" fontSize="7.8" fill="currentColor">Nouvelles routes de la soie (Xi Jinping, 2013) · Conteneurisation & ZIP</text>
+      </svg>
+    ),
+    steps: [
+      {
+        label: '1. Chiffres clés à retenir',
+        text: '**90 %** des échanges commerciaux, **99 %** des flux numériques (câbles sous-marins dont 40 % commandés par les GAFAM, ex : *Marea*), **30 %** des hydrocarbures offshore et **32 %** des stocks halieutiques surexploités.',
+      },
+      {
+        label: '2. Recompositions actuelles',
+        text: 'Basculement vers l’Asie orientale (15/20 plus grands ports en Chine), vulnérabilité des détroits (Houthis à Bab el-Mandeb) et ouverture estivale des routes arctiques (Nord-Est / Nord-Ouest).',
+      },
+    ],
+  },
+  'mers-oceans-appropriation': {
+    title: 'Coupe schématique : le droit de la mer (Convention de Montego Bay, 1982)',
+    caption:
+      'La souveraineté de l’État riverain décroît de la côte vers le large, de la mer territoriale (12 milles) à la ZEE (200 milles) puis à la haute mer.',
+    svg: (
+      <svg viewBox="0 0 340 190" className="w-full max-w-md text-ink" role="img" aria-label="Découpage maritime de Montego Bay 1982">
+        {/* Coastline & seabed */}
+        <path d="M12 52 L58 52 L82 108 L210 128 L255 156 L328 156 L328 176 L12 176 Z" fill="#D97706" fillOpacity="0.18" stroke="#D97706" strokeWidth="1.2" />
+        {/* Sea level */}
+        <line x1="58" y1="68" x2="328" y2="68" stroke="#0D9488" strokeWidth="2" />
+        {/* Vertical zone boundaries */}
+        <line x1="112" y1="30" x2="112" y2="120" stroke="#4F46E5" strokeDasharray="3 2" strokeWidth="1.3" />
+        <line x1="215" y1="30" x2="215" y2="140" stroke="#0D9488" strokeDasharray="3 2" strokeWidth="1.3" />
+        <line x1="265" y1="95" x2="265" y2="162" stroke="#D97706" strokeDasharray="3 2" strokeWidth="1.2" />
+        {/* Labels */}
+        <text x="34" y="46" textAnchor="middle" fontSize="8.5" fontWeight="bold" fill="currentColor">Terre</text>
+        <text x="85" y="42" textAnchor="middle" fontSize="8.5" fontWeight="bold" fill="#4F46E5">Mer territ.</text>
+        <text x="85" y="54" textAnchor="middle" fontSize="7.8" fill="currentColor">12 milles</text>
+        <text x="164" y="42" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#0D9488">ZEE (200 milles)</text>
+        <text x="164" y="54" textAnchor="middle" fontSize="7.8" fill="currentColor">Souveraineté économique</text>
+        <text x="272" y="42" textAnchor="middle" fontSize="9" fontWeight="bold" fill="currentColor">Haute mer</text>
+        <text x="272" y="54" textAnchor="middle" fontSize="7.8" fill="currentColor">Libre circulation (ONU)</text>
+        <text x="200" y="168" textAnchor="middle" fontSize="7.8" fill="currentColor">Plateau continental étendu (jusqu’à 350 milles) : sous-sol uniquement</text>
+      </svg>
+    ),
+    steps: [
+      {
+        label: '1. Mer territoriale (12 milles) vs ZEE (200 milles)',
+        text: 'Dans la **mer territoriale**, la souveraineté est totale (droit de passage inoffensif). Dans la **ZEE** (~370 km), l’État riverain a le monopole de l’exploitation des ressources (pêche, hydrocarbures), mais la circulation reste libre.',
+      },
+      {
+        label: '2. Enjeux & tensions (ex : Océan Arctique)',
+        text: 'Fonte de la banquise = revendications de plateaux continentaux étendus (Russie, Canada, Danemark, Norvège, États-Unis), exploitation d’hydrocarbures et enjeux de protection environnementale.',
+      },
+    ],
+  },
 };
 
 export function CourseVisualExample({ chapterSlug }: { chapterSlug: string }) {

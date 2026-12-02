@@ -1,0 +1,198 @@
+{
+  "subject": "histoire",
+  "chapterSlug": "crise-1929",
+  "questions": [
+    {
+      "id": "crise-q01",
+      "type": "mcq",
+      "notion": "Krach boursier",
+      "difficulty": "facile",
+      "prompt": "À quelle date exacte se produit le « jeudi noir » à la bourse de Wall Street ?",
+      "choices": [
+        "24 octobre 1929",
+        "30 janvier 1933",
+        "14 juillet 1929",
+        "24 novembre 1930"
+      ],
+      "correctIndex": 0,
+      "hint": "C'est un jeudi d'automne 1929, point de départ de la Grande Dépression.",
+      "explanation": "Le jeudi 24 octobre 1929, l'éclatement de la bulle spéculative entraîne la vente panique de plus de 12 millions d'actions à Wall Street."
+    },
+    {
+      "id": "crise-q02",
+      "type": "mcq",
+      "notion": "Définitions économiques",
+      "difficulty": "facile",
+      "prompt": "Comment définit-on une « dépression » par opposition à une « crise » ?",
+      "choices": [
+        "Un événement ponctuel limité à une journée de bourse",
+        "Un phénomène de longue durée marqué par le repli de l'activité et un chômage élevé",
+        "Une hausse brutale des prix due à la spéculation",
+        "Une politique d'ouverture complète au commerce mondial"
+      ],
+      "correctIndex": 1,
+      "hint": "Pense à la différence de durée entre les deux notions.",
+      "explanation": "La crise est un événement ponctuel de ralentissement brutal, tandis que la dépression est un phénomène durable caractérisé par un repli de l'activité économique et un chômage élevé."
+    },
+    {
+      "id": "crise-q03",
+      "type": "mcq",
+      "notion": "Indicateurs de la crise aux États-Unis",
+      "difficulty": "moyen",
+      "prompt": "Aux États-Unis, comment évolue le taux de chômage de la population active entre 1929 et 1933 ?",
+      "choices": [
+        "De 10 % à 15 %",
+        "De 3,2 % à 24,9 %",
+        "De 1 % à 12 %",
+        "De 6 % à 17 %"
+      ],
+      "correctIndex": 1,
+      "hint": "En 1933, près d'un actif américain sur quatre est sans emploi.",
+      "explanation": "Le chômage étasunien passe de 3,2 % de la population active en 1929 à 24,9 % en 1933 (tandis que 6 % à 17 % correspond à l'Allemagne entre 1929 et 1932)."
+    },
+    {
+      "id": "crise-q04",
+      "type": "mcq",
+      "notion": "Diffusion mondiale",
+      "difficulty": "moyen",
+      "prompt": "Quel est le rôle de la loi Hawley-Smoot votée aux États-Unis en 1930 ?",
+      "choices": [
+        "Instaurer l'assurance chômage et l'assurance vieillesse",
+        "Relancer le libre-échange avec l'Europe",
+        "Augmenter les droits de douane (protectionnisme), ce qui contribue à propager la crise",
+        "Nationaliser les banques américaines en faillite"
+      ],
+      "correctIndex": 2,
+      "hint": "Cette loi vise à protéger les produits industriels américains en freinant les importations.",
+      "explanation": "Votée en 1930, la loi protectionniste Hawley-Smoot relève fortement les taxes douanières. Combinée au rapatriement des capitaux américains, elle internationalise la crise."
+    },
+    {
+      "id": "crise-q05",
+      "type": "mcq",
+      "notion": "Diffusion mondiale",
+      "difficulty": "facile",
+      "prompt": "Quel grand État semble échapper à la crise économique mondiale des années 1930 ?",
+      "choices": [
+        "La France",
+        "Le Brésil",
+        "L'Allemagne",
+        "L'URSS"
+      ],
+      "correctIndex": 3,
+      "hint": "Son économie planifiée est largement coupée des marchés financiers capitalistes.",
+      "explanation": "L'URSS, qui mène une économie planifiée et autarcique coupée du système capitaliste mondial, semble échapper à la Grande Dépression."
+    },
+    {
+      "id": "crise-q06",
+      "type": "mcq",
+      "notion": "Crise en Amérique latine",
+      "difficulty": "moyen",
+      "prompt": "Comment la crise de 1929 frappe-t-elle particulièrement le Brésil ?",
+      "choices": [
+        "Par l'effondrement du prix du café (-45 %), utilisé jusqu'à servir de combustible pour les locomotives",
+        "Par la fermeture de la bourse de Wall Street où les entreprises brésiliennes étaient cotées",
+        "Par la perte de ses colonies africaines",
+        "Par une hausse brutale de ses exportations industrielles"
+      ],
+      "correctIndex": 0,
+      "hint": "L'économie brésilienne dépend avant tout de l'exportation d'un produit agricole.",
+      "explanation": "Premier exportateur mondial de café, le Brésil subit une chute de 45 % du prix du café, l'accumulation des stocks invendus (brûlés dans les locomotives) et la cessation de paiement."
+    },
+    {
+      "id": "crise-q07",
+      "type": "mcq",
+      "notion": "Conséquences sociales",
+      "difficulty": "facile",
+      "prompt": "Que désigne le terme « Hoovervilles » aux États-Unis dans les années 1930 ?",
+      "choices": [
+        "Les usines modèles construites grâce au New Deal",
+        "Les bidonvilles où s'entassent les chômeurs et familles ruinées",
+        "Les banques sauvées par le gouvernement fédéral",
+        "Les villages agricoles subventionnés par l'État"
+      ],
+      "correctIndex": 1,
+      "hint": "Ce nom fait référence de manière ironique au président Herbert Hoover.",
+      "explanation": "Les Hoovervilles sont les bidonvilles insalubres (comme à Central Park à New York) où s'entassent les victimes de la misère, baptisés ainsi en référence au président Hoover."
+    },
+    {
+      "id": "crise-q08",
+      "type": "mcq",
+      "notion": "Conséquences sociales",
+      "difficulty": "moyen",
+      "prompt": "Qui a immortalisé par ses photographies la misère des fermiers migrants dans les campagnes américaines ?",
+      "choices": [
+        "Paul Claudel",
+        "Dorothea Lange",
+        "John Maynard Keynes",
+        "Franklin Delano Roosevelt"
+      ],
+      "correctIndex": 1,
+      "hint": "Elle raconte notamment sa rencontre en 1936 avec une mère migrante de 32 ans.",
+      "explanation": "La photographe Dorothea Lange a documenté la misère des campagnes américaines, notamment dans New Deal Photography."
+    },
+    {
+      "id": "crise-q09",
+      "type": "mcq",
+      "notion": "New Deal",
+      "difficulty": "moyen",
+      "prompt": "Sur quelles idées économiques inspirées de John Maynard Keynes repose le New Deal de Roosevelt ?",
+      "choices": [
+        "Baisse des dépenses publiques et maintien strict de la valeur de la monnaie",
+        "Accroissement des dépenses de l'État, dévaluation monétaire et bases d'un État-providence",
+        "Suppression de toutes les banques privées et collectivisation des terres",
+        "Abolition des droits de douane et fin de toute protection sociale"
+      ],
+      "correctIndex": 1,
+      "hint": "Keynes prône l'intervention active de l'État pour relancer la demande.",
+      "explanation": "Le New Deal repose sur l'accroissement des dépenses publiques, la dévaluation monétaire et la création d'assurances chômage et vieillesse posant les bases d'un État-providence."
+    },
+    {
+      "id": "crise-q10",
+      "type": "mcq",
+      "notion": "Front populaire",
+      "difficulty": "facile",
+      "prompt": "Quelles sont les deux grandes lois sociales emblématiques votées sous le Front populaire en juin 1936 ?",
+      "choices": [
+        "L'assurance vieillesse et la semaine de 35 heures",
+        "15 jours de congés payés par an et la durée légale du travail réduite à 40 heures",
+        "Le droit de vote des femmes et la création de la Sécurité sociale",
+        "L'interdiction des grèves et la hausse des taxes douanières"
+      ],
+      "correctIndex": 1,
+      "hint": "Elles accompagnent les accords Matignon signés dans un contexte de grandes grèves.",
+      "explanation": "En juin 1936, le gouvernement de Léon Blum signe les accords Matignon et fait voter 15 jours de congés payés par an ainsi que la semaine légale de 40 heures."
+    },
+    {
+      "id": "crise-q11",
+      "type": "mcq",
+      "notion": "Conséquences politiques",
+      "difficulty": "bac",
+      "prompt": "Quel dirigeant instaure l'Estado Novo (régime autoritaire) au Brésil en 1937 ?",
+      "choices": [
+        "Getulio Vargas",
+        "Benito Mussolini",
+        "Herbert Hoover",
+        "Léon Blum"
+      ],
+      "correctIndex": 0,
+      "hint": "C'est une figure majeure des régimes autoritaires latino-américains des années 1930.",
+      "explanation": "Au Brésil, Getulio Vargas s'appuie sur le contexte de crise pour concentrer les pleins pouvoirs et fonder un régime autoritaire, l'Estado Novo, en 1937."
+    },
+    {
+      "id": "crise-q12",
+      "type": "mcq",
+      "notion": "Échec de la coopération internationale",
+      "difficulty": "bac",
+      "prompt": "Quel événement de juin 1933 illustre l'incapacité des États à coordonner une réponse internationale à la crise ?",
+      "choices": [
+        "La signature des accords Matignon",
+        "L'échec de la conférence économique mondiale de Londres",
+        "La faillite de la banque Kreditanstalt",
+        "La publication de la Charte de l'Atlantique"
+      ],
+      "correctIndex": 1,
+      "hint": "Cette conférence internationale se tient dans la capitale britannique en juin 1933.",
+      "explanation": "En juin 1933, l'échec de la conférence économique mondiale de Londres oblige chaque État à rechercher seul sa propre solution à la crise."
+    }
+  ]
+}

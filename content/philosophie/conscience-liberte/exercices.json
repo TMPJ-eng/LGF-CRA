@@ -1,0 +1,266 @@
+{
+  "subject": "philosophie",
+  "chapterSlug": "conscience-liberte",
+  "exercices": [
+    {
+      "id": "conscience-liberte-ex-1",
+      "title": "Dissertation guidée : « La conscience fait-elle de nous des êtres libres ? »",
+      "notion": "Conscience, libre arbitre, déterminisme et responsabilité",
+      "difficulty": "bac",
+      "estimatedMinutes": 35,
+      "isAnnale": false,
+      "reflexeCle": "Toujours distinguer la conscience spontanée de la conscience réfléchie, opposer la thèse cartésienne de la raison-volonté aux déterminismes (Spinoza, maîtres du soupçon), puis dépasser l'impasse avec Spinoza (joie/compréhension) et Kant (postulat pratique).",
+      "context": "Sujet de dissertation : **« La conscience fait-elle de nous des êtres libres ? »**\nVous allez bâtir méthodiquement l'analyse du sujet, la problématique, les grands axes argumentés et les transitions en mobilisant les références du cours.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Délimiter le sens précis du sujet",
+          "prompt": "Dans ce sujet, de quelle forme de liberté est-il prioritairement question, et comment définir la conscience ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Il s'agit prioritairement du libre arbitre (s'extraire de ses pulsions et habitudes par la volonté), mis en rapport avec la conscience (*cum scientia* : savoir ce que l'on est et fait)",
+            "Il s'agit uniquement de la liberté politique garantie par la Constitution",
+            "Il s'agit de savoir si les animaux sont plus intelligents que les humains",
+            "Il s'agit de définir la conscience comme un ensemble de réflexes biologiques"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Revois l'introduction du cours : « Ici on n'abordera pas la liberté politique mais plutôt la question du libre arbitre. »"
+          ],
+          "solutionSteps": [
+            {
+              "title": "Analyse des termes",
+              "content": "La **conscience** (*cum scientia*) est le savoir de soi et de ses actes ; la liberté visée ici est le **libre arbitre**, c'est-à-dire la capacité de s'arracher aux pulsions naturelles, au passé et aux habitudes par la seule force de sa volonté."
+            }
+          ],
+          "expectedDisplay": "Conscience = savoir de soi et de ses actes (*cum scientia*) ; liberté = libre arbitre (capacité de résister à ses déterminismes par la volonté)."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Construire la problématique",
+          "prompt": "Formulez la **problématique** du sujet en montrant la tension entre l'évidence apparente de la responsabilité humaine et l'objection de Spinoza (*« souvent nous voyons le meilleur et faisons le pire »*).",
+          "inputMode": "self-eval",
+          "hints": [
+            "Compare l'exemple d'Isabelle Dinoire (le chien) et du criminel jugé au tribunal, puis introduis le paradoxe de la faiblesse de la volonté."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Mise en tension problématique",
+              "content": "À première vue, la conscience réfléchie nous distingue de l'animal (qui obéit à ses pulsions) et fonde notre responsabilité devant la morale et la justice. Pourtant, savoir ce qui est bien ne suffit manifestement pas toujours à le faire (« souvent nous voyons le meilleur et faisons le pire »), car nos habitudes, notre milieu social et nos désirs nous déterminent. La conscience est-elle alors le véritable fondement de notre liberté, ou bien n'est-elle que le lieu d'une illusion qui masque nos déterminismes — et comment sauver la responsabilité si le libre arbitre vacille ?"
+            }
+          ],
+          "expectedDisplay": "Tension entre conscience comme condition de la responsabilité (distinction homme/animal) et impuissance face aux déterminismes (« voir le meilleur et faire le pire »)."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Développer la partie I (Conscience, raison et liberté)",
+          "prompt": "Rédigez le plan détaillé de la **partie I** en articulant : conscience réfléchie et regret, différence homme/animal (Bergson), liberté intérieure et raison (Descartes).",
+          "inputMode": "self-eval",
+          "hints": [
+            "Pense aux trois étapes illustrées par l'exemple de l'anorexie : prise de conscience, raisonnement logique (Descartes), force de volonté."
+          ],
+          "solutionSteps": [
+            {
+              "title": "I.A. Conscience réfléchie, regret et responsabilité",
+              "content": "Au tribunal (crime passionnel), on juge l'individu responsable parce que sa conscience réfléchie lui permettait de peser le pour et le contre. Le **regret** témoigne de cette conscience du passé, du bien/mal et du pouvoir d'agir autrement. Chez **Bergson**, contrairement au chien dont le souvenir est captif de la perception et « joué », l'homme se représente librement le passé."
+            },
+            {
+              "title": "I.B. Liberté intérieure et puissance de la raison",
+              "content": "Être libre exige de ne pas être esclave de la **peur** (chantage, femme battue) ni du **plaisir** (addiction). Selon **Descartes**, la raison est « la puissance de bien juger et de distinguer le vrai d'avec le faux » : en repérant les contradictions (ex. Robinson chez Tournier, *Truman Show*), elle nous rend autonomes."
+            }
+          ],
+          "expectedDisplay": "I.A Conscience réfléchie, regret, responsabilité et Bergson ; I.B Liberté intérieure (peur/plaisir) et puissance de la raison chez Descartes."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Identifier les arguments de la partie II (Déterminismes et soupçon)",
+          "prompt": "Parmi ces associations auteur–thèse, laquelle est **exacte** pour construire la partie II (limites de la conscience et critique du libre arbitre) ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Spinoza (illusion du libre arbitre / pierre consciente), Bourdieu (capital culturel), Marx (être social → conscience), Nietzsche (invention des théologiens), Freud (inconscient)",
+            "Descartes (l'homme n'est pas un empire dans un empire), Freud (la raison est souveraine), Marx (seule la volonté crée la société)",
+            "Bergson (le libre arbitre est une invention des théologiens), Kant (le moi n'est pas maître dans sa propre maison)",
+            "Pavlov (le libre arbitre est un postulat moral), Durkheim (le suicide prouve le libre arbitre absolu)"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Vérifie l'attribution exacte de chaque concept vu dans le II du cours."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Convergence des critiques du libre arbitre",
+              "content": "Toutes les références de la première proposition montrent que la conscience ne suffit pas à nous affranchir des causes naturelles, sociales (Bourdieu, Marx), idéologiques/religieuses (Nietzsche) et psychiques (Freud, Spinoza)."
+            }
+          ],
+          "expectedDisplay": "Spinoza + Bourdieu + les 3 maîtres du soupçon (Marx, Nietzsche, Freud)."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Construire la partie III (Dépasser le dilemme)",
+          "prompt": "Comment la **partie III** peut-elle dépasser l'opposition entre libre arbitre naïf et fatalisme total en s'appuyant sur **Spinoza** puis **Kant** ?",
+          "inputMode": "self-eval",
+          "hints": [
+            "Montre d'abord comment la conscience permet chez Spinoza de comprendre nos déterminismes et cultiver la joie ; puis explique le postulat pratique chez Kant."
+          ],
+          "solutionSteps": [
+            {
+              "title": "III.A. La libération par la connaissance (Spinoza)",
+              "content": "Même sans libre arbitre métaphysique, la conscience et la raison nous libèrent des **passions tristes** en nous faisant comprendre le déterminisme (ex. comprendre l'origine d'une agressivité), en nous instruisant et en choisissant de bonnes fréquentations pour cultiver des désirs sources de **joie**."
+            },
+            {
+              "title": "III.B. Le libre arbitre comme postulat de la raison pratique (Kant)",
+              "content": "Dans la *Critique de la raison pure* (1781), **Kant** montre que la science (raison théorique) ne connaît que les phénomènes déterminés : elle ne peut ni prouver ni réfuter le libre arbitre. La **raison pratique** doit donc le **postuler** pour fonder la morale et la justice."
+            }
+          ],
+          "expectedDisplay": "III.A Spinoza : connaissance des déterminismes et passions joyeuses ; III.B Kant : libre arbitre comme postulat indispensable de la raison pratique."
+        },
+        {
+          "id": "p6",
+          "label": "Étape 6 — Rédiger la conclusion",
+          "prompt": "Rédigez une **conclusion** synthétique (6 à 10 lignes) qui répond nettement à la question posée sans se contredire.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Résume le mouvement des trois parties et formule une réponse précise : la conscience ne nous donne pas automatiquement un libre arbitre absolu, mais elle est l'outil de notre émancipation et de notre responsabilité."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Modèle de conclusion",
+              "content": "Ainsi, la conscience ne fait pas automatiquement de nous des êtres absolument libres au sens d'un libre arbitre soustrait à toute cause. Si la conscience réfléchie et la raison nous arrachent à l'immédiateté animale et nous permettent de juger par nous-mêmes, Spinoza puis les maîtres du soupçon ont montré combien nous restons traversés par des déterminismes biologiques, sociaux et inconscients. Toutefois, loin de condamner toute liberté, la conscience en demeure la condition décisive : elle nous permet soit de comprendre nos déterminismes pour orienter nos désirs vers la joie (Spinoza), soit d'assumer la liberté comme un postulat pratique indispensable à la morale et au droit (Kant). La conscience ne nous livre donc pas une liberté toute faite, mais la tâche exigeante de nous libérer."
+            }
+          ],
+          "expectedDisplay": "Réponse nuancée et nette : la conscience n'octroie pas un libre arbitre absolu mais rend possible la connaissance de nos déterminismes (Spinoza) et l'exigence morale de responsabilité (Kant)."
+        }
+      ]
+    },
+    {
+      "id": "conscience-liberte-ex-2",
+      "title": "Explication de texte guidée : Spinoza, Lettre à Schuller (1675)",
+      "notion": "Illusion du libre arbitre et déterminisme (Spinoza)",
+      "difficulty": "bac",
+      "estimatedMinutes": 35,
+      "isAnnale": false,
+      "reflexeCle": "Suivre la rigueur démonstrative de Spinoza : 1) expérience de pensée de la pierre consciente ; 2) application aux appétits humains (enfant, ivrogne, poltron…) ; 3) explication de la ténacité du préjugé malgré l'expérience (« voir le meilleur et faire le pire »).",
+      "context": "Texte étudié en cours : **Baruch Spinoza**, *Lettre à Schuller* (lettre n° 58, 1675) — de « Mais descendons aux choses créées qui sont toutes déterminées par des causes extérieures… » jusqu'à « …par le souvenir fréquemment rappelé de quelque autre chose » (voir le texte intégral dans le cours).",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Étape 1 — Identifier le problème et la thèse",
+          "prompt": "Quelle est la **thèse exacte** défendue par Spinoza dans cet extrait de la *Lettre à Schuller* ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Le libre arbitre est une illusion : l'homme se croit libre uniquement parce qu'il a conscience de ses désirs (appétits) tout en ignorant les causes qui le déterminent",
+            "Seuls les ivrognes et les enfants manquent de libre arbitre, tandis que les adultes sains d'esprit sont parfaitement libres",
+            "La pierre possède réellement une âme libre lorsqu'elle est lancée",
+            "Les hommes ne ressentent jamais de conflits entre deux sentiments contraires"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Repère la phrase centrale qui fait la transition entre la pierre et les humains."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Problème et thèse",
+              "content": "**Problème** : Le libre arbitre existe-t-il réellement ? **Thèse** : Non, le libre arbitre est un préjugé naturel qui naît d'une double situation — avoir conscience de ses appétits et ignorer les causes qui les produisent."
+            }
+          ],
+          "expectedDisplay": "Le libre arbitre est une illusion née de la conscience de nos appétits jointe à l'ignorance des causes qui nous déterminent."
+        },
+        {
+          "id": "p2",
+          "label": "Étape 2 — Dégager le plan en 3 mouvements",
+          "prompt": "Découpez logiquement le texte de Spinoza en **3 grands mouvements** (en indiquant ce que fait Spinoza dans chaque temps).",
+          "inputMode": "self-eval",
+          "hints": [
+            "Contrairement au texte de Nietzsche, celui de Spinoza est très linéaire : expérience de pensée → application à l'homme → explication de la résistance du préjugé."
+          ],
+          "solutionSteps": [
+            {
+              "title": "1er mouvement : L'expérience de pensée de la pierre",
+              "content": "Spinoza part du déterminisme universel des choses créées et imagine une pierre en mouvement dotée de conscience, qui se croirait libre."
+            },
+            {
+              "title": "2e mouvement : Application à l'homme et série d'exemples",
+              "content": "Il transpose l'analyse aux hommes : enfant, jeune garçon irrité ou poltron, ivrogne, délirant, bavard croient tous agir par « libre décret de l'âme » alors qu'ils sont déterminés par leurs appétits."
+            },
+            {
+              "title": "3e mouvement : Pourquoi ce préjugé résiste à l'expérience",
+              "content": "Bien que l'expérience montre que nous voyons le meilleur et faisons le pire, le préjugé survit parce que certains appétits légers sont facilement vaincus par un autre souvenir/désir."
+            }
+          ],
+          "expectedDisplay": "1) La pierre consciente ; 2) Application aux désirs humains (exemples) ; 3) Ténacité du préjugé malgré l'expérience."
+        },
+        {
+          "id": "p3",
+          "label": "Étape 3 — Expliquer l'expérience de pensée de la pierre",
+          "prompt": "En quoi la pierre lancée illustre-t-elle précisément le rapport de l'homme à ses désirs ? (Citez les **3 choses** que la pierre ne décide pas.)",
+          "inputMode": "self-eval",
+          "hints": [
+            "Pense aux trois étapes du mouvement : départ, trajectoire, arrêt — puis fais le parallèle avec l'enfant qui désire du lait."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Les 3 absences de décision",
+              "content": "La pierre n'a décidé : 1) ni de se mettre en mouvement (cause extérieure), 2) ni de sa direction, 3) ni de pouvoir s'arrêter par elle-même. De même, l'enfant n'a choisi ni d'avoir faim (cause corporelle), ni de désirer du lait, ni de pouvoir stopper ce désir par pure volonté."
+            }
+          ],
+          "expectedDisplay": "Ni la mise en mouvement, ni la direction, ni l'arrêt — exactement comme l'enfant face à son désir de lait."
+        },
+        {
+          "id": "p4",
+          "label": "Étape 4 — Analyser la fonction des exemples (ivrogne, poltron, délirant…)",
+          "prompt": "Pourquoi Spinoza choisit-il délibérément des exemples comme **l'enfant, le poltron, l'ivrogne, le délirant et le bavard** ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Pour rendre évident que dans des cas où la contrainte est manifeste pour un observateur extérieur, l'individu croit pourtant agir librement — ce qui vaut en réalité pour tous les hommes",
+            "Pour montrer que les personnes sobres et calmes échappent totalement au déterminisme",
+            "Pour faire l'éloge moral de la vengeance et de la fuite",
+            "Pour prouver que seul le langage est libre chez l'être humain"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Observe l'effet d'ironie : nous voyons très bien que l'ivrogne n'est pas libre, mais lui croit parler « par un libre décret de son âme » !"
+          ],
+          "solutionSteps": [
+            {
+              "title": "Stratégie argumentative des exemples",
+              "content": "Chez l'ivrogne ou le délirant, le spectateur perçoit clairement la cause qui contraint l'individu (l'alcool, le délire), alors que le sujet lui-même s'imagine libre. Spinoza étend ce constat à tout être humain : nous sommes tous dans la même illusion à l'égard de nos désirs."
+            }
+          ],
+          "expectedDisplay": "Rendre manifeste l'écart entre la contrainte réelle (visible de l'extérieur) et le sentiment subjectif de liberté, puis généraliser à toute l'humanité."
+        },
+        {
+          "id": "p5",
+          "label": "Étape 5 — Expliquer la fin du texte (« appétit léger » et « souvenir »)",
+          "prompt": "Comment Spinoza explique-t-il, dans la dernière phrase, que nous continuions à croire au libre arbitre alors même que nous constatons que nous « voyons le meilleur et faisons le pire » ?",
+          "inputMode": "self-eval",
+          "hints": [
+            "Relis les dernières lignes : que se passe-t-il face à un « appétit léger » ? Est-ce la volonté pure qui gagne, ou un autre affect/souvenir ?"
+          ],
+          "solutionSteps": [
+            {
+              "title": "L'illusion de la maîtrise de soi",
+              "content": "Certains désirs sont faibles (« appétit léger ») et peuvent être aisément contrebalancés par le souvenir fréquent d'une autre chose (qui suscite un autre désir, plus fort). Nous interprétons à tort cette victoire d'un désir sur un autre comme une preuve de notre libre arbitre."
+            }
+          ],
+          "expectedDisplay": "Face à un appétit léger, un souvenir suscite un désir contraire plus fort ; nous prenons à tort ce rapport de force pour un acte de libre arbitre."
+        },
+        {
+          "id": "p6",
+          "label": "Étape 6 — Discussion critique (Spinoza vs Kant)",
+          "prompt": "Quelle objection majeure **Kant** permet-il d'adresser à ce texte de Spinoza concernant la morale et la justice, et comment Spinoza y répond-il ?",
+          "inputMode": "self-eval",
+          "hints": [
+            "Pense au problème du tribunal : si personne n'a de libre arbitre, peut-on condamner un criminel ? Compare le « chien enragé » de Spinoza au « postulat de la raison pratique » de Kant."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Confrontation Kant / Spinoza",
+              "content": "**Objection de Kant** : Si tout est nécessairement déterminé, comment juger quelqu'un moralement coupable ? Pour sauver la morale et le droit, Kant pose le libre arbitre comme **postulat de la raison pratique** (la science ne pouvant ni le prouver ni le nier). **Réponse de Spinoza** : On peut protéger la société sans culpabilisation métaphysique (comme face à un chien enragé) et chercher une liberté réelle par la connaissance rationnelle de nos passions."
+            }
+          ],
+          "expectedDisplay": "Kant : nécessité de postuler le libre arbitre pour fonder la morale et le droit ; Spinoza : défense sociale (chien enragé) et libération par la connaissance."
+        }
+      ]
+    }
+  ]
+}
