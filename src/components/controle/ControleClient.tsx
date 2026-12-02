@@ -37,6 +37,7 @@ import type { ControleRecord } from '@/types/storage';
 export interface ControlePool {
   subject: SubjectId;
   chapterSlug: string;
+  chapterNumber: number;
   chapterTitle: string;
   questions: QuizQuestion[];
 }
@@ -96,10 +97,14 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
   );
 
   const chapterOptions = useMemo(() => {
-    const map = new Map<string, { slug: string; title: string; qCount: number; exCount: number }>();
+    const map = new Map<
+      string,
+      { slug: string; number: number; title: string; qCount: number; exCount: number }
+    >();
     for (const p of subjectQuizPools) {
       map.set(p.chapterSlug, {
         slug: p.chapterSlug,
+        number: p.chapterNumber,
         title: p.chapterTitle,
         qCount: p.questions.length,
         exCount: 0,
@@ -109,16 +114,18 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
       const prev = map.get(p.chapterSlug);
       if (prev) {
         prev.exCount = p.exercices.length;
+        prev.number = p.chapterNumber;
       } else {
         map.set(p.chapterSlug, {
           slug: p.chapterSlug,
+          number: p.chapterNumber,
           title: p.chapterTitle,
           qCount: 0,
           exCount: p.exercices.length,
         });
       }
     }
-    return Array.from(map.values());
+    return Array.from(map.values()).sort((a, b) => a.number - b.number);
   }, [subjectQuizPools, subjectExPools]);
 
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>(() =>
@@ -803,8 +810,11 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleSlug(ch.slug)}
-                          className="h-4 w-4 rounded border-border"
+                          className="h-4 w-4 shrink-0 rounded border-border"
                         />
+                        <span className="shrink-0 rounded-md bg-subtle px-1.5 py-0.5 font-mono text-[11px] font-semibold text-ink-secondary">
+                          Ch. {ch.number}
+                        </span>
                         <span className="truncate font-medium">{ch.title}</span>
                       </span>
                       <span className="shrink-0 font-mono text-[11px] text-ink-muted">

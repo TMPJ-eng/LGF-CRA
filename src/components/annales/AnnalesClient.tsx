@@ -77,12 +77,17 @@ export function AnnalesClient({ pools }: AnnalesClientProps) {
   >({});
 
   const chapterOptions = useMemo(() => {
-    const map = new Map<string, string>();
+    const map = new Map<string, { number: number; label: string }>();
     for (const p of pools) {
       if (subjectFilter !== 'all' && p.subject !== subjectFilter) continue;
-      map.set(`${p.subject}/${p.chapterSlug}`, `${SUBJECTS[p.subject].shortLabel} — ${p.chapterTitle}`);
+      map.set(`${p.subject}/${p.chapterSlug}`, {
+        number: p.chapterNumber,
+        label: `${SUBJECTS[p.subject].shortLabel} · Ch. ${p.chapterNumber} — ${p.chapterTitle}`,
+      });
     }
-    return Array.from(map.entries());
+    return Array.from(map.entries())
+      .sort((a, b) => a[1].number - b[1].number)
+      .map(([k, v]) => [k, v.label] as [string, string]);
   }, [pools, subjectFilter]);
 
   const filtered = useMemo(() => {

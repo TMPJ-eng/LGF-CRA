@@ -181,6 +181,7 @@ export async function getAllQuizPoolsForControle(): Promise<
   Array<{
     subject: SubjectId;
     chapterSlug: string;
+    chapterNumber: number;
     chapterTitle: string;
     questions: QuizQuestion[];
   }>
@@ -189,6 +190,7 @@ export async function getAllQuizPoolsForControle(): Promise<
   const pools: Array<{
     subject: SubjectId;
     chapterSlug: string;
+    chapterNumber: number;
     chapterTitle: string;
     questions: QuizQuestion[];
   }> = [];
@@ -204,6 +206,7 @@ export async function getAllQuizPoolsForControle(): Promise<
       pools.push({
         subject: ch.subject,
         chapterSlug: ch.chapterSlug,
+        chapterNumber: ch.frontmatter.chapterNumber,
         chapterTitle: ch.frontmatter.title,
         questions: quiz.questions,
       });
@@ -216,6 +219,7 @@ export async function getAllQuizPoolsForControle(): Promise<
 export interface ControleExercisePool {
   subject: SubjectId;
   chapterSlug: string;
+  chapterNumber: number;
   chapterTitle: string;
   formulasHtml: string;
   exercices: Exercise[];
@@ -240,6 +244,7 @@ export async function getAllExercisePoolsForControle(): Promise<ControleExercise
       pools.push({
         subject: ch.subject,
         chapterSlug: ch.chapterSlug,
+        chapterNumber: ch.frontmatter.chapterNumber,
         chapterTitle: ch.frontmatter.title,
         formulasHtml,
         exercices: exFile.exercices,
