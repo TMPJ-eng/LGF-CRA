@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 
 import { Header } from '@/components/layout/Header';
+import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { SearchModal } from '@/components/layout/SearchModal';
 
 export function LayoutChrome({ children }: { children: React.ReactNode }) {
@@ -22,7 +23,8 @@ export function LayoutChrome({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Header onOpenSearch={() => setSearchOpen(true)} />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 pb-20 md:pb-0">{children}</main>
+      <MobileBottomNav />
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );

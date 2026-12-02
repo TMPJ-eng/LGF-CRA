@@ -5,7 +5,7 @@ import '@fontsource-variable/jetbrains-mono';
 import 'katex/dist/katex.min.css';
 import './globals.css';
 
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import React from 'react';
 
 import { LayoutChrome } from '@/components/layout/LayoutChrome';
@@ -15,11 +15,26 @@ import { ThemeProvider } from '@/components/providers/ThemeProvider';
 
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/+$/, '');
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FAF9F7' },
+    { media: '(prefers-color-scheme: dark)', color: '#13161D' },
+  ],
+};
+
 export const metadata: Metadata = {
   title: 'Bac Révision — Terminale Générale',
   description:
     'Plateforme de révision du Baccalauréat Général : Mathématiques, Physique-Chimie, Philosophie, Histoire et Géographie.',
   manifest: `${basePath}/manifest.webmanifest`,
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Bac Révision',
+  },
   icons: {
     icon: `${basePath}/icon.svg`,
     apple: `${basePath}/icon.svg`,

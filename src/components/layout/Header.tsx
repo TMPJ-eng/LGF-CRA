@@ -38,7 +38,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
             </span>
           </Link>
 
-          <nav aria-label="Navigation principale" className="flex items-center gap-1">
+          <nav aria-label="Navigation principale" className="hidden items-center gap-1 md:flex">
             <Link
               href="/"
               className={`rounded-lg px-2 py-1.5 text-xs font-medium transition-colors sm:px-2.5 sm:text-sm ${
