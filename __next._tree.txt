@@ -1,4 +1,4 @@
 :HL["/LGF-CRA/_next/static/css/592cb530be7ba03a.css","style"]
 :HL["/LGF-CRA/_next/static/css/e59164181f89c541.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"0EptelBzX-Wsp5nkQswzy","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"xZ3Hik0WGIzRDdLTurGJl","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

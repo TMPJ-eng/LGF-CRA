@@ -370,25 +370,25 @@ export function HomeDashboard({ chapters }: HomeDashboardProps) {
           <p className="mt-0.5">
             Cette plateforme de révision de Terminale est un projet collaboratif ouvert. Si vous
             souhaitez participer à son enrichissement (ajout ou mise à jour de chapitres, fiches ou
-            exercices), vous pouvez contribuer directement sur GitHub.
+            exercices), vous pouvez déposer vos documents dans l’espace partagé dédié.
           </p>
-          <div className="mt-2.5 flex flex-wrap items-center gap-3 text-xs font-medium">
+          <div className="mt-2.5 flex flex-wrap items-center gap-4 text-xs font-medium">
+            <a
+              href="https://drive.google.com/drive/folders/1nj068saW6RR8VIhbye6mt3HU2uiVJVz2?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 text-canvas transition-opacity hover:opacity-90"
+            >
+              <span>Déposer des cours (Google Drive)</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </a>
             <a
               href="https://github.com/TMPJ-eng/LGF-CRA"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-ink underline decoration-border underline-offset-4 hover:decoration-ink"
-            >
-              <span>Voir le dépôt GitHub</span>
-              <ArrowRight className="h-3 w-3" />
-            </a>
-            <a
-              href="https://github.com/TMPJ-eng/LGF-CRA/issues/new"
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-ink-secondary underline decoration-border underline-offset-4 hover:text-ink hover:decoration-ink"
             >
-              <span>Proposer un cours ou signaler une erreur</span>
+              <span>Voir le dépôt GitHub</span>
             </a>
           </div>
         </div>
