@@ -8,6 +8,7 @@ import {
   Download,
   History,
   Upload,
+  Users,
 } from 'lucide-react';
 import Link from 'next/link';
 import React, { useMemo, useRef, useState } from 'react';
@@ -124,6 +125,23 @@ export function HomeDashboard({ chapters }: HomeDashboardProps) {
             <Calculator className="h-4 w-4" />
             <span>Boîte à Outils</span>
           </Link>
+        </div>
+      </section>
+
+      {/* Collaborative LGF Notice */}
+      <section className="mb-8 flex items-start gap-3.5 rounded-2xl border border-border bg-subtle/50 px-5 py-4">
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-ink-secondary">
+          <Users className="h-4 w-4" />
+        </span>
+        <div className="text-xs leading-relaxed text-ink-secondary sm:text-sm">
+          <p className="font-semibold text-ink">
+            Projet collaboratif — basé uniquement sur les cours de LGF
+          </p>
+          <p className="mt-0.5">
+            Cette plateforme regroupe exclusivement les chapitres et cours suivis à LGF. Tu veux
+            ajouter un nouveau chapitre, une autre matière ou compléter un cours ? Envoie-moi tes
+            documents (PDF, photos de cours ou fiches) pour que je les intègre au site !
+          </p>
         </div>
       </section>
 
