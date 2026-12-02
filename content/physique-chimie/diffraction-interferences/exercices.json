@@ -391,6 +391,251 @@
           "expectedDisplay": "$Z \\approx 0{,}67 < 2$ (accord validé)"
         }
       ]
+    },
+    {
+      "id": "dif-ex-cheveu-etalonnage",
+      "title": "Mesure du diamètre d’un cheveu par diffraction laser : courbe d’étalonnage et incertitude",
+      "notion": "Diffraction par un fil (principe de Babinet), étalonnage et incertitude-type",
+      "difficulty": "moyen",
+      "estimatedMinutes": 20,
+      "isAnnale": false,
+      "reflexeCle": "Dans l’approximation des petits angles, $L = \\dfrac{2\\lambda D}{a}$ : la largeur $L$ de la tache centrale est proportionnelle à $1/a$, de pente $k = 2\\lambda D$, et la figure de diffraction s’étale toujours perpendiculairement à la direction du fil.",
+      "context": "Pour mesurer le diamètre $a$ d’un cheveu tendu verticalement, on l’éclaire avec un laser de longueur d’onde $\\lambda = 650\\ \\mathrm{nm}$ et on observe la figure de diffraction sur un écran situé à la distance $D = 2{,}00\\ \\mathrm{m}$. On réalise préalablement une courbe d’étalonnage $L = f(1/a)$ à l’aide de fils calibrés. Pour le cheveu étudié, on mesure une largeur de tache centrale $L_{\\text{cheveu}} = 3{,}70\\ \\mathrm{cm}$ avec une incertitude-type $u(L) = 0{,}10\\ \\mathrm{cm}$ (l’incertitude sur la pente $k = 2\\lambda D$ étant négligeable devant $u(L)/L$).",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Principe de Babinet et orientation de la figure",
+          "prompt": "Le cheveu étant tendu verticalement devant le faisceau laser, quelle figure observe-t-on sur l’écran ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Une série de taches étalées horizontalement, identique à celle produite par une fente verticale de largeur $a$ (principe de Babinet)",
+            "Une série de taches étalées verticalement, dans la même direction que le cheveu",
+            "Une tache circulaire unique de diamètre égal au diamètre $a$ du cheveu",
+            "Aucune figure de diffraction car un cheveu est un obstacle opaque et non une fente"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "La diffraction étale toujours la lumière dans la direction perpendiculaire à l’obstacle ou à la fente.",
+            "Le principe de Babinet relie un fil de diamètre $a$ et une fente de largeur $a$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Principe de Babinet",
+              "content": "Un fil fin vertical de diamètre $a$ produit la même figure de diffraction qu’une fente verticale de largeur $a$ : les taches s’étalent horizontalement (perpendiculairement au cheveu)."
+            }
+          ],
+          "expectedDisplay": "Taches étalées horizontalement (perpendiculairement au cheveu), même figure qu’une fente de largeur $a$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Modélisation de la courbe d’étalonnage L = f(1/a)",
+          "prompt": "À partir de la relation du demi-angle de diffraction $\\theta = \\dfrac{\\lambda}{a}$ et de la géométrie du montage ($\\tan\\theta = \\dfrac{L}{2D}$), démontrer que $L = \\dfrac{2\\lambda D}{a}$ dans l’approximation des petits angles et identifier la pente de $L = f(1/a)$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Pour $\\theta$ petit (en radians) : $\\tan\\theta \\approx \\theta$.",
+            "Égalise $\\dfrac{\\lambda}{a}$ et $\\dfrac{L}{2D}$ pour isoler $L$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Approximation des petits angles",
+              "content": "Comme $\\theta$ est petit (quelques milliradians), $\\tan\\theta \\approx \\theta$, donc $\\dfrac{L}{2D} = \\dfrac{\\lambda}{a}$, soit $L = 2\\lambda D \\cdot \\dfrac{1}{a}$."
+            },
+            {
+              "title": "Courbe d’étalonnage",
+              "content": "La courbe $L = f(1/a)$ est donc une droite passant par l’origine, de coefficient directeur (pente) $k = 2\\lambda D$."
+            }
+          ],
+          "expectedDisplay": "$L = (2\\lambda D) \\cdot \\dfrac{1}{a}$ : droite passant par l’origine de pente $k = 2\\lambda D$."
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Valeur de la pente k = 2λD",
+          "prompt": "Calculer la pente théorique $k = 2\\lambda D$ de la droite d’étalonnage $L = f(1/a)$, exprimée en $\\mathrm{mm^2}$ (à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2.60",
+          "expectedNumeric": 2.6,
+          "tolerance": 0.02,
+          "unit": "mm²",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule $k = 2 \\times 650 \\times 10^{-9} \\times 2{,}00$ en $\\mathrm{m^2}$, puis convertis en $\\mathrm{mm^2}$ ($1\\ \\mathrm{m^2} = 10^6\\ \\mathrm{mm^2}$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de la pente",
+              "content": "$k = 2 \\times 650 \\times 10^{-9} \\times 2{,}00 = 2{,}60 \\times 10^{-6}\\ \\mathrm{m^2} = 2{,}60\\ \\mathrm{mm^2}$."
+            }
+          ],
+          "expectedDisplay": "$k = 2{,}60 \\times 10^{-6}\\ \\mathrm{m^2} = 2{,}60\\ \\mathrm{mm^2}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Diamètre a du cheveu",
+          "prompt": "Pour $L_{\\text{cheveu}} = 3{,}70\\ \\mathrm{cm}$, calculer le diamètre $a$ du cheveu en $\\mu\\mathrm{m}$ (à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "70.3",
+          "expectedNumeric": 70.3,
+          "tolerance": 0.02,
+          "unit": "µm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Isole $a = \\dfrac{k}{L_{\\text{cheveu}}} = \\dfrac{2\\lambda D}{L_{\\text{cheveu}}}$ avec $L_{\\text{cheveu}} = 3{,}70 \\times 10^{-2}\\ \\mathrm{m}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul du diamètre",
+              "content": "$a = \\dfrac{2{,}60 \\times 10^{-6}}{3{,}70 \\times 10^{-2}} = 7{,}027 \\times 10^{-5}\\ \\mathrm{m} \\approx 70{,}3\\ \\mu\\mathrm{m}$ (ordre de grandeur typique d’un cheveu humain : $50$ à $100\\ \\mu\\mathrm{m}$)."
+            }
+          ],
+          "expectedDisplay": "$a = 70{,}3\\ \\mu\\mathrm{m}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Incertitude-type u(a)",
+          "prompt": "Sachant que l’incertitude relative vérifie $\\dfrac{u(a)}{a} = \\dfrac{u(L)}{L_{\\text{cheveu}}}$ avec $u(L) = 0{,}10\\ \\mathrm{cm}$, calculer l’incertitude-type $u(a)$ en $\\mu\\mathrm{m}$ (à 2 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1.9",
+          "expectedNumeric": 1.9,
+          "tolerance": 0.05,
+          "unit": "µm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$u(a) = a \\times \\dfrac{u(L)}{L_{\\text{cheveu}}} = 70{,}27 \\times \\dfrac{0{,}10}{3{,}70}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $u(a)$",
+              "content": "$u(a) = 70{,}27 \\times \\dfrac{0{,}10}{3{,}70} \\approx 1{,}9\\ \\mu\\mathrm{m}$. On écrit donc $a = (70{,}3 \\pm 1{,}9)\\ \\mu\\mathrm{m}$ (ou $a = (70 \\pm 2)\\ \\mu\\mathrm{m}$ avec 1 CS sur l’incertitude)."
+            }
+          ],
+          "expectedDisplay": "$u(a) = 1{,}9\\ \\mu\\mathrm{m}$ (soit $a = (70 \\pm 2)\\ \\mu\\mathrm{m}$)"
+        }
+      ]
+    },
+    {
+      "id": "dif-ex-young-lumiere-blanche",
+      "title": "Fentes d’Young : lumière monochromatique, immersion dans l’eau et lumière blanche",
+      "notion": "Interférences lumineuses, différence de marche, indice optique et lumière blanche",
+      "difficulty": "bac",
+      "estimatedMinutes": 25,
+      "isAnnale": false,
+      "reflexeCle": "Pour des fentes d’Young, $\\delta = \\dfrac{bx}{D}$ et l’interfrange vaut $i = \\dfrac{\\lambda D}{b}$. Dans un milieu d’indice $n$, $\\lambda' = \\lambda/n$ donc les franges se resserrent ($i' = i/n$) ; en lumière blanche, la frange centrale ($x = 0$) reste blanche et les autres sont irisées.",
+      "context": "Un dispositif de fentes d’Young comporte deux fentes fines parallèles distantes de $b = 0{,}400\\ \\mathrm{mm}$. On observe la figure d’interférences sur un écran parallèle aux fentes situé à la distance $D = 1{,}60\\ \\mathrm{m}$. Dans un premier temps, on éclaire les fentes dans l’air ($n_{\\text{air}} = 1{,}00$) par un laser rouge de longueur d’onde $\\lambda = 633\\ \\mathrm{nm}$. Dans un second temps, on immerge l’ensemble du dispositif dans de l’eau d’indice $n = 1{,}33$. Enfin, on revient dans l’air et on remplace le laser par une source de lumière blanche ($400\\ \\mathrm{nm} \\le \\lambda \\le 800\\ \\mathrm{nm}$).",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Différence de marche et interférences constructives",
+          "prompt": "En un point $M$ d’abscisse $x$ sur l’écran ($x \\ll D$), quelles sont l’expression de la différence de marche $\\delta$ et la condition d’interférences constructives (frange brillante) ?",
+          "inputMode": "mcq",
+          "choices": [
+            "$\\delta = \\dfrac{bx}{D}$ et $\\delta = k\\lambda$ avec $k \\in \\mathbb{Z}$",
+            "$\\delta = \\dfrac{Dx}{b}$ et $\\delta = \\left(k + \\dfrac{1}{2}\\right)\\lambda$ avec $k \\in \\mathbb{Z}$",
+            "$\\delta = \\dfrac{bx}{D}$ et $\\delta = \\left(k + \\dfrac{1}{2}\\right)\\lambda$ avec $k \\in \\mathbb{Z}$",
+            "$\\delta = \\dfrac{\\lambda x}{D}$ et $\\delta = kb$ avec $k \\in \\mathbb{Z}$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Des interférences constructives correspondent à deux ondes en phase, donc une différence de marche égale à un nombre entier de longueurs d’onde."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Condition de frange brillante",
+              "content": "Pour des fentes d’Young ($x \\ll D$), $\\delta = \\dfrac{bx}{D}$. Les interférences sont constructives lorsque $\\delta = k\\lambda$ ($k \\in \\mathbb{Z}$), d’où les abscisses brillantes $x_k = k\\dfrac{\\lambda D}{b} = k\\,i$."
+            }
+          ],
+          "expectedDisplay": "$\\delta = \\dfrac{bx}{D}$ et $\\delta = k\\lambda$ ($k \\in \\mathbb{Z}$)."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Interfrange i dans l’air",
+          "prompt": "Calculer l’interfrange $i = \\dfrac{\\lambda D}{b}$ observé sur l’écran dans l’air avec le laser rouge (en $\\mathrm{mm}$, à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2.53",
+          "expectedNumeric": 2.53,
+          "tolerance": 0.02,
+          "unit": "mm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Convertis tout en mètres : $\\lambda = 633 \\times 10^{-9}\\ \\mathrm{m}$, $D = 1{,}60\\ \\mathrm{m}$, $b = 0{,}400 \\times 10^{-3}\\ \\mathrm{m}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de l’interfrange",
+              "content": "$i = \\dfrac{\\lambda D}{b} = \\dfrac{633 \\times 10^{-9} \\times 1{,}60}{0{,}400 \\times 10^{-3}} = 2{,}532 \\times 10^{-3}\\ \\mathrm{m} \\approx 2{,}53\\ \\mathrm{mm}$."
+            }
+          ],
+          "expectedDisplay": "$i = 2{,}53\\ \\mathrm{mm}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Position de la 3e frange brillante",
+          "prompt": "Calculer l’abscisse $x_3$ de la 3e frange brillante (d’ordre $k = 3$) à partir du centre $O$ de la figure dans l’air (en $\\mathrm{mm}$, à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "7.60",
+          "expectedNumeric": 7.6,
+          "tolerance": 0.02,
+          "unit": "mm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "L’abscisse de la $k$-ième frange brillante vaut $x_k = k \\cdot i$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $x_3$",
+              "content": "$x_3 = 3 \\times i = 3 \\times 2{,}532 = 7{,}596 \\approx 7{,}60\\ \\mathrm{mm}$ (pour une différence de marche $\\delta_3 = 3\\lambda = 1{,}90\\ \\mu\\mathrm{m}$)."
+            }
+          ],
+          "expectedDisplay": "$x_3 = 7{,}60\\ \\mathrm{mm}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Nouvel interfrange i' après immersion dans l’eau",
+          "prompt": "Le dispositif étant immergé dans l’eau d’indice $n = 1{,}33$, la fréquence de l’onde ne change pas mais sa longueur d’onde devient $\\lambda' = \\lambda / n$. Calculer le nouvel interfrange $i'$ (en $\\mathrm{mm}$, à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1.90",
+          "expectedNumeric": 1.9,
+          "tolerance": 0.02,
+          "unit": "mm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$i' = \\dfrac{\\lambda' D}{b} = \\dfrac{i}{n}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Resserrement des franges dans l’eau",
+              "content": "$i' = \\dfrac{i}{n} = \\dfrac{2{,}532}{1{,}33} \\approx 1{,}90\\ \\mathrm{mm}$. Les franges d’interférences se resserrent d’un facteur $n = 1{,}33$."
+            }
+          ],
+          "expectedDisplay": "$i' = 1{,}90\\ \\mathrm{mm}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Aspect de la figure en lumière blanche",
+          "prompt": "De retour dans l’air, on éclaire les fentes en lumière blanche. Décrire et expliquer l’aspect de la figure d’interférences au centre ($x = 0$), à proximité du centre, puis loin du centre.",
+          "inputMode": "self-eval",
+          "hints": [
+            "En $x = 0$, que vaut $\\delta$ pour toutes les radiations visibles ?",
+            "Pour $k \\neq 0$, la position $x_k = k\\dfrac{\\lambda D}{b}$ dépend de $\\lambda$ (le bleu est plus serré que le rouge)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Frange centrale ($x = 0$)",
+              "content": "En $x = 0$, $\\delta = 0 = 0\\cdot\\lambda$ pour toutes les longueurs d’onde : toutes les radiations interfèrent constructivement au même endroit, la frange centrale est donc blanche."
+            },
+            {
+              "title": "Franges voisines irisées puis blanc d’ordre supérieur",
+              "content": "Pour $k \\neq 0$, l’interfrange $i = \\lambda D / b$ est proportionnel à $\\lambda$ : les franges bleues ($\\lambda \\approx 400\\ \\mathrm{nm}$) sont plus serrées que les franges rouges ($\\lambda \\approx 800\\ \\mathrm{nm}$), ce qui crée des franges irisées. Loin du centre, les franges brillantes de différentes longueurs d’onde se superposent : on observe un éclairement uniforme appelé blanc d’ordre supérieur."
+            }
+          ],
+          "expectedDisplay": "Frange centrale blanche ($\\delta = 0$), puis franges irisées ($i \\propto \\lambda$), puis blanc d’ordre supérieur loin du centre."
+        }
+      ]
     }
   ]
 }

@@ -374,6 +374,247 @@
           "expectedDisplay": "$n = 14$"
         }
       ]
+    },
+    {
+      "id": "bern-ex-qualite-seuil",
+      "title": "Contrôle qualité industriel : loi binomiale, seuil et écart-type",
+      "notion": "Loi binomiale, recherche de seuil et paramètres",
+      "difficulty": "bac",
+      "estimatedMinutes": 18,
+      "isAnnale": false,
+      "reflexeCle": "Toujours citer les 4 critères du schéma de Bernoulli (répétition de $n$ épreuves identiques et indépendantes à 2 issues). Pour résoudre $P(X_n \\ge 1) \\ge s$, passer au complémentaire $1 - (1-p)^n \\ge s$ puis appliquer $\\ln$ en inversant le sens de l'inégalité car $\\ln(1-p) < 0$.",
+      "context": "Une usine fabrique des capteurs électroniques en très grande série. La probabilité qu'un capteur pris au hasard soit non conforme est $p = 0{,}04$. On prélève au hasard un lot de $n = 50$ capteurs (prélèvement assimilé à un tirage avec remise) et on note $X$ le nombre de capteurs non conformes dans ce lot.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Justification de la loi de $X$",
+          "prompt": "Justifier sur feuille la loi de probabilité suivie par la variable aléatoire $X$ et préciser ses paramètres.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Précise le nombre de répétitions ($n = 50$), l'indépendance (tirage assimilé à un tirage avec remise), le succès (« le capteur est non conforme ») et sa probabilité $p = 0{,}04$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Schéma de Bernoulli",
+              "content": "On répète $n = 50$ fois, de manière identique et indépendante (tirage assimilé à un tirage avec remise), une épreuve de Bernoulli comportant deux issues : le succès « le capteur est non conforme » de probabilité $p = 0{,}04$, et l'échec « le capteur est conforme » de probabilité $1 - p = 0{,}96$."
+            },
+            {
+              "title": "Loi binomiale",
+              "content": "La variable aléatoire $X$ compte le nombre de succès au cours de ces $50$ épreuves : elle suit donc la loi binomiale $\\mathcal{B}(50 ; 0{,}04)$."
+            }
+          ],
+          "expectedDisplay": "$X \\sim \\mathcal{B}(50 ; 0{,}04)$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Probabilité d'au moins un capteur non conforme",
+          "prompt": "Calculer la probabilité $P(X \\ge 1)$ arrondie à $10^{-3}$ près.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.870",
+          "expectedNumeric": 0.8701,
+          "tolerance": 0.002,
+          "keyboardPreset": "proba",
+          "hints": [
+            "Passe à l'événement contraire : $P(X \\ge 1) = 1 - P(X = 0)$.",
+            "$P(X = 0) = 0{,}96^{50} \\approx 0{,}1299$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Événement contraire",
+              "content": "$P(X \\ge 1) = 1 - P(X = 0) = 1 - 0{,}96^{50} \\approx 1 - 0{,}1299 = 0{,}8701 \\approx 0{,}870$."
+            }
+          ],
+          "expectedDisplay": "$P(X \\ge 1) = 1 - 0{,}96^{50} \\approx 0{,}870$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Recherche de seuil minimal $n$",
+          "prompt": "On prélève désormais un échantillon de taille $n$ quelconque et on note $X_n \\sim \\mathcal{B}(n ; 0{,}04)$. Quel est le plus petit entier $n$ tel que $P(X_n \\ge 1) \\ge 0{,}99$ ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "113",
+          "expectedNumeric": 113,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Écris $1 - 0{,}96^n \\ge 0{,}99 \\iff 0{,}96^n \\le 0{,}01$.",
+            "Applique $\\ln$ et divise par $\\ln(0{,}96) < 0$ en inversant le sens : $n \\ge \\dfrac{\\ln(0{,}01)}{\\ln(0{,}96)} \\approx 112{,}81$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Mise en inéquation",
+              "content": "$P(X_n \\ge 1) \\ge 0{,}99 \\iff 1 - 0{,}96^n \\ge 0{,}99 \\iff 0{,}96^n \\le 0{,}01$."
+            },
+            {
+              "title": "Résolution par $\\ln$ avec inversion",
+              "content": "Par croissance stricte de $\\ln$ sur $]0 ; +\\infty[$ : $n \\ln(0{,}96) \\le \\ln(0{,}01)$. Comme $\\ln(0{,}96) < 0$, diviser inverse l'inégalité : $n \\ge \\dfrac{\\ln(0{,}01)}{\\ln(0{,}96)} \\approx 112{,}81$. Le plus petit entier est donc $n = 113$."
+            }
+          ],
+          "expectedDisplay": "$n = 113$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Espérance de $X$",
+          "prompt": "Calculer l'espérance $E(X)$ pour le lot de $50$ capteurs.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2",
+          "expectedNumeric": 2,
+          "keyboardPreset": "proba",
+          "hints": [
+            "Pour $X \\sim \\mathcal{B}(n ; p)$, $E(X) = n \\times p$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de l'espérance",
+              "content": "$E(X) = n p = 50 \\times 0{,}04 = 2$. En moyenne, on attend $2$ capteurs non conformes par lot de $50$."
+            }
+          ],
+          "expectedDisplay": "$E(X) = 2$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Variance et écart-type",
+          "prompt": "Quelles sont les valeurs de la variance $V(X)$ et de l'écart-type $\\sigma(X)$ (arrondi à $10^{-2}$ près) pour $X \\sim \\mathcal{B}(50 ; 0{,}04)$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "$V(X) = 1{,}92$ et $\\sigma(X) = \\sqrt{1{,}92} \\approx 1{,}39$",
+            "$V(X) = 2$ et $\\sigma(X) = \\sqrt{2} \\approx 1{,}41$",
+            "$V(X) = 0{,}0384$ et $\\sigma(X) \\approx 0{,}20$",
+            "$V(X) = 48$ et $\\sigma(X) \\approx 6{,}93$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Pour une loi binomiale, $V(X) = n p (1 - p) = 50 \\times 0{,}04 \\times 0{,}96$.",
+            "$\\sigma(X) = \\sqrt{V(X)}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Variance et écart-type",
+              "content": "$V(X) = n p (1 - p) = 50 \\times 0{,}04 \\times 0{,}96 = 1{,}92$, puis $\\sigma(X) = \\sqrt{1{,}92} \\approx 1{,}39$."
+            }
+          ],
+          "expectedDisplay": "$V(X) = 1{,}92$ et $\\sigma(X) \\approx 1{,}39$."
+        }
+      ]
+    },
+    {
+      "id": "bern-ex-jeu-esperance",
+      "title": "Jeu de loterie : loi binomiale, gain algébrique et jeu équitable",
+      "notion": "Loi binomiale, linéarité de l'espérance et jeu équitable",
+      "difficulty": "moyen",
+      "estimatedMinutes": 15,
+      "isAnnale": false,
+      "reflexeCle": "Si le gain algébrique est $G = aX - b$, utiliser la linéarité de l'espérance : $E(G) = a E(X) - b$ (sans recalculer toute la loi de $G$ !). Un jeu est équitable lorsque $E(G) = 0$.",
+      "context": "Lors d'une kermesse, un joueur mise $6$ € pour effectuer $5$ tirages successifs **avec remise** dans une urne contenant $3$ boules gagnantes et $7$ boules perdantes (indiscernables au toucher). Chaque boule gagnante tirée rapporte $5$ € au joueur. On note $X$ le nombre de boules gagnantes obtenues et $G = 5X - 6$ le gain algébrique (en euros).",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Loi de $X$",
+          "prompt": "Quelle loi de probabilité suit la variable aléatoire $X$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "La loi binomiale $\\mathcal{B}(5 ; 0{,}3)$",
+            "La loi binomiale $\\mathcal{B}(10 ; 0{,}3)$",
+            "La loi binomiale $\\mathcal{B}(5 ; 0{,}7)$",
+            "La loi de Bernoulli de paramètre $0{,}3$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "On répète $n = 5$ tirages indépendants (avec remise) avec une probabilité de succès $p = \\dfrac{3}{10} = 0{,}3$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Identification des paramètres",
+              "content": "Chaque tirage avec remise est une épreuve de Bernoulli indépendante de probabilité de succès $p = \\dfrac{3}{3 + 7} = 0{,}3$, répétée $n = 5$ fois. Donc $X \\sim \\mathcal{B}(5 ; 0{,}3)$."
+            }
+          ],
+          "expectedDisplay": "$X \\sim \\mathcal{B}(5 ; 0{,}3)$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Probabilité d'obtenir exactement 2 boules gagnantes",
+          "prompt": "Calculer $P(X = 2)$ arrondi à $10^{-3}$ près.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.309",
+          "expectedNumeric": 0.3087,
+          "tolerance": 0.002,
+          "keyboardPreset": "proba",
+          "hints": [
+            "$P(X = 2) = \\binom{5}{2} \\times 0{,}3^2 \\times 0{,}7^3$.",
+            "$\\binom{5}{2} = 10$, $0{,}3^2 = 0{,}09$ et $0{,}7^3 = 0{,}343$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Formule de la loi binomiale",
+              "content": "$P(X = 2) = \\binom{5}{2} \\times 0{,}3^2 \\times 0{,}7^3 = 10 \\times 0{,}09 \\times 0{,}343 = 0{,}3087 \\approx 0{,}309$."
+            }
+          ],
+          "expectedDisplay": "$P(X = 2) = 0{,}3087 \\approx 0{,}309$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Espérance de $X$",
+          "prompt": "Calculer l'espérance $E(X)$ du nombre de boules gagnantes.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1.5",
+          "expectedNumeric": 1.5,
+          "keyboardPreset": "proba",
+          "hints": [
+            "$E(X) = n \\times p = 5 \\times 0{,}3$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Espérance binomiale",
+              "content": "$E(X) = 5 \\times 0{,}3 = 1{,}5$ boule gagnante en moyenne par partie."
+            }
+          ],
+          "expectedDisplay": "$E(X) = 1{,}5$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Espérance du gain algébrique $G$",
+          "prompt": "En utilisant la linéarité de l'espérance, calculer $E(G)$ (en euros) pour $G = 5X - 6$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1.5",
+          "expectedNumeric": 1.5,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "$E(G) = E(5X - 6) = 5 E(X) - 6$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Linéarité de l'espérance",
+              "content": "$E(G) = 5 E(X) - 6 = 5 \\times 1{,}5 - 6 = 7{,}5 - 6 = 1{,}5$ €. Le jeu est donc favorable au joueur (en moyenne il gagne $1{,}50$ € par partie)."
+            }
+          ],
+          "expectedDisplay": "$E(G) = 1{,}5$ €"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Condition de jeu équitable",
+          "prompt": "Les organisateurs souhaitent modifier la mise initiale $m$ (en euros) afin que le jeu soit **équitable**, tout en conservant un gain de $5$ € par boule gagnante. Déterminer sur feuille la valeur de $m$ et interpréter ce résultat.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Un jeu est équitable si et seulement si $E(G_m) = 0$, où $G_m = 5X - m$.",
+            "Résous $5 E(X) - m = 0$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Mise en équation",
+              "content": "Pour une mise $m$, le gain algébrique vaut $G_m = 5X - m$. Le jeu est équitable si et seulement si $E(G_m) = 0 \\iff 5 E(X) - m = 0$."
+            },
+            {
+              "title": "Résolution et interprétation",
+              "content": "$m = 5 \\times 1{,}5 = 7{,}5$ €. Avec une mise de $7{,}50$ €, l'espérance de gain est nulle : sur un très grand nombre de parties, ni le joueur ni l'organisateur n'est avantagé."
+            }
+          ],
+          "expectedDisplay": "Mise équitable : $m = 7{,}5$ € ($E(G_m) = 0$)."
+        }
+      ]
     }
   ]
 }

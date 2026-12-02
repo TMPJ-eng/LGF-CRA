@@ -316,6 +316,247 @@
           "expectedDisplay": "$2^5 - 1 = 31$ sous-groupes non vides."
         }
       ]
+    },
+    {
+      "id": "den-ex-poker-complementaire",
+      "title": "Mains de 5 cartes dans un jeu de 32 cartes et passage au complémentaire",
+      "notion": "Combinaisons et événement contraire",
+      "difficulty": "moyen",
+      "estimatedMinutes": 16,
+      "isAnnale": false,
+      "reflexeCle": "Un tirage simultané (une main de cartes) ne tient pas compte de l'ordre : on utilise les combinaisons $\\binom{n}{k}$. Face à « au moins un », passer systématiquement par le complémentaire : $\\text{Total} - \\text{Aucun}$.",
+      "context": "On tire simultanément **5 cartes** dans un jeu classique de 32 cartes (4 couleurs de 8 cartes : Pique, Cœur, Carreau, Trèfle ; dont 4 As et 4 Rois).",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Nombre total de mains",
+          "prompt": "Combien de mains différentes de 5 cartes peut-on former au total ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "201376",
+          "expectedNumeric": 201376,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Calcule $\\binom{32}{5} = \\dfrac{32 \\times 31 \\times 30 \\times 29 \\times 28}{5!}$.",
+            "$5! = 120$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Combinaisons de 5 cartes parmi 32",
+              "content": "L'ordre ne compte pas et les cartes sont distinctes : $\\binom{32}{5} = \\dfrac{32 \\times 31 \\times 30 \\times 29 \\times 28}{120} = 201\\,376$ mains."
+            }
+          ],
+          "expectedDisplay": "$\\binom{32}{5} = 201\\,376$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Mains sans aucun As",
+          "prompt": "Combien de mains de 5 cartes ne contiennent **aucun As** ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "98280",
+          "expectedNumeric": 98280,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "On retire les 4 As du jeu : il reste $32 - 4 = 28$ cartes.",
+            "Calcule $\\binom{28}{5}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Choix parmi les 28 cartes non-As",
+              "content": "Il y a $\\binom{28}{5} = \\dfrac{28 \\times 27 \\times 26 \\times 25 \\times 24}{120} = 98\\,280$ mains ne contenant aucun As."
+            }
+          ],
+          "expectedDisplay": "$\\binom{28}{5} = 98\\,280$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Au moins un As",
+          "prompt": "En déduire le nombre de mains de 5 cartes contenant **au moins un As**.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "103096",
+          "expectedNumeric": 103096,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Utilise le complémentaire : $\\binom{32}{5} - \\binom{28}{5}$.",
+            "$201\\,376 - 98\\,280$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Passage au complémentaire",
+              "content": "Le contraire de « au moins un As » est « aucun As ». Le nombre de mains cherché vaut donc $201\\,376 - 98\\,280 = 103\\,096$."
+            }
+          ],
+          "expectedDisplay": "$201\\,376 - 98\\,280 = 103\\,096$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Composition bicolore",
+          "prompt": "Combien de mains de 5 cartes contiennent **exactement 3 Piques et 2 Cœurs** ?",
+          "inputMode": "mcq",
+          "choices": [
+            "$\\binom{8}{3} \\times \\binom{8}{2} = 56 \\times 28 = 1\\,568$",
+            "$\\binom{8}{3} + \\binom{8}{2} = 56 + 28 = 84$",
+            "$\\binom{16}{5} = 4\\,368$",
+            "$8^3 \\times 8^2 = 32\\,768$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Choisis 3 Piques parmi 8 ET 2 Cœurs parmi 8 : on applique le principe multiplicatif.",
+            "$\\binom{8}{3} = 56$ et $\\binom{8}{2} = 28$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Principe multiplicatif",
+              "content": "Il y a $\\binom{8}{3} = 56$ façons de choisir 3 Piques parmi 8 et $\\binom{8}{2} = 28$ façons de choisir 2 Cœurs parmi 8, soit $56 \\times 28 = 1\\,568$ mains."
+            }
+          ],
+          "expectedDisplay": "$\\binom{8}{3} \\times \\binom{8}{2} = 1\\,568$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Exactement 2 Rois et au moins 1 As",
+          "prompt": "Déterminer sur feuille le nombre de mains de 5 cartes contenant **exactement 2 Rois et au moins 1 As**.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Choisis d'abord les 2 Rois parmi les 4 Rois : $\\binom{4}{2} = 6$.",
+            "Les 3 cartes restantes doivent être choisies parmi les 28 cartes qui ne sont pas des Rois, avec au moins 1 As : utilise le complémentaire $\\binom{28}{3} - \\binom{24}{3}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Choix des 2 Rois",
+              "content": "Il y a $\\binom{4}{2} = 6$ choix pour les 2 Rois."
+            },
+            {
+              "title": "Choix des 3 autres cartes (avec au moins 1 As)",
+              "content": "Les 3 cartes restantes sont choisies parmi les 28 non-Rois (qui contiennent les 4 As et 24 autres cartes). Par complémentaire, le nombre de choix contenant au moins 1 As est $\\binom{28}{3} - \\binom{24}{3} = 3\\,276 - 2\\,024 = 1\\,252$."
+            },
+            {
+              "title": "Conclusion",
+              "content": "Par principe multiplicatif, il y a $6 \\times 1\\,252 = 7\\,512$ mains vérifiant les deux conditions."
+            }
+          ],
+          "expectedDisplay": "$\\binom{4}{2} \\times \\left(\\binom{28}{3} - \\binom{24}{3}\\right) = 6 \\times 1\\,252 = 7\\,512$."
+        }
+      ]
+    },
+    {
+      "id": "den-ex-anagrammes-codes",
+      "title": "Codes PIN, podiums, anagrammes et identité de Pascal",
+      "notion": "k-uplets, permutations, anagrammes et triangle de Pascal",
+      "difficulty": "facile",
+      "estimatedMinutes": 15,
+      "isAnnale": false,
+      "reflexeCle": "Identifier systématiquement les deux critères : l'ordre compte-t-il ? Les répétitions sont-elles autorisées ? (Avec répétition : $n^k$ ; sans répétition : $A_n^k = \\frac{n!}{(n-k)!}$ ; permutation : $n!$).",
+      "context": "On s'intéresse à quatre situations classiques de dénombrement indépendantes : un code PIN de 4 chiffres, un podium d'athlétisme, des anagrammes de mots courts et le triangle de Pascal.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Code PIN (avec répétition)",
+          "prompt": "Combien de codes PIN différents à 4 chiffres (pris parmi $\\{0, 1, \\dots, 9\\}$, répétitions autorisées) peut-on créer ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "10000",
+          "expectedNumeric": 10000,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Il y a 10 choix indépendants pour chacun des 4 chiffres : calcule $10^4$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "4-uplets avec répétition",
+              "content": "Chaque position admet 10 choix, donc il y a $10^4 = 10\\,000$ codes PIN possibles."
+            }
+          ],
+          "expectedDisplay": "$10^4 = 10\\,000$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Podium olympique (sans répétition)",
+          "prompt": "Une finale réunit 8 coureurs (sans ex-æquo). Combien de podiums ordonnés (1er, 2e, 3e) différents sont possibles ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "336",
+          "expectedNumeric": 336,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "L'ordre compte et un coureur ne peut pas occuper deux places : $8 \\times 7 \\times 6$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "3-uplets d'éléments distincts",
+              "content": "Il y a $8$ choix pour le 1er, $7$ pour le 2e et $6$ pour le 3e, soit $8 \\times 7 \\times 6 = 336$ podiums."
+            }
+          ],
+          "expectedDisplay": "$8 \\times 7 \\times 6 = 336$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Anagrammes d'un mot à lettres distinctes",
+          "prompt": "Combien d'anagrammes (suites de lettres, avec ou sans sens) peut-on former avec les 5 lettres toutes distinctes du mot **MATHS** ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "120",
+          "expectedNumeric": 120,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Il s'agit des permutations d'un ensemble de 5 éléments : calcule $5!$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Permutations de 5 lettres",
+              "content": "Les 5 lettres sont toutes distinctes : il y a $5! = 5 \\times 4 \\times 3 \\times 2 \\times 1 = 120$ anagrammes."
+            }
+          ],
+          "expectedDisplay": "$5! = 120$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Anagrammes avec une lettre répétée",
+          "prompt": "Combien d'anagrammes distinctes peut-on former avec les 5 lettres du mot **LYCEE** (qui contient deux lettres E identiques) ?",
+          "inputMode": "mcq",
+          "choices": [
+            "$\\binom{5}{2} \\times 3! = 10 \\times 6 = 60$",
+            "$5! = 120$",
+            "$\\binom{5}{2} + 3! = 16$",
+            "$5^5 = 3\\,125$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Choisis d'abord les 2 emplacements des lettres E parmi les 5 positions : $\\binom{5}{2} = 10$.",
+            "Place ensuite les 3 lettres distinctes L, Y, C dans les 3 places restantes : $3! = 6$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Placement des E puis des autres lettres",
+              "content": "On choisit $\\binom{5}{2} = 10$ emplacements pour les deux E (indiscernables), puis on permute L, Y, C de $3! = 6$ façons dans les 3 places restantes. Au total : $10 \\times 6 = 60$ anagrammes (ce qui vaut aussi $\\dfrac{5!}{2!} = 60$)."
+            }
+          ],
+          "expectedDisplay": "$\\binom{5}{2} \\times 3! = 60$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Identité de Pascal",
+          "prompt": "Rappeler l'identité de Pascal reliant $\\binom{n}{k}$, $\\binom{n}{k+1}$ et $\\binom{n+1}{k+1}$, en donner une justification combinatoire sur feuille, puis calculer $\\binom{8}{3}$ sachant que $\\binom{7}{2} = 21$ et $\\binom{7}{3} = 35$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Identité de Pascal : $\\binom{n}{k} + \\binom{n}{k+1} = \\binom{n+1}{k+1}$.",
+            "Pour la preuve combinatoire : fixe un élément particulier $a$ dans un ensemble à $n+1$ éléments et distingue les parties à $k+1$ éléments qui contiennent $a$ de celles qui ne le contiennent pas."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Justification combinatoire",
+              "content": "Pour choisir $k+1$ éléments parmi $n+1$ (en distinguant un élément fixé $a$) : soit on prend $a$ et il reste $k$ éléments à choisir parmi $n$ ($\\binom{n}{k}$ choix), soit on ne prend pas $a$ et on choisit $k+1$ éléments parmi $n$ ($\\binom{n}{k+1}$ choix). Par principe additif, $\\binom{n+1}{k+1} = \\binom{n}{k} + \\binom{n}{k+1}$."
+            },
+            {
+              "title": "Application numérique",
+              "content": "$\\binom{8}{3} = \\binom{7}{2} + \\binom{7}{3} = 21 + 35 = 56$."
+            }
+          ],
+          "expectedDisplay": "$\\binom{n}{k} + \\binom{n}{k+1} = \\binom{n+1}{k+1}$ et $\\binom{8}{3} = 56$."
+        }
+      ]
     }
   ]
 }

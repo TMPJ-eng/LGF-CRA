@@ -439,7 +439,7 @@
           "inputMode": "mathlive",
           "evalMode": "numeric",
           "expectedLatex": "8.0",
-          "expectedNumeric": 8.0,
+          "expectedNumeric": 8,
           "tolerance": 0.2,
           "unit": "mm",
           "keyboardPreset": "physique",
@@ -482,6 +482,260 @@
             }
           ],
           "expectedDisplay": "Oui, car $y_S = 8{,}0\\ \\mathrm{mm} < d/2 = 10{,}0\\ \\mathrm{mm}$."
+        }
+      ]
+    },
+    {
+      "id": "cu-ex-basket-obstacle",
+      "title": "Tir par-dessus un mur défensif : équation de trajectoire et franchissement d’obstacle",
+      "notion": "Champ de pesanteur uniforme, équations horaires et franchissement d’obstacle",
+      "difficulty": "moyen",
+      "estimatedMinutes": 25,
+      "isAnnale": false,
+      "reflexeCle": "Pour vérifier le passage au-dessus d’un obstacle à l’abscisse $x_M$ et l’atteinte d’une cible à $x_P$, élimine le temps $t = x/(v_0\\cos\\alpha)$ pour obtenir l’équation de trajectoire $y(x)$ puis évalue $y(x_M)$ et $y(x_P)$.",
+      "context": "Lors d’un tir au basket-ball, un joueur lâche le ballon d’un point $A(0 ; h_0)$ situé à la hauteur $h_0 = 2{,}10\\ \\mathrm{m}$ au-dessus du sol, avec une vitesse initiale de norme $v_0 = 7{,}45\\ \\mathrm{m\\cdot s^{-1}}$ inclinée d’un angle $\\alpha = 50{,}0^\\circ$ au-dessus de l’horizontale. Un défenseur bras levés forme un mur vertical à l’abscisse $x_M = 1{,}80\\ \\mathrm{m}$, de hauteur $h_M = 2{,}95\\ \\mathrm{m}$. Le centre du cercle du panier se trouve en $P(x_P = 4{,}60\\ \\mathrm{m} ; y_P = 3{,}05\\ \\mathrm{m})$. On néglige l’action de l’air et on donne $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Équations horaires x(t) et y(t)",
+          "prompt": "Dans le repère $(O;\\overrightarrow{i},\\overrightarrow{j})$ où $O$ est au sol sous $A$, $(Ox)$ est horizontal et $(Oy)$ vertical vers le haut, quelles sont les équations horaires du centre de masse du ballon ?",
+          "inputMode": "mcq",
+          "choices": [
+            "$x(t) = (v_0\\cos\\alpha)\\,t$ et $y(t) = -\\dfrac{1}{2}gt^2 + (v_0\\sin\\alpha)\\,t + h_0$",
+            "$x(t) = (v_0\\sin\\alpha)\\,t$ et $y(t) = -\\dfrac{1}{2}gt^2 + (v_0\\cos\\alpha)\\,t + h_0$",
+            "$x(t) = (v_0\\cos\\alpha)\\,t + h_0$ et $y(t) = +\\dfrac{1}{2}gt^2 + (v_0\\sin\\alpha)\\,t$",
+            "$x(t) = \\dfrac{1}{2}gt^2 + (v_0\\cos\\alpha)\\,t$ et $y(t) = (v_0\\sin\\alpha)\\,t + h_0$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "D’après la 2e loi de Newton en chute libre : $a_x = 0$ et $a_y = -g$.",
+            "À $t = 0$ : $v_{0x} = v_0\\cos\\alpha$, $v_{0y} = v_0\\sin\\alpha$, $x_0 = 0$ et $y_0 = h_0$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Double intégration",
+              "content": "Avec $a_x = 0$ et $a_y = -g$, on obtient $v_x(t) = v_0\\cos\\alpha$ et $v_y(t) = -gt + v_0\\sin\\alpha$, puis $x(t) = (v_0\\cos\\alpha)\\,t$ et $y(t) = -\\dfrac{1}{2}gt^2 + (v_0\\sin\\alpha)\\,t + h_0$."
+            }
+          ],
+          "expectedDisplay": "$x(t) = (v_0\\cos\\alpha)\\,t$ et $y(t) = -\\dfrac{1}{2}gt^2 + (v_0\\sin\\alpha)\\,t + h_0$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Équation de la trajectoire y(x)",
+          "prompt": "Éliminer le temps $t$ entre $x(t)$ et $y(t)$ pour établir l’équation cartésienne de la trajectoire $y(x)$ du ballon.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Exprime $t = \\dfrac{x}{v_0\\cos\\alpha}$ à partir de $x(t)$.",
+            "Substitue dans $y(t)$ et simplifie $\\dfrac{\\sin\\alpha}{\\cos\\alpha} = \\tan\\alpha$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Substitution du temps",
+              "content": "$t = \\dfrac{x}{v_0\\cos\\alpha}$ injecté dans $y(t)$ donne : $y(x) = -\\dfrac{g}{2v_0^2\\cos^2\\alpha}x^2 + (\\tan\\alpha)\\,x + h_0$."
+            }
+          ],
+          "expectedDisplay": "$y(x) = -\\dfrac{g}{2v_0^2\\cos^2\\alpha}x^2 + (\\tan\\alpha)\\,x + h_0$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Hauteur du ballon au niveau du mur défensif",
+          "prompt": "Calculer l’altitude $y(x_M)$ du ballon lorsqu’il passe à la verticale du défenseur en $x_M = 1{,}80\\ \\mathrm{m}$ (en $\\mathrm{m}$, à 3 CS). Le ballon franchit-il le mur ($h_M = 2{,}95\\ \\mathrm{m}$) ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "3.55",
+          "expectedNumeric": 3.55,
+          "tolerance": 0.02,
+          "unit": "m",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule $v_0\\cos(50{,}0^\\circ) \\approx 4{,}789\\ \\mathrm{m\\cdot s^{-1}}$, puis évalue $y(1{,}80)$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $y(x_M)$",
+              "content": "$y(1{,}80) = -\\dfrac{9{,}81 \\times 1{,}80^2}{2 \\times (7{,}45\\cos 50{,}0^\\circ)^2} + \\tan(50{,}0^\\circ)\\times 1{,}80 + 2{,}10 = -0{,}693 + 2{,}145 + 2{,}10 \\approx 3{,}55\\ \\mathrm{m}$."
+            },
+            {
+              "title": "Conclusion sur le mur",
+              "content": "Comme $y(x_M) = 3{,}55\\ \\mathrm{m} > h_M = 2{,}95\\ \\mathrm{m}$, le ballon passe $60\\ \\mathrm{cm}$ au-dessus des mains du défenseur."
+            }
+          ],
+          "expectedDisplay": "$y(x_M) = 3{,}55\\ \\mathrm{m} > 2{,}95\\ \\mathrm{m}$ (obstacle franchi)"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Altitude du ballon au niveau du panier",
+          "prompt": "Calculer l’altitude $y(x_P)$ du ballon lorsqu’il atteint l’abscisse du panier $x_P = 4{,}60\\ \\mathrm{m}$ (en $\\mathrm{m}$, à 3 CS). Le tir est-il réussi si l’on admet une tolérance $|y(x_P) - y_P| \\le 0{,}10\\ \\mathrm{m}$ ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "3.06",
+          "expectedNumeric": 3.06,
+          "tolerance": 0.02,
+          "unit": "m",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Évalue l’équation de trajectoire en $x_P = 4{,}60\\ \\mathrm{m}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $y(x_P)$",
+              "content": "$y(4{,}60) = -\\dfrac{9{,}81 \\times 4{,}60^2}{2 \\times (7{,}45\\cos 50{,}0^\\circ)^2} + \\tan(50{,}0^\\circ)\\times 4{,}60 + 2{,}10 = -4{,}526 + 5{,}482 + 2{,}10 \\approx 3{,}06\\ \\mathrm{m}$."
+            },
+            {
+              "title": "Condition de réussite",
+              "content": "$|y(x_P) - y_P| = |3{,}06 - 3{,}05| = 0{,}01\\ \\mathrm{m} \\le 0{,}10\\ \\mathrm{m}$ : le panier est réussi !"
+            }
+          ],
+          "expectedDisplay": "$y(x_P) = 3{,}06\\ \\mathrm{m} \\approx y_P = 3{,}05\\ \\mathrm{m}$ (panier réussi)"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Durée de vol jusqu’au panier",
+          "prompt": "Calculer la durée de vol $t_P$ mise par le ballon pour atteindre l’abscisse du panier $x_P = 4{,}60\\ \\mathrm{m}$ (en $\\mathrm{s}$, à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.961",
+          "expectedNumeric": 0.961,
+          "tolerance": 0.02,
+          "unit": "s",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Utilise l’équation horaire horizontale $x(t_P) = (v_0\\cos\\alpha)\\,t_P \\implies t_P = \\dfrac{x_P}{v_0\\cos\\alpha}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $t_P$",
+              "content": "$t_P = \\dfrac{4{,}60}{7{,}45 \\times \\cos(50{,}0^\\circ)} = \\dfrac{4{,}60}{4{,}789} \\approx 0{,}961\\ \\mathrm{s}$."
+            }
+          ],
+          "expectedDisplay": "$t_P = 0{,}961\\ \\mathrm{s}$"
+        }
+      ]
+    },
+    {
+      "id": "cu-ex-accelerateur-tec",
+      "title": "Accélérateur linéaire de protons : TEC, comparaison Fe/P et temps de vol",
+      "notion": "Champ électrostatique uniforme et théorème de l’énergie cinétique",
+      "difficulty": "moyen",
+      "estimatedMinutes": 20,
+      "isAnnale": false,
+      "reflexeCle": "Pour une particule chargée ($q = +e$ pour un proton) accélérée depuis le repos par une tension $U$, le théorème de l’énergie cinétique donne immédiatement $v = \\sqrt{2eU/m}$ sans passer par les équations horaires, et $F_e \\gg P$ (d’un facteur $\\sim 10^{11}$).",
+      "context": "Dans le premier étage d’un accélérateur linéaire de protonthérapie, des protons de charge $q = +e = 1{,}60 \\times 10^{-19}\\ \\mathrm{C}$ et de masse $m_p = 1{,}67 \\times 10^{-27}\\ \\mathrm{kg}$ pénètrent avec une vitesse initiale négligeable ($v_A \\approx 0$) par un orifice percé dans une plaque plane $A$. Ils sont accélérés vers une plaque parallèle $B$ distante de $d = 5{,}00\\ \\mathrm{cm}$, sous l’effet d’une tension accélératrice $U = V_A - V_B = 2{,}50\\ \\mathrm{kV}$. On donne $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Sens du champ électrostatique et de la force sur le proton",
+          "prompt": "Sachant que $V_A > V_B$ et que le proton porte une charge positive $q = +e$, comment sont orientés le champ électrostatique $\\overrightarrow{E}$ et la force électrostatique $\\overrightarrow{F}_e$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "$\\overrightarrow{E}$ et $\\overrightarrow{F}_e$ sont tous deux dirigés de la plaque $A$ (potentiel élevé) vers la plaque $B$ (potentiel bas)",
+            "$\\overrightarrow{E}$ est dirigé de $A$ vers $B$, mais $\\overrightarrow{F}_e$ est dirigée de $B$ vers $A$",
+            "$\\overrightarrow{E}$ et $\\overrightarrow{F}_e$ sont tous deux dirigés de $B$ vers $A$",
+            "$\\overrightarrow{E}$ est parallèle aux plaques et $\\overrightarrow{F}_e$ est nulle"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Le champ $\\overrightarrow{E}$ est toujours dirigé dans le sens des potentiels décroissants (de $+$ vers $-$).",
+            "Pour une charge $q > 0$, $\\overrightarrow{F}_e = q\\overrightarrow{E}$ a le même sens que $\\overrightarrow{E}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Orientation de $\\overrightarrow{E}$ et $\\overrightarrow{F}_e$",
+              "content": "Comme $V_A > V_B$, $\\overrightarrow{E}$ est perpendiculaire aux plaques et dirigé de $A$ vers $B$. La charge du proton étant positive ($q = +e > 0$), $\\overrightarrow{F}_e = +e\\overrightarrow{E}$ est également dirigée de $A$ vers $B$."
+            }
+          ],
+          "expectedDisplay": "$\\overrightarrow{E}$ et $\\overrightarrow{F}_e$ dirigés de $A$ vers $B$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Intensité du champ E et comparaison Fe / P",
+          "prompt": "Calculer la valeur du champ électrostatique uniforme $E = U/d$ entre les plaques (en $\\mathrm{kV\\cdot m^{-1}}$, à 3 CS), puis vérifier l’ordre de grandeur du rapport $F_e / P$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "50.0",
+          "expectedNumeric": 50,
+          "tolerance": 0.02,
+          "unit": "kV·m⁻¹",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Convertis $d = 5{,}00\\ \\mathrm{cm} = 5{,}00 \\times 10^{-2}\\ \\mathrm{m}$ et utilise $E = U/d$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $E$",
+              "content": "$E = \\dfrac{U}{d} = \\dfrac{2{,}50 \\times 10^3}{5{,}00 \\times 10^{-2}} = 5{,}00 \\times 10^4\\ \\mathrm{V\\cdot m^{-1}} = 50{,}0\\ \\mathrm{kV\\cdot m^{-1}}$."
+            },
+            {
+              "title": "Comparaison $F_e / P$",
+              "content": "$F_e = eE = 8{,}00 \\times 10^{-15}\\ \\mathrm{N}$ et $P = m_p g = 1{,}64 \\times 10^{-26}\\ \\mathrm{N}$, soit $\\dfrac{F_e}{P} \\approx 4{,}9 \\times 10^{11} \\gg 1$ : le poids est totalement négligeable devant la force électrostatique."
+            }
+          ],
+          "expectedDisplay": "$E = 50{,}0\\ \\mathrm{kV\\cdot m^{-1}}$ (et $F_e/P \\approx 4{,}9 \\times 10^{11} \\gg 1$)"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Vitesse en sortie par le théorème de l’énergie cinétique",
+          "prompt": "En appliquant le théorème de l’énergie cinétique (TEC) au proton entre $A$ et $B$ (poids négligé, $v_A = 0$), démontrer l’expression littérale $v_B = \\sqrt{\\dfrac{2eU}{m_p}}$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "$\\Delta E_c = E_c(B) - E_c(A) = W_{AB}(\\overrightarrow{F}_e)$.",
+            "Le travail de la force électrostatique vaut $W_{AB}(\\overrightarrow{F}_e) = q(V_A - V_B) = eU$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application du TEC",
+              "content": "$\\dfrac{1}{2}m_p v_B^2 - 0 = W_{AB}(\\overrightarrow{F}_e) = q(V_A - V_B) = eU$."
+            },
+            {
+              "title": "Isolement de $v_B$",
+              "content": "$v_B^2 = \\dfrac{2eU}{m_p} \\implies v_B = \\sqrt{\\dfrac{2eU}{m_p}}$."
+            }
+          ],
+          "expectedDisplay": "$v_B = \\sqrt{\\dfrac{2eU}{m_p}}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Vitesse du proton en sortie de l’accélérateur",
+          "prompt": "Calculer la vitesse $v_B$ du proton à son arrivée sur la plaque $B$ (en $\\mathrm{km\\cdot s^{-1}}$, à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "692",
+          "expectedNumeric": 692,
+          "tolerance": 0.02,
+          "unit": "km·s⁻¹",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule d’abord $v_B$ en $\\mathrm{m\\cdot s^{-1}}$ avec $U = 2{,}50 \\times 10^3\\ \\mathrm{V}$, puis divise par $10^3$ pour passer en $\\mathrm{km\\cdot s^{-1}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application numérique",
+              "content": "$v_B = \\sqrt{\\dfrac{2 \\times 1{,}60 \\times 10^{-19} \\times 2{,}50 \\times 10^3}{1{,}67 \\times 10^{-27}}} = \\sqrt{4{,}790 \\times 10^{11}} \\approx 6{,}92 \\times 10^5\\ \\mathrm{m\\cdot s^{-1}} = 692\\ \\mathrm{km\\cdot s^{-1}}$ (soit $v_B \\ll c$, le cadre classique reste valide)."
+            }
+          ],
+          "expectedDisplay": "$v_B = 692\\ \\mathrm{km\\cdot s^{-1}}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Temps de vol dans le condensateur plan",
+          "prompt": "Le mouvement entre $A$ et $B$ étant rectiligne uniformément accéléré depuis le repos ($d = \\dfrac{1}{2}a\\Delta t^2$ et $v_B = a\\Delta t$, d’où $\\Delta t = \\dfrac{2d}{v_B}$), calculer le temps de vol $\\Delta t$ du proton (en $\\mathrm{ns}$, à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "144",
+          "expectedNumeric": 144,
+          "tolerance": 0.02,
+          "unit": "ns",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Utilise $\\Delta t = \\dfrac{2d}{v_B}$ avec $d = 5{,}00 \\times 10^{-2}\\ \\mathrm{m}$ et $v_B = 6{,}921 \\times 10^5\\ \\mathrm{m\\cdot s^{-1}}$, puis convertis en nanosecondes ($1\\ \\mathrm{ns} = 10^{-9}\\ \\mathrm{s}$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul du temps de vol",
+              "content": "$\\Delta t = \\dfrac{2 \\times 5{,}00 \\times 10^{-2}}{6{,}921 \\times 10^5} = 1{,}445 \\times 10^{-7}\\ \\mathrm{s} \\approx 144\\ \\mathrm{ns}$."
+            }
+          ],
+          "expectedDisplay": "$\\Delta t = 144\\ \\mathrm{ns}$"
         }
       ]
     }

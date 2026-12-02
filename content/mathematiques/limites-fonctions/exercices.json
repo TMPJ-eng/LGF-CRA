@@ -416,6 +416,265 @@
           "expectedDisplay": "$2$ solutions"
         }
       ]
+    },
+    {
+      "id": "lim-ex-rationnelle-asymptotes",
+      "title": "Fonction rationnelle : limites, asymptote verticale et position relative",
+      "notion": "Limites de fonctions rationnelles et asymptotes",
+      "difficulty": "moyen",
+      "estimatedMinutes": 16,
+      "isAnnale": false,
+      "reflexeCle": "En $\\pm\\infty$, factoriser par le terme de plus haut degré au numérateur et au dénominateur. En une valeur interdite $a$, étudier séparément le signe du dénominateur à gauche ($a^-$) et à droite ($a^+$). Pour la position relative de $\\mathcal{C}_f$ et d'une droite $y = mx + p$, étudier le signe de $f(x) - (mx + p)$.",
+      "context": "On considère la fonction rationnelle $f$ définie sur $\\mathbb{R} \\setminus \\{1\\}$ par :\n$$f(x) = \\frac{2x^2 - 3x + 5}{x - 1}$$\net on note $\\mathcal{C}_f$ sa courbe représentative ainsi que $\\mathcal{D}$ la droite d'équation $y = 2x - 1$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Limites en $+\\infty$ et $-\\infty$",
+          "prompt": "Quelles sont les limites de $f(x)$ lorsque $x \\to +\\infty$ et lorsque $x \\to -\\infty$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "$\\lim_{x \\to +\\infty} f(x) = +\\infty$ et $\\lim_{x \\to -\\infty} f(x) = -\\infty$",
+            "$\\lim_{x \\to +\\infty} f(x) = 2$ et $\\lim_{x \\to -\\infty} f(x) = 2$",
+            "$\\lim_{x \\to +\\infty} f(x) = +\\infty$ et $\\lim_{x \\to -\\infty} f(x) = +\\infty$",
+            "$\\lim_{x \\to +\\infty} f(x) = -\\infty$ et $\\lim_{x \\to -\\infty} f(x) = +\\infty$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Factorise le numérateur par $x^2$ et le dénominateur par $x$ : $f(x) = x \\times \\dfrac{2 - \\frac{3}{x} + \\frac{5}{x^2}}{1 - \\frac{1}{x}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Factorisation par les termes prépondérants",
+              "content": "Pour $x \\ne 0$ et $x \\ne 1$, $f(x) = \\dfrac{x^2\\left(2 - \\frac{3}{x} + \\frac{5}{x^2}\\right)}{x\\left(1 - \\frac{1}{x}\\right)} = x \\cdot \\dfrac{2 - \\frac{3}{x} + \\frac{5}{x^2}}{1 - \\frac{1}{x}}$."
+            },
+            {
+              "title": "Passage à la limite",
+              "content": "Le quotient tend vers $2 > 0$ en $\\pm\\infty$. Par produit avec $x$, $\\lim_{x \\to +\\infty} f(x) = +\\infty$ et $\\lim_{x \\to -\\infty} f(x) = -\\infty$."
+            }
+          ],
+          "expectedDisplay": "$\\lim_{x \\to +\\infty} f(x) = +\\infty$ et $\\lim_{x \\to -\\infty} f(x) = -\\infty$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Limites en $1^-$ et $1^+$ et asymptote verticale",
+          "prompt": "Quelles sont les limites de $f$ à gauche et à droite en $1$, et quelle asymptote en déduit-on ?",
+          "inputMode": "mcq",
+          "choices": [
+            "$\\lim_{x \\to 1^-} f(x) = -\\infty$ et $\\lim_{x \\to 1^+} f(x) = +\\infty$ ; asymptote verticale $x = 1$.",
+            "$\\lim_{x \\to 1^-} f(x) = +\\infty$ et $\\lim_{x \\to 1^+} f(x) = -\\infty$ ; asymptote verticale $x = 1$.",
+            "$\\lim_{x \\to 1^-} f(x) = +\\infty$ et $\\lim_{x \\to 1^+} f(x) = +\\infty$ ; asymptote horizontale $y = 1$.",
+            "$f$ admet une limite finie égale à $4$ en $1$."
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Calcule le numérateur en $x = 1$ : $2(1)^2 - 3(1) + 5 = 4 > 0$.",
+            "Quand $x \\to 1^-$, $x - 1 \\to 0^-$ ; quand $x \\to 1^+$, $x - 1 \\to 0^+$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Limites du numérateur et du dénominateur",
+              "content": "$\\lim_{x \\to 1} (2x^2 - 3x + 5) = 2 - 3 + 5 = 4 > 0$. De plus, $x - 1 \\to 0^-$ quand $x \\to 1^-$ et $x - 1 \\to 0^+$ quand $x \\to 1^+$."
+            },
+            {
+              "title": "Quotient et asymptote",
+              "content": "Par quotient, $\\lim_{x \\to 1^-} f(x) = -\\infty$ et $\\lim_{x \\to 1^+} f(x) = +\\infty$. La droite d'équation $x = 1$ est donc asymptote verticale à $\\mathcal{C}_f$."
+            }
+          ],
+          "expectedDisplay": "$\\lim_{x \\to 1^-} f(x) = -\\infty$, $\\lim_{x \\to 1^+} f(x) = +\\infty$ ; asymptote verticale $x = 1$."
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Réécriture de $f(x)$",
+          "prompt": "Déterminer le réel $c$ tel que, pour tout $x \\ne 1$, $f(x) = 2x - 1 + \\dfrac{c}{x - 1}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "4",
+          "expectedNumeric": 4,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Mets $2x - 1 + \\dfrac{c}{x - 1}$ au même dénominateur : $\\dfrac{(2x - 1)(x - 1) + c}{x - 1}$.",
+            "Développe $(2x - 1)(x - 1) = 2x^2 - 3x + 1$ puis identifie avec $2x^2 - 3x + 5$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Identification des numérateurs",
+              "content": "$2x - 1 + \\dfrac{c}{x - 1} = \\dfrac{(2x - 1)(x - 1) + c}{x - 1} = \\dfrac{2x^2 - 3x + 1 + c}{x - 1}$. On identifie $1 + c = 5$, d'où $c = 4$."
+            }
+          ],
+          "expectedDisplay": "$c = 4$, soit $f(x) = 2x - 1 + \\dfrac{4}{x - 1}$."
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Comportement asymptotique par rapport à $\\mathcal{D}$",
+          "prompt": "Calculer $\\lim_{x \\to +\\infty} \\big(f(x) - (2x - 1)\\big)$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0",
+          "expectedNumeric": 0,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Utilise l'écriture précédente : $f(x) - (2x - 1) = \\dfrac{4}{x - 1}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Limite de la différence",
+              "content": "$f(x) - (2x - 1) = \\dfrac{4}{x - 1}$. Comme $\\lim_{x \\to +\\infty} (x - 1) = +\\infty$, on a $\\lim_{x \\to +\\infty} \\dfrac{4}{x - 1} = 0$ (idem en $-\\infty$)."
+            }
+          ],
+          "expectedDisplay": "$\\lim_{x \\to +\\infty} \\big(f(x) - (2x - 1)\\big) = 0$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Position relative de $\\mathcal{C}_f$ et $\\mathcal{D}$",
+          "prompt": "Étudier sur feuille la position relative de la courbe $\\mathcal{C}_f$ par rapport à la droite $\\mathcal{D} : y = 2x - 1$ sur $\\mathbb{R} \\setminus \\{1\\}$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Étudie le signe de $d(x) = f(x) - (2x - 1) = \\dfrac{4}{x - 1}$.",
+            "Comme $4 > 0$, $d(x)$ a le signe de $x - 1$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Étude du signe de $f(x) - (2x - 1)$",
+              "content": "Pour tout $x \\ne 1$, $f(x) - (2x - 1) = \\dfrac{4}{x - 1}$, qui est du signe de $x - 1$ puisque $4 > 0$."
+            },
+            {
+              "title": "Conclusion géométrique",
+              "content": "Sur $]-\\infty ; 1[$, $x - 1 < 0$ donc $f(x) < 2x - 1$ : $\\mathcal{C}_f$ est strictement **en dessous** de $\\mathcal{D}$. Sur $]1 ; +\\infty[$, $x - 1 > 0$ donc $f(x) > 2x - 1$ : $\\mathcal{C}_f$ est strictement **au-dessus** de $\\mathcal{D}$."
+            }
+          ],
+          "expectedDisplay": "$\\mathcal{C}_f$ est en dessous de $\\mathcal{D}$ sur $]-\\infty ; 1[$ et au-dessus de $\\mathcal{D}$ sur $]1 ; +\\infty[$."
+        }
+      ]
+    },
+    {
+      "id": "lim-ex-croissances-exp",
+      "title": "Croissances comparées avec exponentielle et taux d'accroissement",
+      "notion": "Croissances comparées, asymptote horizontale et limite en 0",
+      "difficulty": "bac",
+      "estimatedMinutes": 18,
+      "isAnnale": false,
+      "reflexeCle": "En $+\\infty$, développer $(x^2 - 3x)\\mathrm{e}^{-x} = \\dfrac{x^2}{\\mathrm{e}^x} - 3\\dfrac{x}{\\mathrm{e}^x}$ pour appliquer les croissances comparées $\\lim_{x \\to +\\infty} \\dfrac{\\mathrm{e}^x}{x^n} = +\\infty$. En $0$, ramener $\\dfrac{\\mathrm{e}^{ax} - 1}{x}$ au taux d'accroissement $\\lim_{X \\to 0} \\dfrac{\\mathrm{e}^X - 1}{X} = 1$.",
+      "context": "On considère la fonction $g$ définie sur $\\mathbb{R}$ par :\n$$g(x) = (x^2 - 3x)\\mathrm{e}^{-x} + 2$$\net on note $\\mathcal{C}_g$ sa courbe représentative.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Limite en $-\\infty$",
+          "prompt": "Déterminer $\\lim_{x \\to -\\infty} g(x)$.",
+          "inputMode": "mcq",
+          "choices": [
+            "$+\\infty$ (sans forme indéterminée)",
+            "$-\\infty$",
+            "$2$",
+            "$0$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Étudie séparément $\\lim_{x \\to -\\infty} (x^2 - 3x)$ et $\\lim_{x \\to -\\infty} \\mathrm{e}^{-x}$.",
+            "$x^2 - 3x \\to +\\infty$ et $\\mathrm{e}^{-x} \\to +\\infty$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Limite du polynôme et de l'exponentielle",
+              "content": "$\\lim_{x \\to -\\infty} (x^2 - 3x) = \\lim_{x \\to -\\infty} x^2\\left(1 - \\frac{3}{x}\\right) = +\\infty$. De plus, quand $x \\to -\\infty$, $-x \\to +\\infty$, donc $\\lim_{x \\to -\\infty} \\mathrm{e}^{-x} = +\\infty$."
+            },
+            {
+              "title": "Conclusion",
+              "content": "Par produit et somme (sans forme indéterminée), $\\lim_{x \\to -\\infty} g(x) = +\\infty$."
+            }
+          ],
+          "expectedDisplay": "$\\lim_{x \\to -\\infty} g(x) = +\\infty$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Limite en $+\\infty$ par croissances comparées",
+          "prompt": "Déterminer la limite exacte $\\lim_{x \\to +\\infty} g(x)$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2",
+          "expectedNumeric": 2,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Écris $g(x) = \\dfrac{x^2}{\\mathrm{e}^x} - 3 \\times \\dfrac{x}{\\mathrm{e}^x} + 2$.",
+            "Par croissance comparée, $\\lim_{x \\to +\\infty} \\dfrac{\\mathrm{e}^x}{x^2} = +\\infty$ et $\\lim_{x \\to +\\infty} \\dfrac{\\mathrm{e}^x}{x} = +\\infty$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Réécriture",
+              "content": "Pour tout $x \\in \\mathbb{R}$, $g(x) = \\dfrac{x^2}{\\mathrm{e}^x} - 3\\dfrac{x}{\\mathrm{e}^x} + 2$."
+            },
+            {
+              "title": "Croissances comparées",
+              "content": "Par croissances comparées, $\\lim_{x \\to +\\infty} \\dfrac{\\mathrm{e}^x}{x^2} = +\\infty$ et $\\lim_{x \\to +\\infty} \\dfrac{\\mathrm{e}^x}{x} = +\\infty$, donc par inverse $\\lim_{x \\to +\\infty} \\dfrac{x^2}{\\mathrm{e}^x} = 0$ et $\\lim_{x \\to +\\infty} \\dfrac{x}{\\mathrm{e}^x} = 0$. Par somme, $\\lim_{x \\to +\\infty} g(x) = 0 - 0 + 2 = 2$."
+            }
+          ],
+          "expectedDisplay": "$\\lim_{x \\to +\\infty} g(x) = 2$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Interprétation géométrique",
+          "prompt": "Quelle interprétation graphique déduit-on du résultat de la question 2 ?",
+          "inputMode": "mcq",
+          "choices": [
+            "La droite d'équation $y = 2$ est asymptote horizontale à $\\mathcal{C}_g$ au voisinage de $+\\infty$.",
+            "La droite d'équation $x = 2$ est asymptote verticale à $\\mathcal{C}_g$.",
+            "La droite d'équation $y = 2$ est asymptote horizontale à $\\mathcal{C}_g$ en $+\\infty$ et en $-\\infty$.",
+            "$\\mathcal{C}_g$ ne coupe jamais la droite $y = 2$."
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Une limite finie $L$ en $+\\infty$ donne une asymptote horizontale $y = L$ au voisinage de $+\\infty$ (une courbe peut tout à fait couper son asymptote !)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Asymptote horizontale",
+              "content": "Puisque $\\lim_{x \\to +\\infty} g(x) = 2$, la droite d'équation $y = 2$ est asymptote horizontale à $\\mathcal{C}_g$ au voisinage de $+\\infty$ (mais pas en $-\\infty$ où la limite est $+\\infty$)."
+            }
+          ],
+          "expectedDisplay": "La droite $y = 2$ est asymptote horizontale à $\\mathcal{C}_g$ en $+\\infty$."
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Taux d'accroissement de l'exponentielle",
+          "prompt": "En utilisant la limite de référence $\\lim_{X \\to 0} \\dfrac{\\mathrm{e}^X - 1}{X} = 1$, déterminer $\\lim_{x \\to 0} \\dfrac{\\mathrm{e}^{2x} - 1}{x}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2",
+          "expectedNumeric": 2,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Fais apparaître $2x$ au dénominateur : $\\dfrac{\\mathrm{e}^{2x} - 1}{x} = 2 \\times \\dfrac{\\mathrm{e}^{2x} - 1}{2x}$.",
+            "Pose $X = 2x$ : quand $x \\to 0$, $X \\to 0$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Changement de variable $X = 2x$",
+              "content": "Pour tout $x \\ne 0$, $\\dfrac{\\mathrm{e}^{2x} - 1}{x} = 2 \\times \\dfrac{\\mathrm{e}^{2x} - 1}{2x}$. Quand $x \\to 0$, $X = 2x \\to 0$, donc $\\lim_{x \\to 0} \\dfrac{\\mathrm{e}^{2x} - 1}{2x} = \\lim_{X \\to 0} \\dfrac{\\mathrm{e}^X - 1}{X} = 1$. Par produit, la limite vaut $2 \\times 1 = 2$."
+            }
+          ],
+          "expectedDisplay": "$\\lim_{x \\to 0} \\dfrac{\\mathrm{e}^{2x} - 1}{x} = 2$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Position relative par rapport à $y = 2$ et nombre dérivé en $0$",
+          "prompt": "Sur feuille : 1) étudier la position relative de $\\mathcal{C}_g$ par rapport à son asymptote $y = 2$ ; 2) calculer $\\lim_{x \\to 0} \\dfrac{g(x) - g(0)}{x}$ pour en déduire $g'(0)$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "$g(x) - 2 = x(x - 3)\\mathrm{e}^{-x}$, et $\\mathrm{e}^{-x} > 0$ pour tout $x \\in \\mathbb{R}$.",
+            "$g(0) = 2$, donc pour $x \\ne 0$, $\\dfrac{g(x) - g(0)}{x} = (x - 3)\\mathrm{e}^{-x}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Position relative de $\\mathcal{C}_g$ et de $y = 2$",
+              "content": "$g(x) - 2 = x(x - 3)\\mathrm{e}^{-x}$. Comme $\\mathrm{e}^{-x} > 0$ sur $\\mathbb{R}$, $g(x) - 2$ est du signe du trinôme $x(x - 3)$ : $\\mathcal{C}_g$ est au-dessus de $y = 2$ sur $]-\\infty ; 0[ \\cup ]3 ; +\\infty[$, en dessous sur $]0 ; 3[$, et coupe la droite $y = 2$ aux points d'abscisses $0$ et $3$."
+            },
+            {
+              "title": "Taux d'accroissement en $0$",
+              "content": "Comme $g(0) = 2$, pour tout $x \\ne 0$ : $\\dfrac{g(x) - g(0)}{x} = \\dfrac{(x^2 - 3x)\\mathrm{e}^{-x}}{x} = (x - 3)\\mathrm{e}^{-x} \\xrightarrow[x \\to 0]{} (-3) \\times 1 = -3$. Donc $g'(0) = -3$."
+            }
+          ],
+          "expectedDisplay": "$\\mathcal{C}_g$ au-dessus de $y = 2$ sur $]-\\infty ; 0[ \\cup ]3 ; +\\infty[$, en dessous sur $]0 ; 3[$ ; $g'(0) = -3$."
+        }
+      ]
     }
   ]
 }

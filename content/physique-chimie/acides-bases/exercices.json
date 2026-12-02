@@ -396,6 +396,270 @@
           "expectedDisplay": "$\\mathrm{H_3O^+} + \\mathrm{HCO_3^-} \\to \\mathrm{H_2O} + \\mathrm{CO_2,H_2O}$ ; $\\mathrm{HCO_3^-}$ est un ampholyte."
         }
       ]
+    },
+    {
+      "id": "ab-ex-dilution-acide-fort",
+      "title": "Dilution (F = 20) d'une solution d'acide nitrique : pH, verrerie et incertitude",
+      "notion": "Dilution d'un acide fort, pH, verrerie et incertitude",
+      "difficulty": "moyen",
+      "estimatedMinutes": 20,
+      "isAnnale": false,
+      "reflexeCle": "Pour un acide fort totalement dissocié dans l'eau ($[\\mathrm{H_3O^+}] = c$), diluer d'un facteur $F$ divise $[\\mathrm{H_3O^+}]$ par $F$ et augmente le $\\mathrm{pH}$ de $+\\log(F)$ (soit $+1{,}30$ pour $F = 20$). Pour la verrerie, choisis toujours une pipette jaugée et une fiole jaugée vérifiant $F = V_{\\text{fiole}}/V_{\\text{pipette}}$.",
+      "context": "On dispose d'une solution mère $S_0$ d'acide nitrique $\\mathrm{HNO_3}$ (acide fort totalement dissocié dans l'eau selon $\\mathrm{HNO_3} + \\mathrm{H_2O} \\to \\mathrm{NO_3^-} + \\mathrm{H_3O^+}$) de concentration $c_0 = 4{,}0 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$.\nOn souhaite préparer un volume $V_1 = 200{,}0\\ \\mathrm{mL}$ d'une solution fille $S_1$ diluée d'un facteur $F = 20$ par rapport à $S_0$.\nAprès préparation, la mesure au pH-mètre étalonné donne $\\mathrm{pH}_{\\text{mes}}(S_1) = 2{,}74$ avec une incertitude-type $u(\\mathrm{pH}) = 0{,}05$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Protocole et choix de la verrerie",
+          "prompt": "Quel couple de verrerie permet de préparer précisément $V_1 = 200{,}0\\ \\mathrm{mL}$ de solution $S_1$ diluée d'un facteur $F = 20$ à partir de $S_0$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Une pipette jaugée de $10{,}0\\ \\mathrm{mL}$ et une fiole jaugée de $200{,}0\\ \\mathrm{mL}$",
+            "Une pipette jaugée de $20{,}0\\ \\mathrm{mL}$ et une fiole jaugée de $200{,}0\\ \\mathrm{mL}$",
+            "Une éprouvette graduée de $10\\ \\mathrm{mL}$ et un bécher de $200\\ \\mathrm{mL}$",
+            "Une pipette jaugée de $5{,}0\\ \\mathrm{mL}$ et une fiole jaugée de $200{,}0\\ \\mathrm{mL}$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Calcule le volume à prélever : $V_0 = \\dfrac{V_1}{F} = \\dfrac{200{,}0}{20}$.",
+            "Pour une dilution précise, on utilise exclusivement de la verrerie **jaugée** (pipette jaugée + fiole jaugée)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul du volume à prélever",
+              "content": "Par conservation de la matière, $c_0 V_0 = c_1 V_1$, donc $V_0 = \\dfrac{V_1}{F} = \\dfrac{200{,}0}{20} = 10{,}0\\ \\mathrm{mL}$."
+            },
+            {
+              "title": "Choix de la verrerie",
+              "content": "On prélève $10{,}0\\ \\mathrm{mL}$ de $S_0$ à l'aide d'une **pipette jaugée de $10{,}0\\ \\mathrm{mL}$** (munie d'une propipette) et on les introduit dans une **fiole jaugée de $200{,}0\\ \\mathrm{mL}$** contenant déjà un fond d'eau distillée."
+            }
+          ],
+          "expectedDisplay": "Pipette jaugée de $10{,}0\\ \\mathrm{mL}$ et fiole jaugée de $200{,}0\\ \\mathrm{mL}$ ($V_0 = 10{,}0\\ \\mathrm{mL}$)."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Concentration en ions oxonium $[\\mathrm{H_3O^+}]_1$ après dilution",
+          "prompt": "Calculer la concentration molaire en ions oxonium $[\\mathrm{H_3O^+}]_1$ dans la solution diluée $S_1$, en $\\mathrm{mol\\cdot L^{-1}}$ (ex. `2.0e-3`).",
+          "inputMode": "mathlive",
+          "evalMode": "scientific",
+          "expectedLatex": "2.0 \\times 10^{-3}",
+          "expectedNumeric": 0.002,
+          "tolerance": 0.0001,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule d'abord $c_1 = \\dfrac{c_0}{F} = \\dfrac{4{,}0 \\times 10^{-2}}{20}$.",
+            "Comme $\\mathrm{HNO_3}$ est un acide fort totalement dissocié dans l'eau, $[\\mathrm{H_3O^+}]_1 = c_1$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Concentration après dilution",
+              "content": "$c_1 = \\dfrac{c_0}{F} = \\dfrac{4{,}0 \\times 10^{-2}}{20} = 2{,}0 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$."
+            },
+            {
+              "title": "Lien avec $[\\mathrm{H_3O^+}]_1$",
+              "content": "La réaction $\\mathrm{HNO_3} + \\mathrm{H_2O} \\to \\mathrm{NO_3^-} + \\mathrm{H_3O^+}$ étant totale, $[\\mathrm{H_3O^+}]_1 = c_1 = 2{,}0 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$[\\mathrm{H_3O^+}]_1 = 2{,}0 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — pH théorique avant dilution ($S_0$)",
+          "prompt": "Calculer le $\\mathrm{pH}_0$ théorique de la solution mère $S_0$ ($c_0 = 4{,}0 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$), arrondi à $0{,}01$ près.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1.40",
+          "expectedNumeric": 1.4,
+          "tolerance": 0.03,
+          "keyboardPreset": "physique",
+          "hints": [
+            "Applique $\\mathrm{pH}_0 = -\\log\\!\\left(\\dfrac{[\\mathrm{H_3O^+}]_0}{c^\\circ}\\right) = -\\log(4{,}0 \\times 10^{-2})$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $\\mathrm{pH}_0$",
+              "content": "Pour $S_0$, $[\\mathrm{H_3O^+}]_0 = c_0 = 4{,}0 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}} \\le 5 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$, donc $\\mathrm{pH}_0 = -\\log(4{,}0 \\times 10^{-2}) \\approx 1{,}40$."
+            }
+          ],
+          "expectedDisplay": "$\\mathrm{pH}_0 \\approx 1{,}40$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — pH théorique après dilution ($S_1$)",
+          "prompt": "Calculer le $\\mathrm{pH}_1$ théorique de la solution diluée $S_1$ ($[\\mathrm{H_3O^+}]_1 = 2{,}0 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$), arrondi à $0{,}01$ près.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2.70",
+          "expectedNumeric": 2.7,
+          "tolerance": 0.03,
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule $-\\log(2{,}0 \\times 10^{-3})$, ou vérifie que $\\mathrm{pH}_1 = \\mathrm{pH}_0 + \\log(20) \\approx 1{,}40 + 1{,}30$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $\\mathrm{pH}_1$",
+              "content": "$\\mathrm{pH}_1 = -\\log(2{,}0 \\times 10^{-3}) \\approx 2{,}70$."
+            },
+            {
+              "title": "Vérification par le facteur de dilution",
+              "content": "La variation de pH vaut $\\Delta\\mathrm{pH} = \\mathrm{pH}_1 - \\mathrm{pH}_0 = 2{,}70 - 1{,}40 = +1{,}30$, ce qui correspond exactement à $+\\log(F) = \\log(20) \\approx 1{,}30$."
+            }
+          ],
+          "expectedDisplay": "$\\mathrm{pH}_1 \\approx 2{,}70$ (soit $\\Delta\\mathrm{pH} = +\\log(20) \\approx +1{,}30$)"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Incertitude, z-score et précautions expérimentales",
+          "prompt": "Le pH-mètre indique $\\mathrm{pH}_{\\text{mes}} = 2{,}74$ avec $u(\\mathrm{pH}) = 0{,}05$. Calculer sur feuille le $z\\text{-score}$ par rapport à $\\mathrm{pH}_1 = 2{,}70$, conclure sur la compatibilité de la mesure, puis rappeler une précaution de sécurité lors de la dilution d'un acide.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Calcule $z = \\dfrac{|\\mathrm{pH}_{\\text{mes}} - \\mathrm{pH}_1|}{u(\\mathrm{pH})}$ et compare à $2$.",
+            "En sécurité chimique : toujours verser l'acide dans l'eau (jamais l'inverse), avec gants et lunettes."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Validation par le z-score",
+              "content": "$z = \\dfrac{|2{,}74 - 2{,}70|}{0{,}05} = \\dfrac{0{,}04}{0{,}05} = 0{,}80 < 2$ : la mesure $\\mathrm{pH} = 2{,}74 \\pm 0{,}05$ est **compatible** avec la valeur théorique $2{,}70$."
+            },
+            {
+              "title": "Précautions de sécurité",
+              "content": "Porter blouse, lunettes et gants ; toujours introduire un fond d'eau distillée dans la fiole avant d'y verser l'acide (pour limiter les projections exothermiques), puis rincer et sécher délicatement la sonde pH-métrique entre deux mesures."
+            }
+          ],
+          "expectedDisplay": "$z = 0{,}80 < 2$ (mesure compatible) ; toujours verser l'acide dans un fond d'eau avec EPI."
+        }
+      ]
+    },
+    {
+      "id": "ab-ex-organique-lewis-amphotere",
+      "title": "Acide propanoïque, éthylamine et espèce amphotère : Lewis, nomenclature et réaction",
+      "notion": "Schéma de Lewis, liaison polarisée, nomenclature organique et ampholyte",
+      "difficulty": "moyen",
+      "estimatedMinutes": 20,
+      "isAnnale": false,
+      "reflexeCle": "Un acide carboxylique possède une liaison $\\mathrm{O-H}$ fortement polarisée qui cède facilement un proton $\\mathrm{H^+}$ (nomenclature `-oïque` $\\to$ `-oate`). Une amine possède un doublet non liant sur l'azote capable de capter $\\mathrm{H^+}$. Une espèce est amphotère si elle appartient à deux couples, une fois comme acide et une fois comme base.",
+      "context": "On étudie deux composés organiques en solution aqueuse : l'acide propanoïque $\\mathrm{CH_3-CH_2-COOH}$ et l'éthylamine (éthanamine) $\\mathrm{CH_3-CH_2-NH_2}$, ainsi que l'ion dihydrogénophosphate $\\mathrm{H_2PO_4^-}$, acteur essentiel du système tampon intracellulaire.\nDonnées : électronégativités $\\chi(\\mathrm{O}) = 3{,}44$, $\\chi(\\mathrm{N}) = 3{,}04$, $\\chi(\\mathrm{C}) = 2{,}55$, $\\chi(\\mathrm{H}) = 2{,}20$. Couples de l'ion $\\mathrm{H_2PO_4^-}$ : $\\mathrm{H_3PO_4}/\\mathrm{H_2PO_4^-}$ et $\\mathrm{H_2PO_4^-}/\\mathrm{HPO_4^{2-}}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Polarisation de la liaison $\\mathrm{O-H}$",
+          "prompt": "Pourquoi l'atome d'hydrogène du groupe carboxyle $-\\mathrm{COOH}$ de l'acide propanoïque peut-il être cédé sous forme de proton $\\mathrm{H^+}$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "La liaison $\\mathrm{O-H}$ est fortement polarisée ($\\Delta\\chi = 1{,}24$) avec une charge partielle positive $\\delta^+$ sur $\\mathrm{H}$, ce qui facilite sa rupture et le départ de $\\mathrm{H^+}$",
+            "La liaison $\\mathrm{C-H}$ du groupe méthyle $-\\mathrm{CH_3}$ est plus polarisée que la liaison $\\mathrm{O-H}$",
+            "L'atome d'oxygène est moins électronégatif que l'atome d'hydrogène",
+            "La molécule d'acide propanoïque ne possède aucun doublet non liant"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Calcule la différence d'électronégativité $\\Delta\\chi = \\chi(\\mathrm{O}) - \\chi(\\mathrm{H}) = 3{,}44 - 2{,}20$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Polarisation de la liaison $\\mathrm{O-H}$",
+              "content": "Comme $\\chi(\\mathrm{O}) = 3{,}44 \\gg \\chi(\\mathrm{H}) = 2{,}20$ ($\\Delta\\chi = 1{,}24$), le doublet liant est fortement attiré vers l'oxygène ($\\delta^-$), laissant une charge partielle $\\delta^+$ sur $\\mathrm{H}$, qui peut être aisément arraché par une base sous forme de $\\mathrm{H^+}$."
+            }
+          ],
+          "expectedDisplay": "Liaison $\\mathrm{O-H}$ fortement polarisée ($\\Delta\\chi = 1{,}24$), facilitant le départ de $\\mathrm{H^+}$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Nomenclature `-oïque` / `-oate`",
+          "prompt": "Quels sont le nom et la formule semi-développée de la base conjuguée de l'acide propanoïque $\\mathrm{CH_3-CH_2-COOH}$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Ion propanoate, $\\mathrm{CH_3-CH_2-COO^-}$",
+            "Ion éthanoate, $\\mathrm{CH_3-COO^-}$",
+            "Ion propanol, $\\mathrm{CH_3-CH_2-CH_2O^-}$",
+            "Ion butanoate, $\\mathrm{CH_3-CH_2-CH_2-COO^-}$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "La chaîne carbonée comporte $3$ atomes de carbone (préfixe `propan-`).",
+            "Pour nommer l'ion carboxylate conjugué d'un acide carboxylique, on remplace le suffixe `-oïque` par `-oate`."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Règle de nomenclature",
+              "content": "En perdant $\\mathrm{H^+}$, l'acide propanoïque ($3$ carbones) forme l'**ion propanoate** de formule $\\mathrm{CH_3-CH_2-COO^-}$."
+            }
+          ],
+          "expectedDisplay": "Ion **propanoate**, $\\mathrm{CH_3-CH_2-COO^-}$."
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Schémas de Lewis et réaction acide-base",
+          "prompt": "Représenter sur feuille le schéma de Lewis du groupe carboxyle $-\\mathrm{COOH}$ et du groupe amine $-\\mathrm{NH_2}$ (avec tous les doublets non liants), puis écrire l'équation de la réaction acide-base entre l'acide propanoïque et l'éthylamine.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Chaque atome d'oxygène porte $2$ doublets non liants ; l'atome d'azote $\\mathrm{N}$ porte $1$ doublet non liant qui capte $\\mathrm{H^+}$.",
+            "Couple de l'éthylamine : $\\mathrm{CH_3-CH_2-NH_3^+}/\\mathrm{CH_3-CH_2-NH_2}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Schémas de Lewis",
+              "content": "Dans $-\\mathrm{COOH}$, le carbone est doublement lié à un premier $\\mathrm{O}$ ($2$ doublets non liants) et simplement lié à $-\\mathrm{O-H}$ ($2$ doublets non liants sur $\\mathrm{O}$). Dans $-\\mathrm{NH_2}$, l'azote forme $3$ liaisons simples ($1$ avec $\\mathrm{C}$, $2$ avec $\\mathrm{H}$) et possède **$1$ doublet non liant** qui lui confère son caractère basique."
+            },
+            {
+              "title": "Équation de la réaction acide-base",
+              "content": "$\\mathrm{CH_3-CH_2-COOH}_{(aq)} + \\mathrm{CH_3-CH_2-NH_2}_{(aq)} \\rightleftharpoons \\mathrm{CH_3-CH_2-COO^-}_{(aq)} + \\mathrm{CH_3-CH_2-NH_3^+}_{(aq)}$."
+            }
+          ],
+          "expectedDisplay": "$\\mathrm{C_2H_5COOH} + \\mathrm{C_2H_5NH_2} \\rightleftharpoons \\mathrm{C_2H_5COO^-} + \\mathrm{C_2H_5NH_3^+}$ ($2$ DNL par $\\mathrm{O}$, $1$ DNL sur $\\mathrm{N}$)."
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Caractère amphotère de $\\mathrm{H_2PO_4^-}$",
+          "prompt": "Pourquoi l'ion dihydrogénophosphate $\\mathrm{H_2PO_4^-}$ est-il qualifié d'espèce amphotère (ou ampholyte) ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Parce qu'il joue le rôle de base dans le couple $\\mathrm{H_3PO_4}/\\mathrm{H_2PO_4^-}$ et le rôle d'acide dans le couple $\\mathrm{H_2PO_4^-}/\\mathrm{HPO_4^{2-}}$",
+            "Parce qu'il porte une charge électrique négative",
+            "Parce qu'il contient deux atomes d'hydrogène qui ne peuvent jamais être cédés",
+            "Parce qu'il réagit uniquement avec l'eau pure"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Observe la position de $\\mathrm{H_2PO_4^-}$ dans les deux couples donnés dans l'énoncé."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Définition d'un ampholyte",
+              "content": "$\\mathrm{H_2PO_4^-}$ peut capter un proton $\\mathrm{H^+}$ (base du couple $\\mathrm{H_3PO_4}/\\mathrm{H_2PO_4^-}$) ou céder un proton $\\mathrm{H^+}$ (acide du couple $\\mathrm{H_2PO_4^-}/\\mathrm{HPO_4^{2-}}$) : c'est donc une espèce **amphotère**."
+            }
+          ],
+          "expectedDisplay": "Ampholyte : base dans $\\mathrm{H_3PO_4}/\\mathrm{H_2PO_4^-}$ et acide dans $\\mathrm{H_2PO_4^-}/\\mathrm{HPO_4^{2-}}$. "
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Bilan de matière d'une réaction avec $\\mathrm{H_2PO_4^-}$",
+          "prompt": "On mélange $n_1 = 2{,}5\\ \\mathrm{mmol}$ d'éthylamine $\\mathrm{C_2H_5NH_2}$ avec $n_2 = 4{,}0\\ \\mathrm{mmol}$ d'ions $\\mathrm{H_2PO_4^-}$ selon la réaction supposée totale $\\mathrm{H_2PO_4^-} + \\mathrm{C_2H_5NH_2} \\to \\mathrm{HPO_4^{2-}} + \\mathrm{C_2H_5NH_3^+}$. Calculer la quantité de matière restante d'ions $\\mathrm{H_2PO_4^-}$ à l'état final (en $\\mathrm{mmol}$).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1.5",
+          "expectedNumeric": 1.5,
+          "tolerance": 0.05,
+          "unit": "mmol",
+          "keyboardPreset": "physique",
+          "hints": [
+            "La stœchiométrie est $1:1$ : identifie le réactif limitant entre $2{,}5\\ \\mathrm{mmol}$ et $4{,}0\\ \\mathrm{mmol}$.",
+            "$n_f(\\mathrm{H_2PO_4^-}) = n_2 - x_{\\max}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Réactif limitant et avancement maximal",
+              "content": "La stœchiométrie étant $1:1$ et $n_1 = 2{,}5\\ \\mathrm{mmol} < n_2 = 4{,}0\\ \\mathrm{mmol}$, l'éthylamine est le réactif limitant et $x_{\\max} = 2{,}5\\ \\mathrm{mmol}$."
+            },
+            {
+              "title": "Quantité restante",
+              "content": "$n_f(\\mathrm{H_2PO_4^-}) = 4{,}0 - 2{,}5 = 1{,}5\\ \\mathrm{mmol}$."
+            }
+          ],
+          "expectedDisplay": "$n_f(\\mathrm{H_2PO_4^-}) = 1{,}5\\ \\mathrm{mmol}$"
+        }
+      ]
     }
   ]
 }

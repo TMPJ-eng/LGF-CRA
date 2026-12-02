@@ -405,6 +405,261 @@
           "expectedDisplay": "Mesure **compatible** avec l'étiquette ($z \\approx 0{,}49 < 2$)."
         }
       ]
+    },
+    {
+      "id": "mca-ex-detartrant-colorimetrique",
+      "title": "Titrage colorimétrique d'un détartrant à l'acide lactique",
+      "notion": "Titrage colorimétrique, dilution, choix de l'indicateur et titre massique",
+      "difficulty": "bac",
+      "estimatedMinutes": 25,
+      "isAnnale": false,
+      "reflexeCle": "Pour un titrage colorimétrique : choisis l'indicateur dont la zone de virage **encadre** $\\mathrm{pH}_E$, applique $c_1 V_1 = c_B V_E$, multiplie par le facteur de dilution $F$ pour remonter à $c_0$, puis calcule le titre massique $w = \\dfrac{c_0 \\cdot M}{\\rho} \\times 100$.",
+      "context": "On souhaite vérifier le titre massique en acide lactique ($\\mathrm{C_3H_6O_3}$, monoacide noté $\\mathrm{HA}$, $M = 90{,}1\\ \\mathrm{g\\cdot mol^{-1}}$) indiqué sur un détartrant liquide commercial $S_0$ : $w_{\\text{étiq}} = 15{,}0\\,\\%$, de masse volumique $\\rho = 1{,}06 \\times 10^3\\ \\mathrm{g\\cdot L^{-1}}$.\nOn dilue d'abord $S_0$ d'un facteur $F = 20$ pour préparer $100{,}0\\ \\mathrm{mL}$ d'une solution $S_1$. On prélève ensuite $V_1 = 20{,}0\\ \\mathrm{mL}$ de $S_1$ que l'on titre par une solution de soude ($\\mathrm{Na^+ + HO^-}$) de concentration $c_B = 0{,}100\\ \\mathrm{mol\\cdot L^{-1}}$ en présence d'un indicateur coloré approprié.\nLe changement de couleur net est obtenu pour $V_E = 17{,}6\\ \\mathrm{mL}$. À l'équivalence, le pH de la solution vaut $\\mathrm{pH}_E = 8{,}3$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Équation support et protocole de dilution",
+          "prompt": "Écrire sur feuille l'équation de la réaction support du titrage entre l'acide lactique $\\mathrm{HA}$ et les ions hydroxyde $\\mathrm{HO^-}$, puis préciser la verrerie jaugée utilisée pour préparer $100{,}0\\ \\mathrm{mL}$ de $S_1$ diluée $20$ fois.",
+          "inputMode": "self-eval",
+          "hints": [
+            "L'acide lactique $\\mathrm{HA}$ cède un proton $\\mathrm{H^+}$ à $\\mathrm{HO^-}$ pour former sa base conjuguée $\\mathrm{A^-}$ et $\\mathrm{H_2O}$.",
+            "Pour $F = 20$ et $V_{\\text{fiole}} = 100{,}0\\ \\mathrm{mL}$, calcule $V_0 = \\dfrac{100{,}0}{20}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Équation support du titrage",
+              "content": "$\\mathrm{HA}_{(aq)} + \\mathrm{HO^-}_{(aq)} \\longrightarrow \\mathrm{A^-}_{(aq)} + \\mathrm{H_2O}_{(\\ell)}$ (réaction rapide, totale et unique)."
+            },
+            {
+              "title": "Protocole de dilution ($F = 20$)",
+              "content": "$V_0 = \\dfrac{100{,}0}{20} = 5{,}0\\ \\mathrm{mL}$ prélevés à la **pipette jaugée de $5{,}0\\ \\mathrm{mL}$** et introduits dans une **fiole jaugée de $100{,}0\\ \\mathrm{mL}$** complétée à l'eau distillée jusqu'au trait de jauge."
+            }
+          ],
+          "expectedDisplay": "$\\mathrm{HA} + \\mathrm{HO^-} \\to \\mathrm{A^-} + \\mathrm{H_2O}$ ; pipette jaugée $5{,}0\\ \\mathrm{mL}$ + fiole jaugée $100{,}0\\ \\mathrm{mL}$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Choix de l'indicateur coloré",
+          "prompt": "Sachant que le pH à l'équivalence vaut $\\mathrm{pH}_E = 8{,}3$, quel indicateur coloré doit-on choisir pour repérer l'équivalence ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Phénolphtaléine (zone de virage $8{,}2\\text{–}10{,}0$, incolore $\\to$ rose-violet)",
+            "Bleu de bromothymol (zone de virage $6{,}0\\text{–}7{,}6$, jaune $\\to$ bleu)",
+            "Rouge de méthyle (zone de virage $4{,}2\\text{–}6{,}2$, rouge $\\to$ jaune)",
+            "Hélianthine (zone de virage $3{,}1\\text{–}4{,}4$, rouge $\\to$ jaune)"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "La zone de virage de l'indicateur doit contenir $\\mathrm{pH}_E = 8{,}3$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Critère de choix de l'indicateur",
+              "content": "On vérifie $8{,}2 < 8{,}3 < 10{,}0$ : seule la **phénolphtaléine** possède une zone de virage qui encadre $\\mathrm{pH}_E = 8{,}3$ (passage d'incolore à rose persistant à la goutte près)."
+            }
+          ],
+          "expectedDisplay": "**Phénolphtaléine** ($8{,}2\\text{–}10{,}0$)."
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Concentration $c_1$ de la solution diluée $S_1$",
+          "prompt": "Calculer la concentration molaire $c_1$ en acide lactique de la solution diluée $S_1$, en $\\mathrm{mol\\cdot L^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.088",
+          "expectedNumeric": 0.088,
+          "tolerance": 0.002,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "À l'équivalence (stœchiométrie $1:1$) : $c_1 V_1 = c_B V_E \\implies c_1 = \\dfrac{0{,}100 \\times 17{,}6}{20{,}0}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Relation à l'équivalence",
+              "content": "$c_1 = \\dfrac{c_B \\cdot V_E}{V_1} = \\dfrac{0{,}100 \\times 17{,}6}{20{,}0} = 8{,}80 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$ ($0{,}088\\ \\mathrm{mol\\cdot L^{-1}}$)."
+            }
+          ],
+          "expectedDisplay": "$c_1 = 8{,}80 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Concentration $c_0$ du détartrant commercial $S_0$",
+          "prompt": "En déduire la concentration molaire $c_0$ en acide lactique du détartrant commercial $S_0$, en $\\mathrm{mol\\cdot L^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1.76",
+          "expectedNumeric": 1.76,
+          "tolerance": 0.03,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "La solution commerciale a été diluée d'un facteur $F = 20$ : $c_0 = 20 \\times c_1$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Facteur de dilution",
+              "content": "$c_0 = F \\cdot c_1 = 20 \\times 0{,}0880 = 1{,}76\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$c_0 = 1{,}76\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Titre massique $w$ du détartrant",
+          "prompt": "Calculer le titre massique (pourcentage en masse) $w$ en acide lactique dans le détartrant commercial $S_0$, en $\\%$ (arrondi à $0{,}1\\,\\%$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "15.0",
+          "expectedNumeric": 14.96,
+          "tolerance": 0.2,
+          "unit": "%",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule d'abord la concentration en masse $C_m = c_0 \\cdot M = 1{,}76 \\times 90{,}1\\ \\mathrm{g\\cdot L^{-1}}$.",
+            "Divise par la masse volumique $\\rho = 1{,}06 \\times 10^3\\ \\mathrm{g\\cdot L^{-1}}$ et multiplie par $100$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Concentration en masse",
+              "content": "$C_m = c_0 \\cdot M = 1{,}76 \\times 90{,}1 \\approx 158{,}6\\ \\mathrm{g\\cdot L^{-1}}$."
+            },
+            {
+              "title": "Titre massique $w$",
+              "content": "$w = \\dfrac{C_m}{\\rho} \\times 100 = \\dfrac{158{,}6}{1060} \\times 100 \\approx 14{,}96\\,\\% \\approx 15{,}0\\,\\%$, en parfait accord avec l'étiquette ($15{,}0\\,\\%$)."
+            }
+          ],
+          "expectedDisplay": "$w \\approx 15{,}0\\,\\%$ (conforme à l'étiquette)."
+        }
+      ]
+    },
+    {
+      "id": "mca-ex-conductimetrie-v",
+      "title": "Titrage conductimétrique en « V » d'un acide fort par une base forte",
+      "notion": "Titrage conductimétrique, courbe en V, bilan ionique et conductivité à l'équivalence",
+      "difficulty": "moyen",
+      "estimatedMinutes": 20,
+      "isAnnale": false,
+      "reflexeCle": "Lors du titrage de $\\mathrm{H_3O^+}$ par $\\mathrm{HO^-}$, la courbe $\\sigma(V_B)$ a une forme de « V » : avant $V_E$, $\\mathrm{H_3O^+}$ ($\\lambda = 35{,}0$, très conducteur) est remplacé par $\\mathrm{Na^+}$ ($\\lambda = 5{,}01$), donc $\\sigma$ chute ; après $V_E$, $\\mathrm{Na^+}$ et $\\mathrm{HO^-}$ ($\\lambda = 19{,}9$) s'accumulent, donc $\\sigma$ remonte.",
+      "context": "Pour déterminer la concentration molaire $c_A$ d'une solution $S_A$ d'acide chlorhydrique ($\\mathrm{H_3O^+} + \\mathrm{Cl^-}$), on prélève $V_A = 10{,}0\\ \\mathrm{mL}$ de $S_A$, on ajoute $V_{\\text{eau}} = 200\\ \\mathrm{mL}$ d'eau distillée dans un bécher, puis on réalise le titrage conductimétrique par une solution de soude ($\\mathrm{Na^+} + \\mathrm{HO^-}$) de concentration $c_B = 0{,}100\\ \\mathrm{mol\\cdot L^{-1}}$.\nLa courbe $\\sigma = f(V_B)$ présente une allure en « V » formée de deux demi-droites qui se coupent au point équivalent d'abscisse $V_E = 12{,}5\\ \\mathrm{mL}$.\nDonnées à $25\\,^\\circ\\mathrm{C}$ (en $\\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$) : $\\lambda(\\mathrm{H_3O^+}) = 35{,}0$ ; $\\lambda(\\mathrm{HO^-}) = 19{,}9$ ; $\\lambda(\\mathrm{Cl^-}) = 7{,}63$ ; $\\lambda(\\mathrm{Na^+}) = 5{,}01$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Équation support et rôle de l'ajout d'eau distillée",
+          "prompt": "Écrire sur feuille l'équation support du titrage (en précisant les ions spectateurs) et expliquer pourquoi on ajoute un grand volume d'eau distillée ($200\\ \\mathrm{mL}$) dans le bécher avant le titrage.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Les ions $\\mathrm{Cl^-}$ et $\\mathrm{Na^+}$ ne réagissent pas : ils sont spectateurs.",
+            "L'eau distillée rend négligeable l'effet de la dilution due aux ajouts de burette ($V_{\\text{tot}} \\approx \\text{cste}$) sans changer $n_A$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Équation et ions spectateurs",
+              "content": "$\\mathrm{H_3O^+}_{(aq)} + \\mathrm{HO^-}_{(aq)} \\longrightarrow 2\\,\\mathrm{H_2O}_{(\\ell)}$. Les ions $\\mathrm{Cl^-}$ et $\\mathrm{Na^+}$ sont spectateurs."
+            },
+            {
+              "title": "Intérêt de l'ajout d'eau distillée",
+              "content": "Ajouter $200\\ \\mathrm{mL}$ d'eau distillée permet d'immerger correctement la cellule conductimétrique et de maintenir le volume total quasi constant pendant le titrage afin d'obtenir deux segments de droites affines ; cela ne modifie pas la quantité de matière $n_A$ à doser ni la valeur de $V_E$."
+            }
+          ],
+          "expectedDisplay": "$\\mathrm{H_3O^+} + \\mathrm{HO^-} \\to 2\\,\\mathrm{H_2O}$ ; l'eau rend la dilution négligeable (droites affines) sans modifier $V_E$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Justification de la décroissance avant $V_E$",
+          "prompt": "Pourquoi la conductivité $\\sigma$ décroît-elle fortement avant l'équivalence ($V_B < V_E$) ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Chaque ion $\\mathrm{H_3O^+}$ ($\\lambda = 35{,}0$) consommé est remplacé par un ion $\\mathrm{Na^+}$ beaucoup moins conducteur ($\\lambda = 5{,}01$), tandis que $[\\mathrm{Cl^-}]$ reste quasi constante",
+            "Les ions $\\mathrm{Cl^-}$ précipitent sous forme solide avant $V_E$",
+            "Les ions $\\mathrm{HO^-}$ s'accumulent en solution dès la première goutte versée",
+            "L'eau formée consomme les ions $\\mathrm{Na^+}$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Compare $\\lambda(\\mathrm{H_3O^+}) = 35{,}0$ et $\\lambda(\\mathrm{Na^+}) = 5{,}01$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Bilan ionique avant $V_E$",
+              "content": "Pour chaque mole de $\\mathrm{HO^-}$ versée, $1\\ \\mathrm{mol}$ de $\\mathrm{H_3O^+}$ disparaît et $1\\ \\mathrm{mol}$ de $\\mathrm{Na^+}$ apparaît. Comme $\\lambda(\\mathrm{Na^+}) - \\lambda(\\mathrm{H_3O^+}) = 5{,}01 - 35{,}0 = -30{,}0\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}} < 0$, $\\sigma$ diminue fortement."
+            }
+          ],
+          "expectedDisplay": "Remplacement de $\\mathrm{H_3O^+}$ ($35{,}0$) par $\\mathrm{Na^+}$ ($5{,}01$) : $\\sigma$ décroît fortement."
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Justification de la croissance après $V_E$ et asymétrie du « V »",
+          "prompt": "Pourquoi la conductivité $\\sigma$ croît-elle après l'équivalence ($V_B > V_E$) avec une pente (en valeur absolue) légèrement plus faible que la pente de descente avant $V_E$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Après $V_E$, les ions $\\mathrm{Na^+}$ et $\\mathrm{HO^-}$ s'accumulent ($\\lambda_{\\mathrm{Na^+}} + \\lambda_{\\mathrm{HO^-}} = 24{,}9$), ce qui reste inférieur en valeur absolue à la perte avant $V_E$ ($|\\lambda_{\\mathrm{Na^+}} - \\lambda_{\\mathrm{H_3O^+}}| = 30{,}0$)",
+            "Après $V_E$, seuls les ions $\\mathrm{Na^+}$ sont ajoutés",
+            "Après $V_E$, les ions $\\mathrm{H_3O^+}$ réapparaissent en excès",
+            "Parce que $\\lambda(\\mathrm{HO^-}) > \\lambda(\\mathrm{H_3O^+})$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Compare $\\lambda(\\mathrm{Na^+}) + \\lambda(\\mathrm{HO^-}) = 5{,}01 + 19{,}9 = 24{,}9$ avec $|5{,}01 - 35{,}0| = 30{,}0$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Bilan ionique après $V_E$",
+              "content": "Une fois tous les $\\mathrm{H_3O^+}$ consommés, les ions $\\mathrm{Na^+}$ et $\\mathrm{HO^-}$ versés s'accumulent : la pente est proportionnelle à $\\lambda(\\mathrm{Na^+}) + \\lambda(\\mathrm{HO^-}) = 24{,}9\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}} > 0$, légèrement inférieure en valeur absolue à $30{,}0\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "Excès de $\\mathrm{Na^+}$ et $\\mathrm{HO^-}$ ($+24{,}9$), de pente absolue inférieure à la descente ($-30{,}0$)."
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Détermination de la concentration $c_A$",
+          "prompt": "À partir du volume équivalent $V_E = 12{,}5\\ \\mathrm{mL}$, calculer la concentration molaire $c_A$ de la solution d'acide chlorhydrique $S_A$, en $\\mathrm{mol\\cdot L^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.125",
+          "expectedNumeric": 0.125,
+          "tolerance": 0.002,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Stœchiométrie $1:1$ : $c_A V_A = c_B V_E \\implies c_A = \\dfrac{0{,}100 \\times 12{,}5}{10{,}0}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Relation à l'équivalence",
+              "content": "$c_A = \\dfrac{c_B \\cdot V_E}{V_A} = \\dfrac{0{,}100 \\times 12{,}5}{10{,}0} = 0{,}125\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$c_A = 0{,}125\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Conductivité minimale $\\sigma_E$ à l'équivalence",
+          "prompt": "À l'équivalence ($V_{\\text{tot}} = 200 + 10{,}0 + 12{,}5 = 222{,}5\\ \\mathrm{mL}$), seuls les ions spectateurs $\\mathrm{Na^+}$ et $\\mathrm{Cl^-}$ contribuent à la conductivité. Calculer la conductivité minimale $\\sigma_E$ en $\\mathrm{mS\\cdot m^{-1}}$ (arrondie à $0{,}1$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "71.0",
+          "expectedNumeric": 71.0,
+          "tolerance": 1.5,
+          "unit": "mS/m",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule $n_E = c_A V_A = 1{,}25 \\times 10^{-3}\\ \\mathrm{mol}$, puis $[\\mathrm{Na^+}]_E = [\\mathrm{Cl^-}]_E = \\dfrac{n_E}{V_{\\text{tot}}}$ en $\\mathrm{mol\\cdot m^{-3}}$ ($V_{\\text{tot}} = 2{,}225 \\times 10^{-4}\\ \\mathrm{m^3}$).",
+            "Applique Kohlrausch : $\\sigma_E = (\\lambda_{\\mathrm{Na^+}} + \\lambda_{\\mathrm{Cl^-}}) \\times [\\mathrm{Na^+}]_E$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Concentration des ions spectateurs à l'équivalence",
+              "content": "$n(\\mathrm{Na^+})_E = n(\\mathrm{Cl^-})_E = c_A V_A = 1{,}25 \\times 10^{-3}\\ \\mathrm{mol}$.\nDans $V_{\\text{tot}} = 222{,}5\\ \\mathrm{mL} = 2{,}225 \\times 10^{-4}\\ \\mathrm{m^3}$, on obtient $[\\mathrm{Na^+}]_E = [\\mathrm{Cl^-}]_E = \\dfrac{1{,}25 \\times 10^{-3}}{2{,}225 \\times 10^{-4}} \\approx 5{,}62\\ \\mathrm{mol\\cdot m^{-3}}$."
+            },
+            {
+              "title": "Calcul de $\\sigma_E$",
+              "content": "$\\sigma_E = (5{,}01 + 7{,}63) \\times 5{,}618 = 12{,}64 \\times 5{,}618 \\approx 71{,}0\\ \\mathrm{mS\\cdot m^{-1}}$ (conductivité non nulle au minimum du « V »)."
+            }
+          ],
+          "expectedDisplay": "$\\sigma_E \\approx 71{,}0\\ \\mathrm{mS\\cdot m^{-1}}$"
+        }
+      ]
     }
   ]
 }

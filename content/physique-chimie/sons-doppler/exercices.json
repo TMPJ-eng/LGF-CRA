@@ -607,6 +607,255 @@
           "expectedDisplay": "$v_{\\text{seuil}} \\approx 93{,}5\\ \\mathrm{km\\cdot h^{-1}}$"
         }
       ]
+    },
+    {
+      "id": "dop-ex-echographie-sang",
+      "title": "Échographie Doppler d’une artère carotide : double effet Doppler et détection de sténose",
+      "notion": "Effet Doppler par réflexion sur cible mobile (échographie médicale)",
+      "difficulty": "bac",
+      "estimatedMinutes": 20,
+      "isAnnale": false,
+      "reflexeCle": "En échographie Doppler, l’onde subit un double décalage (aller vers les globules rouges, puis retour vers la sonde) projeté sur l’axe du faisceau : $\\Delta f = \\dfrac{2 f_E v \\cos\\theta}{c}$ (pour $v \\ll c$).",
+      "context": "Une sonde échographique émet des ondes ultrasonores de fréquence $f_E = 5{,}00\\ \\mathrm{MHz}$ en direction des globules rouges qui circulent dans une artère carotide à la vitesse $v$ en s’approchant de la sonde. L’axe du faisceau ultrasonore fait un angle $\\theta = 45{,}0^\\circ$ avec l’axe de l’artère. La célérité des ultrasons dans le sang vaut $c = 1\\,570\\ \\mathrm{m\\cdot s^{-1}}$. La sonde mesure un décalage Doppler $\\Delta f = f_R - f_E = +6{,}75\\ \\mathrm{kHz}$. On rappelle que pour une artère carotide saine, $v \\le 1{,}0\\ \\mathrm{m\\cdot s^{-1}}$, et qu’au-delà de $1{,}2\\ \\mathrm{m\\cdot s^{-1}}$ une sténose (rétrécissement artériel) est suspectée.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Signe du décalage Doppler",
+          "prompt": "Pourquoi la fréquence reçue $f_R$ par la sonde après réflexion sur les globules rouges est-elle supérieure à la fréquence émise $f_E$ ($\\Delta f > 0$) ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Les globules rouges s’approchent de la sonde : les fronts d’onde sont comprimés et la fréquence perçue augmente",
+            "Les ultrasons changent de célérité $c$ en se réfléchissant sur les globules rouges",
+            "Les globules rouges s’éloignent de la sonde : les fronts d’onde sont étirés",
+            "La fréquence reçue est toujours supérieure à la fréquence émise par réflexion"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Rapprochement émetteur-récepteur $\\implies$ période reçue plus courte $\\implies$ fréquence reçue plus grande."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Sens de l’effet Doppler",
+              "content": "Les globules rouges se rapprochant de la sonde, la distance parcourue entre deux fronts d’onde diminue : la fréquence reçue $f_R$ est donc supérieure à $f_E$ ($\\Delta f = f_R - f_E > 0$)."
+            }
+          ],
+          "expectedDisplay": "$f_R > f_E$ ($\\Delta f > 0$) car les globules rouges s’approchent de la sonde."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Longueur d’onde des ultrasons dans le sang",
+          "prompt": "Calculer la longueur d’onde $\\lambda$ des ultrasons émis dans le sang (en $\\mathrm{mm}$, à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.314",
+          "expectedNumeric": 0.314,
+          "tolerance": 0.02,
+          "unit": "mm",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Utilise $\\lambda = \\dfrac{c}{f_E}$ avec $c = 1\\,570\\ \\mathrm{m\\cdot s^{-1}}$ et $f_E = 5{,}00 \\times 10^6\\ \\mathrm{Hz}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de la longueur d’onde",
+              "content": "$\\lambda = \\dfrac{1\\,570}{5{,}00 \\times 10^6} = 3{,}14 \\times 10^{-4}\\ \\mathrm{m} = 0{,}314\\ \\mathrm{mm}$."
+            }
+          ],
+          "expectedDisplay": "$\\lambda = 0{,}314\\ \\mathrm{mm}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Justification du facteur 2 et de cos(θ)",
+          "prompt": "Expliquer qualitativement pourquoi la relation du décalage Doppler $\\Delta f = \\dfrac{2 f_E v \\cos\\theta}{c}$ fait apparaître à la fois un facteur $2$ et le facteur $\\cos\\theta$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Décompose le trajet en deux étapes : sonde $\\to$ globules rouges (récepteur mobile), puis globules rouges (émetteur mobile) $\\to$ sonde.",
+            "Seule la composante radiale de $\\overrightarrow{v}$ le long de l’axe du faisceau contribue à l’effet Doppler."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Facteur 2 (double effet Doppler)",
+              "content": "Les globules rouges jouent d’abord le rôle de récepteur mobile (premier décalage $+\\Delta f_1$), puis réémettent l’onde vers la sonde fixe en jouant le rôle d’émetteur mobile (second décalage $+\\Delta f_1$), ce qui double le décalage total."
+            },
+            {
+              "title": "Facteur $\\cos\\theta$",
+              "content": "Seule la composante de la vitesse portée par l’axe de propagation du faisceau ultrasonore modifie la distance sonde-globules : $v_{\\text{radiale}} = v\\cos\\theta$."
+            }
+          ],
+          "expectedDisplay": "Facteur $2$ : double effet Doppler (aller + retour) ; facteur $\\cos\\theta$ : projection radiale $v\\cos\\theta$."
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Vitesse d’écoulement du sang",
+          "prompt": "À partir de $\\Delta f = \\dfrac{2 f_E v \\cos\\theta}{c}$, calculer la vitesse $v$ du sang dans cette artère (en $\\mathrm{m\\cdot s^{-1}}$, à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1.50",
+          "expectedNumeric": 1.5,
+          "tolerance": 0.02,
+          "unit": "m·s⁻¹",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Isole $v = \\dfrac{c\\,\\Delta f}{2 f_E \\cos\\theta}$ en convertissant $\\Delta f = 6{,}75 \\times 10^3\\ \\mathrm{Hz}$ et $f_E = 5{,}00 \\times 10^6\\ \\mathrm{Hz}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Expression littérale et AN",
+              "content": "$v = \\dfrac{c\\,\\Delta f}{2 f_E \\cos\\theta} = \\dfrac{1\\,570 \\times 6{,}75 \\times 10^3}{2 \\times 5{,}00 \\times 10^6 \\times \\cos(45{,}0^\\circ)} = \\dfrac{1{,}060 \\times 10^7}{7{,}071 \\times 10^6} \\approx 1{,}50\\ \\mathrm{m\\cdot s^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$v = 1{,}50\\ \\mathrm{m\\cdot s^{-1}}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Diagnostic médical (détection de sténose)",
+          "prompt": "Au vu de la vitesse mesurée $v = 1{,}50\\ \\mathrm{m\\cdot s^{-1}}$ et des seuils médicaux donnés dans l’énoncé, quelle conclusion doit formuler le médecin ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Comme $v = 1{,}50\\ \\mathrm{m\\cdot s^{-1}} > 1{,}2\\ \\mathrm{m\\cdot s^{-1}}$, le sang est accéléré par un rétrécissement : une sténose est suspectée",
+            "L’artère est parfaitement saine car $v < c$",
+            "Le sang s’écoule à contre-sens dans l’artère car $\\Delta f > 0$",
+            "La mesure est invalide car la condition $v \\ll c$ n’est pas vérifiée"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Compare $v = 1{,}50\\ \\mathrm{m\\cdot s^{-1}}$ au seuil de suspicion de sténose ($1{,}2\\ \\mathrm{m\\cdot s^{-1}}$) et vérifie que $v/c \\approx 10^{-3} \\ll 1$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Interprétation clinique",
+              "content": "On a bien $v \\ll c$ ($1{,}50 \\ll 1\\,570\\ \\mathrm{m\\cdot s^{-1}}$), donc la formule est valide. Comme $v = 1{,}50\\ \\mathrm{m\\cdot s^{-1}} > 1{,}2\\ \\mathrm{m\\cdot s^{-1}}$, une sténose est suspectée (par conservation du débit, un rétrécissement de section accélère l’écoulement)."
+            }
+          ],
+          "expectedDisplay": "Sténose suspectée ($v = 1{,}50\\ \\mathrm{m\\cdot s^{-1}} > 1{,}2\\ \\mathrm{m\\cdot s^{-1}}$)."
+        }
+      ]
+    },
+    {
+      "id": "dop-ex-addition-sources",
+      "title": "Addition de deux machines industrielles : intensités sonores, règles +3/+10 dB et protection auditive",
+      "notion": "Addition d’intensités sonores, niveau sonore et atténuation",
+      "difficulty": "facile",
+      "estimatedMinutes": 20,
+      "isAnnale": false,
+      "reflexeCle": "Les niveaux en décibels ne s’additionnent jamais : on additionne toujours les intensités sonores $I_{\\text{tot}} = I_1 + I_2$ avec $I = I_0 \\cdot 10^{L/10}$, puis on recalcule $L_{\\text{tot}} = 10\\log(I_{\\text{tot}}/I_0)$.",
+      "context": "Dans un atelier industriel, un opérateur travaille à proximité de deux machines indépendantes : la machine 1 produit seule un niveau d’intensité sonore $L_1 = 82{,}0\\ \\mathrm{dB}$ et la machine 2 produit seule un niveau $L_2 = 76{,}0\\ \\mathrm{dB}$. On donne le seuil d’audibilité $I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$. La réglementation impose le port de protections auditives dès $80\\ \\mathrm{dB}$ pour une journée de $8\\ \\mathrm{h}$. L’opérateur porte des bouchons d’oreilles assurant une atténuation $A = 24{,}0\\ \\mathrm{dB}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Règle d’addition des sources sonores",
+          "prompt": "Lorsque les deux machines fonctionnent simultanément, quelle affirmation est exacte concernant le niveau sonore total $L_{\\text{tot}}$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "$I_{\\text{tot}} = I_1 + I_2$, donc $L_{\\text{tot}}$ est légèrement supérieur à $82{,}0\\ \\mathrm{dB}$ (et strictement inférieur à $85{,}0\\ \\mathrm{dB}$)",
+            "$L_{\\text{tot}} = L_1 + L_2 = 158{,}0\\ \\mathrm{dB}$",
+            "$L_{\\text{tot}} = \\dfrac{L_1 + L_2}{2} = 79{,}0\\ \\mathrm{dB}$",
+            "$L_{\\text{tot}} = L_1 + 3{,}0 = 85{,}0\\ \\mathrm{dB}$ car il y a deux sources"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Doubler une source identique ajoute $+3{,}0\\ \\mathrm{dB}$ ($82 + 3 = 85\\ \\mathrm{dB}$). Ici la seconde source est moins intense ($76 < 82\\ \\mathrm{dB}$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Encadrement physique",
+              "content": "On additionne les intensités : $I_{\\text{tot}} = I_1 + I_2$. Comme $I_2 < I_1$, on a $I_1 < I_{\\text{tot}} < 2 I_1$, donc $82{,}0\\ \\mathrm{dB} < L_{\\text{tot}} < 85{,}0\\ \\mathrm{dB}$."
+            }
+          ],
+          "expectedDisplay": "$I_{\\text{tot}} = I_1 + I_2$ et $82{,}0\\ \\mathrm{dB} < L_{\\text{tot}} < 85{,}0\\ \\mathrm{dB}$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Intensité sonore de la machine 1",
+          "prompt": "Calculer l’intensité sonore $I_1$ produite par la machine 1 seule ($L_1 = 82{,}0\\ \\mathrm{dB}$), exprimée en $\\mathrm{mW\\cdot m^{-2}}$ (à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.158",
+          "expectedNumeric": 0.158,
+          "tolerance": 0.02,
+          "unit": "mW·m⁻²",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$I_1 = I_0 \\cdot 10^{L_1/10} = 1{,}0 \\times 10^{-12} \\times 10^{8{,}20}$ en $\\mathrm{W\\cdot m^{-2}}$, puis multiplie par $10^3$ pour convertir en $\\mathrm{mW\\cdot m^{-2}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $I_1$",
+              "content": "$I_1 = 1{,}0 \\times 10^{-12} \\times 10^{8{,}20} = 1{,}585 \\times 10^{-4}\\ \\mathrm{W\\cdot m^{-2}} \\approx 0{,}158\\ \\mathrm{mW\\cdot m^{-2}}$."
+            }
+          ],
+          "expectedDisplay": "$I_1 = 0{,}158\\ \\mathrm{mW\\cdot m^{-2}}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Niveau sonore total des deux machines",
+          "prompt": "Calculer l’intensité $I_2$ de la machine 2 puis en déduire le niveau d’intensité sonore total $L_{\\text{tot}}$ lorsque les deux machines fonctionnent ensemble (en $\\mathrm{dB}$, à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "83.0",
+          "expectedNumeric": 83,
+          "tolerance": 0.01,
+          "unit": "dB",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$I_2 = 1{,}0 \\times 10^{-12} \\times 10^{7{,}60} = 3{,}981 \\times 10^{-5}\\ \\mathrm{W\\cdot m^{-2}}$, puis $L_{\\text{tot}} = 10\\log\\left(\\dfrac{I_1 + I_2}{I_0}\\right)$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Addition des intensités",
+              "content": "$I_2 = 3{,}981 \\times 10^{-5}\\ \\mathrm{W\\cdot m^{-2}}$, d’où $I_{\\text{tot}} = I_1 + I_2 = 1{,}983 \\times 10^{-4}\\ \\mathrm{W\\cdot m^{-2}}$."
+            },
+            {
+              "title": "Niveau sonore total",
+              "content": "$L_{\\text{tot}} = 10\\log\\left(\\dfrac{1{,}983 \\times 10^{-4}}{1{,}0 \\times 10^{-12}}\\right) = 82{,}97 \\approx 83{,}0\\ \\mathrm{dB}$ (la machine 2 n’ajoute que $+1{,}0\\ \\mathrm{dB}$)."
+            }
+          ],
+          "expectedDisplay": "$L_{\\text{tot}} = 83{,}0\\ \\mathrm{dB}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Règles +3 dB et +10 dB pour des sources identiques",
+          "prompt": "Déterminer et justifier le niveau sonore qui serait obtenu si l’atelier comportait : (a) $2$ machines identiques à la machine 1 ($L_1 = 82{,}0\\ \\mathrm{dB}$), puis (b) $10$ machines identiques à la machine 1.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Pour $N$ sources identiques : $I_N = N \\cdot I_1 \\implies L_N = L_1 + 10\\log(N)$.",
+            "Rappelle-toi que $10\\log(2) \\approx 3{,}0\\ \\mathrm{dB}$ et $10\\log(10) = 10{,}0\\ \\mathrm{dB}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Deux machines identiques ($N = 2$)",
+              "content": "$L_{(2)} = L_1 + 10\\log(2) = 82{,}0 + 3{,}0 = 85{,}0\\ \\mathrm{dB}$."
+            },
+            {
+              "title": "Dix machines identiques ($N = 10$)",
+              "content": "$L_{(10)} = L_1 + 10\\log(10) = 82{,}0 + 10{,}0 = 92{,}0\\ \\mathrm{dB}$."
+            }
+          ],
+          "expectedDisplay": "$2$ machines : $85{,}0\\ \\mathrm{dB}$ ($+3\\ \\mathrm{dB}$) ; $10$ machines : $92{,}0\\ \\mathrm{dB}$ ($+10\\ \\mathrm{dB}$)."
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Niveau perçu avec bouchons d’oreilles",
+          "prompt": "Lorsque les deux machines fonctionnent simultanément ($L_{\\text{tot}} = 83{,}0\\ \\mathrm{dB}$) et que l’opérateur porte ses bouchons d’atténuation $A = 24{,}0\\ \\mathrm{dB}$, calculer le niveau sonore perçu $L_{\\text{perçu}}$ (en $\\mathrm{dB}$, à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "59.0",
+          "expectedNumeric": 59,
+          "tolerance": 0.02,
+          "unit": "dB",
+          "keyboardPreset": "physique",
+          "hints": [
+            "L’atténuation par absorption se soustrait directement en décibels : $L_{\\text{perçu}} = L_{\\text{tot}} - A$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul du niveau perçu",
+              "content": "$L_{\\text{perçu}} = L_{\\text{tot}} - A = 83{,}0 - 24{,}0 = 59{,}0\\ \\mathrm{dB} < 80\\ \\mathrm{dB}$ : l’opérateur est parfaitement protégé."
+            }
+          ],
+          "expectedDisplay": "$L_{\\text{perçu}} = 59{,}0\\ \\mathrm{dB}$ (sans danger auditif)"
+        }
+      ]
     }
   ]
 }

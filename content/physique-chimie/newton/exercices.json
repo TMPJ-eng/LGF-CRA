@@ -661,6 +661,259 @@
           "expectedDisplay": "$T \\approx 14{,}1\\ \\mathrm{h}$"
         }
       ]
+    },
+    {
+      "id": "new-ex-pendule-tension",
+      "title": "Pendule simple au passage par la verticale : repère de Frenet, tension du fil et quantité de mouvement",
+      "notion": "Repère de Frenet, tension d’un fil et quantité de mouvement",
+      "difficulty": "moyen",
+      "estimatedMinutes": 20,
+      "isAnnale": false,
+      "reflexeCle": "Au point le plus bas d’un pendule, le vecteur unitaire normal $\\overrightarrow{u}_N$ est dirigé vers le haut (centre $O$ du cercle) : la tension $\\overrightarrow{T}$ doit à la fois compenser le poids $\\overrightarrow{P}$ et fournir l’accélération centripète $v^2/\\ell$, d’où $T = m(g + v^2/\\ell) > P$.",
+      "context": "Un pendule simple est constitué d’une bille métallique de masse $m = 0{,}250\\ \\mathrm{kg}$ suspendue à l’extrémité d’un fil inextensible, de masse négligeable et de longueur $\\ell = 1{,}20\\ \\mathrm{m}$, fixé en un point $O$. On écarte la bille de sa position d’équilibre puis on la lâche. Lors de son passage par la verticale au point le plus bas $B$, sa vitesse vaut $v_B = 2{,}40\\ \\mathrm{m\\cdot s^{-1}}$. Les frottements de l’air sont négligés et on donne $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Bilan des forces et orientation du repère de Frenet en B",
+          "prompt": "Dans le référentiel terrestre supposé galiléen, au passage par le point le plus bas $B$, quelle est l’orientation correcte des forces extérieures et du vecteur unitaire normal $\\overrightarrow{u}_N$ de Frenet ?",
+          "inputMode": "mcq",
+          "choices": [
+            "$\\overrightarrow{P}$ vertical vers le bas, $\\overrightarrow{T}$ vertical vers le haut et $\\overrightarrow{u}_N$ vertical vers le haut (vers $O$)",
+            "$\\overrightarrow{P}$ vertical vers le bas, $\\overrightarrow{T}$ vertical vers le bas et $\\overrightarrow{u}_N$ vertical vers le bas",
+            "$\\overrightarrow{P}$ vertical vers le bas, $\\overrightarrow{T}$ vertical vers le haut et $\\overrightarrow{u}_N$ horizontal dans le sens de $\\overrightarrow{v}_B$",
+            "$\\overrightarrow{P}$ vertical vers le bas, $\\overrightarrow{T}$ tangent à la trajectoire et $\\overrightarrow{u}_N$ vertical vers le haut"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "La trajectoire de la bille est un arc de cercle de centre $O$ (situé au-dessus de $B$) et de rayon $\\ell$.",
+            "Dans le repère de Frenet, $\\overrightarrow{u}_N$ est toujours dirigé vers le centre de courbure de la trajectoire."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Bilan des forces",
+              "content": "Le système {bille} est soumis à son poids $\\overrightarrow{P}$ (vertical vers le bas) et à la tension du fil $\\overrightarrow{T}$ (dirigée le long du fil, donc verticale vers le haut en $B$)."
+            },
+            {
+              "title": "Orientation de $\\overrightarrow{u}_N$",
+              "content": "Le centre de la trajectoire circulaire est le point de fixation $O$ situé à la verticale au-dessus de $B$ : $\\overrightarrow{u}_N$ est donc vertical dirigé vers le haut."
+            }
+          ],
+          "expectedDisplay": "$\\overrightarrow{P}$ vers le bas, $\\overrightarrow{T}$ et $\\overrightarrow{u}_N$ vers le haut (vers $O$)."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Expression littérale de la tension T en B",
+          "prompt": "Rédiger l’application de la deuxième loi de Newton au point $B$ et sa projection sur $\\overrightarrow{u}_N$ afin de démontrer que $T = m\\left(g + \\dfrac{v_B^2}{\\ell}\\right)$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Écris la 2e loi de Newton : $\\overrightarrow{P} + \\overrightarrow{T} = m\\overrightarrow{a}$.",
+            "Projette sur $\\overrightarrow{u}_N$ (vers le haut) : $T - P = m a_N$, avec $a_N = v_B^2 / \\ell$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Deuxième loi de Newton",
+              "content": "Dans le référentiel terrestre galiléen : $\\overrightarrow{P} + \\overrightarrow{T} = m\\overrightarrow{a}$."
+            },
+            {
+              "title": "Projection sur la normale $\\overrightarrow{u}_N$",
+              "content": "Comme $\\overrightarrow{T} = +T\\overrightarrow{u}_N$, $\\overrightarrow{P} = -mg\\overrightarrow{u}_N$ et $a_N = \\dfrac{v_B^2}{\\ell}$, la projection sur $\\overrightarrow{u}_N$ donne $T - mg = m\\dfrac{v_B^2}{\\ell}$, d’où $T = m\\left(g + \\dfrac{v_B^2}{\\ell}\\right)$."
+            }
+          ],
+          "expectedDisplay": "$T = m\\left(g + \\dfrac{v_B^2}{\\ell}\\right)$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Accélération normale au passage par la verticale",
+          "prompt": "Calculer la norme de l’accélération normale $a_N$ de la bille au point $B$ (en $\\mathrm{m\\cdot s^{-2}}$, à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "4.80",
+          "expectedNumeric": 4.8,
+          "tolerance": 0.02,
+          "unit": "m·s⁻²",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Utilise $a_N = \\dfrac{v_B^2}{\\ell}$ avec $v_B = 2{,}40\\ \\mathrm{m\\cdot s^{-1}}$ et $\\ell = 1{,}20\\ \\mathrm{m}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application numérique",
+              "content": "$a_N = \\dfrac{v_B^2}{\\ell} = \\dfrac{2{,}40^2}{1{,}20} = \\dfrac{5{,}76}{1{,}20} = 4{,}80\\ \\mathrm{m\\cdot s^{-2}}$."
+            }
+          ],
+          "expectedDisplay": "$a_N = 4{,}80\\ \\mathrm{m\\cdot s^{-2}}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Valeur de la tension du fil en B",
+          "prompt": "Calculer la valeur $T$ de la tension du fil au point $B$ (en $\\mathrm{N}$, à 3 CS) et la comparer au poids $P$ de la bille.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "3.65",
+          "expectedNumeric": 3.65,
+          "tolerance": 0.02,
+          "unit": "N",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Remplace dans $T = m(g + a_N)$ avec $m = 0{,}250\\ \\mathrm{kg}$, $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$ et $a_N = 4{,}80\\ \\mathrm{m\\cdot s^{-2}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de la tension",
+              "content": "$T = 0{,}250 \\times (9{,}81 + 4{,}80) = 0{,}250 \\times 14{,}61 \\approx 3{,}65\\ \\mathrm{N}$."
+            },
+            {
+              "title": "Comparaison au poids",
+              "content": "Le poids vaut $P = mg = 0{,}250 \\times 9{,}81 = 2{,}45\\ \\mathrm{N}$. On observe bien $T > P$ car le fil doit en plus incurver la trajectoire vers le haut."
+            }
+          ],
+          "expectedDisplay": "$T = 3{,}65\\ \\mathrm{N}$ ($> P = 2{,}45\\ \\mathrm{N}$)"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Norme de la quantité de mouvement en B",
+          "prompt": "Calculer la norme $p_B$ du vecteur quantité de mouvement $\\overrightarrow{p}_B = m\\overrightarrow{v}_B$ de la bille au passage par le point $B$ (en $\\mathrm{kg\\cdot m\\cdot s^{-1}}$, à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.600",
+          "expectedNumeric": 0.6,
+          "tolerance": 0.01,
+          "unit": "kg·m·s⁻¹",
+          "keyboardPreset": "physique",
+          "hints": [
+            "La norme du vecteur quantité de mouvement vaut $p_B = m \\cdot v_B$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de la quantité de mouvement",
+              "content": "$p_B = m v_B = 0{,}250 \\times 2{,}40 = 0{,}600\\ \\mathrm{kg\\cdot m\\cdot s^{-1}}$. Le vecteur $\\overrightarrow{p}_B$ est horizontal, colinéaire et de même sens que $\\overrightarrow{v}_B$."
+            }
+          ],
+          "expectedDisplay": "$p_B = 0{,}600\\ \\mathrm{kg\\cdot m\\cdot s^{-1}}$"
+        }
+      ]
+    },
+    {
+      "id": "new-ex-ascenseur-poids-apparent",
+      "title": "Passager dans un ascenseur : poids apparent, 2e et 3e lois de Newton",
+      "notion": "Deuxième et troisième lois de Newton sur axe vertical",
+      "difficulty": "facile",
+      "estimatedMinutes": 20,
+      "isAnnale": false,
+      "reflexeCle": "Un pèse-personne ne mesure pas le poids $\\overrightarrow{P}$ mais la force pressante exercée par le passager, égale en norme (3e loi de Newton) à la réaction normale $R_N = m(g + a_z)$ sur un axe $(Oz)$ orienté vers le haut.",
+      "context": "Un passager de masse $m = 65{,}0\\ \\mathrm{kg}$ se tient immobile sur un pèse-personne posé au sol d’un ascenseur qui effectue un trajet vers le haut. On choisit un axe vertical $(Oz)$ orienté vers le haut dans le référentiel terrestre supposé galiléen, avec $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$. Le trajet comporte trois phases : phase 1 de démarrage vers le haut d’accélération $a_{1z} = +1{,}50\\ \\mathrm{m\\cdot s^{-2}}$ ; phase 2 à vitesse constante ($a_{2z} = 0$) ; phase 3 de freinage avant l’arrêt de décélération $1{,}20\\ \\mathrm{m\\cdot s^{-2}}$ (soit $a_{3z} = -1{,}20\\ \\mathrm{m\\cdot s^{-2}}$).",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Troisième loi de Newton et grandeur mesurée",
+          "prompt": "Quelle grandeur physique correspond à la force exercée par le passager sur le plateau du pèse-personne, et quelle loi permet de la relier à la réaction normale $\\overrightarrow{R}_N$ du plateau sur le passager ?",
+          "inputMode": "mcq",
+          "choices": [
+            "La 3e loi de Newton impose $\\overrightarrow{F}_{\\text{passager/plateau}} = -\\overrightarrow{R}_N$, donc la balance mesure $R_N$ (qui diffère de $P$ si $a_z \\neq 0$)",
+            "La 1re loi de Newton impose toujours $R_N = P$, quelle que soit l’accélération de l’ascenseur",
+            "La 3e loi de Newton impose $\\overrightarrow{P} = -\\overrightarrow{R}_N$ même pendant les phases d’accélération",
+            "La balance mesure uniquement la norme de l’accélération $a_z$ de la cabine"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Attention à ne pas confondre la 3e loi de Newton (actions réciproques entre deux systèmes distincts : passager et plateau) avec l’équilibre des forces sur un même système ($\\overrightarrow{P} + \\overrightarrow{R}_N = \\overrightarrow{0}$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Principe des actions réciproques",
+              "content": "D’après la 3e loi de Newton, la force $\\overrightarrow{F}_{\\text{passager/plateau}}$ exercée par le passager sur le plateau vérifie $\\overrightarrow{F}_{\\text{passager/plateau}} = -\\overrightarrow{R}_N$, donc $F_{\\text{passager/plateau}} = R_N$."
+            }
+          ],
+          "expectedDisplay": "$\\overrightarrow{F}_{\\text{passager/plateau}} = -\\overrightarrow{R}_N$ (3e loi de Newton) : le pèse-personne mesure $R_N$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Relation générale entre R_N et a_z",
+          "prompt": "En appliquant la deuxième loi de Newton au système {passager} et en projetant sur l’axe $(Oz)$ orienté vers le haut, démontrer que $R_N = m(g + a_z)$ puis justifier les sensations d’alourdissement (phase 1) et d’allègement (phase 3).",
+          "inputMode": "self-eval",
+          "hints": [
+            "Forces sur le passager : $\\overrightarrow{P}$ (selon $-\\overrightarrow{u}_z$) et $\\overrightarrow{R}_N$ (selon $+\\overrightarrow{u}_z$).",
+            "Projette $\\overrightarrow{P} + \\overrightarrow{R}_N = m\\overrightarrow{a}$ sur $(Oz)$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Projection sur $(Oz)$",
+              "content": "La 2e loi de Newton donne $\\overrightarrow{P} + \\overrightarrow{R}_N = m\\overrightarrow{a}$. En projetant sur $(Oz)$ dirigé vers le haut : $R_N - mg = m a_z \\implies R_N = m(g + a_z)$."
+            },
+            {
+              "title": "Interprétation physique",
+              "content": "En phase 1 ($a_{1z} > 0$), $R_N = m(g + a_{1z}) > mg$ : sensation d’alourdissement. En phase 2 ($a_{2z} = 0$), $R_N = mg$. En phase 3 ($a_{3z} < 0$), $R_N = m(g - |a_{3z}|) < mg$ : sensation d’allègement."
+            }
+          ],
+          "expectedDisplay": "$R_N = m(g + a_z)$ : $R_N > P$ en phase 1 et $R_N < P$ en phase 3."
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Réaction normale en phase d’accélération",
+          "prompt": "Calculer la valeur $R_{N1}$ de la réaction normale pendant la phase 1 ($a_{1z} = +1{,}50\\ \\mathrm{m\\cdot s^{-2}}$), en $\\mathrm{N}$ à 3 CS.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "735",
+          "expectedNumeric": 735,
+          "tolerance": 0.02,
+          "unit": "N",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Utilise $R_{N1} = m(g + a_{1z}) = 65{,}0 \\times (9{,}81 + 1{,}50)$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application numérique",
+              "content": "$R_{N1} = 65{,}0 \\times (9{,}81 + 1{,}50) = 65{,}0 \\times 11{,}31 = 735{,}15 \\approx 735\\ \\mathrm{N}$ (contre un poids réel $P = 638\\ \\mathrm{N}$)."
+            }
+          ],
+          "expectedDisplay": "$R_{N1} = 735\\ \\mathrm{N}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Masse apparente affichée par la balance",
+          "prompt": "Le pèse-personne étant étalonné pour afficher $m_{\\text{app}} = R_N / g$, calculer la masse apparente $m_{\\text{app},1}$ affichée pendant la phase 1 (en $\\mathrm{kg}$, à 3 CS).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "74.9",
+          "expectedNumeric": 74.9,
+          "tolerance": 0.02,
+          "unit": "kg",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Divise la valeur non arrondie $R_{N1} = 735{,}15\\ \\mathrm{N}$ par $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de la masse apparente",
+              "content": "$m_{\\text{app},1} = \\dfrac{R_{N1}}{g} = \\dfrac{735{,}15}{9{,}81} \\approx 74{,}9\\ \\mathrm{kg}$, soit près de $10\\ \\mathrm{kg}$ de plus que la masse réelle !"
+            }
+          ],
+          "expectedDisplay": "$m_{\\text{app},1} = 74{,}9\\ \\mathrm{kg}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Réaction normale en phase de freinage",
+          "prompt": "Calculer la valeur $R_{N3}$ de la réaction normale pendant la phase 3 de freinage en montée ($a_{3z} = -1{,}20\\ \\mathrm{m\\cdot s^{-2}}$), en $\\mathrm{N}$ à 3 CS.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "560",
+          "expectedNumeric": 560,
+          "tolerance": 0.02,
+          "unit": "N",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Pendant le freinage en montée, l’accélération est dirigée vers le bas : $R_{N3} = m(g - |a_{3z}|)$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application numérique",
+              "content": "$R_{N3} = 65{,}0 \\times (9{,}81 - 1{,}20) = 65{,}0 \\times 8{,}61 = 559{,}65 \\approx 560\\ \\mathrm{N}$ (soit une masse apparente de $57{,}0\\ \\mathrm{kg}$)."
+            }
+          ],
+          "expectedDisplay": "$R_{N3} = 560\\ \\mathrm{N}$"
+        }
+      ]
     }
   ]
 }

@@ -421,6 +421,256 @@
           "expectedDisplay": "$N = 10$ tranches par jour au maximum."
         }
       ]
+    },
+    {
+      "id": "mpa-ex-kohlrausch-eau",
+      "title": "Dosage conductimétrique d'une solution de chlorure de calcium (loi de Kohlrausch)",
+      "notion": "Loi de Kohlrausch, stœchiométrie 1:2, conversion mol/L → mol/m³ et étalonnage",
+      "difficulty": "moyen",
+      "estimatedMinutes": 20,
+      "isAnnale": false,
+      "reflexeCle": "Pour un sel de formule $\\mathrm{CaCl_2}$, la dissolution libère **deux** ions $\\mathrm{Cl^-}$ pour un ion $\\mathrm{Ca^{2+}}$ : $\\sigma = (\\lambda_{\\mathrm{Ca^{2+}}} + 2\\lambda_{\\mathrm{Cl^-}})\\,c$. Toujours convertir $c$ entre $\\mathrm{mol\\cdot L^{-1}}$ et $\\mathrm{mol\\cdot m^{-3}}$ ($1\\ \\mathrm{mol\\cdot L^{-1}} = 10^3\\ \\mathrm{mol\\cdot m^{-3}}$) et ne jamais oublier le facteur de dilution $F$.",
+      "context": "Pour contrôler la teneur en chlorure de calcium $\\mathrm{CaCl_2}$ d'une eau minérale enrichie (solution $S_0$), on la dilue d'un facteur $F = 5$ pour obtenir une solution $S_{\\text{dil}}$ afin de rester dans le domaine de validité de la loi de Kohlrausch.\nOn trace une droite d'étalonnage $\\sigma = k \\cdot c$ à l'aide de solutions étalons de $\\mathrm{CaCl_2}$ : la modélisation linéaire donne $\\sigma = 27{,}2 \\times c$ (avec $\\sigma$ en $\\mathrm{mS\\cdot m^{-1}}$ et $c$ en $\\mathrm{mol\\cdot m^{-3}}$).\nPour la solution diluée $S_{\\text{dil}}$, le conductimètre mesure $\\sigma_{\\text{dil}} = 68{,}0\\ \\mathrm{mS\\cdot m^{-1}}$.\nDonnées à $25\\,^\\circ\\mathrm{C}$ : $\\lambda(\\mathrm{Ca^{2+}}) = 11{,}90\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$ ; $\\lambda(\\mathrm{Cl^-}) = 7{,}63\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Équation de dissolution et loi de Kohlrausch",
+          "prompt": "Écrire sur feuille l'équation de dissolution du chlorure de calcium $\\mathrm{CaCl_2}_{(s)}$ dans l'eau, puis exprimer la conductivité $\\sigma$ en fonction de la concentration en soluté apporté $c$, de $\\lambda(\\mathrm{Ca^{2+}})$ et de $\\lambda(\\mathrm{Cl^-})$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Attention à la stœchiométrie : $1\\ \\mathrm{mol}$ de $\\mathrm{CaCl_2}$ libère $1\\ \\mathrm{mol}$ de $\\mathrm{Ca^{2+}}$ et $2\\ \\mathrm{mol}$ de $\\mathrm{Cl^-}$.",
+            "On a donc $[\\mathrm{Ca^{2+}}] = c$ et $[\\mathrm{Cl^-}] = 2c$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Équation de dissolution",
+              "content": "$\\mathrm{CaCl_2}_{(s)} \\xrightarrow{\\mathrm{H_2O}} \\mathrm{Ca^{2+}}_{(aq)} + 2\\,\\mathrm{Cl^-}_{(aq)}$, d'où $[\\mathrm{Ca^{2+}}] = c$ et $[\\mathrm{Cl^-}] = 2c$."
+            },
+            {
+              "title": "Expression de la conductivité",
+              "content": "D'après la loi de Kohlrausch : $\\sigma = \\lambda(\\mathrm{Ca^{2+}})[\\mathrm{Ca^{2+}}] + \\lambda(\\mathrm{Cl^-})[\\mathrm{Cl^-}] = \\big(\\lambda(\\mathrm{Ca^{2+}}) + 2\\,\\lambda(\\mathrm{Cl^-})\\big)\\,c$."
+            }
+          ],
+          "expectedDisplay": "$\\sigma = \\big(\\lambda(\\mathrm{Ca^{2+}}) + 2\\,\\lambda(\\mathrm{Cl^-})\\big)\\,c$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Coefficient directeur théorique $k_{\\text{th}}$",
+          "prompt": "Calculer la valeur théorique $k_{\\text{th}} = \\lambda(\\mathrm{Ca^{2+}}) + 2\\,\\lambda(\\mathrm{Cl^-})$ du coefficient directeur de la droite $\\sigma = k \\cdot c$, en $\\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "27.16",
+          "expectedNumeric": 27.16,
+          "tolerance": 0.1,
+          "unit": "mS·m²/mol",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Remplace par $\\lambda(\\mathrm{Ca^{2+}}) = 11{,}90$ et $\\lambda(\\mathrm{Cl^-}) = 7{,}63$ sans oublier le facteur $2$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $k_{\\text{th}}$",
+              "content": "$k_{\\text{th}} = 11{,}90 + 2 \\times 7{,}63 = 11{,}90 + 15{,}26 = 27{,}16\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$, en excellent accord avec la pente expérimentale $27{,}2\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$k_{\\text{th}} = 27{,}16\\ \\mathrm{mS\\cdot m^2\\cdot mol^{-1}}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Concentration $c_{\\text{dil}}$ en $\\mathrm{mol\\cdot m^{-3}}$",
+          "prompt": "À partir de la droite d'étalonnage $\\sigma = 27{,}2 \\times c$ et de $\\sigma_{\\text{dil}} = 68{,}0\\ \\mathrm{mS\\cdot m^{-1}}$, calculer la concentration $c_{\\text{dil}}$ de la solution diluée en $\\mathrm{mol\\cdot m^{-3}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2.50",
+          "expectedNumeric": 2.5,
+          "tolerance": 0.05,
+          "unit": "mol/m³",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Utilise $c_{\\text{dil}} = \\dfrac{\\sigma_{\\text{dil}}}{27{,}2} = \\dfrac{68{,}0}{27{,}2}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Exploitation de la droite d'étalonnage",
+              "content": "$c_{\\text{dil}} = \\dfrac{68{,}0}{27{,}2} = 2{,}50\\ \\mathrm{mol\\cdot m^{-3}}$."
+            }
+          ],
+          "expectedDisplay": "$c_{\\text{dil}} = 2{,}50\\ \\mathrm{mol\\cdot m^{-3}}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Conversion en $\\mathrm{mol\\cdot L^{-1}}$ et concentration $c_0$ de l'eau initiale",
+          "prompt": "Convertir $c_{\\text{dil}}$ en $\\mathrm{mol\\cdot L^{-1}}$, puis en déduire la concentration molaire $c_0$ de la solution initiale $S_0$ (avant dilution d'un facteur $F = 5$), en $\\mathrm{mol\\cdot L^{-1}}$ (ex. `1.25e-2`).",
+          "inputMode": "mathlive",
+          "evalMode": "scientific",
+          "expectedLatex": "1.25 \\times 10^{-2}",
+          "expectedNumeric": 0.0125,
+          "tolerance": 0.0005,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Comme $1\\ \\mathrm{m^3} = 10^3\\ \\mathrm{L}$, on a $c_{\\text{dil}}(\\mathrm{mol\\cdot L^{-1}}) = 2{,}50 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$.",
+            "Multiplie ensuite par le facteur de dilution $F = 5$ : $c_0 = 5 \\times c_{\\text{dil}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Conversion $\\mathrm{mol\\cdot m^{-3}} \\to \\mathrm{mol\\cdot L^{-1}}$",
+              "content": "$c_{\\text{dil}} = 2{,}50\\ \\mathrm{mol\\cdot m^{-3}} = 2{,}50 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$."
+            },
+            {
+              "title": "Prise en compte du facteur de dilution",
+              "content": "$c_0 = F \\times c_{\\text{dil}} = 5 \\times 2{,}50 \\times 10^{-3} = 1{,}25 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$c_0 = 1{,}25 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Domaine de validité de la loi de Kohlrausch",
+          "prompt": "Pourquoi a-t-il été nécessaire de diluer l'eau initiale $S_0$ d'un facteur $F = 5$ avant de mesurer sa conductivité ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Parce que $c_0 = 1{,}25 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}} > 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$ : la dilution ramène la concentration à $2{,}50 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$, dans le domaine où $\\sigma$ est proportionnelle à $c$",
+            "Parce que le chlorure de calcium est insoluble dans l'eau",
+            "Parce que la conductivité d'une solution diluée est plus grande que celle de la solution mère",
+            "Parce que la loi de Kohlrausch ne s'applique qu'aux molécules neutres"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "La relation linéaire $\\sigma = \\sum \\lambda_i [X_i]$ n'est valable que pour des solutions diluées ($c \\le 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Limite de linéarité",
+              "content": "Pour $c > 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$, les interactions électrostatiques entre ions réduisent leur mobilité et la courbe $\\sigma(c)$ n'est plus linéaire. Diluer $S_0$ par $5$ place $S_{\\text{dil}}$ à $2{,}50 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}} \\le 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "La dilution ramène $c$ en dessous de $10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$ (domaine linéaire de Kohlrausch)."
+        }
+      ]
+    },
+    {
+      "id": "mpa-ex-ir-gaz-parfaits",
+      "title": "Identification par spectroscopie IR et dosage gazométrique (loi des gaz parfaits)",
+      "notion": "Spectroscopie infrarouge (IR) et équation d'état des gaz parfaits PV = nRT",
+      "difficulty": "bac",
+      "estimatedMinutes": 25,
+      "isAnnale": false,
+      "reflexeCle": "En spectroscopie IR, un acide carboxylique se distingue d'un ester par sa bande $\\mathrm{O-H}$ très large ($2500\\text{–}3300\\ \\mathrm{cm^{-1}}$) en plus de la bande $\\mathrm{C=O}$ fine ($\\approx 1715\\ \\mathrm{cm^{-1}}$). Dans $PV = nRT$, convertis **systématiquement** en unités SI : $P$ en $\\mathrm{Pa}$ ($1\\ \\mathrm{hPa} = 10^2\\ \\mathrm{Pa}$), $V$ en $\\mathrm{m^3}$ ($1\\ \\mathrm{mL} = 10^{-6}\\ \\mathrm{m^3}$) et $T$ en $\\mathrm{K}$ ($T = \\theta + 273{,}15$).",
+      "context": "On analyse un composé organique inconnu $A$ pouvant être soit l'acide éthanoïque ($\\mathrm{CH_3COOH}$), soit l'éthanoate d'éthyle ($\\mathrm{CH_3COOC_2H_5}$).\n1. **Spectre infrarouge de $A$** : on observe une bande d'absorption fine et intense à $1715\\ \\mathrm{cm^{-1}}$ ainsi qu'une bande très large et forte s'étendant de $2500$ à $3300\\ \\mathrm{cm^{-1}}$.\n2. **Dosage gazométrique** : on fait réagir un volume $V_A = 10{,}0\\ \\mathrm{mL}$ d'une solution aqueuse de $A$ avec un excès d'ions hydrogénocarbonate $\\mathrm{HCO_3^-}$ selon la réaction totale : $\\mathrm{CH_3COOH}_{(aq)} + \\mathrm{HCO_3^-}_{(aq)} \\to \\mathrm{CH_3COO^-}_{(aq)} + \\mathrm{H_2O}_{(\\ell)} + \\mathrm{CO_2}_{(g)}$.\nOn recueille un volume $V(\\mathrm{CO_2}) = 120\\ \\mathrm{mL}$ de dioxyde de carbone à la température $\\theta = 20{,}0\\,^\\circ\\mathrm{C}$ et à la pression $P = 1013\\ \\mathrm{hPa}$.\nDonnées : $R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$ ; $T(\\mathrm{K}) = \\theta(^\\circ\\mathrm{C}) + 273{,}15$. Table IR : liaison $\\mathrm{C=O}$ ($1700\\text{–}1750\\ \\mathrm{cm^{-1}}$, fine, intense) ; liaison $\\mathrm{O-H}$ d'acide carboxylique ($2500\\text{–}3300\\ \\mathrm{cm^{-1}}$, très large, forte).",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Identification par spectroscopie IR",
+          "prompt": "À partir des bandes observées sur le spectre IR, quel est le composé organique $A$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "L'acide éthanoïque ($\\mathrm{CH_3COOH}$), car le spectre associe la bande $\\mathrm{C=O}$ fine ($1715\\ \\mathrm{cm^{-1}}$) et la bande $\\mathrm{O-H}$ très large ($2500\\text{–}3300\\ \\mathrm{cm^{-1}}$)",
+            "L'éthanoate d'éthyle ($\\mathrm{CH_3COOC_2H_5}$), car un ester possède toujours une bande $\\mathrm{O-H}$ très large",
+            "On ne peut pas trancher car un ester et un acide carboxylique ont exactement le même spectre IR",
+            "Ni l'un ni l'autre car aucun des deux ne possède de liaison $\\mathrm{C=O}$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Compare les groupes fonctionnels : l'ester possède $\\mathrm{C=O}$ et $\\mathrm{C-O}$, mais pas de liaison $\\mathrm{O-H}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Attribution des bandes IR",
+              "content": "La bande fine à $1715\\ \\mathrm{cm^{-1}}$ correspond à la liaison $\\mathrm{C=O}$ (présente chez les deux espèces), mais la bande très large entre $2500$ et $3300\\ \\mathrm{cm^{-1}}$ est caractéristique de la liaison $\\mathrm{O-H}$ d'un **acide carboxylique** : $A$ est donc l'**acide éthanoïque**."
+            }
+          ],
+          "expectedDisplay": "**Acide éthanoïque** ($\\mathrm{CH_3COOH}$) : bandes $\\mathrm{C=O}$ ($1715\\ \\mathrm{cm^{-1}}$) + $\\mathrm{O-H}$ large ($2500\\text{–}3300\\ \\mathrm{cm^{-1}}$)."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Conversions en unités SI pour la loi des gaz parfaits",
+          "prompt": "Convertir sur feuille $P = 1013\\ \\mathrm{hPa}$ en $\\mathrm{Pa}$, $V = 120\\ \\mathrm{mL}$ en $\\mathrm{m^3}$ et $\\theta = 20{,}0\\,^\\circ\\mathrm{C}$ en $\\mathrm{K}$, puis exprimer $n(\\mathrm{CO_2})$ à l'aide de la loi des gaz parfaits.",
+          "inputMode": "self-eval",
+          "hints": [
+            "$1\\ \\mathrm{hPa} = 10^2\\ \\mathrm{Pa}$ ; $1\\ \\mathrm{mL} = 10^{-3}\\ \\mathrm{L} = 10^{-6}\\ \\mathrm{m^3}$ ; $T = \\theta + 273{,}15$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Conversions SI",
+              "content": "$P = 1013 \\times 10^2 = 1{,}013 \\times 10^5\\ \\mathrm{Pa}$ ;\n$V = 120 \\times 10^{-6} = 1{,}20 \\times 10^{-4}\\ \\mathrm{m^3}$ ;\n$T = 20{,}0 + 273{,}15 = 293{,}15\\ \\mathrm{K}$."
+            },
+            {
+              "title": "Expression de $n(\\mathrm{CO_2})$",
+              "content": "$PV = nRT \\implies n(\\mathrm{CO_2}) = \\dfrac{P \\cdot V}{R \\cdot T}$."
+            }
+          ],
+          "expectedDisplay": "$P = 1{,}013 \\times 10^5\\ \\mathrm{Pa}$, $V = 1{,}20 \\times 10^{-4}\\ \\mathrm{m^3}$, $T = 293{,}15\\ \\mathrm{K}$ et $n = \\dfrac{PV}{RT}$."
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Quantité de matière de $\\mathrm{CO_2}$ dégagée",
+          "prompt": "Calculer la quantité de matière $n(\\mathrm{CO_2})$ recueillie, en $\\mathrm{mol}$ (arrondie à $3$ chiffres significatifs, ex. `4.99e-3`).",
+          "inputMode": "mathlive",
+          "evalMode": "scientific",
+          "expectedLatex": "4.99 \\times 10^{-3}",
+          "expectedNumeric": 0.00499,
+          "tolerance": 0.00015,
+          "unit": "mol",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$n(\\mathrm{CO_2}) = \\dfrac{1{,}013 \\times 10^5 \\times 1{,}20 \\times 10^{-4}}{8{,}314 \\times 293{,}15}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application numérique",
+              "content": "$n(\\mathrm{CO_2}) = \\dfrac{1{,}013 \\times 10^5 \\times 1{,}20 \\times 10^{-4}}{8{,}314 \\times 293{,}15} = \\dfrac{12{,}156}{2437{,}25} \\approx 4{,}99 \\times 10^{-3}\\ \\mathrm{mol}$."
+            }
+          ],
+          "expectedDisplay": "$n(\\mathrm{CO_2}) \\approx 4{,}99 \\times 10^{-3}\\ \\mathrm{mol}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Concentration molaire $c_A$ de la solution d'acide",
+          "prompt": "En exploitant la stœchiométrie de la réaction (avec $\\mathrm{HCO_3^-}$ en excès) et $V_A = 10{,}0\\ \\mathrm{mL}$, calculer la concentration molaire $c_A$ de la solution d'acide éthanoïque en $\\mathrm{mol\\cdot L^{-1}}$ (arrondie à $0{,}01$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.50",
+          "expectedNumeric": 0.499,
+          "tolerance": 0.02,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Réaction totale $1:1$ avec $\\mathrm{HCO_3^-}$ en excès : $n_A = n(\\mathrm{CO_2}) = 4{,}99 \\times 10^{-3}\\ \\mathrm{mol}$.",
+            "$c_A = \\dfrac{n_A}{V_A}$ avec $V_A = 10{,}0 \\times 10^{-3}\\ \\mathrm{L}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $c_A$",
+              "content": "$n_A = n(\\mathrm{CO_2}) = 4{,}99 \\times 10^{-3}\\ \\mathrm{mol}$, d'où $c_A = \\dfrac{4{,}99 \\times 10^{-3}}{10{,}0 \\times 10^{-3}} \\approx 0{,}50\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$c_A \\approx 0{,}50\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Biais expérimental du dosage gazométrique",
+          "prompt": "Lorsqu'on recueille le $\\mathrm{CO_2}$ par déplacement d'eau dans une éprouvette graduée, quelle source d'erreur systématique tend à sous-estimer la concentration $c_A$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Une partie du $\\mathrm{CO_2}$ se dissout dans l'eau de la cuve, ce qui diminue le volume $V(\\mathrm{CO_2})$ mesuré",
+            "L'eau distillée réagit avec $\\mathrm{CO_2}$ pour produire du dihydrogène",
+            "La pression atmosphérique est toujours nulle au laboratoire",
+            "La constante $R$ varie avec la quantité de matière"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Le dioxyde de carbone est un gaz partiellement soluble dans l'eau (eau gazeuse !)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Solubilité du $\\mathrm{CO_2}$ dans l'eau",
+              "content": "Une fraction du $\\mathrm{CO_2}$ formé reste dissoute dans l'eau : le volume gazeux mesuré $V(\\mathrm{CO_2})$ est donc légèrement inférieur au volume réellement produit, ce qui sous-estime $n(\\mathrm{CO_2})$ et $c_A$."
+            }
+          ],
+          "expectedDisplay": "La dissolution partielle de $\\mathrm{CO_2}$ dans l'eau diminue le volume mesuré et sous-estime $c_A$."
+        }
+      ]
     }
   ]
 }
