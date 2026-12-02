@@ -20,6 +20,7 @@ import { ExerciseRunner, type PartSelfStatus } from '@/components/exercises/Exer
 import { useStorage } from '@/components/providers/StorageProvider';
 import { MathText } from '@/components/ui/MathText';
 import type { ControleExercisePool } from '@/lib/content';
+import { LGF_DS_PRESETS, type LgfDsPreset } from '@/lib/lgf-ds-catalog';
 import { checkMathAnswer } from '@/lib/math-eval';
 import {
   generateParametricExercisesForSubject,
@@ -359,6 +360,37 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
     setPhase('running');
   };
 
+  const launchLgfDs = (preset: LgfDsPreset) => {
+    setSubject(preset.subject);
+    setFormat('written');
+    setVariableMode(false);
+    setDurationMin(preset.durationMinutes);
+
+    const slugs = Array.from(new Set(preset.exercices.map((e) => e.chapterSlug)));
+    setSelectedSlugs(slugs);
+
+    const pickedEx: ExamExercise[] = preset.exercices.map((item) => ({
+      exercise: item.exercise,
+      chapterSlug: item.chapterSlug,
+      chapterTitle: item.chapterTitle,
+      formulasHtml: formulasBySlug.get(`${preset.subject}/${item.chapterSlug}`) ?? '',
+    }));
+
+    if (pickedEx.length === 0) return;
+    submittedRef.current = false;
+    startTimeRef.current = Date.now();
+    setExamQuestions([]);
+    setExamExercises(pickedEx);
+    setRunningSection('written');
+    setAnswers({});
+    setPartStatuses({});
+    setEvalMap({});
+    setCurrentQIdx(0);
+    setCurrentExIdx(0);
+    setRemainingSec(preset.durationMinutes * 60);
+    setPhase('running');
+  };
+
   const regenerateCurrentExercise = () => {
     const current = examExercises[currentExIdx];
     if (!current) return;
@@ -541,6 +573,63 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
                     4 gros sujets officiels complets (6–7 questions chacun)
                   </p>
                 </button>
+              </div>
+            </div>
+
+            {/* Vrais D.S.T. inspirés des contrôles donnés à LGF */}
+            <div className="mt-5 rounded-xl border border-accent-math/25 bg-accent-math/5 p-4">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent-math">
+                  <ClipboardCheck className="h-3.5 w-3.5" />
+                  <span>Vrais D.S.T. donnés à LGF (Maths — sujets complets notés sur 20)</span>
+                </p>
+                <span className="text-[11px] text-ink-muted">
+                  Basés sur les DS1 à DS5 de Terminale à LGF
+                </span>
+              </div>
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {LGF_DS_PRESETS.map((ds) => {
+                  const hours = Math.floor(ds.durationMinutes / 60);
+                  const mins = ds.durationMinutes % 60;
+                  const durationLabel =
+                    hours > 0
+                      ? `${hours}h${mins > 0 ? String(mins).padStart(2, '0') : ''}`
+                      : `${mins} min`;
+                  const totalParts = ds.exercices.reduce(
+                    (acc, item) => acc + item.exercise.parts.length,
+                    0
+                  );
+                  return (
+                    <button
+                      key={ds.id}
+                      type="button"
+                      data-testid={`lgf-ds-${ds.id}`}
+                      onClick={() => launchLgfDs(ds)}
+                      className="group flex flex-col justify-between rounded-xl border border-border bg-surface p-3.5 text-left transition-all hover:border-accent-math hover:shadow-xs"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="rounded-md bg-accent-math/10 px-2 py-0.5 text-[11px] font-semibold text-accent-math">
+                            {ds.code}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-ink-muted">
+                            <Clock className="h-3 w-3" />
+                            {durationLabel} · /{ds.totalPoints}
+                          </span>
+                        </div>
+                        <p className="mt-2 text-xs font-semibold leading-snug text-ink group-hover:text-accent-math">
+                          {ds.title}
+                        </p>
+                        <p className="mt-1 text-[11px] leading-snug text-ink-muted">
+                          {ds.subtitle}
+                        </p>
+                      </div>
+                      <p className="mt-2.5 text-[11px] font-medium text-ink-secondary">
+                        {ds.exercices.length} gros blocs · {totalParts} questions corrigées →
+                      </p>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
