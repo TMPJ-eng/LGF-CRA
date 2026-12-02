@@ -184,6 +184,138 @@
           "expectedDisplay": "$\\binom{8}{3} = 56$"
         }
       ]
+    },
+    {
+      "id": "den-ds-complet-6q",
+      "title": "Sujet complet type Bac (50 min) — Dénombrement intégral : codes, podiums, comités, complémentaire et Pascal",
+      "notion": "Chapitre complet : k-uplets, arrangements, permutations, combinaisons, complémentaire, Pascal",
+      "difficulty": "bac",
+      "estimatedMinutes": 50,
+      "isAnnale": false,
+      "reflexeCle": "Un vrai sujet complet de combinatoire (6 questions) mobilisant tous les outils du chapitre : $n^k$, $A_n^k$, $n!$, $\\binom{n}{k}$, principe multiplicatif, complémentaire et relation de Pascal.",
+      "context": "Un club scientifique de Terminale compte **12 élèves** : $7$ filles et $5$ garçons.\nOn souhaite organiser plusieurs activités (codes de casiers, bureau du club, équipes de concours et grilles de parcours).",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Codes de casiers (avec répétition)",
+          "prompt": "Chaque casier est protégé par un code de 3 chiffres choisis parmi $\\{1,2,3,4,5,6\\}$ (répétitions autorisées). Combien de codes différents existe-t-il ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "216",
+          "expectedNumeric": 216,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Ordre important avec répétitions : $6^3$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "3-uplets",
+              "content": "$6^3 = 216$ codes possibles."
+            }
+          ],
+          "expectedDisplay": "$6^3 = 216$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Bureau du club (ordre important, sans répétition)",
+          "prompt": "On élit un bureau composé d'un président, d'un trésorier et d'un secrétaire (3 élèves distincts parmi les 12). Combien de bureaux différents peut-on former ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "1320",
+          "expectedNumeric": 1320,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Les rôles sont distincts (l'ordre compte, sans répétition) : $12 \\times 11 \\times 10$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Arrangements",
+              "content": "$A_{12}^3 = 12 \\times 11 \\times 10 = 1\\,320$ bureaux."
+            }
+          ],
+          "expectedDisplay": "$1\\,320$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Délégation de 4 élèves (combinaisons)",
+          "prompt": "On choisit simultanément une délégation de 4 élèves parmi les 12 (sans distinction de rôle). Combien de délégations différentes existe-t-il ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "495",
+          "expectedNumeric": 495,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Calcule $\\binom{12}{4} = \\dfrac{12 \\times 11 \\times 10 \\times 9}{24}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Combinaisons",
+              "content": "$\\binom{12}{4} = \\dfrac{12 \\times 11 \\times 10 \\times 9}{24} = 495$."
+            }
+          ],
+          "expectedDisplay": "$\\binom{12}{4} = 495$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Délégation paritaire (2 filles et 2 garçons)",
+          "prompt": "Combien de délégations de 4 élèves comportent exactement 2 filles (parmi 7) et 2 garçons (parmi 5) ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "210",
+          "expectedNumeric": 210,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "$\\binom{7}{2} = 21$ et $\\binom{5}{2} = 10$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Principe multiplicatif",
+              "content": "$\\binom{7}{2} \\times \\binom{5}{2} = 21 \\times 10 = 210$ délégations paritaires."
+            }
+          ],
+          "expectedDisplay": "$210$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Au moins un garçon (complémentaire)",
+          "prompt": "Combien de délégations de 4 élèves contiennent **au moins un garçon** ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "460",
+          "expectedNumeric": 460,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Complémentaire : total $\\binom{12}{4} = 495$ moins les délégations uniquement composées de filles $\\binom{7}{4} = 35$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Passage au complémentaire",
+              "content": "Délégations sans garçon : $\\binom{7}{4} = 35$. Donc $495 - 35 = 460$ délégations contiennent au moins un garçon."
+            }
+          ],
+          "expectedDisplay": "$495 - 35 = 460$"
+        },
+        {
+          "id": "p6",
+          "label": "Question 6 — Relation de Pascal et nombre de parties",
+          "prompt": "Démontrer sur feuille que $\\binom{12}{4} = \\binom{11}{3} + \\binom{11}{4}$ en distinguant si un élève donné (Alice) fait partie ou non de la délégation, puis calculer le nombre total de sous-groupes non vides que l'on peut former avec les 5 garçons.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "31",
+          "expectedNumeric": 31,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Un ensemble à $5$ éléments a $2^5 = 32$ parties, dont $1$ est l'ensemble vide."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Preuve combinatoire de Pascal & parties non vides",
+              "content": "Si Alice est prise, on choisit $3$ autres élèves parmi $11$ ($\\binom{11}{3}$). Sinon, on en choisit $4$ parmi $11$ ($\\binom{11}{4}$). Par principe additif : $\\binom{12}{4} = \\binom{11}{3} + \\binom{11}{4}$. Nombre de sous-groupes non vides de $5$ garçons : $2^5 - 1 = 31$."
+            }
+          ],
+          "expectedDisplay": "$2^5 - 1 = 31$ sous-groupes non vides."
+        }
+      ]
     }
   ]
 }

@@ -109,6 +109,159 @@
           "expectedDisplay": "$d_2 \\approx 20\\ \\mathrm{m}$"
         }
       ]
+    },
+    {
+      "id": "dop-annale-2024-complet",
+      "title": "Annale complète — Acoustique, risques auditifs et effet Doppler (Bac Amérique du Nord, 2024 J2 — 24-PYCJ2AN1)",
+      "notion": "Chapitre complet : intensité sonore, niveau dB, additivité, atténuation géométrique, Doppler, radar",
+      "difficulty": "bac",
+      "estimatedMinutes": 50,
+      "isAnnale": true,
+      "annale": {
+        "session": "Amérique du Nord — Mai 2024 (Jour 2, code 24-PYCJ2AN1)",
+        "annee": 2024,
+        "centre": "Amérique du Nord",
+        "titre": "Points de règlement & acoustique sportive — Intensité sonore, atténuation et cinémomètre Doppler",
+        "sourceName": "Labolycée — Sujet 24-PYCJ2AN1 (Amérique du Nord 2024)",
+        "sourceUrl": "https://www.labolycee.org"
+      },
+      "reflexeCle": "Un vrai sujet complet d'ondes sonores et Doppler (6 questions) couvrant tout le chapitre : niveau sonore $L$, inversion vers $I$, additivité $+3\\ \\mathrm{dB}$, atténuation géométrique en $1/d^2$, décalage Doppler et conversion de vitesse.",
+      "context": "Dans une salle de sport, on étudie le niveau sonore produit par des sifflets d'arbitres ainsi que la mesure de vitesse d'une balle par radar Doppler.\nDonnées : $I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$, $c_{\\text{son}} = 340\\ \\mathrm{m\\cdot s^{-1}}$, $c_{\\text{lum}} = 3{,}00 \\times 10^8\\ \\mathrm{m\\cdot s^{-1}}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Partie A — Question 1 : Intensité sonore d'un sifflet",
+          "prompt": "À $d_1 = 1{,}0\\ \\mathrm{m}$ d'un arbitre, un sifflet produit un niveau sonore $L_1 = 100\\ \\mathrm{dB}$. Calculer l'intensité sonore $I_1$ correspondante en $\\mathrm{W\\cdot m^{-2}}$ (ex. `0.01`).",
+          "inputMode": "mathlive",
+          "evalMode": "scientific",
+          "expectedLatex": "10^{-2}",
+          "expectedNumeric": 0.01,
+          "tolerance": 0.0005,
+          "unit": "W/m²",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$I_1 = I_0 \\cdot 10^{L_1/10} = 10^{-12} \\times 10^{10}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Inversion de $L$",
+              "content": "$I_1 = 1{,}0 \\times 10^{-12} \\times 10^{100/10} = 1{,}0 \\times 10^{-2}\\ \\mathrm{W\\cdot m^{-2}}$."
+            }
+          ],
+          "expectedDisplay": "$I_1 = 1{,}0 \\times 10^{-2}\\ \\mathrm{W\\cdot m^{-2}}$"
+        },
+        {
+          "id": "p2",
+          "label": "Partie A — Question 2 : Deux sifflets simultanés",
+          "prompt": "Deux arbitres sifflent simultanément à la même distance $d_1 = 1{,}0\\ \\mathrm{m}$. Quel est le niveau sonore total $L_{\\text{tot}}$ en $\\mathrm{dB}$ (arrondi à l'entier près) ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "103",
+          "expectedNumeric": 103,
+          "tolerance": 0.3,
+          "unit": "dB",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Les intensités s'additionnent ($I_{\\text{tot}} = 2 I_1$), donc $L_{\\text{tot}} = 100 + 10\\log 2$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Additivité des intensités",
+              "content": "$L_{\\text{tot}} = 100 + 10\\log(2) \\approx 103\\ \\mathrm{dB}$."
+            }
+          ],
+          "expectedDisplay": "$L_{\\text{tot}} \\approx 103\\ \\mathrm{dB}$"
+        },
+        {
+          "id": "p3",
+          "label": "Partie A — Question 3 : Atténuation géométrique dans les gradins",
+          "prompt": "En supposant une propagation sphérique sans absorption ($I = P/(4\\pi d^2)$), quel niveau sonore $L_2$ perçoit un spectateur situé à $d_2 = 10\\ \\mathrm{m}$ d'un seul sifflet ($L_1 = 100\\ \\mathrm{dB}$ à $d_1 = 1{,}0\\ \\mathrm{m}$) ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "80",
+          "expectedNumeric": 80,
+          "tolerance": 0.5,
+          "unit": "dB",
+          "keyboardPreset": "physique",
+          "hints": [
+            "La distance est multipliée par $10$, donc $I$ est divisée par $10^2 = 100$, soit une perte de $10\\log(100) = 20\\ \\mathrm{dB}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Atténuation géométrique",
+              "content": "$A = 20\\log(d_2/d_1) = 20\\log(10) = 20\\ \\mathrm{dB}$, donc $L_2 = 100 - 20 = 80\\ \\mathrm{dB}$."
+            }
+          ],
+          "expectedDisplay": "$L_2 = 80\\ \\mathrm{dB}$"
+        },
+        {
+          "id": "p4",
+          "label": "Partie B — Question 4 : Effet Doppler qualitatif",
+          "prompt": "Une balle de tennis de table s'approche d'un cinémomètre radar émettant une onde de fréquence $f_E = 24{,}0\\ \\mathrm{GHz}$. Comment compare-t-on la fréquence réfléchie $f_R$ à $f_E$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "$f_R > f_E$ (décalage Doppler positif car la distance cible-radar diminue)",
+            "$f_R < f_E$ (car la balle se rapproche)",
+            "$f_R = f_E$ car la lumière ne subit pas l'effet Doppler",
+            "$f_R = 0$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Rapprochement $\\implies$ compression des fronts d'onde $\\implies$ fréquence perçue plus grande."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Sens du décalage",
+              "content": "La balle s'approchant du radar, la fréquence reçue est supérieure à la fréquence émise : $f_R > f_E$."
+            }
+          ],
+          "expectedDisplay": "$f_R > f_E$."
+        },
+        {
+          "id": "p5",
+          "label": "Partie B — Question 5 : Calcul de la vitesse du smash",
+          "prompt": "Le radar mesure un décalage Doppler $\\Delta f = 4{,}80\\ \\mathrm{kHz}$ (relation $\\Delta f = \\dfrac{2 v}{c_{\\text{lum}}} f_E$). Calculer la vitesse $v$ du smash en $\\mathrm{m\\cdot s^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "30",
+          "expectedNumeric": 30,
+          "tolerance": 0.4,
+          "unit": "m/s",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$v = \\dfrac{c_{\\text{lum}} \\cdot \\Delta f}{2 f_E} = \\dfrac{3{,}00\\times 10^8 \\times 4{,}80\\times 10^3}{2 \\times 24{,}0\\times 10^9}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application numérique",
+              "content": "$v = \\dfrac{1{,}44 \\times 10^{12}}{4{,}80 \\times 10^{10}} = 30{,}0\\ \\mathrm{m\\cdot s^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$v = 30{,}0\\ \\mathrm{m\\cdot s^{-1}}$"
+        },
+        {
+          "id": "p6",
+          "label": "Partie B — Question 6 : Conversion en $\\mathrm{km\\cdot h^{-1}}$",
+          "prompt": "Convertir cette vitesse $v = 30{,}0\\ \\mathrm{m\\cdot s^{-1}}$ en $\\mathrm{km\\cdot h^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "108",
+          "expectedNumeric": 108,
+          "tolerance": 0.5,
+          "unit": "km/h",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Multiplie par $3{,}6$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Conversion",
+              "content": "$v = 30{,}0 \\times 3{,}6 = 108\\ \\mathrm{km\\cdot h^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$v = 108\\ \\mathrm{km\\cdot h^{-1}}$"
+        }
+      ]
     }
   ]
 }

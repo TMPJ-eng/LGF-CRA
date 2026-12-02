@@ -55,3 +55,7 @@ Le spectre IR représente la **transmittance $T$** (en $\%$) en fonction du **no
 :::formule[Équation d'état des gaz parfaits]{usage="Calculer la quantité de matière $n$ d'un gaz à partir de sa pression $P$, de son volume $V$ et de sa température $T$" units="$P$ en $\mathrm{Pa}$, $V$ en $\mathrm{m^3}$, $n$ en $\mathrm{mol}$, $T$ en $\mathrm{K}$, $R = 8{,}314\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}$" trap="Convertir systématiquement : $T(\mathrm{K}) = \theta(^\circ\mathrm{C}) + 273{,}15$ ; $1\ \mathrm{bar} = 10^5\ \mathrm{Pa}$ ; $1\ \mathrm{L} = 10^{-3}\ \mathrm{m^3}$ !"}
 $$P \cdot V = n \cdot R \cdot T$$
 :::
+
+:::attention[Rappel sur les incertitudes et le facteur de dilution]
+Lors d'un dosage par étalonnage, la mesure de la solution inconnue doit toujours tomber **à l'intérieur** de la gamme des étalons (pas d'extrapolation hors droite). Si la solution mère est trop concentrée, on la dilue d'un facteur $F$ connu, puis on multiplie le résultat lu par $F$.
+:::

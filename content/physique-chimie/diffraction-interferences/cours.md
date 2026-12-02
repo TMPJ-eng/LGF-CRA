@@ -52,3 +52,9 @@ $$i = \dfrac{\lambda \cdot D}{b}$$
 :::methode[Mesurer précisément un interfrange $i$ en TP / au Bac]
 Plutôt que de mesurer un seul interfrange (incertitude relative élevée), on mesure la distance $d_N$ séparant **$N$ interfranges consécutifs** (soit $N+1$ franges brillantes ou sombres) et on calcule $i = \dfrac{d_N}{N}$ : l'incertitude sur $i$ est ainsi divisée par $N$.
 :::
+
+:::attention[Les 3 pièges classiques d'optique ondulatoire au Bac]
+1. **Facteur $2$** : $L = \dfrac{2\lambda D}{a}$ (diffraction) mais $i = \dfrac{\lambda D}{b}$ (interférences, sans le $2$).
+2. **Comptage des franges** : entre $N$ franges brillantes consécutives, il y a **$N - 1$ interfranges** (et non $N$).
+3. **Conversions SI** : convertir $\lambda$ ($\mathrm{nm} \to 10^{-9}\ \mathrm{m}$), $a$ ($\mu\mathrm{m} \to 10^{-6}\ \mathrm{m}$) et $b, i, L$ ($\mathrm{mm} \to 10^{-3}\ \mathrm{m}$).
+:::

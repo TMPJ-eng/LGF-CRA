@@ -52,3 +52,7 @@ $$f_R = \dfrac{f_E}{1 - \dfrac{v_S}{c}} \quad (\text{rapprochement}) \qquad ; \q
 Pour un radar (ou échographie Doppler) où l'onde fait un **aller-retour** (réflexion sur la cible mobile de vitesse $v \ll c$), il y a un **double effet Doppler** :
 $$|\Delta f| = |f_R - f_E| \approx \dfrac{2\,v}{c}\,f_E \quad (\text{ou } \dfrac{2\,v\cos\theta}{c}\,f_E \text{ sous incidence } \theta)$$
 :::
+
+:::attention[Onde sonore vs onde électromagnétique]
+Ne jamais confondre la célérité $c$ dans la formule Doppler ! Pour un **son** dans l'air, $c_{\text{son}} \approx 340\ \mathrm{m\cdot s^{-1}}$ ; pour un **radar ou la lumière** (astrophysique), $c = 3{,}00 \times 10^8\ \mathrm{m\cdot s^{-1}}$. Et penser à convertir $\mathrm{m\cdot s^{-1}} \leftrightarrow \mathrm{km\cdot h^{-1}}$ (facteur $3{,}6$).
+:::

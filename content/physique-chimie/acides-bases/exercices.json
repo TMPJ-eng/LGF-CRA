@@ -114,6 +114,144 @@
           "expectedDisplay": "Transformation **non totale** ($\\tau \\approx 11\\,\\% < 1$)."
         }
       ]
+    },
+    {
+      "id": "ab-ds-complet-6q",
+      "title": "Sujet complet type Bac (50 min) — Acide éthanoïque : pH, taux d'avancement, Ka, pKa et prédominance",
+      "notion": "Chapitre complet : Brønsted, pH, dilution, taux d'avancement, Ke, Ka/pKa, prédominance",
+      "difficulty": "bac",
+      "estimatedMinutes": 50,
+      "isAnnale": false,
+      "reflexeCle": "Un sujet complet d'acido-basicité (6 questions) couvrant 100 % du chapitre : équation acide-base, calcul de $[\\mathrm{H_3O^+}]$, taux d'avancement $\\tau$, constante $K_A$/$\\mathrm{pK_A}$, diagramme de prédominance et produit ionique $K_e$.",
+      "context": "On prépare une solution aqueuse $S$ d'acide éthanoïque $\\mathrm{CH_3COOH}$ de concentration apportée $c = 1{,}0 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$. À $25\\,^\\circ\\mathrm{C}$, le pH-mètre étalonné mesure $\\mathrm{pH} = 3{,}40$.\nDonnées : $K_e = 1{,}0 \\times 10^{-14}$ à $25\\,^\\circ\\mathrm{C}$ ; $\\mathrm{pK_A}(\\mathrm{CH_3COOH}/\\mathrm{CH_3COO^-}) = 4{,}8$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Équation de la réaction avec l'eau",
+          "prompt": "Écrire sur feuille l'équation de la réaction entre l'acide éthanoïque $\\mathrm{CH_3COOH}$ et l'eau, en précisant les deux couples acide/base mis en jeu.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Couples : $\\mathrm{CH_3COOH}/\\mathrm{CH_3COO^-}$ et $\\mathrm{H_3O^+}/\\mathrm{H_2O}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Équation acide-base",
+              "content": "$\\mathrm{CH_3COOH}_{(aq)} + \\mathrm{H_2O}_{(l)} \\rightleftharpoons \\mathrm{CH_3COO^-}_{(aq)} + \\mathrm{H_3O^+}_{(aq)}$."
+            }
+          ],
+          "expectedDisplay": "$\\mathrm{CH_3COOH} + \\mathrm{H_2O} \\rightleftharpoons \\mathrm{CH_3COO^-} + \\mathrm{H_3O^+}$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Concentration en ions oxonium",
+          "prompt": "Calculer $[\\mathrm{H_3O^+}]_f$ en $\\mathrm{mol\\cdot L^{-1}}$ (arrondie à $10^{-5}$ près, ex. `4.0e-4`).",
+          "inputMode": "mathlive",
+          "evalMode": "scientific",
+          "expectedLatex": "4.0 \\times 10^{-4}",
+          "expectedNumeric": 0.0003981,
+          "tolerance": 0.00002,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$[\\mathrm{H_3O^+}]_f = c^\\circ \\times 10^{-3{,}40}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $[\\mathrm{H_3O^+}]_f$",
+              "content": "$[\\mathrm{H_3O^+}]_f = 10^{-3{,}40} \\approx 3{,}98 \\times 10^{-4} \\approx 4{,}0 \\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$[\\mathrm{H_3O^+}]_f \\approx 4{,}0 \\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Taux d'avancement final $\\tau$",
+          "prompt": "Calculer le taux d'avancement final $\\tau = \\dfrac{[\\mathrm{H_3O^+}]_f}{c}$ en pourcentage ($\\%$, arrondi à $0{,}1\\,\\%$ près) et conclure sur la force de l'acide.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "4.0",
+          "expectedNumeric": 3.98,
+          "tolerance": 0.2,
+          "unit": "%",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$\\tau = \\dfrac{3{,}98 \\times 10^{-4}}{1{,}0 \\times 10^{-2}} \\approx 0{,}040 = 4{,}0\\,\\%$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Taux d'avancement",
+              "content": "$\\tau = \\dfrac{3{,}98 \\times 10^{-4}}{1{,}0 \\times 10^{-2}} \\approx 4{,}0\\,\\% < 100\\,\\%$ : l'acide éthanoïque est un **acide faible** (dissociation partielle)."
+            }
+          ],
+          "expectedDisplay": "$\\tau \\approx 4{,}0\\,\\%$ (acide faible)."
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Concentration en ions hydroxyde $[\\mathrm{HO^-}]$",
+          "prompt": "À l'aide du produit ionique de l'eau $K_e = 1{,}0 \\times 10^{-14}$, calculer $[\\mathrm{HO^-}]$ en $\\mathrm{mol\\cdot L^{-1}}$ (ex. `2.5e-11`).",
+          "inputMode": "mathlive",
+          "evalMode": "scientific",
+          "expectedLatex": "2.5 \\times 10^{-11}",
+          "expectedNumeric": 2.51e-11,
+          "tolerance": 2e-12,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$[\\mathrm{HO^-}] = \\dfrac{K_e}{[\\mathrm{H_3O^+}]} = \\dfrac{1{,}0 \\times 10^{-14}}{3{,}98 \\times 10^{-4}}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application de $K_e$",
+              "content": "$[\\mathrm{HO^-}] = \\dfrac{1{,}0 \\times 10^{-14}}{3{,}98 \\times 10^{-4}} \\approx 2{,}5 \\times 10^{-11}\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$[\\mathrm{HO^-}] \\approx 2{,}5 \\times 10^{-11}\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Diagramme de prédominance",
+          "prompt": "À $\\mathrm{pH} = 3{,}40$ (avec $\\mathrm{pK_A} = 4{,}8$), quelle espèce du couple $\\mathrm{CH_3COOH}/\\mathrm{CH_3COO^-}$ prédomine ?",
+          "inputMode": "mcq",
+          "choices": [
+            "L'acide éthanoïque $\\mathrm{CH_3COOH}$ (car $\\mathrm{pH} < \\mathrm{pK_A}$)",
+            "L'ion éthanoate $\\mathrm{CH_3COO^-}$ (car $\\mathrm{pH} < \\mathrm{pK_A}$)",
+            "Les deux espèces sont en concentrations égales",
+            "On ne peut pas savoir sans le volume"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Compare $\\mathrm{pH} = 3{,}40$ et $\\mathrm{pK_A} = 4{,}8$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Prédominance",
+              "content": "$\\mathrm{pH} = 3{,}40 < \\mathrm{pK_A} = 4{,}8$, donc la forme acide **$\\mathrm{CH_3COOH}$** prédomine largement."
+            }
+          ],
+          "expectedDisplay": "$\\mathrm{CH_3COOH}$ prédomine."
+        },
+        {
+          "id": "p6",
+          "label": "Question 6 — Vérification expérimentale de $K_A$",
+          "prompt": "En prenant $[\\mathrm{CH_3COO^-}]_f = [\\mathrm{H_3O^+}]_f = 3{,}98 \\times 10^{-4}$ et $[\\mathrm{CH_3COOH}]_f = c - [\\mathrm{H_3O^+}]_f = 9{,}60 \\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$, calculer $K_A = \\dfrac{[\\mathrm{CH_3COO^-}][\\mathrm{H_3O^+}]}{[\\mathrm{CH_3COOH}]c^\\circ}$ (ex. `1.65e-5`).",
+          "inputMode": "mathlive",
+          "evalMode": "scientific",
+          "expectedLatex": "1.65 \\times 10^{-5}",
+          "expectedNumeric": 0.0000165,
+          "tolerance": 0.0000015,
+          "keyboardPreset": "physique",
+          "hints": [
+            "$K_A = \\dfrac{(3{,}98 \\times 10^{-4})^2}{9{,}60 \\times 10^{-3}}$, cohérent avec $10^{-4{,}8} \\approx 1{,}6 \\times 10^{-5}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $K_A$",
+              "content": "$K_A = \\dfrac{(3{,}98 \\times 10^{-4})^2}{9{,}60 \\times 10^{-3}} \\approx 1{,}65 \\times 10^{-5}$, d'où $\\mathrm{pK_A} = -\\log(K_A) \\approx 4{,}78 \\approx 4{,}8$."
+            }
+          ],
+          "expectedDisplay": "$K_A \\approx 1{,}65 \\times 10^{-5}$ ($\\mathrm{pK_A} \\approx 4{,}8$)."
+        }
+      ]
     }
   ]
 }

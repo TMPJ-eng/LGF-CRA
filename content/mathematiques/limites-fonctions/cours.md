@@ -44,6 +44,10 @@ $$\lim_{x \to +\infty} \dfrac{\mathrm{e}^x}{x^n} = +\infty \qquad \text{et} \qqu
 En particulier, $\lim_{x \to +\infty} \dfrac{x}{\mathrm{e}^x} = \lim_{x \to +\infty} x\mathrm{e}^{-x} = 0$.
 :::
 
+:::formule[Limites usuelles et taux d'accroissement]{usage="Calculer rapidement les limites de référence et lever une forme indéterminée $0/0$ en $0$" units="Sans unité" trap="Attention au signe en $0^+$ vs $0^-$ pour $\frac{1}{x}$ : $\lim_{0^+}\frac{1}{x} = +\infty$ mais $\lim_{0^-}\frac{1}{x} = -\infty$"}
+$$\lim_{x\to\pm\infty}\dfrac{1}{x^n} = 0 \quad (n \ge 1) \qquad ; \qquad \lim_{x\to 0}\dfrac{\mathrm{e}^x - 1}{x} = 1$$
+:::
+
 ## Formes indéterminées et méthodes de levée
 
 Les 4 formes indéterminées (FI) sont : **$\infty - \infty$**, **$0 \times \infty$**, **$\dfrac{\infty}{\infty}$**, **$\dfrac{0}{0}$**.

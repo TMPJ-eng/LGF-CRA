@@ -151,6 +151,15 @@ $(u_n)$ géométrique de raison $q$ : $u_{n+1}=q\,u_n$ et $u_n=u_0\,q^n$.
 $$1+q+q^2+\dots+q^n=\frac{1-q^{n+1}}{1-q}\quad(q\ne1)$$
 :::
 
+:::formule[Termes généraux et sommes (suites arithmétique et géométrique)]{usage="Exprimer $u_n$ en fonction de $n$ ou calculer une somme de termes consécutifs" units="Sans unité ($n \in \mathbb{N}$)" trap="Bien vérifier si le premier terme est $u_0$ ou $u_1$ : pour une suite géométrique partant de $u_p$, $u_n = u_p \cdot q^{n-p}$"}
+- **Arithmétique** (raison $r$) : $u_n = u_0 + nr$ ; $S = (\text{nb termes}) \times \dfrac{\text{premier} + \text{dernier}}{2}$
+- **Géométrique** (raison $q$) : $u_n = u_0 \cdot q^n$ ; $\lim_{n\to+\infty} q^n = 0$ si $-1<q<1$, $+\infty$ si $q>1$
+:::
+
+:::formule[Inégalité de Bernoulli et théorème du point fixe]{usage="Démontrer la divergence de $q^n$ ($q>1$) ou trouver la limite $\ell$ d'une suite récurrente $u_{n+1}=f(u_n)$" units="Sans unité ($a > 0$, $n \in \mathbb{N}$)" trap="Le théorème du point fixe exige de prouver D'ABORD que $(u_n)$ converge (ex. par convergence monotone) et que $f$ est continue !"}
+$$(1+a)^n \ge 1 + na \quad (a > 0) \qquad ; \qquad u_{n+1} = f(u_n) \text{ converge vers } \ell \implies f(\ell) = \ell$$
+:::
+
 :::methode[Algorithme de seuil]
 Pour trouver le premier rang $n$ tel que $u_n>A$ : `n ← 0 ; u ← u0 ; Tant que u ≤ A : n ← n+1 ; u ← f(u) ; Afficher n`.
 :::

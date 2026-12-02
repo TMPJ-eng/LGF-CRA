@@ -36,6 +36,10 @@ Pour une réaction support $a\,\mathrm{A} + b\,\mathrm{B} \longrightarrow \text{
 $$\dfrac{n_0(\mathrm{A})}{a} = \dfrac{n_E(\mathrm{B})}{b} \qquad \Longleftrightarrow \qquad \dfrac{c_A \cdot V_A}{a} = \dfrac{c_B \cdot V_E}{b}$$
 :::
 
+:::formule[De la concentration au pourcentage massique (pureté / degré)]{usage="Remonter de la concentration molaire $c_0$ d'un produit commercial à sa masse pure $m$ et son pourcentage massique $w$" units="$m$ en $\mathrm{g}$, $n$ en $\mathrm{mol}$, $M$ en $\mathrm{g\cdot mol^{-1}}$, $C_m$ en $\mathrm{g\cdot L^{-1}}$, $w$ en $\%$" trap="Penser au facteur de dilution $F = V_{\text{fiole}}/V_{\text{pipette}}$ avant de calculer $c_0 = F \cdot c_{\text{dil}}$ !"}
+$$m = n \cdot M \qquad ; \qquad C_m = c_0 \cdot M \qquad ; \qquad w(\%) = \dfrac{m_{\text{espèce}}}{m_{\text{échantillon}}} \times 100$$
+:::
+
 ## Suivi pH-métrique et indicateur coloré
 
 :::methode[Repérer l'équivalence d'un titrage pH-métrique]

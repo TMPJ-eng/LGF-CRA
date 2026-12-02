@@ -217,6 +217,51 @@
             }
           ],
           "expectedDisplay": "Rouge de méthyle ($4{,}2\\text{–}6{,}2$)."
+        },
+        {
+          "id": "p5",
+          "label": "Question 5 — Concentration massique en ammoniac",
+          "prompt": "Sachant que $M(\\mathrm{NH_3}) = 17{,}0\\ \\mathrm{g\\cdot mol^{-1}}$, calculer la concentration en masse $C_m$ d'ammoniac dans le produit commercial $S_0$ en $\\mathrm{g\\cdot L^{-1}}$ (arrondie à $0{,}1$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "15.3",
+          "expectedNumeric": 15.3,
+          "tolerance": 0.2,
+          "unit": "g/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "$C_m = c_0 \\times M(\\mathrm{NH_3}) = 0{,}900 \\times 17{,}0$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $C_m$",
+              "content": "$C_m = 0{,}900 \\times 17{,}0 = 15{,}3\\ \\mathrm{g\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$C_m = 15{,}3\\ \\mathrm{g\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p6",
+          "label": "Question 6 — Allure d'un suivi conductimétrique du même titrage",
+          "prompt": "Si l'on suivait ce même titrage ($\\mathrm{NH_3} + \\mathrm{H_3O^+} \\to \\mathrm{NH_4^+} + \\mathrm{H_2O}$ avec $\\mathrm{Cl^-}$ spectateur) par conductimétrie, comment évoluerait $\\sigma(V)$ avant puis après $V_E$ ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Elle augmente modérément avant $V_E$ (apparition de $\\mathrm{NH_4^+}$ et $\\mathrm{Cl^-}$), puis augmente beaucoup plus fortement après $V_E$ (excès de $\\mathrm{H_3O^+}$ très conducteur et $\\mathrm{Cl^-}$)",
+            "Elle diminue avant $V_E$ puis reste constante après $V_E$",
+            "Elle reste strictement constante avant $V_E$",
+            "Elle diminue avant et après $V_E$"
+          ],
+          "correctIndex": 0,
+          "hints": [
+            "Avant $V_E$, la molécule neutre $\\mathrm{NH_3}$ est remplacée par $\\mathrm{NH_4^+}$ + $\\mathrm{Cl^-}$ ; après $V_E$, on accumule $\\mathrm{H_3O^+}$ ($\\lambda = 35{,}0$ très élevé !)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Analyse des pentes conductimétriques",
+              "content": "Avant $V_E$, $\\sigma$ croît doucement car $\\mathrm{NH_4^+}$ et $\\mathrm{Cl^-}$ apparaissent. Après $V_E$, $\\mathrm{H_3O^+}$ (très conducteur) et $\\mathrm{Cl^-}$ s'accumulent : la pente augmente brusquement."
+            }
+          ],
+          "expectedDisplay": "Deux droites croissantes avec rupture de pente nette vers le haut à $V_E$."
         }
       ]
     }
