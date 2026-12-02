@@ -5,7 +5,20 @@ const eslintConfig = [
   ...nextCoreWebVitals,
   ...nextTypescript,
   {
-    ignores: ['.next/**', 'out/**', 'public/mathlive/**', 'node_modules/**'],
+    ignores: [
+      '.next/**',
+      'out/**',
+      '_next/**',
+      '_not-found/**',
+      '404/**',
+      'annales/**',
+      'controle/**',
+      'matiere/**',
+      'outils/**',
+      'mathlive/**',
+      'public/mathlive/**',
+      'node_modules/**',
+    ],
   },
 ];
 
