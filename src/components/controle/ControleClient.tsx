@@ -9,7 +9,9 @@ import {
   Layers,
   ListChecks,
   Play,
+  RefreshCw,
   RotateCcw,
+  Sparkles,
   XCircle,
 } from 'lucide-react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -19,6 +21,10 @@ import { useStorage } from '@/components/providers/StorageProvider';
 import { MathText } from '@/components/ui/MathText';
 import type { ControleExercisePool } from '@/lib/content';
 import { checkMathAnswer } from '@/lib/math-eval';
+import {
+  generateParametricExercisesForSubject,
+  PARAMETRIC_TEMPLATES,
+} from '@/lib/parametric-exercises';
 import { SUBJECTS } from '@/lib/subjects';
 import type { Exercise, QuizQuestion, SubjectId } from '@/types/content';
 import type { ControleRecord } from '@/types/storage';
@@ -116,6 +122,7 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
   const [questionLimit, setQuestionLimit] = useState<number>(10);
   const [exerciseLimit, setExerciseLimit] = useState<number>(2);
   const [longOnly, setLongOnly] = useState<boolean>(true);
+  const [variableMode, setVariableMode] = useState<boolean>(false);
   const [durationMin, setDurationMin] = useState<number>(60);
 
   const [phase, setPhase] = useState<'setup' | 'running' | 'summary'>('setup');
@@ -283,6 +290,88 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
     return () => window.clearInterval(id);
   }, [phase, finishExam]);
 
+  const formulasBySlug = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const p of exercisePools) m.set(`${p.subject}/${p.chapterSlug}`, p.formulasHtml);
+    return m;
+  }, [exercisePools]);
+
+  const launchPreset = (
+    presetSubject: SubjectId,
+    exCount: number,
+    minutes: number,
+    useVariable: boolean
+  ) => {
+    setSubject(presetSubject);
+    setFormat('written');
+    setExerciseLimit(exCount);
+    setDurationMin(minutes);
+    setVariableMode(useVariable);
+
+    const allSlugsForSubj = exercisePools
+      .filter((p) => p.subject === presetSubject)
+      .map((p) => p.chapterSlug);
+    setSelectedSlugs(allSlugsForSubj);
+
+    let pickedEx: ExamExercise[] = [];
+    if (useVariable) {
+      const generated = generateParametricExercisesForSubject(presetSubject, allSlugsForSubj, exCount);
+      pickedEx = generated.map((g) => ({
+        exercise: g.exercise,
+        chapterSlug: g.chapterSlug,
+        chapterTitle: g.chapterTitle,
+        formulasHtml: formulasBySlug.get(`${presetSubject}/${g.chapterSlug}`) ?? '',
+      }));
+    } else {
+      const pool: ExamExercise[] = [];
+      for (const p of exercisePools) {
+        if (p.subject !== presetSubject) continue;
+        for (const ex of p.exercices) {
+          if (ex.parts.length >= 5) {
+            pool.push({
+              exercise: ex,
+              chapterSlug: p.chapterSlug,
+              chapterTitle: p.chapterTitle,
+              formulasHtml: p.formulasHtml,
+            });
+          }
+        }
+      }
+      for (let i = pool.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      pickedEx = pool.slice(0, Math.min(exCount, pool.length));
+    }
+
+    if (pickedEx.length === 0) return;
+    submittedRef.current = false;
+    startTimeRef.current = Date.now();
+    setExamQuestions([]);
+    setExamExercises(pickedEx);
+    setRunningSection('written');
+    setAnswers({});
+    setPartStatuses({});
+    setEvalMap({});
+    setCurrentQIdx(0);
+    setCurrentExIdx(0);
+    setRemainingSec(minutes * 60);
+    setPhase('running');
+  };
+
+  const regenerateCurrentExercise = () => {
+    const current = examExercises[currentExIdx];
+    if (!current) return;
+    const tpl = PARAMETRIC_TEMPLATES.find(
+      (t) => t.subject === subject && t.chapterSlug === current.chapterSlug
+    );
+    if (!tpl) return;
+    const freshEx = tpl.generate();
+    setExamExercises((prev) =>
+      prev.map((item, idx) => (idx === currentExIdx ? { ...item, exercise: freshEx } : item))
+    );
+  };
+
   const startExam = () => {
     const qPool: ExamQuestion[] = [];
     if (format === 'quiz' || format === 'mixed') {
@@ -300,40 +389,55 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
 
     const exPool: ExamExercise[] = [];
     if (format === 'written' || format === 'mixed') {
-      for (const p of subjectExPools) {
-        if (!selectedSlugs.includes(p.chapterSlug)) continue;
-        for (const ex of p.exercices) {
+      if (variableMode) {
+        const generated = generateParametricExercisesForSubject(
+          subject,
+          selectedSlugs,
+          exerciseLimit
+        );
+        for (const g of generated) {
           exPool.push({
-            exercise: ex,
-            chapterSlug: p.chapterSlug,
-            chapterTitle: p.chapterTitle,
-            formulasHtml: p.formulasHtml,
+            exercise: g.exercise,
+            chapterSlug: g.chapterSlug,
+            chapterTitle: g.chapterTitle,
+            formulasHtml: formulasBySlug.get(`${subject}/${g.chapterSlug}`) ?? '',
           });
         }
       }
-      // If longOnly is enabled, keep only full Bac/DS subjects (>= 5 questions) when available
-      const longPool = exPool.filter((e) => e.exercise.parts.length >= 5);
-      const effectivePool = longOnly && longPool.length > 0 ? longPool : exPool;
-      // Sort by longest / most complete Bac subjects first
-      effectivePool.sort((a, b) => {
-        const scoreA =
-          a.exercise.parts.length * 3 +
-          (a.exercise.isAnnale ? 3 : 0) +
-          (a.exercise.difficulty === 'bac' ? 2 : 0);
-        const scoreB =
-          b.exercise.parts.length * 3 +
-          (b.exercise.isAnnale ? 3 : 0) +
-          (b.exercise.difficulty === 'bac' ? 2 : 0);
-        return scoreB - scoreA;
-      });
-      // Mild shuffle among top candidates
-      const topSlice = effectivePool.slice(0, Math.max(exerciseLimit * 2, 4));
-      for (let i = topSlice.length - 1; i > 0; i -= 1) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [topSlice[i], topSlice[j]] = [topSlice[j], topSlice[i]];
+      if (exPool.length === 0) {
+        for (const p of subjectExPools) {
+          if (!selectedSlugs.includes(p.chapterSlug)) continue;
+          for (const ex of p.exercices) {
+            exPool.push({
+              exercise: ex,
+              chapterSlug: p.chapterSlug,
+              chapterTitle: p.chapterTitle,
+              formulasHtml: p.formulasHtml,
+            });
+          }
+        }
+        // If longOnly is enabled, keep only full Bac/DS subjects (>= 5 questions) when available
+        const longPool = exPool.filter((e) => e.exercise.parts.length >= 5);
+        const effectivePool = longOnly && longPool.length > 0 ? longPool : exPool;
+        effectivePool.sort((a, b) => {
+          const scoreA =
+            a.exercise.parts.length * 3 +
+            (a.exercise.isAnnale ? 3 : 0) +
+            (a.exercise.difficulty === 'bac' ? 2 : 0);
+          const scoreB =
+            b.exercise.parts.length * 3 +
+            (b.exercise.isAnnale ? 3 : 0) +
+            (b.exercise.difficulty === 'bac' ? 2 : 0);
+          return scoreB - scoreA;
+        });
+        const topSlice = effectivePool.slice(0, Math.max(exerciseLimit * 2, 4));
+        for (let i = topSlice.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [topSlice[i], topSlice[j]] = [topSlice[j], topSlice[i]];
+        }
+        exPool.length = 0;
+        exPool.push(...topSlice, ...effectivePool.slice(topSlice.length));
       }
-      exPool.length = 0;
-      exPool.push(...topSlice, ...effectivePool.slice(topSlice.length));
     }
 
     const pickedQ = qPool.slice(0, Math.min(questionLimit, qPool.length));
@@ -377,9 +481,68 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
               Mode Contrôle / Bac Blanc
             </h1>
             <p className="mt-1.5 text-sm text-ink-secondary">
-              Entraîne-toi avec de vrais gros exercices à faire à l’écrit (avec correction étape
-              par étape et bouton « Trou de formule ? ») ou en mode QCM chronométré.
+              Entraîne-toi avec de vrais gros sujets de Bac/DS à faire à l’écrit (annales ou sujets
+              à <strong>valeurs variables à l’infini</strong>), avec « Trou de formule ? » et
+              correction étape par étape.
             </p>
+
+            {/* Quick Presets: Grands Contrôles Complets */}
+            <div className="mt-6 rounded-xl border border-border bg-subtle/50 p-4">
+              <p className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                <Sparkles className="h-3.5 w-3.5 text-accent-math" />
+                <span>Lancement rapide — Grands Contrôles & Bac Blancs</span>
+              </p>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => launchPreset('mathematiques', 3, 120, true)}
+                  className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-left transition-colors hover:border-ink"
+                >
+                  <p className="text-xs font-semibold text-ink">
+                    DS Complet Maths — 2h (valeurs variables)
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-ink-muted">
+                    3 gros sujets de 6 questions régénérés à chaque clic
+                  </p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => launchPreset('mathematiques', 4, 240, false)}
+                  className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-left transition-colors hover:border-ink"
+                >
+                  <p className="text-xs font-semibold text-ink">
+                    Bac Blanc Maths — 4h (Annales & sujets complets)
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-ink-muted">
+                    4 gros sujets (6–7 questions chacun) sur tout le programme
+                  </p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => launchPreset('physique-chimie', 3, 120, true)}
+                  className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-left transition-colors hover:border-ink"
+                >
+                  <p className="text-xs font-semibold text-ink">
+                    DS Complet Physique-Chimie — 2h (valeurs variables)
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-ink-muted">
+                    3 gros sujets de 6 questions (Chimie, Mécanique, Ondes)
+                  </p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => launchPreset('physique-chimie', 4, 210, false)}
+                  className="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-left transition-colors hover:border-ink"
+                >
+                  <p className="text-xs font-semibold text-ink">
+                    Bac Blanc Physique-Chimie — 3h30 (Annales Labolycée)
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-ink-muted">
+                    4 gros sujets officiels complets (6–7 questions chacun)
+                  </p>
+                </button>
+              </div>
+            </div>
 
             {/* 1. Format */}
             <div className="mt-6">
@@ -547,6 +710,20 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
                       className="h-3.5 w-3.5 rounded border-border"
                     />
                     <span>Uniquement les vrais gros sujets complets (≥ 5 questions)</span>
+                  </label>
+
+                  <label className="flex cursor-pointer items-center gap-2 text-xs text-ink-secondary">
+                    <input
+                      type="checkbox"
+                      data-testid="variable-mode-toggle"
+                      checked={variableMode}
+                      onChange={(e) => setVariableMode(e.target.checked)}
+                      className="h-3.5 w-3.5 rounded border-border"
+                    />
+                    <span>
+                      <strong>Sujets à valeurs variables</strong> (nouvelles données générées à
+                      chaque fois)
+                    </span>
                   </label>
                 </div>
               )}
@@ -738,7 +915,7 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
           {/* Written Exercises Section */}
           {runningSection === 'written' && examExercises.length > 0 && (
             <div className="space-y-4">
-              {examExercises.length > 1 && (
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap gap-2">
                   {examExercises.map((exItem, idx) => (
                     <button
@@ -755,7 +932,24 @@ export function ControleClient({ quizPools, exercisePools }: ControleClientProps
                     </button>
                   ))}
                 </div>
-              )}
+
+                {examExercises[currentExIdx] &&
+                  PARAMETRIC_TEMPLATES.some(
+                    (t) =>
+                      t.subject === subject &&
+                      t.chapterSlug === examExercises[currentExIdx].chapterSlug
+                  ) && (
+                    <button
+                      type="button"
+                      data-testid="regenerate-values-btn"
+                      onClick={regenerateCurrentExercise}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/35 bg-indigo-500/10 px-3 py-1.5 text-xs font-medium text-indigo-700 transition-colors hover:bg-indigo-500/20 dark:text-indigo-300"
+                    >
+                      <RefreshCw className="h-3.5 w-3.5" />
+                      <span>Nouvelles valeurs</span>
+                    </button>
+                  )}
+              </div>
 
               {examExercises[currentExIdx] && (
                 <ExerciseRunner
