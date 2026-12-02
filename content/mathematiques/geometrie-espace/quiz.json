@@ -9,10 +9,10 @@
       "difficulty": "facile",
       "prompt": "Un plan $\\mathcal{P}$ a pour équation cartésienne $3x - 2z + 5 = 0$. Quel vecteur est normal à $\\mathcal{P}$ ?",
       "choices": [
-        "$\\vec{n}(3 ; -2 ; 5)$",
-        "$\\vec{n}(3 ; 0 ; -2)$",
-        "$\\vec{n}(3 ; 1 ; -2)$",
-        "$\\vec{n}(0 ; 3 ; -2)$"
+        "$\\overrightarrow{n}(3 ; -2 ; 5)$",
+        "$\\overrightarrow{n}(3 ; 0 ; -2)$",
+        "$\\overrightarrow{n}(3 ; 1 ; -2)$",
+        "$\\overrightarrow{n}(0 ; 3 ; -2)$"
       ],
       "correctIndex": 1,
       "explanation": "L'équation s'écrit $3x + 0y - 2z + 5 = 0$, donc un vecteur normal a pour coordonnées $(3 ; 0 ; -2)$."
@@ -22,11 +22,11 @@
       "type": "numeric",
       "notion": "Produit scalaire",
       "difficulty": "facile",
-      "prompt": "Dans un repère orthonormé, calculer $\\vec{u} \\cdot \\vec{v}$ pour $\\vec{u}(2 ; -1 ; 4)$ et $\\vec{v}(3 ; 5 ; -1)$.",
+      "prompt": "Dans un repère orthonormé, calculer $\\overrightarrow{u} \\cdot \\overrightarrow{v}$ pour $\\overrightarrow{u}(2 ; -1 ; 4)$ et $\\overrightarrow{v}(3 ; 5 ; -1)$.",
       "expectedNumeric": -3,
       "expectedLatex": "-3",
       "expectedDisplay": "$-3$",
-      "explanation": "$\\vec{u}\\cdot\\vec{v} = 2\\times 3 + (-1)\\times 5 + 4\\times(-1) = 6 - 5 - 4 = -3$."
+      "explanation": "$\\overrightarrow{u}\\cdot\\overrightarrow{v} = 2\\times 3 + (-1)\\times 5 + 4\\times(-1) = 6 - 5 - 4 = -3$."
     },
     {
       "id": "geo-q3",
@@ -35,10 +35,10 @@
       "difficulty": "facile",
       "prompt": "La droite $(d)$ a pour représentation paramétrique $x = 1 - 2t$, $y = 4t$, $z = -3 + t$ ($t \\in \\mathbb{R}$). Quel est un vecteur directeur de $(d)$ ?",
       "choices": [
-        "$\\vec{u}(1 ; 0 ; -3)$",
-        "$\\vec{u}(-2 ; 4 ; 1)$",
-        "$\\vec{u}(-2 ; 4 ; 0)$",
-        "$\\vec{u}(1 ; 4 ; -3)$"
+        "$\\overrightarrow{u}(1 ; 0 ; -3)$",
+        "$\\overrightarrow{u}(-2 ; 4 ; 1)$",
+        "$\\overrightarrow{u}(-2 ; 4 ; 0)$",
+        "$\\overrightarrow{u}(1 ; 4 ; -3)$"
       ],
       "correctIndex": 1,
       "explanation": "Les coordonnées d'un vecteur directeur sont les coefficients devant le paramètre $t$ : $(-2 ; 4 ; 1)$."
@@ -48,7 +48,7 @@
       "type": "mcq",
       "notion": "Position relative droite/plan",
       "difficulty": "moyen",
-      "prompt": "Une droite $(d)$ de vecteur directeur $\\vec{u}(1 ; 2 ; -1)$ et un plan $\\mathcal{P}$ de vecteur normal $\\vec{n}(2 ; 1 ; 4)$ sont :",
+      "prompt": "Une droite $(d)$ de vecteur directeur $\\overrightarrow{u}(1 ; 2 ; -1)$ et un plan $\\mathcal{P}$ de vecteur normal $\\overrightarrow{n}(2 ; 1 ; 4)$ sont :",
       "choices": [
         "Orthogonaux",
         "Parallèles (strictement ou droite incluse dans le plan)",
@@ -56,7 +56,7 @@
         "Non coplanaires"
       ],
       "correctIndex": 1,
-      "explanation": "$\\vec{u}\\cdot\\vec{n} = 1\\times 2 + 2\\times 1 + (-1)\\times 4 = 2 + 2 - 4 = 0$. Comme $\\vec{u} \\perp \\vec{n}$, la droite $(d)$ est parallèle au plan $\\mathcal{P}$."
+      "explanation": "$\\overrightarrow{u}\\cdot\\overrightarrow{n} = 1\\times 2 + 2\\times 1 + (-1)\\times 4 = 2 + 2 - 4 = 0$. Comme $\\overrightarrow{u} \\perp \\overrightarrow{n}$, la droite $(d)$ est parallèle au plan $\\mathcal{P}$."
     },
     {
       "id": "geo-q5",
@@ -74,22 +74,22 @@
       "type": "mcq",
       "notion": "Orthogonalité de deux plans",
       "difficulty": "moyen",
-      "prompt": "Deux plans $\\mathcal{P}_1$ et $\\mathcal{P}_2$ de vecteurs normaux $\\vec{n}_1$ et $\\vec{n}_2$ sont perpendiculaires si et seulement si :",
+      "prompt": "Deux plans $\\mathcal{P}_1$ et $\\mathcal{P}_2$ de vecteurs normaux $\\overrightarrow{n}_1$ et $\\overrightarrow{n}_2$ sont perpendiculaires si et seulement si :",
       "choices": [
-        "$\\vec{n}_1$ et $\\vec{n}_2$ sont colinéaires",
-        "$\\vec{n}_1 \\cdot \\vec{n}_2 = 0$",
-        "$\\vec{n}_1 + \\vec{n}_2 = \\vec{0}$",
-        "$\\|\\vec{n}_1\\| = \\|\\vec{n}_2\\|$"
+        "$\\overrightarrow{n}_1$ et $\\overrightarrow{n}_2$ sont colinéaires",
+        "$\\overrightarrow{n}_1 \\cdot \\overrightarrow{n}_2 = 0$",
+        "$\\overrightarrow{n}_1 + \\overrightarrow{n}_2 = \\overrightarrow{0}$",
+        "$\\|\\overrightarrow{n}_1\\| = \\|\\overrightarrow{n}_2\\|$"
       ],
       "correctIndex": 1,
-      "explanation": "Deux plans sont perpendiculaires ssi leurs vecteurs normaux sont orthogonaux, c'est-à-dire $\\vec{n}_1 \\cdot \\vec{n}_2 = 0$."
+      "explanation": "Deux plans sont perpendiculaires ssi leurs vecteurs normaux sont orthogonaux, c'est-à-dire $\\overrightarrow{n}_1 \\cdot \\overrightarrow{n}_2 = 0$."
     },
     {
       "id": "geo-q7",
       "type": "numeric",
       "notion": "Équation cartésienne d'un plan",
       "difficulty": "moyen",
-      "prompt": "Le plan $\\mathcal{P}$ de vecteur normal $\\vec{n}(1 ; -2 ; 3)$ passe par $A(2 ; 1 ; -1)$. Son équation est $x - 2y + 3z + d = 0$. Que vaut $d$ ?",
+      "prompt": "Le plan $\\mathcal{P}$ de vecteur normal $\\overrightarrow{n}(1 ; -2 ; 3)$ passe par $A(2 ; 1 ; -1)$. Son équation est $x - 2y + 3z + d = 0$. Que vaut $d$ ?",
       "expectedNumeric": 3,
       "expectedLatex": "3",
       "expectedDisplay": "$d = 3$",

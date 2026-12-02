@@ -9,9 +9,9 @@
       "difficulty": "facile",
       "prompt": "Au sommet $S$ de la trajectoire parabolique d'un ballon lancé avec un angle $\\alpha \\in ]0 ; 90^\\circ[$ :",
       "choices": [
-        "Le vecteur vitesse $\\vec{v}$ est nul",
+        "Le vecteur vitesse $\\overrightarrow{v}$ est nul",
         "La composante verticale $v_z$ est nulle, mais $v_x = v_0\\cos\\alpha \\ne 0$",
-        "L'accélération $\\vec{a}$ est nulle",
+        "L'accélération $\\overrightarrow{a}$ est nulle",
         "La composante horizontale $v_x$ est nulle"
       ],
       "correctIndex": 1,
@@ -40,12 +40,12 @@
       "prompt": "En chute libre (sans frottements), la trajectoire d'un projectile dépend-elle de sa masse $m$ ?",
       "choices": [
         "Oui, un objet plus lourd tombe plus vite",
-        "Non, car $m$ se simplifie dans $m\\vec{a} = m\\vec{g} \\implies \\vec{a} = \\vec{g}$",
+        "Non, car $m$ se simplifie dans $m\\overrightarrow{a} = m\\overrightarrow{g} \\implies \\overrightarrow{a} = \\overrightarrow{g}$",
         "Oui, la portée est proportionnelle à $m$",
         "Seulement si $\\alpha = 45^\\circ$"
       ],
       "correctIndex": 1,
-      "explanation": "L'accélération $\\vec{a} = \\vec{g}$ est indépendante de la masse $m$ du projectile."
+      "explanation": "L'accélération $\\overrightarrow{a} = \\overrightarrow{g}$ est indépendante de la masse $m$ du projectile."
     },
     {
       "id": "cu-q4",
@@ -94,15 +94,15 @@
       "type": "mcq",
       "notion": "Sens de la force électrique",
       "difficulty": "moyen",
-      "prompt": "Un électron (charge $q = -e < 0$) pénètre dans un champ électrique uniforme $\\vec{E}$ dirigé vers le bas. Vers où est-il dévié ?",
+      "prompt": "Un électron (charge $q = -e < 0$) pénètre dans un champ électrique uniforme $\\overrightarrow{E}$ dirigé vers le bas. Vers où est-il dévié ?",
       "choices": [
-        "Vers le bas (sens de $\\vec{E}$)",
-        "Vers le haut (sens opposé à $\\vec{E}$, vers la plaque positive)",
+        "Vers le bas (sens de $\\overrightarrow{E}$)",
+        "Vers le haut (sens opposé à $\\overrightarrow{E}$, vers la plaque positive)",
         "Il n'est pas dévié",
         "En cercle"
       ],
       "correctIndex": 1,
-      "explanation": "Comme $q = -e < 0$, $\\vec{F}_e = q\\vec{E} = -e\\vec{E}$ est de sens opposé à $\\vec{E}$, donc dirigée vers le haut (attirée par la plaque positive)."
+      "explanation": "Comme $q = -e < 0$, $\\overrightarrow{F}_e = q\\overrightarrow{E} = -e\\overrightarrow{E}$ est de sens opposé à $\\overrightarrow{E}$, donc dirigée vers le haut (attirée par la plaque positive)."
     },
     {
       "id": "cu-q8",

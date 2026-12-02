@@ -93,6 +93,15 @@ function hastToPlainText(node: GenericAstNode | undefined): string {
   if (node.type === 'text' && typeof node.value === 'string') {
     return node.value;
   }
+  if (node.tagName === 'code' && Array.isArray(node.properties?.className)) {
+    const classes = node.properties.className as string[];
+    if (classes.includes('language-math') || classes.includes('math-inline')) {
+      const inner = Array.isArray(node.children)
+        ? node.children.map((child) => hastToPlainText(child)).join('').trim()
+        : '';
+      return inner ? `$${inner}$` : '';
+    }
+  }
   if (Array.isArray(node.children)) {
     return node.children.map((child) => hastToPlainText(child)).join('').replace(/\s+/g, ' ').trim();
   }
@@ -152,7 +161,25 @@ function reconstructDirectiveText(prefix: ':' | '::', node: GenericAstNode): str
 }
 
 interface CalloutPluginOptions {
+  subject?: SubjectId;
   onCallout?: (entry: CourseCalloutEntry) => void;
+}
+
+function getCalloutLabelForSubject(type: CalloutType, subject?: SubjectId): string {
+  if (subject === 'philosophie') {
+    if (type === 'formule') return 'Repère clé';
+    if (type === 'theoreme') return 'À retenir';
+    if (type === 'prerequis') return 'Point de départ';
+  } else if (subject === 'histoire') {
+    if (type === 'formule') return 'Repères & Dates';
+    if (type === 'theoreme') return 'À retenir';
+    if (type === 'prerequis') return 'Contexte';
+  } else if (subject === 'geographie') {
+    if (type === 'formule') return 'Repères & Chiffres';
+    if (type === 'theoreme') return 'À retenir';
+    if (type === 'prerequis') return 'Rappel';
+  }
+  return CALLOUT_LABELS[type];
 }
 
 function remarkBacCallouts(options: CalloutPluginOptions = {}) {
@@ -197,7 +224,7 @@ function remarkBacCallouts(options: CalloutPluginOptions = {}) {
         }
 
         const type: CalloutType = node.name;
-        const defaultLabel = CALLOUT_LABELS[type];
+        const defaultLabel = getCalloutLabelForSubject(type, options.subject);
         const rawChildren = Array.isArray(node.children) ? [...node.children] : [];
 
         let titleNodes: GenericAstNode[] = [{ type: 'text', value: defaultLabel }];
@@ -291,10 +318,14 @@ function remarkBacCallouts(options: CalloutPluginOptions = {}) {
         const nextChildren: GenericAstNode[] = [titleBarNode, bodyWrapperNode];
 
         if (type === 'formule' && (usage || units || trap)) {
+          const isHumanities =
+            options.subject === 'philosophie' ||
+            options.subject === 'histoire' ||
+            options.subject === 'geographie';
           const metaItems: GenericAstNode[] = [];
           const metaEntries: Array<{ key: 'usage' | 'units' | 'trap'; label: string; value: string }> = [
-            { key: 'usage', label: 'À quoi elle sert', value: usage },
-            { key: 'units', label: 'Unités SI', value: units },
+            { key: 'usage', label: isHumanities ? 'Enjeu au Bac' : 'À quoi elle sert', value: usage },
+            { key: 'units', label: isHumanities ? 'Repère / Contexte' : 'Unités SI', value: units },
             { key: 'trap', label: 'Piège classique', value: trap },
           ];
 
@@ -449,6 +480,7 @@ export async function compileCourseMarkdown(rawMd: string): Promise<CompiledCour
     .use(remarkDirective)
     .use(remarkMath)
     .use(remarkBacCallouts, {
+      subject: frontmatter.subject,
       onCallout: (entry) => {
         calloutCounts[entry.type] += 1;
       },

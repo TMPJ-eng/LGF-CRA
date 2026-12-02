@@ -100,7 +100,7 @@ En **Allemagne**, une politique antisémite d'État se durcit par étapes :
 
 ### A. La guerre exaltée comme un idéal
 
-Sur les trois régimes totalitaires, deux prônent ouvertement la guerre comme idéal : le **fascisme** et le **nazisme** sont des nationalismes de conquête (l'URSS ne manifeste pas de velléité guerrière dans les années 1930).
+Sur les trois régimes totalitaires, deux prônent ouvertement la guerre comme idéal : le **fascisme** et le **nazisme** sont des nationalismes de conquête. L'URSS, concentrée sur son industrialisation et sa sécurité intérieure au début des années 1930, bascule toutefois dans une logique expansionniste à la veille du conflit avec le **pacte germano-soviétique** (23 août 1939), le partage de la Pologne (septembre 1939) et l'attaque de la Finlande (novembre 1939).
 
 - **L'Allemagne nazie** quitte la Société des Nations (SDN) dès **1933** et viole méthodiquement le **traité de Versailles (1919)** en rétablissant le service militaire obligatoire (**1935**) puis en remilitarisant la **Rhénanie (1936)**. En **1936**, elle scelle l'**Axe Rome-Berlin** avec l'Italie et le **Pacte anti-Komintern**.
 - **L'Italie fasciste** ambitionne de conquérir la Méditerranée et l'Afrique : elle attaque l'**Éthiopie**, où Mussolini impose la terreur en employant des gaz asphyxiants et en faisant massacrer des milliers de civils.

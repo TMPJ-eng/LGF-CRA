@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 
 import { CourseVisualExample } from '@/components/chapter/CourseVisualExample';
 import { useStorage } from '@/components/providers/StorageProvider';
+import { MathText } from '@/components/ui/MathText';
 import { chapterKey } from '@/lib/storage';
 import type { CompiledCourse, SubjectId } from '@/types/content';
 
@@ -21,6 +22,9 @@ export function CourseTab({ subject, chapterSlug, course }: CourseTabProps) {
 
   const key = chapterKey(subject, chapterSlug);
   const isRead = Boolean(state.chapters[key]?.courseRead);
+  const isHumanities =
+    subject === 'philosophie' || subject === 'histoire' || subject === 'geographie';
+  const expressLabel = isHumanities ? 'Mode Fiche Express' : 'Mode Formulaire Express';
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_240px]">
@@ -40,7 +44,7 @@ export function CourseTab({ subject, chapterSlug, course }: CourseTabProps) {
               }`}
             >
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Mode Formulaire Express</span>
+              <span>{expressLabel}</span>
             </button>
 
             {course.toc.length > 0 && (
@@ -81,8 +85,10 @@ export function CourseTab({ subject, chapterSlug, course }: CourseTabProps) {
 
         {expressMode && (
           <div className="mb-5 rounded-xl border border-accent-math/30 bg-accent-math/5 px-4 py-2.5 text-xs text-ink-secondary">
-            <strong className="font-semibold text-ink">Mode Formulaire Express actif :</strong>{' '}
-            seuls les titres, définitions et formules essentielles sont affichés.
+            <strong className="font-semibold text-ink">{expressLabel} actif :</strong>{' '}
+            {isHumanities
+              ? 'seuls les titres, définitions et repères essentiels sont affichés.'
+              : 'seuls les titres, définitions et formules essentielles sont affichés.'}
           </div>
         )}
 
@@ -103,7 +109,7 @@ export function CourseTab({ subject, chapterSlug, course }: CourseTabProps) {
                     onClick={() => setTocOpenMobile(false)}
                     className="text-ink-secondary transition-colors hover:text-ink"
                   >
-                    {item.text}
+                    <MathText text={item.text} />
                   </a>
                 </li>
               ))}
@@ -155,7 +161,7 @@ export function CourseTab({ subject, chapterSlug, course }: CourseTabProps) {
                       href={`#${item.id}`}
                       className="block text-ink-secondary transition-colors hover:text-ink"
                     >
-                      {item.text}
+                      <MathText text={item.text} />
                     </a>
                   </li>
                 ))}

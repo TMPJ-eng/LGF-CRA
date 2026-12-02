@@ -435,7 +435,7 @@ const VISUAL_EXAMPLES: Record<string, VisualExampleSpec> = {
         <polygon points="215,65 211,73 219,73" fill="#0D9488" />
         <text x="223" y="82" fontSize="11" fill="#0D9488" fontWeight="bold">n(a;b;c)</text>
         <circle cx="160" cy="30" r="3.5" fill="var(--accent-math)" />
-        <text x="168" y="33" fontSize="11" fontWeight="bold" fill="currentColor">M(x_M;y_M;z_M)</text>
+        <text x="168" y="33" fontSize="11" fontWeight="bold" fill="currentColor">M(xM ; yM ; zM)</text>
         <circle cx="160" cy="126" r="3.5" fill="var(--accent-math)" />
         <text x="135" y="142" fontSize="11" fontWeight="bold" fill="var(--accent-math)">H</text>
       </svg>
@@ -492,7 +492,7 @@ const VISUAL_EXAMPLES: Record<string, VisualExampleSpec> = {
     ],
   },
   'limites-fonctions': {
-    title: 'Exemple graphique : asymptote horizontale $y = 0$ et verticale $x = a$',
+    title: 'Exemple graphique : asymptote horizontale $y = 2$ et verticale $x = a$',
     caption:
       'Illustration d’une fonction présentant une asymptote verticale en $x = 1$ ($\\lim_{1^+} = +\\infty$) et une asymptote horizontale $y = 2$ en $+\\infty$.',
     svg: (
@@ -507,7 +507,7 @@ const VISUAL_EXAMPLES: Record<string, VisualExampleSpec> = {
         <text x="230" y="98" fontSize="10" fill="#0D9488">y = 2 (AH)</text>
         {/* Curve */}
         <path d="M 106,20 Q 116,95 290,103" fill="none" stroke="var(--accent-math)" strokeWidth="2.2" />
-        <text x="195" y="75" fontSize="11" fontWeight="bold" fill="var(--accent-math)">C_f</text>
+        <text x="195" y="75" fontSize="11" fontWeight="bold" fill="var(--accent-math)">𝒞f</text>
       </svg>
     ),
     steps: [
@@ -522,7 +522,7 @@ const VISUAL_EXAMPLES: Record<string, VisualExampleSpec> = {
     ],
   },
   'schema-bernoulli': {
-    title: 'Exemple graphique : loi binomiale $\\mathcal{B}(4 ; 0{,}5)$ et arbre des chemins',
+    title: 'Exemple graphique : diagramme en bâtons de la loi binomiale $\\mathcal{B}(4 ; 0{,}5)$',
     caption:
       'Distribution des probabilités $P(X=k) = \\binom{4}{k}(0{,}5)^4$ : symétrique autour de l’espérance $E(X) = np = 2$.',
     svg: (
@@ -856,13 +856,13 @@ const VISUAL_EXAMPLES: Record<string, VisualExampleSpec> = {
         text: 'La conscience spontanée perçoit le présent immédiat ; la conscience réfléchie permet le recul (passé, futur, regret, bien/mal) qui fonde la responsabilité au tribunal.',
       },
       {
-        label: '2. L’argument décisif de Kant (1781)',
+        label: '2. L’argument décisif de Kant (1781 / 1788)',
         text: 'La science ne connaît que les phénomènes régis par la causalité : elle ne peut ni prouver ni réfuter le libre arbitre. Il faut donc le **postuler** pour fonder la morale et le droit.',
       },
     ],
   },
   bonheur: {
-    title: 'Schéma du cours : la pendule de Schopenhauer vs Kant & Épicure',
+    title: 'Schéma du cours : le pendule de Schopenhauer vs Kant & Épicure',
     caption:
       'Pour Schopenhauer, le désir est un manque (souffrance) et sa satisfaction un simple retour à l’état zéro suivi de l’ennui.',
     svg: (

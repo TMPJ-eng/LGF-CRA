@@ -77,7 +77,8 @@ Pour assurer leurs paiements, les banques étasuniennes **rapatrient leurs capit
 - **24 octobre 1929** : « Jeudi noir », krach boursier à Wall Street (> 12 millions d'actions vendues).
 - **1930** : Loi protectionniste **Hawley-Smoot** aux États-Unis ; coup d'État en Argentine.
 - **1931-1932** : Faillites bancaires en Europe (Kreditanstalt) ; la crise atteint la France.
-- **30 janvier 1933** : Adolf Hitler devient chancelier en Allemagne ; lancement du **New Deal** par F. D. Roosevelt.
+- **30 janvier 1933** : Adolf Hitler devient chancelier en Allemagne.
+- **4 mars 1933** : investiture de F. D. Roosevelt et lancement du **New Deal** aux États-Unis.
 - **Juin 1933** : Échec de la conférence économique mondiale de Londres.
 - **Juin 1936** : Victoire du Front populaire (Léon Blum) et signature des **accords Matignon**.
 - **1937** : Getulio Vargas instaure l'**Estado Novo** au Brésil.

@@ -32,8 +32,8 @@ Toutes les primitives d'une même fonction sont définies **à une constante $K$
 :::
 
 En mécanique, **dérivation** et **intégration** permettent de naviguer entre les trois vecteurs cinématiques :
-- **Dérivation** : $\overrightarrow{OM}(t) \xrightarrow{\mathrm{d}/\mathrm{d}t} \vec{v}(t) \xrightarrow{\mathrm{d}/\mathrm{d}t} \vec{a}(t)$.
-- **Intégration (primitives)** : $\vec{a}(t) \xrightarrow{\text{primitive} + \vec{v}_0} \vec{v}(t) \xrightarrow{\text{primitive} + \overrightarrow{OM}_0} \overrightarrow{OM}(t)$.
+- **Dérivation** : $\overrightarrow{OM}(t) \xrightarrow{\mathrm{d}/\mathrm{d}t} \overrightarrow{v}(t) \xrightarrow{\mathrm{d}/\mathrm{d}t} \overrightarrow{a}(t)$.
+- **Intégration (primitives)** : $\overrightarrow{a}(t) \xrightarrow{\text{primitive} + \overrightarrow{v}_0} \overrightarrow{v}(t) \xrightarrow{\text{primitive} + \overrightarrow{OM}_0} \overrightarrow{OM}(t)$.
 
 ### Tableau des primitives usuelles (Fiche Méthode du cours)
 
@@ -47,11 +47,11 @@ En mécanique, **dérivation** et **intégration** permettent de naviguer entre 
 :::methode[Déterminer une constante d'intégration — Exemple résolu du cours (plan incliné)]
 Un bloc glisse sans frottement sur un plan incliné d'angle $\alpha$. À $t = 0\ \mathrm{s}$, il est lâché depuis $x(0) = 0\ \mathrm{m}$ sans vitesse initiale ($v_x(0) = 0\ \mathrm{m\cdot s^{-1}}$).
 1. **Accélération (2e loi de Newton)** : $a_x(t) = \dfrac{\mathrm{d}v_x(t)}{\mathrm{d}t} = g\sin\alpha$ (constante).
-2. **Passage $\vec{a} \to \vec{v}$ (1re intégration)** :
+2. **Passage $\overrightarrow{a} \to \overrightarrow{v}$ (1re intégration)** :
    $$v_x(t) = (g\sin\alpha)\,t + K_1$$
 
    Condition initiale à $t = 0$ : $v_x(0) = (g\sin\alpha)\times 0 + K_1 = 0 \implies K_1 = 0$, donc **$v_x(t) = (g\sin\alpha)\,t$**.
-3. **Passage $\vec{v} \to \overrightarrow{OM}$ (2e intégration)** : comme $v_x(t) = \dfrac{\mathrm{d}x(t)}{\mathrm{d}t} = (g\sin\alpha)\,t$,
+3. **Passage $\overrightarrow{v} \to \overrightarrow{OM}$ (2e intégration)** : comme $v_x(t) = \dfrac{\mathrm{d}x(t)}{\mathrm{d}t} = (g\sin\alpha)\,t$,
    $$x(t) = \dfrac{1}{2}(g\sin\alpha)\,t^2 + K_2$$
 
    Condition initiale à $t = 0$ : $x(0) = \dfrac{1}{2}(g\sin\alpha)\times 0^2 + K_2 = 0 \implies K_2 = 0$, donc **$x(t) = \dfrac{1}{2}(g\sin\alpha)\,t^2$**.
@@ -59,11 +59,11 @@ Un bloc glisse sans frottement sur un plan incliné d'angle $\alpha$. À $t = 0\
 
 ## 2. Mouvement dans un champ de pesanteur uniforme
 
-Un champ de pesanteur $\vec{g}$ est **uniforme** (sur une zone peu étendue au voisinage de la Terre) s'il conserve en tout point même direction (verticale), même sens (vers le bas) et même norme ($g = 9{,}81\ \mathrm{m\cdot s^{-2}} = 9{,}81\ \mathrm{N\cdot kg^{-1}}$). Un objet n'étant soumis qu'à son poids $\vec{P} = m\vec{g}$ (frottements de l'air et poussée d'Archimède négligés) est en **chute libre**, même si sa vitesse initiale est non nulle.
+Un champ de pesanteur $\overrightarrow{g}$ est **uniforme** (sur une zone peu étendue au voisinage de la Terre) s'il conserve en tout point même direction (verticale), même sens (vers le bas) et même norme ($g = 9{,}81\ \mathrm{m\cdot s^{-2}} = 9{,}81\ \mathrm{N\cdot kg^{-1}}$). Un objet n'étant soumis qu'à son poids $\overrightarrow{P} = m\overrightarrow{g}$ (frottements de l'air et poussée d'Archimède négligés) est en **chute libre**, même si sa vitesse initiale est non nulle.
 
 :::methode[Cas particulier : chute libre sans vitesse initiale depuis une hauteur $h$]
-Dans $(O, x, z)$ avec $(Oz)$ vertical ascendant, $x(0)=0$, $z(0)=h$ et $\vec{v}(0)=\vec{0}$ :
-- $\vec{a} = \vec{g} \implies a_x = 0$ et $a_z = -g$ (mouvement rectiligne uniformément accéléré, indépendant de $m$).
+Dans $(O, x, z)$ avec $(Oz)$ vertical ascendant, $x(0)=0$, $z(0)=h$ et $\overrightarrow{v}(0)=\overrightarrow{0}$ :
+- $\overrightarrow{a} = \overrightarrow{g} \implies a_x = 0$ et $a_z = -g$ (mouvement rectiligne uniformément accéléré, indépendant de $m$).
 - $v_x(t) = 0$ et $v_z(t) = -g t$ (norme $v = g t$).
 - $x(t) = 0$ et $z(t) = -\dfrac{1}{2}g t^2 + h$.
 - **Durée de la chute** ($z(T) = 0$) : $T = \sqrt{\dfrac{2h}{g}}$, et **vitesse à l'impact** : $v = gT = \sqrt{2gh}$.
@@ -71,11 +71,11 @@ Dans $(O, x, z)$ avec $(Oz)$ vertical ascendant, $x(0)=0$, $z(0)=h$ et $\vec{v}(
 
 :::methode[Établir les équations horaires d'un projectile (rédaction complète Bac)]
 1. **Système** : projectile de masse $m$ constante. **Référentiel** : terrestre supposé galiléen, repère $(O, x, z)$ avec $(Ox)$ horizontal et $(Oz)$ vertical ascendant (la 3e coordonnée reste nulle $\implies$ **mouvement plan**).
-2. **Bilan des forces** : uniquement le poids $\vec{P} = m\vec{g}$ (**chute libre**).
-3. **2e loi de Newton** : $m\vec{a} = m\vec{g} \implies \vec{a} = \vec{g}$ (indépendant de $m$ !), donc par projection :
+2. **Bilan des forces** : uniquement le poids $\overrightarrow{P} = m\overrightarrow{g}$ (**chute libre**).
+3. **2e loi de Newton** : $m\overrightarrow{a} = m\overrightarrow{g} \implies \overrightarrow{a} = \overrightarrow{g}$ (indépendant de $m$ !), donc par projection :
 $$a_x(t) = 0 \qquad \text{et} \qquad a_z(t) = -g$$
 
-4. **1re intégration (vecteur vitesse)** avec $\vec{v}_0\begin{pmatrix}v_0\cos\alpha\\v_0\sin\alpha\end{pmatrix}$ à $t=0$ :
+4. **1re intégration (vecteur vitesse)** avec $\overrightarrow{v}_0\begin{pmatrix}v_0\cos\alpha\\v_0\sin\alpha\end{pmatrix}$ à $t=0$ :
 $$v_x(t) = v_0\cos\alpha \qquad \text{et} \qquad v_z(t) = -g t + v_0\sin\alpha$$
 
 *(Sur $(Ox)$, le mouvement projeté est **rectiligne uniforme** ; sur $(Oz)$, il est **rectiligne uniformément varié**.)*
@@ -100,15 +100,15 @@ On remplace ensuite $t_S$ dans $z(t)$ pour obtenir $z_S = z(t_S)$. **Attention**
 
 ## 3. Particule chargée dans un champ électrique uniforme
 
-Un **condensateur plan** est constitué de deux plaques métalliques parallèles (armatures) séparées d'une distance $d$ et soumises à une tension constante $U$. Il crée entre ses plaques un **champ électrique uniforme $\vec{E}$** :
+Un **condensateur plan** est constitué de deux plaques métalliques parallèles (armatures) séparées d'une distance $d$ et soumises à une tension constante $U$. Il crée entre ses plaques un **champ électrique uniforme $\overrightarrow{E}$** :
 - **Direction** : perpendiculaire aux armatures ;
 - **Sens** : de la plaque chargée positivement ($+$) vers la plaque chargée négativement ($-$) ;
 - **Norme** : $E = \dfrac{|U|}{d}$ (en $\mathrm{V\cdot m^{-1}}$).
 
-:::formule[Force électrostatique et accélération dans un condensateur plan]{usage="Étudier l'accélération (canon à électrons, accélérateur linéaire) ou la déviation parabolique d'un électron ou d'un ion entre deux plaques planes parallèles" units="$F_e$ en $\mathrm{N}$ ; $q$ en $\mathrm{C}$ ($e = 1{,}60 \times 10^{-19}\ \mathrm{C}$) ; $E$ en $\mathrm{V\cdot m^{-1}}$ ; $U$ en $\mathrm{V}$ ; $d$ en $\mathrm{m}$" trap="Pour une charge positive ($q > 0$, proton), $\vec{F}_e$ et $\vec{E}$ sont de MÊME sens. Pour un électron ($q = -e < 0$), $\vec{F}_e = q\vec{E}$ est de sens OPPOSÉ à $\vec{E}$ (il est attiré par la plaque positive) !"}
-$$\vec{F}_e = q\,\vec{E} \qquad ; \qquad E = \dfrac{|U|}{d} \qquad ; \qquad \vec{a} = \dfrac{q}{m}\,\vec{E}$$
+:::formule[Force électrostatique et accélération dans un condensateur plan]{usage="Étudier l'accélération (canon à électrons, accélérateur linéaire) ou la déviation parabolique d'un électron ou d'un ion entre deux plaques planes parallèles" units="$F_e$ en $\mathrm{N}$ ; $q$ en $\mathrm{C}$ ($e = 1{,}60 \times 10^{-19}\ \mathrm{C}$) ; $E$ en $\mathrm{V\cdot m^{-1}}$ ; $U$ en $\mathrm{V}$ ; $d$ en $\mathrm{m}$" trap="Pour une charge positive ($q > 0$, proton), $\overrightarrow{F}_e$ et $\overrightarrow{E}$ sont de MÊME sens. Pour un électron ($q = -e < 0$), $\overrightarrow{F}_e = q\overrightarrow{E}$ est de sens OPPOSÉ à $\overrightarrow{E}$ (il est attiré par la plaque positive) !"}
+$$\overrightarrow{F}_e = q\,\overrightarrow{E} \qquad ; \qquad E = \dfrac{|U|}{d} \qquad ; \qquad \overrightarrow{a} = \dfrac{q}{m}\,\overrightarrow{E}$$
 
-*(À la sortie du condensateur, $\vec{E} = \vec{0}$, donc d'après la 1re loi de Newton le mouvement redevient **rectiligne uniforme** selon la tangente au point de sortie !)*
+*(À la sortie du condensateur, $\overrightarrow{E} = \overrightarrow{0}$, donc d'après la 1re loi de Newton le mouvement redevient **rectiligne uniforme** selon la tangente au point de sortie !)*
 :::
 
 :::attention[Pourquoi néglige-t-on le poids devant la force électrostatique ?]
@@ -116,13 +116,13 @@ Dans un champ $E = 10^4\ \mathrm{V\cdot m^{-1}}$ :
 - Pour un **proton** ($m = 1{,}67 \times 10^{-27}\ \mathrm{kg}$) : $P = 1{,}64 \times 10^{-26}\ \mathrm{N}$ contre $F_e = 1{,}60 \times 10^{-15}\ \mathrm{N}$, soit $F_e / P \approx 10^{11} \gg 1$.
 - Pour un **électron** ($m = 9{,}11 \times 10^{-31}\ \mathrm{kg}$) : $P \approx 9 \times 10^{-30}\ \mathrm{N}$ contre $F_e \approx 1{,}60 \times 10^{-15}\ \mathrm{N}$, soit $F_e / P \approx 10^{14} \gg 1$.
 
-Contrairement à la chute libre, l'accélération $\vec{a} = \dfrac{q}{m}\vec{E}$ **dépend de la charge $q$ et de la masse $m$** de la particule (ce qui permet de mesurer le rapport $e/m$ ou de trier des ions).
+Contrairement à la chute libre, l'accélération $\overrightarrow{a} = \dfrac{q}{m}\overrightarrow{E}$ **dépend de la charge $q$ et de la masse $m$** de la particule (ce qui permet de mesurer le rapport $e/m$ ou de trier des ions).
 :::
 
 :::methode[Déflexion d'un faisceau d'électrons dans un condensateur plan (méthode complète)]
-Un électron ($q = -e$, masse $m$) entre en $O(0;0)$ avec une vitesse horizontale $\vec{v}_0(v_0;0)$ entre deux armatures horizontales de longueur $L$ séparées de $d$, la plaque supérieure étant positive ($+$) et la plaque inférieure négative ($-$).
-1. **Champ et force** : $\vec{E}$ est vertical vers le bas $\vec{E}\begin{pmatrix}0\\-E\end{pmatrix}$, donc $\vec{F}_e = -e\vec{E}$ est vertical vers le haut : $\vec{F}_e\begin{pmatrix}0\\+eE\end{pmatrix}$.
-2. **2e loi de Newton (poids négligé)** : $\vec{a} = \dfrac{\vec{F}_e}{m} \implies a_x(t) = 0$ et $a_y(t) = +\dfrac{eE}{m}$.
+Un électron ($q = -e$, masse $m$) entre en $O(0;0)$ avec une vitesse horizontale $\overrightarrow{v}_0(v_0;0)$ entre deux armatures horizontales de longueur $L$ séparées de $d$, la plaque supérieure étant positive ($+$) et la plaque inférieure négative ($-$).
+1. **Champ et force** : $\overrightarrow{E}$ est vertical vers le bas $\overrightarrow{E}\begin{pmatrix}0\\-E\end{pmatrix}$, donc $\overrightarrow{F}_e = -e\overrightarrow{E}$ est vertical vers le haut : $\overrightarrow{F}_e\begin{pmatrix}0\\+eE\end{pmatrix}$.
+2. **2e loi de Newton (poids négligé)** : $\overrightarrow{a} = \dfrac{\overrightarrow{F}_e}{m} \implies a_x(t) = 0$ et $a_y(t) = +\dfrac{eE}{m}$.
 3. **1re intégration (vitesse)** avec $v_x(0) = v_0$ et $v_y(0) = 0$ :
    $$v_x(t) = v_0 \qquad \text{et} \qquad v_y(t) = \dfrac{eE}{m}\,t$$
 
@@ -142,15 +142,15 @@ Un **accélérateur linéaire** associe plusieurs condensateurs plans en série 
 ## 4. Approche énergétique (raccourci ultra-puissant au Bac)
 
 :::prerequis[Travail d'une force constante et énergies]
-- **Travail d'une force constante** $\vec{F}$ de $A$ vers $B$ : $W_{AB}(\vec{F}) = \vec{F}\cdot\overrightarrow{AB} = F\cdot AB\cdot\cos\alpha$ (moteur si $W > 0$, nul si $\vec{F}\perp\overrightarrow{AB}$, résistant si $W < 0$).
-- **Travail du poids** (force conservative, indépendant du chemin suivi) : $W_{AB}(\vec{P}) = m g (z_A - z_B)$.
-- **Travail de la force électrique** dans un champ uniforme : $W_{AB}(\vec{F}_e) = q\,U_{AB}$ (avec $U_{AB} = V_A - V_B$).
+- **Travail d'une force constante** $\overrightarrow{F}$ de $A$ vers $B$ : $W_{AB}(\overrightarrow{F}) = \overrightarrow{F}\cdot\overrightarrow{AB} = F\cdot AB\cdot\cos\alpha$ (moteur si $W > 0$, nul si $\overrightarrow{F}\perp\overrightarrow{AB}$, résistant si $W < 0$).
+- **Travail du poids** (force conservative, indépendant du chemin suivi) : $W_{AB}(\overrightarrow{P}) = m g (z_A - z_B)$.
+- **Travail de la force électrique** dans un champ uniforme : $W_{AB}(\overrightarrow{F}_e) = q\,U_{AB}$ (avec $U_{AB} = V_A - V_B$).
 - **Énergies** : $E_c = \dfrac{1}{2}m v^2$, $E_{pp} = m g z$ (axe $Oz$ ascendant), $E_m = E_c + E_{pp}$.
 :::
 
 :::formule[Théorème de l'énergie cinétique et conservation de l'énergie mécanique]{usage="Calculer directement la valeur de la vitesse finale $v_B$ sans passer par les équations horaires ni le temps $t$" units="$E_c, E_{pp}, E_m, W$ en $\mathrm{J}$ ; $1\ \mathrm{eV} = 1{,}60 \times 10^{-19}\ \mathrm{J}$" trap="Attention au signe de $q U_{AB}$ : un électron ($q = -e < 0$) accélère vers les potentiels CROISSANTS ($U_{AB} = V_A - V_B < 0$, donc $q U_{AB} = +e|U_{AB}| > 0$)"}
-- **Théorème de l'énergie cinétique (TEC)** : $\Delta E_c = E_c(B) - E_c(A) = \sum W_{AB}(\vec{F}_{\text{ext}})$
-- **Théorème de l'énergie mécanique** : $\Delta E_m = E_m(B) - E_m(A) = \sum W_{AB}(\vec{F}_{\text{non conservatives}})$
+- **Théorème de l'énergie cinétique (TEC)** : $\Delta E_c = E_c(B) - E_c(A) = \sum W_{AB}(\overrightarrow{F}_{\text{ext}})$
+- **Théorème de l'énergie mécanique** : $\Delta E_m = E_m(B) - E_m(A) = \sum W_{AB}(\overrightarrow{F}_{\text{non conservatives}})$
 - **Pesanteur sans frottements ($\Delta E_m = 0$)** :
   $$\dfrac{1}{2}m v_B^2 + m g z_B = \dfrac{1}{2}m v_A^2 + m g z_A \implies v_B = \sqrt{v_A^2 + 2g(z_A - z_B)}$$
 

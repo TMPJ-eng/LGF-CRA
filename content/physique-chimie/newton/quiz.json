@@ -7,15 +7,15 @@
       "type": "mcq",
       "notion": "Repère de Frenet",
       "difficulty": "facile",
-      "prompt": "Pour un mouvement circulaire **uniforme** de rayon $r$ et de vitesse $v$, quelle est l'expression du vecteur accélération dans le repère de Frenet $(\\vec{u}_T, \\vec{u}_N)$ ?",
+      "prompt": "Pour un mouvement circulaire **uniforme** de rayon $r$ et de vitesse $v$, quelle est l'expression du vecteur accélération dans le repère de Frenet $(\\overrightarrow{u}_T, \\overrightarrow{u}_N)$ ?",
       "choices": [
-        "$\\vec{a} = \\vec{0}$",
-        "$\\vec{a} = \\dfrac{v^2}{r}\\vec{u}_N$",
-        "$\\vec{a} = \\dfrac{v^2}{r}\\vec{u}_T$",
-        "$\\vec{a} = \\dfrac{v}{r^2}\\vec{u}_N$"
+        "$\\overrightarrow{a} = \\overrightarrow{0}$",
+        "$\\overrightarrow{a} = \\dfrac{v^2}{r}\\overrightarrow{u}_N$",
+        "$\\overrightarrow{a} = \\dfrac{v^2}{r}\\overrightarrow{u}_T$",
+        "$\\overrightarrow{a} = \\dfrac{v}{r^2}\\overrightarrow{u}_N$"
       ],
       "correctIndex": 1,
-      "explanation": "La vitesse est constante donc $a_T = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$. Il ne reste que la composante normale centripète : $\\vec{a} = \\dfrac{v^2}{r}\\vec{u}_N$."
+      "explanation": "La vitesse est constante donc $a_T = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$. Il ne reste que la composante normale centripète : $\\overrightarrow{a} = \\dfrac{v^2}{r}\\overrightarrow{u}_N$."
     },
     {
       "id": "new-q2",
@@ -119,15 +119,15 @@
       "type": "mcq",
       "notion": "Direction de l'accélération",
       "difficulty": "moyen",
-      "prompt": "Un mobile parcourt une trajectoire rectiligne en **freinant** ($v$ diminue). Comment est orienté le vecteur accélération $\\vec{a}$ par rapport à $\\vec{v}$ ?",
+      "prompt": "Un mobile parcourt une trajectoire rectiligne en **freinant** ($v$ diminue). Comment est orienté le vecteur accélération $\\overrightarrow{a}$ par rapport à $\\overrightarrow{v}$ ?",
       "choices": [
-        "Dans le même sens que $\\vec{v}$",
-        "De sens opposé à $\\vec{v}$",
-        "Perpendiculaire à $\\vec{v}$",
+        "Dans le même sens que $\\overrightarrow{v}$",
+        "De sens opposé à $\\overrightarrow{v}$",
+        "Perpendiculaire à $\\overrightarrow{v}$",
         "Nul"
       ],
       "correctIndex": 1,
-      "explanation": "Lorsque le mouvement est rectiligne décéléré, $\\frac{\\mathrm{d}v}{\\mathrm{d}t} < 0$, donc $\\vec{a}$ est colinéaire à $\\vec{v}$ et de sens **opposé**."
+      "explanation": "Lorsque le mouvement est rectiligne décéléré, $\\frac{\\mathrm{d}v}{\\mathrm{d}t} < 0$, donc $\\overrightarrow{a}$ est colinéaire à $\\overrightarrow{v}$ et de sens **opposé**."
     },
     {
       "id": "new-q10",

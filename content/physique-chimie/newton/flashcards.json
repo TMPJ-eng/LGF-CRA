@@ -6,43 +6,43 @@
       "id": "new-fc-1",
       "notion": "Vecteur vitesse",
       "category": "formule",
-      "front": "Relation entre le vecteur position $\\overrightarrow{OM}(t)$ et le vecteur vitesse $\\vec{v}(t)$ ?",
-      "back": "$\\vec{v}(t) = \\dfrac{\\mathrm{d}\\overrightarrow{OM}}{\\mathrm{d}t}$ (en $\\mathrm{m\\cdot s^{-1}}$)."
+      "front": "Relation entre le vecteur position $\\overrightarrow{OM}(t)$ et le vecteur vitesse $\\overrightarrow{v}(t)$ ?",
+      "back": "$\\overrightarrow{v}(t) = \\dfrac{\\mathrm{d}\\overrightarrow{OM}}{\\mathrm{d}t}$ (en $\\mathrm{m\\cdot s^{-1}}$)."
     },
     {
       "id": "new-fc-2",
       "notion": "Vecteur accélération",
       "category": "formule",
-      "front": "Relation entre $\\vec{v}(t)$ et le vecteur accélération $\\vec{a}(t)$ ?",
-      "back": "$\\vec{a}(t) = \\dfrac{\\mathrm{d}\\vec{v}}{\\mathrm{d}t}$ (en $\\mathrm{m\\cdot s^{-2}}$)."
+      "front": "Relation entre $\\overrightarrow{v}(t)$ et le vecteur accélération $\\overrightarrow{a}(t)$ ?",
+      "back": "$\\overrightarrow{a}(t) = \\dfrac{\\mathrm{d}\\overrightarrow{v}}{\\mathrm{d}t}$ (en $\\mathrm{m\\cdot s^{-2}}$)."
     },
     {
       "id": "new-fc-3",
       "notion": "Repère de Frenet",
       "category": "formule",
-      "front": "Expression du vecteur accélération dans le repère de Frenet $(\\vec{u}_T, \\vec{u}_N)$ ?",
-      "back": "$\\vec{a} = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t}\\vec{u}_T + \\dfrac{v^2}{r}\\vec{u}_N$."
+      "front": "Expression du vecteur accélération dans le repère de Frenet $(\\overrightarrow{u}_T, \\overrightarrow{u}_N)$ ?",
+      "back": "$\\overrightarrow{a} = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t}\\overrightarrow{u}_T + \\dfrac{v^2}{r}\\overrightarrow{u}_N$."
     },
     {
       "id": "new-fc-4",
       "notion": "Sens de u_N",
       "category": "definition",
-      "front": "Comment sont orientés les vecteurs unitaires $\\vec{u}_T$ et $\\vec{u}_N$ du repère de Frenet ?",
-      "back": "$\\vec{u}_T$ est tangent à la trajectoire dans le sens du mouvement ; $\\vec{u}_N$ lui est orthogonal et dirigé vers le **centre de courbure** (intérieur)."
+      "front": "Comment sont orientés les vecteurs unitaires $\\overrightarrow{u}_T$ et $\\overrightarrow{u}_N$ du repère de Frenet ?",
+      "back": "$\\overrightarrow{u}_T$ est tangent à la trajectoire dans le sens du mouvement ; $\\overrightarrow{u}_N$ lui est orthogonal et dirigé vers le **centre de courbure** (intérieur)."
     },
     {
       "id": "new-fc-5",
       "notion": "Deuxième loi de Newton",
       "category": "formule",
       "front": "Énoncer la deuxième loi de Newton pour un système de masse constante $m$.",
-      "back": "Dans un référentiel galiléen : $\\sum \\vec{F}_{\\text{ext}} = m\\,\\vec{a}$."
+      "back": "Dans un référentiel galiléen : $\\sum \\overrightarrow{F}_{\\text{ext}} = m\\,\\overrightarrow{a}$."
     },
     {
       "id": "new-fc-6",
       "notion": "Force gravitationnelle",
       "category": "formule",
       "front": "Expression vectorielle de la force gravitationnelle exercée par un astre $M$ sur un satellite $m$ à distance $r$ ?",
-      "back": "$\\vec{F}_{A/S} = G\\dfrac{M m}{r^2}\\vec{u}_N$ (dirigée vers le centre de l'astre)."
+      "back": "$\\overrightarrow{F}_{A/S} = G\\dfrac{M m}{r^2}\\overrightarrow{u}_N$ (dirigée vers le centre de l'astre)."
     },
     {
       "id": "new-fc-7",
@@ -84,7 +84,7 @@
       "notion": "Mouvement circulaire uniforme",
       "category": "methode",
       "front": "Comment prouver qu'un satellite en orbite circulaire a un mouvement **uniforme** ?",
-      "back": "La 2e loi de Newton donne $\\vec{a} = G\\frac{M}{r^2}\\vec{u}_N$, donc $a_T = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$, d'où $v = \\text{cte}$."
+      "back": "La 2e loi de Newton donne $\\overrightarrow{a} = G\\frac{M}{r^2}\\overrightarrow{u}_N$, donc $a_T = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$, d'où $v = \\text{cte}$."
     },
     {
       "id": "new-fc-13",

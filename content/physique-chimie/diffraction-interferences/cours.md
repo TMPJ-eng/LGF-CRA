@@ -124,7 +124,7 @@ $$U(a) = a \sqrt{\left(\dfrac{U(\lambda)}{\lambda}\right)^2 + \left(\dfrac{U(\el
   1. Pour chaque valeur de $b$, mesurer la distance $d$ sur un maximum de franges consécutives ($N$ franges $\implies i = d/(N - 1)$) afin de réduire l'incertitude relative.
   2. Tracer $i = f(1/b)$ sous Regressi : les points s'alignent sur une droite passant par l'origine de pente $p = \lambda \cdot D$, ce qui permet de déterminer $\lambda_{\text{exp}} = \dfrac{p}{D}$.
 - **Incertitudes et validation par z-score** :
-  - Double lecture sur une règle graduée : $U(X) = \sqrt{2} \times \dfrac{2 \times \text{plus petite graduation}}{\sqrt{12}}$.
+  - Double lecture sur une règle graduée : $U(X) = \sqrt{2} \times \dfrac{\text{plus petite graduation}}{\sqrt{12}}$.
   - Incertitude-type sur $\lambda$ (avec $U(b) = 2\ \mu\mathrm{m}$, $U(D) = 1\ \mathrm{cm}$) :
 $$U(\lambda) = \lambda \sqrt{\left(\dfrac{U(b)}{b}\right)^2 + \left(\dfrac{U(i)}{i}\right)^2 + \left(\dfrac{U(D)}{D}\right)^2}$$
 

@@ -6,15 +6,15 @@
       "id": "geo-fc-1",
       "notion": "Produit scalaire",
       "category": "formule",
-      "front": "Expression analytique du produit scalaire $\\vec{u}\\cdot\\vec{v}$ dans un repère orthonormé de l'espace ?",
-      "back": "$\\vec{u}\\cdot\\vec{v} = xx' + yy' + zz'$."
+      "front": "Expression analytique du produit scalaire $\\overrightarrow{u}\\cdot\\overrightarrow{v}$ dans un repère orthonormé de l'espace ?",
+      "back": "$\\overrightarrow{u}\\cdot\\overrightarrow{v} = xx' + yy' + zz'$."
     },
     {
       "id": "geo-fc-2",
       "notion": "Norme d'un vecteur",
       "category": "formule",
-      "front": "Expression de la norme $\\|\\vec{u}\\|$ pour $\\vec{u}(x;y;z)$ en repère orthonormé ?",
-      "back": "$\\|\\vec{u}\\| = \\sqrt{x^2 + y^2 + z^2}$."
+      "front": "Expression de la norme $\\|\\overrightarrow{u}\\|$ pour $\\overrightarrow{u}(x;y;z)$ en repère orthonormé ?",
+      "back": "$\\|\\overrightarrow{u}\\| = \\sqrt{x^2 + y^2 + z^2}$."
     },
     {
       "id": "geo-fc-3",
@@ -27,21 +27,21 @@
       "id": "geo-fc-4",
       "notion": "Vecteur normal",
       "category": "definition",
-      "front": "Comment montrer qu'un vecteur $\\vec{n}$ est normal à un plan $(ABC)$ ?",
-      "back": "Vérifier que $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ ne sont pas colinéaires, puis montrer que $\\vec{n}\\cdot\\overrightarrow{AB} = 0$ **et** $\\vec{n}\\cdot\\overrightarrow{AC} = 0$."
+      "front": "Comment montrer qu'un vecteur $\\overrightarrow{n}$ est normal à un plan $(ABC)$ ?",
+      "back": "Vérifier que $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ ne sont pas colinéaires, puis montrer que $\\overrightarrow{n}\\cdot\\overrightarrow{AB} = 0$ **et** $\\overrightarrow{n}\\cdot\\overrightarrow{AC} = 0$."
     },
     {
       "id": "geo-fc-5",
       "notion": "Équation cartésienne",
       "category": "formule",
-      "front": "Forme générale de l'équation cartésienne d'un plan de vecteur normal $\\vec{n}(a;b;c)$ ?",
+      "front": "Forme générale de l'équation cartésienne d'un plan de vecteur normal $\\overrightarrow{n}(a;b;c)$ ?",
       "back": "$ax + by + cz + d = 0$ avec $(a,b,c) \\ne (0,0,0)$."
     },
     {
       "id": "geo-fc-6",
       "notion": "Représentation paramétrique",
       "category": "formule",
-      "front": "Représentation paramétrique de la droite passant par $A(x_A;y_A;z_A)$ de vecteur directeur $\\vec{u}(a;b;c)$ ?",
+      "front": "Représentation paramétrique de la droite passant par $A(x_A;y_A;z_A)$ de vecteur directeur $\\overrightarrow{u}(a;b;c)$ ?",
       "back": "$\\begin{cases} x = x_A + at \\\\ y = y_A + bt \\\\ z = z_A + ct \\end{cases}$ avec $t \\in \\mathbb{R}$."
     },
     {
@@ -55,29 +55,29 @@
       "id": "geo-fc-8",
       "notion": "Droite parallèle à un plan",
       "category": "methode",
-      "front": "Condition vectorielle pour qu'une droite $(d)$ (vecteur directeur $\\vec{u}$) soit parallèle à un plan $\\mathcal{P}$ (vecteur normal $\\vec{n}$) ?",
-      "back": "$\\vec{u} \\cdot \\vec{n} = 0$ (si de plus un point de $(d)$ est dans $\\mathcal{P}$, $(d) \\subset \\mathcal{P}$)."
+      "front": "Condition vectorielle pour qu'une droite $(d)$ (vecteur directeur $\\overrightarrow{u}$) soit parallèle à un plan $\\mathcal{P}$ (vecteur normal $\\overrightarrow{n}$) ?",
+      "back": "$\\overrightarrow{u} \\cdot \\overrightarrow{n} = 0$ (si de plus un point de $(d)$ est dans $\\mathcal{P}$, $(d) \\subset \\mathcal{P}$)."
     },
     {
       "id": "geo-fc-9",
       "notion": "Plans parallèles",
       "category": "methode",
       "front": "Condition pour que deux plans $\\mathcal{P}_1$ et $\\mathcal{P}_2$ soient parallèles ?",
-      "back": "Leurs vecteurs normaux $\\vec{n}_1$ et $\\vec{n}_2$ sont **colinéaires** ($\\vec{n}_2 = k\\vec{n}_1$)."
+      "back": "Leurs vecteurs normaux $\\overrightarrow{n}_1$ et $\\overrightarrow{n}_2$ sont **colinéaires** ($\\overrightarrow{n}_2 = k\\overrightarrow{n}_1$)."
     },
     {
       "id": "geo-fc-10",
       "notion": "Plans perpendiculaires",
       "category": "methode",
       "front": "Condition pour que deux plans $\\mathcal{P}_1$ et $\\mathcal{P}_2$ soient perpendiculaires ?",
-      "back": "Leurs vecteurs normaux sont **orthogonaux** : $\\vec{n}_1 \\cdot \\vec{n}_2 = 0$."
+      "back": "Leurs vecteurs normaux sont **orthogonaux** : $\\overrightarrow{n}_1 \\cdot \\overrightarrow{n}_2 = 0$."
     },
     {
       "id": "geo-fc-11",
       "notion": "Projeté orthogonal",
       "category": "methode",
       "front": "Étapes pour calculer le projeté orthogonal $H$ de $M$ sur un plan $\\mathcal{P}$ ?",
-      "back": "1) Paramétrer la droite $(M, \\vec{n})$ ; 2) Substituer dans l'équation de $\\mathcal{P}$ pour trouver $t_H$ ; 3) Calculer les coordonnées de $H$."
+      "back": "1) Paramétrer la droite $(M, \\overrightarrow{n})$ ; 2) Substituer dans l'équation de $\\mathcal{P}$ pour trouver $t_H$ ; 3) Calculer les coordonnées de $H$."
     },
     {
       "id": "geo-fc-12",
@@ -90,15 +90,15 @@
       "id": "geo-fc-13",
       "notion": "Coplanarité",
       "category": "definition",
-      "front": "Quand 3 vecteurs $\\vec{u}, \\vec{v}, \\vec{w}$ forment-ils une base de l'espace ?",
+      "front": "Quand 3 vecteurs $\\overrightarrow{u}, \\overrightarrow{v}, \\overrightarrow{w}$ forment-ils une base de l'espace ?",
       "back": "Lorsqu'ils sont **non coplanaires** (aucun n'est combinaison linéaire des deux autres)."
     },
     {
       "id": "geo-fc-14",
       "notion": "Angle entre vecteurs",
       "category": "formule",
-      "front": "Comment calculer l'angle géométrique $\\theta$ entre deux vecteurs non nuls $\\vec{u}$ et $\\vec{v}$ ?",
-      "back": "$\\cos(\\theta) = \\dfrac{\\vec{u}\\cdot\\vec{v}}{\\|\\vec{u}\\| \\times \\|\\vec{v}\\|}$, puis $\\theta = \\arccos(\\dots)$."
+      "front": "Comment calculer l'angle géométrique $\\theta$ entre deux vecteurs non nuls $\\overrightarrow{u}$ et $\\overrightarrow{v}$ ?",
+      "back": "$\\cos(\\theta) = \\dfrac{\\overrightarrow{u}\\cdot\\overrightarrow{v}}{\\|\\overrightarrow{u}\\| \\times \\|\\overrightarrow{v}\\|}$, puis $\\theta = \\arccos(\\dots)$."
     },
     {
       "id": "geo-fc-15",

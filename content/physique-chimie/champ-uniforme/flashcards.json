@@ -6,8 +6,8 @@
       "id": "cu-fc-1",
       "notion": "Accélération en chute libre",
       "category": "formule",
-      "front": "Que vaut le vecteur accélération $\\vec{a}$ d'un projectile en chute libre ?",
-      "back": "$\\vec{a} = \\vec{g}$ (constant, vertical vers le bas, indépendant de la masse $m$)."
+      "front": "Que vaut le vecteur accélération $\\overrightarrow{a}$ d'un projectile en chute libre ?",
+      "back": "$\\overrightarrow{a} = \\overrightarrow{g}$ (constant, vertical vers le bas, indépendant de la masse $m$)."
     },
     {
       "id": "cu-fc-2",
@@ -55,8 +55,8 @@
       "id": "cu-fc-8",
       "notion": "Force électrostatique",
       "category": "formule",
-      "front": "Expression de la force électrostatique $\\vec{F}_e$ subie par une charge $q$ dans un champ $\\vec{E}$ ?",
-      "back": "$\\vec{F}_e = q\\vec{E}$ (avec $F_e$ en $\\mathrm{N}$, $q$ en $\\mathrm{C}$, $E$ en $\\mathrm{V\\cdot m^{-1}}$)."
+      "front": "Expression de la force électrostatique $\\overrightarrow{F}_e$ subie par une charge $q$ dans un champ $\\overrightarrow{E}$ ?",
+      "back": "$\\overrightarrow{F}_e = q\\overrightarrow{E}$ (avec $F_e$ en $\\mathrm{N}$, $q$ en $\\mathrm{C}$, $E$ en $\\mathrm{V\\cdot m^{-1}}$)."
     },
     {
       "id": "cu-fc-9",
@@ -69,15 +69,15 @@
       "id": "cu-fc-10",
       "notion": "Sens du champ E",
       "category": "repere",
-      "front": "Dans quel sens est orienté le vecteur champ électrique $\\vec{E}$ dans un condensateur plan ?",
+      "front": "Dans quel sens est orienté le vecteur champ électrique $\\overrightarrow{E}$ dans un condensateur plan ?",
       "back": "Perpendiculaire aux plaques, dirigé de la plaque **positive (+)** vers la plaque **négative (−)** (potentiels décroissants)."
     },
     {
       "id": "cu-fc-11",
       "notion": "Accélération électrique",
       "category": "formule",
-      "front": "Accélération $\\vec{a}$ d'une particule de charge $q$ et masse $m$ dans un champ $\\vec{E}$ uniforme (poids négligé) ?",
-      "back": "$\\vec{a} = \\dfrac{q}{m}\\vec{E}$ (vecteur constant $\\implies$ trajectoire parabolique ou rectiligne uniformément variée)."
+      "front": "Accélération $\\overrightarrow{a}$ d'une particule de charge $q$ et masse $m$ dans un champ $\\overrightarrow{E}$ uniforme (poids négligé) ?",
+      "back": "$\\overrightarrow{a} = \\dfrac{q}{m}\\overrightarrow{E}$ (vecteur constant $\\implies$ trajectoire parabolique ou rectiligne uniformément variée)."
     },
     {
       "id": "cu-fc-12",
@@ -105,7 +105,7 @@
       "notion": "Mouvement hors champ",
       "category": "methode",
       "front": "Quelle est la nature du mouvement d'un électron dès qu'il sort d'un condensateur (poids négligé) ?",
-      "back": "D'après la 1re loi de Newton ($\\sum\\vec{F} = \\vec{0}$), le mouvement devient **rectiligne uniforme** (tangente à la parabole au point de sortie)."
+      "back": "D'après la 1re loi de Newton ($\\sum\\overrightarrow{F} = \\overrightarrow{0}$), le mouvement devient **rectiligne uniforme** (tangente à la parabole au point de sortie)."
     }
   ]
 }

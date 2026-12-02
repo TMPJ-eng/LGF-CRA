@@ -9,26 +9,26 @@
       "difficulty": "moyen",
       "estimatedMinutes": 15,
       "isAnnale": false,
-      "reflexeCle": "Pour trouver l'équation d'un plan connaissant 3 points $A, B, C$ : vérifier d'abord qu'un vecteur $\\vec{n}$ proposé est orthogonal à $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$, puis déterminer $d$ avec les coordonnées de $A$.",
-      "context": "Dans un repère orthonormé $(O; \\vec{i}, \\vec{j}, \\vec{k})$, on considère les points $A(1 ; 0 ; 1)$, $B(2 ; 1 ; 0)$, $C(0 ; 2 ; 1)$ et $M(4 ; 1 ; 3)$.",
+      "reflexeCle": "Pour trouver l'équation d'un plan connaissant 3 points $A, B, C$ : vérifier d'abord qu'un vecteur $\\overrightarrow{n}$ proposé est orthogonal à $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$, puis déterminer $d$ avec les coordonnées de $A$.",
+      "context": "Dans un repère orthonormé $(O; \\overrightarrow{i}, \\overrightarrow{j}, \\overrightarrow{k})$, on considère les points $A(1 ; 0 ; 1)$, $B(2 ; 1 ; 0)$, $C(0 ; 2 ; 1)$ et $M(4 ; 1 ; 3)$.",
       "parts": [
         {
           "id": "p1",
           "label": "Question 1 — Vecteur normal",
-          "prompt": "Vérifier que $\\vec{n}(2 ; 1 ; 3)$ est normal au plan $(ABC)$, puis déterminer la constante $d$ de l'équation cartésienne $2x + y + 3z + d = 0$ du plan $(ABC)$.",
+          "prompt": "Vérifier que $\\overrightarrow{n}(2 ; 1 ; 3)$ est normal au plan $(ABC)$, puis déterminer la constante $d$ de l'équation cartésienne $2x + y + 3z + d = 0$ du plan $(ABC)$.",
           "inputMode": "mathlive",
           "evalMode": "numeric",
           "expectedLatex": "-5",
           "expectedNumeric": -5,
           "keyboardPreset": "numeric",
           "hints": [
-            "Calcule $\\overrightarrow{AB}(1;1;-1)$ et $\\overrightarrow{AC}(-1;2;0)$ puis leurs produits scalaires avec $\\vec{n}(2;1;3)$.",
+            "Calcule $\\overrightarrow{AB}(1;1;-1)$ et $\\overrightarrow{AC}(-1;2;0)$ puis leurs produits scalaires avec $\\overrightarrow{n}(2;1;3)$.",
             "Remplace $(x,y,z)$ par les coordonnées de $A(1;0;1)$ dans $2x + y + 3z + d = 0$."
           ],
           "solutionSteps": [
             {
-              "title": "Orthogonalité de $\\vec{n}$",
-              "content": "$\\overrightarrow{AB}(1;1;-1)$ et $\\overrightarrow{AC}(-1;2;0)$ ne sont pas colinéaires. $\\vec{n}\\cdot\\overrightarrow{AB} = 2+1-3 = 0$ et $\\vec{n}\\cdot\\overrightarrow{AC} = -2+2+0 = 0$, donc $\\vec{n}$ est normal à $(ABC)$."
+              "title": "Orthogonalité de $\\overrightarrow{n}$",
+              "content": "$\\overrightarrow{AB}(1;1;-1)$ et $\\overrightarrow{AC}(-1;2;0)$ ne sont pas colinéaires. $\\overrightarrow{n}\\cdot\\overrightarrow{AB} = 2+1-3 = 0$ et $\\overrightarrow{n}\\cdot\\overrightarrow{AC} = -2+2+0 = 0$, donc $\\overrightarrow{n}$ est normal à $(ABC)$."
             },
             {
               "title": "Calcul de $d$",
@@ -81,7 +81,7 @@
         "sourceUrl": "https://www.apmep.fr/Annales-Terminale-Generale"
       },
       "reflexeCle": "Pour vérifier rapidement si une équation proposée $ax+by+cz+d=0$ est bien celle du plan $(ABC)$ : tester si les coordonnées de $A$, $B$ et $C$ annulent toutes l'équation (après avoir vérifié que $A, B, C$ ne sont pas alignés).",
-      "context": "Dans un repère orthonormé $(O; \\vec{i}, \\vec{j}, \\vec{k})$, on considère le plan $\\mathcal{P}$ d'équation cartésienne $x - y + 2z - 2 = 0$ et la droite $(d)$ passant par $E(1 ; 1 ; 1)$ de vecteur directeur $\\vec{u}(2 ; 0 ; -1)$.",
+      "context": "Dans un repère orthonormé $(O; \\overrightarrow{i}, \\overrightarrow{j}, \\overrightarrow{k})$, on considère le plan $\\mathcal{P}$ d'équation cartésienne $x - y + 2z - 2 = 0$ et la droite $(d)$ passant par $E(1 ; 1 ; 1)$ de vecteur directeur $\\overrightarrow{u}(2 ; 0 ; -1)$.",
       "parts": [
         {
           "id": "p1",
@@ -109,7 +109,7 @@
         {
           "id": "p2",
           "label": "Question 2 — Position relative de $(d)$ et $\\mathcal{P}$",
-          "prompt": "Quelle est la position relative de la droite $(d)$ (passant par $E(1;1;1)$, vecteur directeur $\\vec{u}(2;0;-1)$) et du plan $\\mathcal{P} : x - y + 2z - 2 = 0$ ?",
+          "prompt": "Quelle est la position relative de la droite $(d)$ (passant par $E(1;1;1)$, vecteur directeur $\\overrightarrow{u}(2;0;-1)$) et du plan $\\mathcal{P} : x - y + 2z - 2 = 0$ ?",
           "inputMode": "mcq",
           "choices": [
             "$(d)$ est incluse dans $\\mathcal{P}$",
@@ -119,13 +119,13 @@
           ],
           "correctIndex": 0,
           "hints": [
-            "Calcule d'abord $\\vec{u} \\cdot \\vec{n}$ avec $\\vec{n}(1 ; -1 ; 2)$.",
+            "Calcule d'abord $\\overrightarrow{u} \\cdot \\overrightarrow{n}$ avec $\\overrightarrow{n}(1 ; -1 ; 2)$.",
             "Teste ensuite si le point $E(1;1;1)$ appartient à $\\mathcal{P}$."
           ],
           "solutionSteps": [
             {
               "title": "Parallélisme",
-              "content": "$\\vec{u}\\cdot\\vec{n} = 2(1) + 0(-1) + (-1)(2) = 0$, donc $(d)$ est parallèle à $\\mathcal{P}$."
+              "content": "$\\overrightarrow{u}\\cdot\\overrightarrow{n} = 2(1) + 0(-1) + (-1)(2) = 0$, donc $(d)$ est parallèle à $\\mathcal{P}$."
             },
             {
               "title": "Test du point $E$",
@@ -281,16 +281,16 @@
         "sourceUrl": "https://www.apmep.fr/Annales-Terminale-Generale"
       },
       "reflexeCle": "Sujet de Bac complet (7 questions) couvrant 100 % du chapitre : vecteur normal, équations cartésiennes de deux plans, orthogonalité de plans, représentation paramétrique d'une hauteur, projeté orthogonal, distance point-plan et volume d'un tétraèdre.",
-      "context": "L'espace est muni d'un repère orthonormé $(O ; \\vec{i}, \\vec{j}, \\vec{k})$. On considère les quatre points :\n$$A(5 ; 5 ; 0), \\quad B(0 ; 5 ; 0), \\quad C(0 ; 0 ; 10), \\quad D\\left(0 ; 0 ; -\\dfrac{5}{2}\\right)$$",
+      "context": "L'espace est muni d'un repère orthonormé $(O ; \\overrightarrow{i}, \\overrightarrow{j}, \\overrightarrow{k})$. On considère les quatre points :\n$$A(5 ; 5 ; 0), \\quad B(0 ; 5 ; 0), \\quad C(0 ; 0 ; 10), \\quad D\\left(0 ; 0 ; -\\dfrac{5}{2}\\right)$$",
       "parts": [
         {
           "id": "p1",
           "label": "Question 1 — Vecteur normal au plan $(CAD)$",
-          "prompt": "Démontrer sur feuille que les points $C, A, D$ définissent bien un plan et que $\\vec{n}_1\\begin{pmatrix}1\\\\-1\\\\0\\end{pmatrix}$ est un vecteur normal au plan $(CAD)$.",
+          "prompt": "Démontrer sur feuille que les points $C, A, D$ définissent bien un plan et que $\\overrightarrow{n}_1\\begin{pmatrix}1\\\\-1\\\\0\\end{pmatrix}$ est un vecteur normal au plan $(CAD)$.",
           "inputMode": "self-eval",
           "hints": [
             "Calcule $\\overrightarrow{CA}(5;5;-10)$ et $\\overrightarrow{CD}(0;0;-\\frac{25}{2})$.",
-            "Vérifie qu'ils ne sont pas colinéaires, puis calcule $\\vec{n}_1\\cdot\\overrightarrow{CA}$ et $\\vec{n}_1\\cdot\\overrightarrow{CD}$."
+            "Vérifie qu'ils ne sont pas colinéaires, puis calcule $\\overrightarrow{n}_1\\cdot\\overrightarrow{CA}$ et $\\overrightarrow{n}_1\\cdot\\overrightarrow{CD}$."
           ],
           "solutionSteps": [
             {
@@ -298,11 +298,11 @@
               "content": "$\\overrightarrow{CA}(5;5;-10)$ et $\\overrightarrow{CD}(0;0;-\\frac{25}{2})$ ne sont pas colinéaires (les abscisses $5$ et $0$ ne sont pas proportionnelles), donc $C, A, D$ définissent un plan."
             },
             {
-              "title": "Orthogonalité de $\\vec{n}_1$",
-              "content": "$\\vec{n}_1\\cdot\\overrightarrow{CA} = 5 - 5 + 0 = 0$ et $\\vec{n}_1\\cdot\\overrightarrow{CD} = 0 - 0 + 0 = 0$. Donc $\\vec{n}_1$ est normal au plan $(CAD)$."
+              "title": "Orthogonalité de $\\overrightarrow{n}_1$",
+              "content": "$\\overrightarrow{n}_1\\cdot\\overrightarrow{CA} = 5 - 5 + 0 = 0$ et $\\overrightarrow{n}_1\\cdot\\overrightarrow{CD} = 0 - 0 + 0 = 0$. Donc $\\overrightarrow{n}_1$ est normal au plan $(CAD)$."
             }
           ],
-          "expectedDisplay": "$\\vec{n}_1(1;-1;0) \\perp (CAD)$."
+          "expectedDisplay": "$\\overrightarrow{n}_1(1;-1;0) \\perp (CAD)$."
         },
         {
           "id": "p2",
@@ -327,20 +327,20 @@
         {
           "id": "p3",
           "label": "Question 3 — Plan $(ABC)$ et vecteur normal",
-          "prompt": "Vérifier sur feuille que $\\vec{n}_2(0 ; 2 ; 1)$ est normal au plan $(ABC)$, puis déterminer la constante $d'$ dans l'équation cartésienne $2y + z + d' = 0$ du plan $(ABC)$.",
+          "prompt": "Vérifier sur feuille que $\\overrightarrow{n}_2(0 ; 2 ; 1)$ est normal au plan $(ABC)$, puis déterminer la constante $d'$ dans l'équation cartésienne $2y + z + d' = 0$ du plan $(ABC)$.",
           "inputMode": "mathlive",
           "evalMode": "numeric",
           "expectedLatex": "-10",
           "expectedNumeric": -10,
           "keyboardPreset": "numeric",
           "hints": [
-            "$\\overrightarrow{BA}(5;0;0)$ et $\\overrightarrow{BC}(0;-5;10)$ : calcule leur produit scalaire avec $\\vec{n}_2(0;2;1)$.",
+            "$\\overrightarrow{BA}(5;0;0)$ et $\\overrightarrow{BC}(0;-5;10)$ : calcule leur produit scalaire avec $\\overrightarrow{n}_2(0;2;1)$.",
             "Utilise $C(0;0;10) \\in (ABC)$ pour trouver $d'$."
           ],
           "solutionSteps": [
             {
-              "title": "Orthogonalité de $\\vec{n}_2$",
-              "content": "$\\vec{n}_2\\cdot\\overrightarrow{BA} = 0$ et $\\vec{n}_2\\cdot\\overrightarrow{BC} = 0 - 10 + 10 = 0$, donc $\\vec{n}_2(0;2;1)$ est normal à $(ABC)$."
+              "title": "Orthogonalité de $\\overrightarrow{n}_2$",
+              "content": "$\\overrightarrow{n}_2\\cdot\\overrightarrow{BA} = 0$ et $\\overrightarrow{n}_2\\cdot\\overrightarrow{BC} = 0 - 10 + 10 = 0$, donc $\\overrightarrow{n}_2(0;2;1)$ est normal à $(ABC)$."
             },
             {
               "title": "Équation de $(ABC)$",
@@ -355,7 +355,7 @@
           "prompt": "Écrire sur feuille une représentation paramétrique de la droite $(\\Delta)$ passant par $D(0;0;-\\frac{5}{2})$ et orthogonale au plan $(ABC)$.",
           "inputMode": "self-eval",
           "hints": [
-            "Un vecteur directeur de $(\\Delta)$ est le vecteur normal $\\vec{n}_2(0;2;1)$ du plan $(ABC)$."
+            "Un vecteur directeur de $(\\Delta)$ est le vecteur normal $\\overrightarrow{n}_2(0;2;1)$ du plan $(ABC)$."
           ],
           "solutionSteps": [
             {

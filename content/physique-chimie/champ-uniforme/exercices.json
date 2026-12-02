@@ -103,7 +103,7 @@
       "difficulty": "bac",
       "estimatedMinutes": 35,
       "isAnnale": false,
-      "reflexeCle": "Toujours dérouler dans l'ordre : PFD $\\implies \\vec{a} = \\vec{g} \\implies$ primitives pour $\\vec{v}(t)$ puis $\\overrightarrow{OM}(t) \\implies$ élimination de $t$ pour $z(x)$.",
+      "reflexeCle": "Toujours dérouler dans l'ordre : PFD $\\implies \\overrightarrow{a} = \\overrightarrow{g} \\implies$ primitives pour $\\overrightarrow{v}(t)$ puis $\\overrightarrow{OM}(t) \\implies$ élimination de $t$ pour $z(x)$.",
       "context": "Un basketteur lance un ballon depuis une hauteur $z_0 = 2{,}10\\ \\mathrm{m}$ ($x_0 = 0$) avec une vitesse initiale $v_0 = 8{,}00\\ \\mathrm{m\\cdot s^{-1}}$ faisant un angle $\\alpha = 50^\\circ$ avec l'horizontale. Le centre du panier est situé à $x_P = 4{,}60\\ \\mathrm{m}$ et $z_P = 3{,}05\\ \\mathrm{m}$.\nOn néglige les frottements et on prend $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.",
       "parts": [
         {
@@ -117,7 +117,7 @@
           "solutionSteps": [
             {
               "title": "2e loi de Newton & primitives",
-              "content": "$\\vec{a} = \\vec{g} \\implies v_x(t) = v_0\\cos\\alpha$, $v_z(t) = -gt + v_0\\sin\\alpha$, puis $x(t) = (v_0\\cos\\alpha)t$ et $z(t) = -\\frac{1}{2}gt^2 + (v_0\\sin\\alpha)t + z_0$."
+              "content": "$\\overrightarrow{a} = \\overrightarrow{g} \\implies v_x(t) = v_0\\cos\\alpha$, $v_z(t) = -gt + v_0\\sin\\alpha$, puis $x(t) = (v_0\\cos\\alpha)t$ et $z(t) = -\\frac{1}{2}gt^2 + (v_0\\sin\\alpha)t + z_0$."
             }
           ],
           "expectedDisplay": "$x(t) = (v_0\\cos\\alpha)t$ et $z(t) = -\\frac{1}{2}gt^2 + (v_0\\sin\\alpha)t + z_0$."
@@ -188,7 +188,7 @@
         "sourceUrl": "https://www.labolycee.org"
       },
       "reflexeCle": "Un vrai sujet de Bac complet (7 questions) couvrant 100 % du chapitre Champ uniforme : cadre d'étude, 2e loi de Newton, double intégration (vitesse puis position), équation de la trajectoire, sommet (flèche), validation du tir et conservation de l'énergie mécanique.",
-      "context": "Lors d'un lancer-franc au basket-ball, le joueur lâche le ballon (masse $m = 0{,}620\\ \\mathrm{kg}$, assimilé à son centre de masse $G$) à $t = 0$ depuis le point $A(x_0 = 0 ; z_0 = 2{,}20\\ \\mathrm{m})$ avec un vecteur vitesse $\\vec{v}_0$ de valeur $v_0 = 7{,}50\\ \\mathrm{m\\cdot s^{-1}}$ faisant un angle $\\alpha = 52^\\circ$ avec l'horizontale. Le centre du panier $P$ se situe à $x_P = 4{,}60\\ \\mathrm{m}$ et $z_P = 3{,}05\\ \\mathrm{m}$.\nOn néglige l'action de l'air et on prend $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.",
+      "context": "Lors d'un lancer-franc au basket-ball, le joueur lâche le ballon (masse $m = 0{,}620\\ \\mathrm{kg}$, assimilé à son centre de masse $G$) à $t = 0$ depuis le point $A(x_0 = 0 ; z_0 = 2{,}20\\ \\mathrm{m})$ avec un vecteur vitesse $\\overrightarrow{v}_0$ de valeur $v_0 = 7{,}50\\ \\mathrm{m\\cdot s^{-1}}$ faisant un angle $\\alpha = 52^\\circ$ avec l'horizontale. Le centre du panier $P$ se situe à $x_P = 4{,}60\\ \\mathrm{m}$ et $z_P = 3{,}05\\ \\mathrm{m}$.\nOn néglige l'action de l'air et on prend $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.",
       "parts": [
         {
           "id": "p1",
@@ -196,12 +196,12 @@
           "prompt": "Rédiger sur feuille le système, le référentiel, le bilan des forces et l'application de la 2e loi de Newton pour montrer que $a_x(t) = 0$ et $a_z(t) = -g$.",
           "inputMode": "self-eval",
           "hints": [
-            "Système : le ballon ($m$). Référentiel : terrestre supposé galiléen. Force unique : le poids $\\vec{P} = m\\vec{g}$."
+            "Système : le ballon ($m$). Référentiel : terrestre supposé galiléen. Force unique : le poids $\\overrightarrow{P} = m\\overrightarrow{g}$."
           ],
           "solutionSteps": [
             {
               "title": "Application de la 2e loi de Newton",
-              "content": "$\\sum\\vec{F}_{\\text{ext}} = m\\vec{a} \\implies m\\vec{g} = m\\vec{a} \\implies \\vec{a} = \\vec{g}$. Dans $(O,x,z)$ ascendant : $a_x = 0$ et $a_z = -g$."
+              "content": "$\\sum\\overrightarrow{F}_{\\text{ext}} = m\\overrightarrow{a} \\implies m\\overrightarrow{g} = m\\overrightarrow{a} \\implies \\overrightarrow{a} = \\overrightarrow{g}$. Dans $(O,x,z)$ ascendant : $a_x = 0$ et $a_z = -g$."
             }
           ],
           "expectedDisplay": "$a_x(t) = 0$ et $a_z(t) = -g$."
@@ -340,7 +340,7 @@
       "estimatedMinutes": 25,
       "isAnnale": false,
       "reflexeCle": "Dans un dispositif canon + condensateur déviateur : 1) utiliser le TEC $\\frac{1}{2}mv_0^2 = eU_1$ pour la vitesse d'entrée $v_0$ ; 2) appliquer la 2e loi de Newton puis deux primitives successives pour obtenir $x(t)$ et $y(t)$ ; 3) éliminer $t$ pour trouver $y(x)$ et vérifier $|y_S| < d/2$.",
-      "context": "Des électrons (masse $m = 9{,}11 \\times 10^{-31}\\ \\mathrm{kg}$, charge $q = -e = -1{,}60 \\times 10^{-19}\\ \\mathrm{C}$) sont émis sans vitesse initiale par une cathode $C$ puis accélérés jusqu'à une anode $A$ par une tension $U_1 = U_{AC} = 1{,}5\\ \\mathrm{kV}$. Ils pénètrent ensuite en $O(0 ; 0)$ avec une vitesse horizontale $\\vec{v}_0$ entre deux plaques horizontales $P_1$ (en haut, chargée $+$) et $P_2$ (en bas, chargée $-$), de longueur $L = 8{,}0\\ \\mathrm{cm}$ et séparées d'une distance $d = 2{,}0\\ \\mathrm{cm}$, soumises à une tension $U = U_{P_1P_2} = 150\\ \\mathrm{V}$.\nOn travaille dans le repère $(O ; x, y)$ avec $(Ox)$ horizontal dans le sens de $\\vec{v}_0$ et $(Oy)$ vertical ascendant. Le poids des électrons est négligeable devant la force électrique.",
+      "context": "Des électrons (masse $m = 9{,}11 \\times 10^{-31}\\ \\mathrm{kg}$, charge $q = -e = -1{,}60 \\times 10^{-19}\\ \\mathrm{C}$) sont émis sans vitesse initiale par une cathode $C$ puis accélérés jusqu'à une anode $A$ par une tension $U_1 = U_{AC} = 1{,}5\\ \\mathrm{kV}$. Ils pénètrent ensuite en $O(0 ; 0)$ avec une vitesse horizontale $\\overrightarrow{v}_0$ entre deux plaques horizontales $P_1$ (en haut, chargée $+$) et $P_2$ (en bas, chargée $-$), de longueur $L = 8{,}0\\ \\mathrm{cm}$ et séparées d'une distance $d = 2{,}0\\ \\mathrm{cm}$, soumises à une tension $U = U_{P_1P_2} = 150\\ \\mathrm{V}$.\nOn travaille dans le repère $(O ; x, y)$ avec $(Ox)$ horizontal dans le sens de $\\overrightarrow{v}_0$ et $(Oy)$ vertical ascendant. Le poids des électrons est négligeable devant la force électrique.",
       "parts": [
         {
           "id": "p1",
@@ -359,7 +359,7 @@
           "solutionSteps": [
             {
               "title": "Théorème de l'énergie cinétique entre $C$ et $A$",
-              "content": "$\\dfrac{1}{2}m v_0^2 - 0 = W_{CA}(\\vec{F}_e) = q U_{CA} = (-e)(-U_1) = e U_1 \\implies v_0 = \\sqrt{\\dfrac{2 e U_1}{m}}$."
+              "content": "$\\dfrac{1}{2}m v_0^2 - 0 = W_{CA}(\\overrightarrow{F}_e) = q U_{CA} = (-e)(-U_1) = e U_1 \\implies v_0 = \\sqrt{\\dfrac{2 e U_1}{m}}$."
             },
             {
               "title": "Application numérique",
@@ -392,21 +392,21 @@
         },
         {
           "id": "p3",
-          "label": "Question 3 — Orientation de $\\vec{E}$, de $\\vec{F}_e$ et vecteur accélération",
-          "prompt": "Rédiger sur feuille la direction et le sens de $\\vec{E}$ et de $\\vec{F}_e$, puis appliquer la 2e loi de Newton pour établir les coordonnées $a_x(t)$ et $a_y(t)$ du vecteur accélération.",
+          "label": "Question 3 — Orientation de $\\overrightarrow{E}$, de $\\overrightarrow{F}_e$ et vecteur accélération",
+          "prompt": "Rédiger sur feuille la direction et le sens de $\\overrightarrow{E}$ et de $\\overrightarrow{F}_e$, puis appliquer la 2e loi de Newton pour établir les coordonnées $a_x(t)$ et $a_y(t)$ du vecteur accélération.",
           "inputMode": "self-eval",
           "hints": [
-            "$\\vec{E}$ est dirigé de la plaque $+$ ($P_1$, haut) vers la plaque $-$ ($P_2$, bas), donc selon $-\\vec{j}$.",
-            "Comme $q = -e < 0$, $\\vec{F}_e = -e\\vec{E}$ est dirigée vers le haut ($+\\vec{j}$)."
+            "$\\overrightarrow{E}$ est dirigé de la plaque $+$ ($P_1$, haut) vers la plaque $-$ ($P_2$, bas), donc selon $-\\overrightarrow{j}$.",
+            "Comme $q = -e < 0$, $\\overrightarrow{F}_e = -e\\overrightarrow{E}$ est dirigée vers le haut ($+\\overrightarrow{j}$)."
           ],
           "solutionSteps": [
             {
               "title": "Champ et force électrostatique",
-              "content": "$\\vec{E}$ est vertical, dirigé vers le bas ($P_1 \\to P_2$) : $\\vec{E}\\begin{pmatrix}0\\\\-E\\end{pmatrix}$. Donc $\\vec{F}_e = -e\\vec{E}\\begin{pmatrix}0\\\\+eE\\end{pmatrix}$ est dirigée vers le haut."
+              "content": "$\\overrightarrow{E}$ est vertical, dirigé vers le bas ($P_1 \\to P_2$) : $\\overrightarrow{E}\\begin{pmatrix}0\\\\-E\\end{pmatrix}$. Donc $\\overrightarrow{F}_e = -e\\overrightarrow{E}\\begin{pmatrix}0\\\\+eE\\end{pmatrix}$ est dirigée vers le haut."
             },
             {
               "title": "2e loi de Newton",
-              "content": "Dans le référentiel terrestre galiléen (poids négligé) : $m\\vec{a} = \\vec{F}_e \\implies a_x(t) = 0$ et $a_y(t) = \\dfrac{eE}{m}$."
+              "content": "Dans le référentiel terrestre galiléen (poids négligé) : $m\\overrightarrow{a} = \\overrightarrow{F}_e \\implies a_x(t) = 0$ et $a_y(t) = \\dfrac{eE}{m}$."
             }
           ],
           "expectedDisplay": "$a_x(t) = 0$ et $a_y(t) = \\dfrac{eE}{m}$."
@@ -414,7 +414,7 @@
         {
           "id": "p4",
           "label": "Question 4 — Équations horaires par intégration (Fiche Méthode Primitives)",
-          "prompt": "À l'aide des primitives usuelles et des conditions initiales $\\vec{v}_0(v_0 ; 0)$ et $\\overrightarrow{OM}_0(0 ; 0)$, établir sur feuille $v_x(t)$, $v_y(t)$, puis $x(t)$ et $y(t)$.",
+          "prompt": "À l'aide des primitives usuelles et des conditions initiales $\\overrightarrow{v}_0(v_0 ; 0)$ et $\\overrightarrow{OM}_0(0 ; 0)$, établir sur feuille $v_x(t)$, $v_y(t)$, puis $x(t)$ et $y(t)$.",
           "inputMode": "self-eval",
           "hints": [
             "1re intégration : $v_x(t) = K_1$ et $v_y(t) = \\dfrac{eE}{m}t + K_2$ ; utilise $v_x(0) = v_0$ et $v_y(0) = 0$.",

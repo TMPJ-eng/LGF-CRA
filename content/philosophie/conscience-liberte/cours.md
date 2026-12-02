@@ -40,7 +40,7 @@ Deux exemples opposés du cours illustrent l'enjeu moral et juridique du libre a
 **Reformulation du sujet :** Est-ce parce que nous avons une conscience — parce que nous **savons** ce que nous faisons et ce que nous voulons — que nous pouvons échapper à nos pulsions et à nos habitudes par la seule force de notre volonté ?
 
 - **Thèse initiale** : *a priori*, oui — c'est ce qui nous distingue des animaux et nous rend responsables de nos actes.
-- **Critique / limite** : comme le remarque **Spinoza**, *« souvent nous voyons le meilleur et faisons le pire »*. Pourquoi certains parviennent-ils à lutter contre leurs habitudes ou leurs pulsions et d'autres non ? Un élève habitué dès l'enfance à faire ses devoirs chaque soir fournit bien moins d'effort en Terminale qu'un élève qui s'y met tardivement ; de même, l'absence de cadre familial accroît le risque de délinquance. Nos actes sont traversés par des **déterminismes** (social, familial, historique, psychologique, génétique).
+- **Critique / limite** : comme le rappelle **Spinoza** (reprenant une célèbre formule d'**Ovide** dans les *Métamorphoses*), *« souvent nous voyons le meilleur et faisons le pire »*. Pourquoi certains parviennent-ils à lutter contre leurs habitudes ou leurs pulsions et d'autres non ? Un élève habitué dès l'enfance à faire ses devoirs chaque soir fournit bien moins d'effort en Terminale qu'un élève qui s'y met tardivement ; de même, l'absence de cadre familial accroît le risque de délinquance. Nos actes sont traversés par des **déterminismes** (social, familial, historique, psychologique, génétique).
 
 D'où la progression du chapitre :
 1. Comment la conscience et la raison nous rendent-elles responsables de nos actes ?
@@ -199,7 +199,7 @@ Pour comprendre Kant, il faut rappeler la **révolution scientifique du XVIIᵉ 
 
 Par conséquent, la science ne peut connaître que les phénomènes déterminés : elle ne peut **ni prouver ni réfuter** l'existence de Dieu ou du libre arbitre. Le libre arbitre demeure donc possible — et surtout, **il faut y croire**, sans quoi il n'y aurait plus ni morale, ni tribunaux, ni société juste.
 
-:::formule[Le libre arbitre : postulat de la raison pratique (Kant)]{usage="Répondre à l'objection déterministe et fonder la responsabilité morale et juridique" units="Distinction Raison théorique / Raison pratique (1781)" trap="Ne pas dire que Kant « démontre scientifiquement » le libre arbitre : un postulat est admis sans démonstration parce qu'il est indispensable à l'action morale"}
+:::formule[Le libre arbitre : postulat de la raison pratique (Kant)]{usage="Répondre à l'objection déterministe et fonder la responsabilité morale et juridique" units="Critique de la raison pure (1781) & Critique de la raison pratique (1788)" trap="Ne pas dire que Kant « démontre scientifiquement » le libre arbitre : un postulat est admis sans démonstration parce qu'il est indispensable à l'action morale"}
 - **Raison théorique** (connaître le monde) : ne connaît que les phénomènes déterminés ; ne peut ni prouver ni nier le libre arbitre.
 - **Raison pratique** (réfléchir à nos actions) : **postule** le libre arbitre comme fondement nécessaire de la morale et du droit.
 :::

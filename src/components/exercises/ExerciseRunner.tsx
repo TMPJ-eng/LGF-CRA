@@ -488,7 +488,11 @@ export function ExerciseRunner({
               }`}
             >
               <BookOpen className="h-3.5 w-3.5" />
-              <span>Trou de formule ?</span>
+              <span>
+                {subject === 'philosophie' || subject === 'histoire' || subject === 'geographie'
+                  ? 'Aide méthodo / Repères ?'
+                  : 'Trou de formule ?'}
+              </span>
             </button>
           )}
 
@@ -525,7 +529,9 @@ export function ExerciseRunner({
           <div className="mt-3 rounded-xl border border-indigo-500/30 bg-indigo-500/5 p-4">
             <div className="mb-2 flex items-center justify-between">
               <p className="text-xs font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
-                Formules clés du chapitre (sans spoiler le corrigé)
+                {subject === 'philosophie' || subject === 'histoire' || subject === 'geographie'
+                  ? 'Repères & notions clés du chapitre (sans spoiler le corrigé)'
+                  : 'Formules clés du chapitre (sans spoiler le corrigé)'}
               </p>
               <button
                 type="button"
