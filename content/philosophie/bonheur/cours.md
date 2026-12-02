@@ -143,3 +143,22 @@ En désirant, nous **imaginons** et nous nous projetons : le désir crée une **
 Le plan du cours ouvre enfin sur **Épicure** avec deux questions décisives : *Peut-on limiter le rôle du hasard ? Le plaisir n'est-il que la fin d'une souffrance ?*
 
 Face à l'incertitude du hasard (*bonum augurium*) et à la spirale sans fin des désirs décrits par Schopenhauer, la sagesse épicurienne propose une **connaissance rationnelle des désirs** : en distinguant les désirs **naturels et nécessaires** (faciles à satisfaire, comme boire, manger, philosopher avec des amis) des désirs vains et illimités (richesse, gloire), l'être humain réduit sa dépendance au hasard. Le plaisir véritable devient alors un état stable et positif d'équilibre : l'absence de douleur corporelle (*aponie*) et la tranquillité de l'âme (*ataraxie*).
+
+---
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Définitions et distinctions clés** : **plaisir** (ponctuel, immédiat, éphémère) vs **bonheur** (durable et global ; allégorie de la maison et des briques ; **Aristote** : *« une hirondelle ne fait pas le printemps »* ; **Kant** : satisfaction complète de son état présent et futur ; étymologie *bonum augurium* = hasard favorable) ; **personne** (dignité, fin en soi) vs **objet** (simple moyen) ; **paradoxe** (*para* + *doxa*) ; ***hubris*** (démesure du désir) ; **bonheur négatif** (absence de souffrance, retour à l'état zéro) ; **inquiétude** (privation de quiétude) ; **aponie** et **ataraxie** (Épicure).
+- **Thèses et citations clés des auteurs** :
+  - **Kant** (*Fondements de la métaphysique des mœurs*, 1785) : *« Le bonheur est un idéal, non de la raison, mais de l'imagination »* (concept empirique, non « imaginaire ») ; **impératif catégorique** (formule de l'humanité : traiter l'humanité *« jamais simplement comme un moyen, mais toujours en même temps comme une fin »*) ; *Critique de la faculté de juger* (plaisir esthétique désintéressé).
+  - **Schopenhauer** (*Le Monde comme volonté et comme représentation*) : bonheur *« rien que de négatif »*, *« la souffrance est la condition préliminaire de toute jouissance »*, la vie oscille comme un **pendule de la souffrance à l'ennui**, **conscience indirecte du bonheur** (perçu seulement quand on le perd).
+  - **Rousseau** (*La Nouvelle Héloïse*) : *« Tant qu'on désire, on peut se passer d'être heureux »* (plaisir dans l'imagination et l'inquiétude du désir).
+  - **Épicure** : trier les désirs **naturels et nécessaires** pour limiter la part du hasard et atteindre l'équilibre (*aponie*, *ataraxie*).
+- **Exemples et structure critique** : richesse/savoir chez Kant, chauffeur de taxi et **Iqbal Masih**, **Léo Ferré** (*« du chagrin qui se repose »*), **Henri Barbusse** (*Le Feu*), **Jules Verne** (*Les Tribulations d'un Chinois en Chine*), **château de Versailles / Taj Mahal** (plaisir esthétique) ; savoir critiquer Schopenhauer par **3 hypothèses progressives** (surprise/cadeau → plaisir esthétique → plaisir dans le désir lui-même).
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **En explication de texte** : l'extrait complet (ex. Kant, Schopenhauer, Rousseau ou Épicure) avec le **nom de l'auteur**, le **titre de l'œuvre** et la **date** — à expliquer en évitant les contresens (*« idéal de l'imagination »* ≠ imaginaire ; *« négatif »* ≠ mauvais).
+- **En dissertation** : l'**intitulé exact** du sujet sur le bonheur, le désir, le devoir ou le plaisir — sans rappel des distinctions (plaisir/bonheur, personne/objet), sans citations et sans plan imposé.
+:::

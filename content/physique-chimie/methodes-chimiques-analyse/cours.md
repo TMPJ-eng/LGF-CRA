@@ -174,3 +174,21 @@ $$U(t_A) = t_A \cdot \sqrt{\left(\dfrac{U(c_B)}{c_B}\right)^2 + \left(\dfrac{U(V
 - **Ne pas oublier la température / caractère athermique** : les conductivités molaires ioniques $\lambda_i$ dépendent de la température ; une réaction de titrage conductimétrique doit être quasi athermique pour que la température reste constante.
 - **Dans un titrage par précipitation ($\mathrm{Ag^+} + \mathrm{Cl^-}$)**, le précipité solide $\mathrm{AgCl}_{(s)}$ est électriquement neutre et ne participe **pas** à la conductivité !
 :::
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Concentration d'une solution commerciale** : titre massique $w = \dfrac{m_{\text{soluté}}}{m_{\text{solution}}}$, densité $d = \dfrac{\rho}{\rho_{\text{eau}}}$ ($\rho_{\text{eau}} = 1{,}00 \times 10^3\ \mathrm{g\cdot L^{-1}}$) et **démonstration exigible** de $c = \dfrac{w \cdot d \cdot \rho_{\text{eau}}}{M}$ ; distinction entre $\rho$ et $C_m = c \cdot M$.
+- **Principe du titrage direct et montage** : méthode chimique **destructive** ; les **3 qualités d'une réaction support** (**rapide, totale, unique**) ; schéma légendé du montage (burette graduée pour le titrant, bécher contenant $V_A$ prélevé à la **pipette jaugée**, agitateur magnétique + barreau aimanté, sonde pH-métrique ou conductimétrique).
+- **Équivalence et relation stœchiométrique** : à l'équivalence ($V = V_E$), les réactifs ont été introduits dans les proportions stœchiométriques (changement de réactif limitant) ; pour $a\,\mathrm{A} + b\,\mathrm{B} \to \text{produits}$, **$\dfrac{n_0(\mathrm{A})}{a} = \dfrac{n_E(\mathrm{B})}{b} \iff \dfrac{c_A \cdot V_A}{a} = \dfrac{c_B \cdot V_E}{b}$** ; ajouter de l'eau distillée dans le bécher ne modifie **pas** $V_E$.
+- **Suivi pH-métrique et indicateur coloré** : détermination de $V_E$ par la **méthode des tangentes parallèles** ou par l'extremum de la **courbe dérivée** $\dfrac{\mathrm{d}\,\mathrm{pH}}{\mathrm{d}V}$ ; choix d'un indicateur coloré dont la **zone de virage encadre $\mathrm{pH}_E$** ; valeur attendue de $\mathrm{pH}_E$ ($= 7$ acide fort/base forte, $> 7$ acide faible/base forte, $< 7$ base faible/acide fort).
+- **Suivi conductimétrique** : ajout d'un **grand volume d'eau distillée** ($150\text{–}200\ \mathrm{mL}$) pour immerger la sonde et **négliger la dilution** (courbe $\sigma(V)$ en deux portions de droite sécantes en $V_E$) ; méthode du **bilan ionique** (tous les ions y compris spectateurs, évolution avant/après $V_E$, comparaison des $\lambda_i$ via Kohlrausch).
+- **Exploitation quantitative et validation** : prise en compte du facteur de dilution ($c_0 = F \cdot c_{\text{dil}}$), pourcentage massique $w(\%) = \dfrac{m_{\text{espèce}}}{m_{\text{échantillon}}} \times 100$, degré d'acidité d'un vinaigre, z-score $z = \dfrac{|x_{\text{mes}} - x_{\text{réf}}|}{U(x)}$ (compatible si $z < 2$).
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **Données chimiques et commerciales** : masses molaires $M$, densité $d$ et titre massique $w$ de la solution commerciale, $\rho_{\text{eau}}$ (généralement rappelée), couples acide/base ou oxydant/réducteur et valeurs de $\mathrm{pK_A}$.
+- **Conductivités molaires ioniques $\lambda_i$** : toujours fournies en tableau (en $\mathrm{mS\cdot m^2\cdot mol^{-1}}$) pour justifier les pentes de $\sigma = f(V)$ avant et après $V_E$.
+- **Zones de virage des indicateurs colorés** : tableau des indicateurs (BBT, phénolphtaléine, hélianthine, rouge de crésol...) avec leurs zones de virage et teintes toujours fourni dans le sujet.
+- **Incertitudes-types composées** : valeurs des incertitudes de la verrerie ($U(V_A)$, $U(V_E)$, $U(c_B)$...) et **formule de propagation d'incertitude composée** toujours données dans l'énoncé (à savoir appliquer et interpréter).
+:::

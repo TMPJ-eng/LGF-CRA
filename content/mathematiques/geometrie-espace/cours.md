@@ -101,3 +101,22 @@ $$M(x;y;z) \in \mathcal{P} \iff ax + by + cz + d = 0 \qquad \text{avec } d = -(a
 :::formule[Distance point-plan et volume d'un tétraèdre]{usage="Calculer directement la hauteur $h = d(M,\mathcal{P})$ et le volume d'un tétraèdre $ABCD$" units="Longueur ($u$) et volume ($u^3$)" trap="Ne jamais oublier la valeur absolue $|ax_M+by_M+cz_M+d|$, la racine carrée $\sqrt{a^2+b^2+c^2}$, ni le facteur $\frac{1}{3}$ dans le volume du tétraèdre"}
 $$d(M, \mathcal{P}) = \dfrac{|ax_M + by_M + cz_M + d|}{\sqrt{a^2 + b^2 + c^2}} \qquad ; \qquad V_{\text{tétraèdre}} = \dfrac{1}{3} \times \mathcal{B}_{\text{base}} \times h$$
 :::
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Repère orthonormé de l'espace** : coordonnées de $\overrightarrow{AB}(x_B - x_A ; y_B - y_A ; z_B - z_A)$, milieu $I$, norme $\|\vec{u}\| = \sqrt{x^2 + y^2 + z^2}$ et distance $AB$.
+- **Produit scalaire et orthogonalité** : $\vec{u}\cdot\vec{v} = xx' + yy' + zz' = \|\vec{u}\|\cdot\|\vec{v}\|\cos(\theta)$ et $\vec{u} \perp \vec{v} \iff \vec{u}\cdot\vec{v} = 0$.
+- **Coplanarité, base et orthogonalité droite/plan** : $\vec{w} = \alpha\vec{u} + \beta\vec{v}$ ($\vec{u}, \vec{v}$ non colinéaires) ; une droite de vecteur directeur $\vec{u}$ est orthogonale à un plan si $\vec{u}$ est orthogonal à **deux vecteurs directeurs non colinéaires** du plan.
+- **Représentation paramétrique d'une droite** passant par $A(x_A ; y_A ; z_A)$ de vecteur directeur $\vec{u}(a ; b ; c)$ : $x = x_A + at,\; y = y_A + bt,\; z = z_A + ct$ ($t \in \mathbb{R}$), avec **deux paramètres distincts** ($t$ et $s$) pour l'intersection de deux droites.
+- **Équation cartésienne d'un plan** : $ax + by + cz + d = 0$ avec vecteur normal $\vec{n}(a ; b ; c) \ne \vec{0}$ (savoir trouver $d$ avec un point du plan et lire $\vec{n}$ directement).
+- **Projeté orthogonal $H$ d'un point $M$ sur un plan $\mathcal{P}$** : méthode par intersection de $\mathcal{P}$ avec la droite passant par $M$ de vecteur directeur $\vec{n}$, et formule de la distance $d(M, \mathcal{P}) = \frac{|ax_M + by_M + cz_M + d|}{\sqrt{a^2 + b^2 + c^2}}$.
+- **Volume d'un tétraèdre** : $V = \frac{1}{3} \times \mathcal{B}_{\text{base}} \times h$ (et aire d'un triangle rectangle $\frac{1}{2}ab$).
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **Repère orthonormé et coordonnées des sommets** du solide (cube, pavé droit, pyramide, tétraèdre) : le repère est précisé dans l'énoncé (ex. $(A ; \overrightarrow{AB}, \overrightarrow{AD}, \overrightarrow{AE})$) ; il faut savoir en déduire les coordonnées des autres points ou milieux.
+- **Vecteur normal ou équation cartésienne à vérifier** : les sujets proposent très souvent « Vérifier que $\vec{n}(\dots)$ est normal au plan $(ABC)$ » ou « Montrer qu'une équation de $(ABC)$ est $\dots$ » afin de permettre de poursuivre l'exercice.
+- **Figure en perspective** (et éventuelle formule de volume spécifique hors tétraèdre/pavé) fournie pour visualiser les positions relatives et choisir la bonne base pour un calcul de volume.
+- **Calculatrice en mode examen** pour les valeurs approchées d'angles ($\arccos$), de longueurs ou de volumes demandées en fin de question.
+:::

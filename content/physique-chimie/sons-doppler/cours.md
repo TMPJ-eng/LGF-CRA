@@ -147,3 +147,21 @@ Si le radar mesure $\Delta f$ avec une incertitude de $200\ \mathrm{Hz}$, un vé
 3. **Mode de la calculatrice** : vérifier le mode **degrés** avant de calculer $\cos(25^\circ)$ ou $\cos(45^\circ)$.
 4. **Incertitude de mesure** : ne jamais conclure à un dépassement ou un désaccord sans comparer l'écart à l'incertitude !
 :::
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Ondes sonores (prérequis)** : onde mécanique longitudinale (pas de propagation dans le vide), $\lambda = c \cdot T = \dfrac{c}{f}$, domaine audible **$20\ \mathrm{Hz}\text{–}20\ \mathrm{kHz}$** ; ordres de grandeur : $c_{\text{son}} \approx 340\ \mathrm{m\cdot s^{-1}}$ dans l'air et $c = 3{,}00 \times 10^8\ \mathrm{m\cdot s^{-1}}$ dans le vide.
+- **Intensité sonore $I$ et niveau d'intensité sonore $L$** : $I = \dfrac{P}{S}$ (en $\mathrm{W\cdot m^{-2}}$, avec $S = 4\pi R^2$ pour une source ponctuelle isotrope) et **$L = 10\log\!\left(\dfrac{I}{I_0}\right) \iff I = I_0 \cdot 10^{L/10}$** (en $\mathrm{dB}$, logarithme décimal $\log$).
+- **Additivité et règles d'or des décibels** : les niveaux $L$ ne s'additionnent **jamais**, seules les intensités $I$ s'additionnent ($I_{\text{tot}} = I_1 + I_2$) ; **$2$ sources identiques $\implies +3\ \mathrm{dB}$** ; **$10$ sources identiques $\implies +10\ \mathrm{dB}$** ; **distance doublée $\implies -6\ \mathrm{dB}$** ; **distance $\times 10 \implies -20\ \mathrm{dB}$**.
+- **Atténuation sonore** : $A = L - L' = 10\log\!\left(\dfrac{I}{I'}\right)$ ; distinction entre **atténuation géométrique** ($A_{\text{géom}} = 20\log(d_2/d_1)$) et **atténuation par absorption** (traversée d'une paroi).
+- **Effet Doppler (sens physique et démonstration exigible)** : approche $\implies$ compression des fronts d'onde $\implies \lambda_R < \lambda_E \implies f_R > f_E$ (son plus aigu / *blueshift*) ; éloignement $\implies \lambda_R > \lambda_E \implies f_R < f_E$ (son plus grave / *redshift*) ; **démonstration exigible** de $f_R = \dfrac{f_E}{1 \mp v_S/c}$ (source mobile, récepteur fixe) et $\Delta f = f_R - f_E$.
+- **Conversions et calculatrice** : $1\ \mathrm{m\cdot s^{-1}} = 3{,}6\ \mathrm{km\cdot h^{-1}}$ ; vérifier le mode **degrés** avant de calculer $\cos\alpha$ ou $\cos\theta$.
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **Seuil d'audibilité et repères** : $I_0 = 1{,}0 \times 10^{-12}\ \mathrm{W\cdot m^{-2}}$ (toujours rappelé dans le sujet), seuils réglementaires (risque $85\ \mathrm{dB}$, danger $90\ \mathrm{dB}$, douleur $120\ \mathrm{dB}$).
+- **Célérités des ondes** : célérité du son dans l'air à la température de l'étude, célérité des ultrasons dans l'eau ou le sang ($\approx 1{,}5 \times 10^3\ \mathrm{m\cdot s^{-1}}$), célérité de la lumière dans le vide $c = 3{,}00 \times 10^8\ \mathrm{m\cdot s^{-1}}$.
+- **Formules complexes d'effet Doppler** : les relations de double effet Doppler avec angle (radar routier $|\Delta f| = \dfrac{2\,v\cos\alpha}{c}\,f_E$, échographie Doppler, loch naval), le cas du récepteur mobile ou l'approximation astrophysique $\dfrac{|\Delta\lambda|}{\lambda_0} = \dfrac{v}{c}$ sont **généralement fournies** (ou guidées) dans le sujet — il faut savoir les inverser pour calculer $v$ et interpréter le signe.
+- **Documents expérimentaux et incertitudes** : spectres FFT, longueurs d'onde au repos $\lambda_0$ des raies spectrales, et incertitudes de mesure de fréquence ou de vitesse.
+:::

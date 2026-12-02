@@ -153,3 +153,19 @@ Sujet type : *« Comment la crise de 1929 aux États-Unis se transforme-t-elle e
 :::attention[Piège classique au Bac]
 Ne pas réduire la crise de 1929 à un simple krach boursier : le krach d'octobre 1929 n'est que l'étincelle. C'est l'enchaînement **krach boursier → faillites bancaires → contraction du crédit et de la production → chômage de masse → rapatriement des capitaux et protectionnisme** qui transforme une crise financière américaine en Grande Dépression mondiale.
 :::
+
+---
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Dates charnières exactes** : **24 octobre 1929** (« Jeudi noir », krach de Wall Street) ; **1930** (loi protectionniste **Hawley-Smoot**, coup d'État en Argentine) ; **1931–1932** (faillites bancaires en Europe dont la **Kreditanstalt**, arrivée de la crise en France) ; **30 janvier 1933** (Hitler chancelier) ; **1933** (lancement du **New Deal** par Roosevelt) ; **juin 1933** (échec de la conférence économique mondiale de Londres) ; **juin 1936** (victoire du Front populaire et **accords Matignon**) ; **1937** (**Estado Novo** de Getulio Vargas au Brésil).
+- **Chiffres clés** : **> 12 millions** d'actions vendues le 24 oct. 1929 ; **50 %** des banques étasuniennes en faillite ; production industrielle US **-50 %** ; chômage US de **3,2 % (1929) à 24,9 % (1933)** ; PNB US **-48 milliards de dollars** ; revenus agricoles US de **11,3 à 5,5 milliards de dollars** ; chômage allemand de **6 % (1929) à 17 % (1932)** (15 % en 1933) et exportations de l'indice **92 à 51** ; prix du café brésilien **-45 %** ; accords Matignon : **15 jours de congés payés** et semaine de **40 heures**.
+- **Notions et définitions** : **crise** vs **dépression** vs **Grande Dépression (1929–1939)**, **spéculation**, **bulle spéculative**, **krach boursier**, **protectionnisme**, **paupérisation**, **Hoovervilles**, **marches de la faim**, **État-providence** (assurance chômage et vieillesse), **autarcie**, **économie de guerre**.
+- **Acteurs majeurs** : **Paul Claudel**, **Herbert Hoover**, **Franklin Delano Roosevelt**, **John Maynard Keynes**, **Dorothea Lange**, **Léon Blum**, **Adolf Hitler**, **Getulio Vargas** (ainsi que l'exception de l'**URSS** planifiée).
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **En étude critique de document(s)** : 1 ou 2 documents (discours, témoignage, photographie de Dorothea Lange, affiche électorale, tableau statistique) fournis avec **titre, auteur, nature, date et source** — mais jamais les connaissances de contexte (enchaînement krach → banques → production → chômage → propagation) ni l'analyse critique des limites du document.
+- **En question problématisée** : uniquement l'**intitulé et les bornes chronologiques/spatiales** — sans plan imposé ni repères de dates ou de chiffres.
+:::

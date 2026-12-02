@@ -158,3 +158,19 @@ Un **accélérateur linéaire** associe plusieurs condensateurs plans en série 
   $$\Delta E_c = \dfrac{1}{2}m v_B^2 - \dfrac{1}{2}m v_A^2 = q \cdot U_{AB}$$
 
 :::
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Primitives usuelles et conditions initiales** : primitive de $0$ ($\to K$), d'une constante $a$ ($\to a\,t + K$), de $a\,t$ ($\to \dfrac{1}{2}a\,t^2 + K$) ; détermination des constantes d'intégration à $t = 0$ avec $\overrightarrow{v}_0$ et $\overrightarrow{OM}_0$.
+- **Démonstration complète des équations horaires dans $\overrightarrow{g}$ uniforme (chute libre)** : 2e loi de Newton $\overrightarrow{a} = \overrightarrow{g}$ (indépendante de $m$), projection $(a_x = 0,\; a_z = -g)$, 1re intégration ($v_x = v_0\cos\alpha$, $v_z = -gt + v_0\sin\alpha$), 2e intégration ($x(t) = (v_0\cos\alpha)\,t + x_0$, $z(t) = -\dfrac{1}{2}gt^2 + (v_0\sin\alpha)\,t + z_0$), et élimination de $t$ pour établir l'**équation de la trajectoire parabolique** $z(x)$.
+- **Flèche, portée et chute verticale** : au sommet $S$ (flèche), **$v_z(t_S) = 0$** (mais $v_x = v_0\cos\alpha \ne 0$) ; à l'impact au sol (portée), **$z(t_P) = 0$** ou **$z(x_P) = 0$** ; pour une chute libre sans vitesse initiale depuis $h$, $T = \sqrt{\dfrac{2h}{g}}$ et $v = \sqrt{2gh}$.
+- **Condensateur plan et champ électrique uniforme $\overrightarrow{E}$** : direction perpendiculaire aux armatures, sens de la plaque $+$ vers la plaque $-$, norme **$E = \dfrac{|U|}{d}$** (en $\mathrm{V\cdot m^{-1}}$) ; force électrostatique **$\overrightarrow{F}_e = q\,\overrightarrow{E}$** (même sens que $\overrightarrow{E}$ si $q > 0$, sens opposé si $q < 0$) ; accélération (poids négligé) $\overrightarrow{a} = \dfrac{q}{m}\,\overrightarrow{E}$ ; démonstration des équations horaires et de la trajectoire parabolique entre les plaques, puis mouvement **rectiligne uniforme** à la sortie ($\overrightarrow{E} = \overrightarrow{0}$).
+- **Approche énergétique (TEC et conservation de $E_m$)** : $E_c = \dfrac{1}{2}m v^2$, $E_{pp} = m g z$, $E_m = E_c + E_{pp}$ ; $W_{AB}(\overrightarrow{F}) = \overrightarrow{F}\cdot\overrightarrow{AB}$, $W_{AB}(\overrightarrow{P}) = mg(z_A - z_B)$, $W_{AB}(\overrightarrow{F}_e) = q\,U_{AB}$ ; **TEC** $\Delta E_c = \sum W_{AB}(\overrightarrow{F}_{\text{ext}})$ et conservation de $E_m$ sans frottement ($\Delta E_m = 0$).
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **Constantes fondamentales** : intensité de la pesanteur $g = 9{,}81\ \mathrm{m\cdot s^{-2}}$, charge élémentaire $e = 1{,}60 \times 10^{-19}\ \mathrm{C}$, masse de l'électron $m_e = 9{,}11 \times 10^{-31}\ \mathrm{kg}$, masse du proton $m_p = 1{,}67 \times 10^{-27}\ \mathrm{kg}$ (ou masse d'un ion), conversion $1\ \mathrm{eV} = 1{,}60 \times 10^{-19}\ \mathrm{J}$.
+- **Géométrie du dispositif et conditions initiales** : schéma du repère $(O, x, y)$ ou $(O, x, z)$, angle de tir $\alpha$, vitesse initiale $v_0$, hauteur initiale $z_0$, tension $U$ entre les plaques, écartement $d$ et longueur $L$ du condensateur.
+- **Données de validation** : hauteur d'un obstacle ou d'un filet, position d'un écran ou condition de sortie sans choc ($|y_S| < d/2$) à vérifier numériquement.
+:::

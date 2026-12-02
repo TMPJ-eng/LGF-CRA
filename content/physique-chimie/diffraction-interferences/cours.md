@@ -138,3 +138,21 @@ $$Z = \dfrac{|\lambda_{\text{théo}} - \lambda_{\text{exp}}|}{U(\lambda)}$$
 2. **Arrondi des incertitudes** : une incertitude-type $U(a)$ s'arrondit toujours **par excès** (1 ou 2 chiffres significatifs), et le résultat $a$ doit avoir le même nombre de décimales que $U(a)$.
 3. **Précision de lecture** : toujours mesurer la largeur de la tache centrale de centre d'extinction à centre d'extinction, et mesurer $N - 1$ interfranges plutôt qu'un seul.
 :::
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Phénomène de diffraction** : définition, condition d'observation ($a$ de l'ordre de $\lambda$, jusqu'à $\sim 100\,\lambda$ pour un laser), propriétés ($\nu$, $\lambda$ et $c$ inchangées ; étalement **perpendiculaire** à la fente ou au fil ; principe de Babinet : un fil et une fente de même taille $a$ donnent la même figure).
+- **Formules de diffraction et démonstration exigible** : écart angulaire **$\theta = \dfrac{\lambda}{a}$** ($\theta$ en $\mathrm{rad}$) ; dans l'approximation des petits angles ($\tan\theta \approx \theta$), $\tan\theta = \dfrac{L/2}{D} = \dfrac{L}{2D} \implies$ **largeur de la tache centrale $L = \dfrac{2\lambda D}{a}$** (les taches latérales mesurent $L/2$).
+- **Interférences lumineuses** : condition de **cohérence** des deux sources (même fréquence et déphasage constant) ; définition de la **différence de marche** $\delta = S_2 M - S_1 M$ ; **interférences constructives** ($\delta = k\lambda$, frange brillante, ondes en phase) et **destructives** ($\delta = \left(k + \dfrac{1}{2}\right)\lambda$, frange sombre, ondes en opposition de phase), avec $k \in \mathbb{Z}$.
+- **Fentes d'Young et interfrange $i$** : différence de marche $\delta = \dfrac{b\,x}{D}$ et **interfrange $i = \dfrac{\lambda D}{b}$** (**sans** facteur $2$, contrairement à $L = \dfrac{2\lambda D}{a}$ !) ; en lumière blanche, frange centrale ($\delta = 0$) blanche entourée de franges irisées.
+- **Méthodes expérimentales (TP & ECE)** : courbe d'étalonnage $L = f(1/a)$ ou $\theta = f(1/a)$ (droite passant par l'origine), mesure précise sur **$N$ franges consécutives $\implies N - 1$ interfranges** ($i = \dfrac{d}{N - 1}$), règles de sécurité laser, z-score $Z = \dfrac{|\lambda_{\text{théo}} - \lambda_{\text{exp}}|}{U(\lambda)}$ (compatible si $Z < 2$).
+- **Conversions SI obligatoires** : toutes les longueurs en mètres ($\mathrm{m}$) : $1\ \mathrm{nm} = 10^{-9}\ \mathrm{m}$, $1\ \mu\mathrm{m} = 10^{-6}\ \mathrm{m}$, $1\ \mathrm{mm} = 10^{-3}\ \mathrm{m}$, $1\ \mathrm{cm} = 10^{-2}\ \mathrm{m}$ ; spectre visible $400\text{–}800\ \mathrm{nm}$.
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **Différence de marche des fentes d'Young** : l'expression $\delta = \dfrac{b\,x}{D}$ (ou $\delta = \dfrac{n\,b\,x}{D}$ dans un milieu d'indice $n$) est souvent donnée dans le sujet ; il faut savoir l'exploiter pour **retrouver** $i = \dfrac{\lambda D}{b}$.
+- **Données optiques et géométriques** : longueur d'onde $\lambda$ du laser, célérité $c = 3{,}00 \times 10^8\ \mathrm{m\cdot s^{-1}}$, indice de réfraction $n$, distance $D$ fentes-écran, dimensions $a$ ou $b$, et éventuelle formule pour une ouverture circulaire ($\theta = 1{,}22\,\dfrac{\lambda}{a}$).
+- **Incertitudes-types et formules composées** : incertitudes de mesure ($U(D)$, $U(\ell)$, $U(b)$, double lecture à la règle) et **formules d'incertitude composée** $U(a)$ ou $U(\lambda)$ toujours fournies dans le sujet (à savoir appliquer en arrondissant $U$ par excès).
+- **Documents expérimentaux** : photographies de figures de diffraction ou d'interférences avec échelle, courbes d'étalonnage ou résultats de régression linéaire à exploiter.
+:::

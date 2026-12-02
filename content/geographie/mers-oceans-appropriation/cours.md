@@ -120,3 +120,23 @@ Pour valoriser l'étude de cas sur l'Arctique dans une question problématisée 
 :::attention[Erreur fréquente sur la ZEE]
 Une **ZEE** n'est pas un espace interdit aux navires étrangers : l'État riverain y détient le monopole de l'exploitation **économique** des ressources, mais les navires commerciaux étrangers conservent le droit d'y **circuler librement**. La souveraineté totale ne s'applique que dans les **eaux territoriales (12 milles)**.
 :::
+
+---
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Droit international de la mer : Convention de Montego Bay (CNUDM, 1982)** et ses seuils exacts :
+  - **Eaux territoriales** = **12 milles nautiques** (~22 km) → souveraineté **totale** (droit de passage inoffensif).
+  - **ZEE** = **200 milles nautiques** (~370 km) → souveraineté **économique** sur les ressources + **libre circulation** des navires et pose de câbles.
+  - **Plateau continental** : extension possible jusqu'à **350 milles** (sol et sous-sol uniquement, validation par l'**ONU**).
+  - **Haute mer (eaux internationales)** : au-delà de **200 milles** → libre circulation totale, fonds marins réglementés par l'**ONU**.
+- **Chiffres clés et repères** : **90 %** du commerce mondial, **99 %** des flux immatériels, **30 %** des hydrocarbures offshore, **32 %** des stocks de poissons surexploités, **-40 %** de temps de trajet par les routes arctiques ; **États-Unis** et **France** = 2 plus vastes ZEE mondiales ; création du **Conseil de l'Arctique en 1996**.
+- **Étude de cas (océan Arctique) et espaces de tensions** : **5 États riverains** (**Russie, Canada, États-Unis, Norvège, Danemark** via le Groenland), **dorsale de Lomonossov**, **route du Nord-Est** et **route du Nord-Ouest**, **Chine** (« Route de la soie polaire »), **Inuits**, **ONG**, **Conseil de l'Arctique (1996)** ; zones de rivalités (**mer de Chine méridionale**, **Méditerranée orientale**), piraterie (**Malacca**, **golfe de Guinée**, **golfe d'Aden**) et crises géopolitiques (**Ormuz**, **Bab el-Mandeb** / attaques des Houthis).
+- **Vocabulaire géographique** : **appropriation / territorialisation**, **protection**, **liberté de circulation**, **ZEE**, **plateau continental**, **haute mer**, **Aires marines protégées (AMP)**, **nodules polymétalliques**.
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **En étude critique de document(s)** : cartes géopolitiques (Arctique, ZEE, mer de Chine), extraits de presse ou de traités fournis avec **sources, dates et légendes** — mais jamais les seuils chiffrés de Montego Bay (12 / 200 / 350 milles) ni la distinction souveraineté totale vs souveraineté économique.
+- **Pour le croquis de géographie** : le **fond de carte muet** est fourni — mais jamais les noms des mers, détroits et États riverains, ni la **légende organisée** autour des 3 logiques du chapitre (**appropriation**, **liberté de circulation**, **protection**).
+:::

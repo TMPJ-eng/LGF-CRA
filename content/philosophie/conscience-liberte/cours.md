@@ -210,3 +210,25 @@ Sur tout sujet liant conscience, liberté, responsabilité ou inconscient, artic
 2. **Crise du libre arbitre face aux déterminismes** (Spinoza et la pierre, Bourdieu, les 3 maîtres du soupçon : Marx, Nietzsche, Freud).
 3. **Dépassement** : la liberté comme compréhension de nos déterminismes et recherche de la joie (Spinoza) ou le libre arbitre comme postulat indispensable à la morale et au droit (Kant).
 :::
+
+---
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Définitions précises** : **libre arbitre** (capacité de s'extraire des lois de la nature, du passé, de la culture et des habitudes par la seule force de sa volonté), **conscience** (*cum scientia*, « avec savoir »), **déterminisme** (faux ami : ensemble des causes/conditions qui expliquent un phénomène), **raison** (Descartes : *« puissance de bien juger et de distinguer le vrai d'avec le faux »*), **phénomène** et **loi physique** (Kant).
+- **Distinctions conceptuelles et repères** : **conscience spontanée** vs **conscience réfléchie** (passé/futur, irréel, bien/mal, dédoublement de soi, concepts abstraits) ; **savoir** vs **sentir** (conscience animale) ; **liberté politique / physique-matérielle / psychologique-intérieure** ; **causes efficientes** vs **finalités** (révolution scientifique du XVIIᵉ siècle) ; **raison théorique** vs **raison pratique** (Kant).
+- **Thèses et citations clés des auteurs** :
+  - **Descartes** : *« Je pense, donc je suis »*, animaux-machines, *« maîtres et possesseurs de la nature »*.
+  - **Bergson** (*L'Évolution créatrice*, 1907) : chez le chien, souvenir *« captif de la perception »* et *« plutôt joué que pensé »*.
+  - **Spinoza** (*Lettre à Schuller*, n° 58, 1675) : *« L'homme n'est pas un empire dans un empire »*, la pierre consciente, *« souvent nous voyons le meilleur et faisons le pire »*, rapport de force entre désirs, chien enragé, joie vs passions tristes.
+  - **Les 3 maîtres du soupçon** (Paul Ricœur) : **Marx** (*Critique de l'économie politique*, 1859 : l'être social détermine la conscience), **Nietzsche** (*Ecce Homo*, 1888 : libre arbitre inventé par les théologiens), **Freud** (*Introduction à la psychanalyse*, 1916 : *« Le moi n'est pas maître dans sa propre maison »*).
+  - **Kant** (*Critique de la raison pure*, 1781) : *« J'ai dû limiter la connaissance pour faire une place à la croyance »* ; le libre arbitre comme **postulat de la raison pratique**.
+  - **Sociologie** : **Durkheim** (causes sociales du suicide) et **Bourdieu** (*Les Héritiers*, 1964 : capital financier et capital culturel).
+- **Structure de plan en 3 temps** : I. Conscience et raison fondent la responsabilité (regret, Descartes, Bergson) → II. Déterminismes et critique du libre arbitre (Spinoza, sociologie, maîtres du soupçon) → III. Dépassement : comprendre nos déterminismes pour la joie (Spinoza) ou postuler le libre arbitre pour la morale et le droit (Kant).
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **En explication de texte** : l'extrait intégral (ex. Bergson, Spinoza, Descartes ou Kant) avec le **nom de l'auteur**, le **titre de l'œuvre** et la **date** — à expliquer en distinguant les exemples (comme la pierre de Spinoza) de la thèse centrale.
+- **En dissertation** : uniquement l'**intitulé de la question** (sur la conscience, la liberté, la responsabilité ou l'inconscient) — sans définitions, sans citations ni plan imposé ; c'est à vous de problématiser et de convoquer les auteurs pertinents.
+:::

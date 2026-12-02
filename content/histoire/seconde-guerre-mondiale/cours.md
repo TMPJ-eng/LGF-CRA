@@ -135,3 +135,18 @@ Pour une étude critique de document sur 1939-1945 :
 :::attention[Distinctions indispensables au Bac]
 Ne confondez pas **camps de concentration** (travail forcé et répression politique/raciale) et **centres de mise à mort / camps d'extermination** (comme **Auschwitz-Birkenau**, qui cumule camp de travail et chambres à gaz pour l'extermination immédiate dans le cadre de la « Solution finale »).
 :::
+
+---
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Dates charnières exactes** : **1er sept. 1939** (invasion de la Pologne) / **3 sept.** (déclarations de guerre) ; **10 mai 1940** (**Blitzkrieg**) ; **18 juin 1940** (appel du général **de Gaulle**) ; **22 juin 1940** (armistice de Rethondes) ; **10 juillet 1940** (pleins pouvoirs à Pétain, **Vichy**) ; **octobre 1940** (**Montoire**, statut des Juifs) ; **22 juin 1941** (**Barbarossa**) ; **août 1941** (Charte de l'Atlantique, « Shoah par balles ») ; **7 déc. 1941** (**Pearl Harbor**) ; **20 janv. 1942** (**conférence de Wannsee**) ; **juin 1942** (**Midway**) ; **16 juil. 1942** (**rafle du Vel' d'Hiv**) ; **3 nov. 1942** (**El-Alamein**) ; **8 nov. 1942** (débarquement en Afrique du Nord) ; **janv./fév. 1943** (**Milice** / **STO**) ; **2 fév. 1943** (**Stalingrad**) ; **nov. 1943** (conférence de Téhéran) ; **6 juin 1944** (**Overlord**) ; **15 août 1944** (**Dragoon**) ; **août 1944** (Libération de Paris, **GPRF**) ; **26 avril 1945** (jonction sur l'Elbe) ; **30 avril 1945** (suicide d'Hitler) ; **8 mai 1945** (capitulation allemande) ; **6 et 9 août 1945** (**Hiroshima** et **Nagasaki**) ; **2 sept. 1945** (capitulation du Japon).
+- **Chiffres clés** : **60 millions** de morts au total ; **6 millions** de Juifs exterminés (Shoah) ; **15 millions** de civils soviétiques morts ; **> 2 millions** de prisonniers de l'Armée rouge morts ; **22 000** officiers polonais exécutés à **Katyn (1940)** ; **> 200 000** « femmes de réconfort » ; défaite de 1940 : **60 000** soldats français morts, **2 millions** de prisonniers, **8 millions** sur les routes de l'exode ; **~13 000** Juifs arrêtés lors de la rafle du **Vel' d'Hiv**.
+- **Notions et acteurs majeurs** : **guerre totale**, **guerre d'anéantissement**, **Blitzkrieg**, **Victory Program**, **Einsatzgruppen**, **ghettos**, **Solution finale**, **camps de concentration** vs **centres d'extermination (Auschwitz-Birkenau)**, **Shoah**, génocide des **Tziganes**, **Révolution nationale** (*« Travail, Famille, Patrie »*), **collaboration d'État**, **Milice**, **STO**, **France libre / FFL**, **CNR**, **GPRF** ; **Hitler**, **Staline**, **Churchill**, **Roosevelt**, **Truman**, **Hirohito**, **Rommel**, **von Paulus**, **Nimitz**, **MacArthur**, **Eisenhower**, **Reynaud**, **Pétain**, **Laval**, **de Gaulle**, **Jean Moulin**, **Leclerc**.
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **En étude critique de document(s)** : les documents (discours de Pétain ou de Gaulle, tracts résistants, témoignages sur les camps, cartes militaires) avec **sources, dates exactes et légendes** — mais jamais le contexte précis au mois près (avant/après Barbarossa, Wannsee ou le STO) ni les qualifications historiques et juridiques (crime de guerre, génocide, collaboration d'État).
+- **En question problématisée** : uniquement la **consigne** — la périodisation (1939–1942 / 1942–1943 / 1943–1945), les noms d'opérations et les bilans chiffrés doivent être restitués de mémoire.
+:::

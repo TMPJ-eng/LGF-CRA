@@ -84,3 +84,21 @@ Soit $X \sim \mathcal{B}(n ; 0{,}15)$. On cherche le plus petit entier $n$ tel q
 4. Diviser par $\ln(0{,}85) < 0$ (en inversant le sens !) : $n \ge \dfrac{\ln(0{,}01)}{\ln(0{,}85)} \approx 28{,}34$.
 5. **Conclusion** : le plus petit entier convenable est **$n = 29$**.
 :::
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Rappels de Première** : règles d'un arbre pondéré, probabilités conditionnelles $P(A \cap B) = P(A) \times P_A(B)$, formule des probabilités totales et caractérisation de l'indépendance ($P(A \cap B) = P(A) \times P(B)$).
+- **Justification d'une loi binomiale $\mathcal{B}(n ; p)$ (4 critères obligatoires)** : répétition de $n$ épreuves de Bernoulli, de manière identique et indépendante, succès $S$ de probabilité $p$, et $X$ compte le nombre de succès.
+- **Loi binomiale** : $P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}$ pour $k \in \{0, \dots, n\}$, avec les cas usuels $P(X = 0) = (1 - p)^n$ et $P(X \ge 1) = 1 - (1 - p)^n$.
+- **Espérance, variance et écart-type** : pour une loi de Bernoulli $E(Y) = p$, $V(Y) = p(1 - p)$ ; pour $\mathcal{B}(n ; p)$, $E(X) = np$, $V(X) = np(1 - p)$ et $\sigma(X) = \sqrt{np(1 - p)}$.
+- **Traduction des inégalités discrètes** : $P(X < k) = P(X \le k - 1)$, $P(X \ge k) = 1 - P(X \le k - 1)$, $P(X > k) = 1 - P(X \le k)$ et $P(a \le X \le b) = P(X \le b) - P(X \le a - 1)$.
+- **Recherche de seuil avec $\ln$** : passer au complémentaire $P(X \ge 1) = 1 - (1 - p)^n$, appliquer $\ln$ et **inverser le sens de l'inégalité** lors de la division par $\ln(1 - p) < 0$.
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **Calculatrice en mode examen** (`BinomFdp` / `binomPDF` pour $P(X = k)$ et `BinomFRép` / `binomCDF` pour $P(X \le k)$) : autorisée pour les valeurs numériques de probabilités cumulées (toujours indiquer la loi, l'expression ramenée à $P(X \le \dots)$ et respecter l'arrondi demandé).
+- **Assimilation à un tirage avec remise** : lorsque la population est très grande devant $n$, l'énoncé indique explicitement qu'on assimile le prélèvement à un tirage avec remise (à reprendre dans la justification de $\mathcal{B}(n ; p)$).
+- **Arbre pondéré partiellement rempli** dans les questions préliminaires de probabilités conditionnelles, et **valeurs approchées de $\ln$** ou **tables** uniquement si l'épreuve est sans calculatrice.
+- **Squelette d'algorithme / script Python** (simulation d'un schéma de Bernoulli ou recherche de seuil sur $P(X \le k)$) à compléter ou interpréter.
+:::

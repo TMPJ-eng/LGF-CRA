@@ -142,3 +142,18 @@ Pour éviter le catalogue successif (I. URSS, II. Italie, III. Allemagne), privi
 :::attention[Nuance fondamentale]
 Ne jamais dire que les trois régimes totalitaires ont la même idéologie : communisme et fascisme/nazisme sont **idéologiquement ennemis** (comme le montre leur affrontement indirect lors de la guerre d'Espagne). Leur rapprochement d'août 1939 (Pacte germano-soviétique) est purement tactique et temporaire.
 :::
+
+---
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Dates charnières exactes** : **1917** (révolution russe / naissance de l'URSS) ; **1922** (Mussolini au pouvoir) ; **30 janvier 1933** (Hitler chancelier) ; **1933** (retrait de la SDN, boycott d'avril) ; **juin 1934** (**Nuit des Longs Couteaux**) ; **1935** (service militaire en Allemagne, **lois de Nuremberg**, conquête de l'Éthiopie 1935–1936) ; **1936** (remilitarisation de la Rhénanie, **Axe Rome-Berlin**, Pacte anti-Komintern, début de la **guerre d'Espagne** 1936–1939) ; **26 avril 1937** (bombardement de **Guernica**) ; **1937–1938** (**Grande Terreur** en URSS) ; **mars 1938** (**Anschluss**, puis Sudètes et Bohême-Moravie) ; **9–10 novembre 1938** (**Nuit de Cristal** ; lois racistes en Italie en 1938) ; **avril 1939** (invasion de l'Albanie) ; **mai 1939** (**Pacte d'Acier**) ; **23 août 1939** (**Pacte germano-soviétique**).
+- **Chiffres clés** : Grande Terreur = **750 000 exécutions** et **800 000 déportations** (peines de 8 à 10 ans au Goulag) ; chômage allemand ramené de **6 millions (1932) à 400 000 (1938)** ; **Guernica** = **> 2 000 morts civils** ; guerre d'Espagne = **~600 000 morts**.
+- **Notions, sigles et acteurs majeurs** : **régime totalitaire**, **Homme nouveau** (prolétaire / Aryen / guerrier), **communisme** (Karl Marx, Koulaks), **fascisme**, **nazisme** (*Mein Kampf*, pangermanisme, *Lebensraum*, eugénisme), **autodafés**, **troïkas**, **Brigades internationales**, **non-intervention** ; **Staline** (*Vojd*, **PCUS**, **NKVD**, **Komsomol**, **Goulag**), **Mussolini** (*Duce*, **PNF**, **OVRA**, **Fils de la Louve**), **Hitler** (*Führer*, **NSDAP**, **Gestapo / SS**, **Jeunesses hitlériennes**, *KdF*, congrès de Nuremberg), **Franco**.
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **En étude critique de document(s)** : les documents (affiches de propagande, discours, décrets, témoignages) avec **auteur, nature, date et source** — mais jamais la signification des sigles, ni le contexte précis de l'année, ni l'analyse des procédés et mensonges de la propagande.
+- **En question problématisée** : uniquement la **consigne** — à vous de construire un **plan thématique comparatif** (points communs structurels / spécificités idéologiques / rapport à la guerre) plutôt qu'un catalogue pays par pays.
+:::

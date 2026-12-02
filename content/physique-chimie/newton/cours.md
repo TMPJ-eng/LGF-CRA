@@ -185,3 +185,21 @@ Les satellites européens **Galileo** ($m = 700\ \mathrm{kg}$) évoluent sur une
 
 5. **Validation** : $\overrightarrow{F}_G$ et $\overrightarrow{a}$ ont **même direction, même sens**, et $\dfrac{F_G}{m} \approx a$ (aux incertitudes de tracé et de pas $\Delta t = 1\ \mathrm{h}$ près) $\implies$ on vérifie expérimentalement la **deuxième loi de Newton** $\overrightarrow{F}_G = m\overrightarrow{a}$, qui conduit directement à $v = \sqrt{\dfrac{GM_T}{r}}$ et à la **3e loi de Kepler** $\dfrac{T^2}{r^3} = \dfrac{4\pi^2}{GM_T}$ ($T \approx 14{,}1\ \mathrm{h}$).
 :::
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Cinématique vectorielle** : $\overrightarrow{v}(t) = \dfrac{\mathrm{d}\overrightarrow{OM}}{\mathrm{d}t}$ et $\overrightarrow{a}(t) = \dfrac{\mathrm{d}\overrightarrow{v}}{\mathrm{d}t} = \dfrac{\mathrm{d}^2\overrightarrow{OM}}{\mathrm{d}t^2}$ ; normes $\|\overrightarrow{v}\| = \sqrt{v_x^2 + v_y^2 + v_z^2}$ et $\|\overrightarrow{a}\| = \sqrt{a_x^2 + a_y^2 + a_z^2}$ ; équations horaires du MRUV ($v_x(t) = a_x t + v_{0x}$ et $x(t) = \dfrac{1}{2}a_x t^2 + v_{0x}t + x_0$) ; signe de $\overrightarrow{a}\cdot\overrightarrow{v}$ (accéléré $> 0$, ralenti $< 0$).
+- **Repère de Frenet** : $\overrightarrow{a} = a_T\,\overrightarrow{u}_T + a_N\,\overrightarrow{u}_N = \dfrac{\mathrm{d}v}{\mathrm{d}t}\,\overrightarrow{u}_T + \dfrac{v^2}{r}\,\overrightarrow{u}_N$ ($\overrightarrow{u}_N$ toujours dirigé vers le centre de la trajectoire).
+- **Les 3 lois de Newton et les référentiels galiléens** : terrestre, géocentrique, héliocentrique ; quantité de mouvement $\overrightarrow{p} = m\,\overrightarrow{v}_G$ ; 1re loi (principe d'inertie), **2e loi (PFD)** $\sum \overrightarrow{F}_{\text{ext}} = \dfrac{\mathrm{d}\overrightarrow{p}}{\mathrm{d}t} = m\,\overrightarrow{a}_G$ (si $m = \text{cte}$), 3e loi ($\overrightarrow{F}_{A/B} = -\overrightarrow{F}_{B/A}$) ; méthode de rédaction en 6 étapes.
+- **Projection de vecteurs** : trigonométrie dans le triangle rectangle ($\cos$, $\sin$, $\tan$) et projections du poids sur un **plan incliné** d'angle $\alpha$ ($P_x = \pm mg\sin\alpha$, $P_y = -mg\cos\alpha$).
+- **Démonstration complète exigible (satellite circulaire & 3e loi de Kepler)** : $\overrightarrow{F}_{T/S} = G\dfrac{M_T m}{r^2}\,\overrightarrow{u}_N$ avec **$r = R_T + h$**, preuve du mouvement circulaire uniforme ($a_T = 0 \implies v = \text{cte}$), vitesse orbitale $v = \sqrt{\dfrac{G M_T}{r}}$, période $T = \dfrac{2\pi r}{v} = 2\pi\sqrt{\dfrac{r^3}{G M_T}}$ et **3e loi de Kepler** $\dfrac{T^2}{r^3} = \dfrac{4\pi^2}{G M_T}$.
+- **Énoncé des 3 lois de Kepler et satellite géostationnaire** : loi des orbites (ellipse), loi des aires, loi des périodes ; les **3 conditions** d'un satellite géostationnaire (orbite circulaire dans le plan de l'équateur, même sens que la Terre, $T = T_{\text{sidéral}} \approx 23\ \mathrm{h}\ 56\ \mathrm{min}$).
+- **Chronophotographie, Python et unités SI** : $v_i = \dfrac{M_{i-1}M_{i+1}}{2\,\Delta t}$ et $\overrightarrow{a}_i = \dfrac{\overrightarrow{v}_{i+1} - \overrightarrow{v}_{i-1}}{2\,\Delta t}$ ; $r$ en $\mathrm{m}$, $T$ en $\mathrm{s}$ ($1\ \mathrm{jour} = 86\,400\ \mathrm{s}$), $1\ \mathrm{m\cdot s^{-1}} = 3{,}6\ \mathrm{km\cdot h^{-1}}$.
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **Constantes universelles et astronomiques** : constante de gravitation $G = 6{,}67 \times 10^{-11}\ \mathrm{m^3\cdot kg^{-1}\cdot s^{-2}}$, masse de la Terre $M_T$, rayon terrestre $R_T$, masse du Soleil $M_S$, masses et rayons des autres astres étudiés.
+- **Intensité de la pesanteur** : valeur numérique de $g = 9{,}81\ \mathrm{m\cdot s^{-2}}$ (ou $9{,}8\ \mathrm{m\cdot s^{-2}}$).
+- **Données géométriques et expérimentales** : altitudes $h$, périodes de révolution $T$, angles d'inclinaison $\alpha$, valeurs de forces de frottement ou de traction, chronophotographies avec échelle et extraits de code Python à compléter ou interpréter.
+:::

@@ -91,3 +91,19 @@ $$\mathrm{Card}(\text{au moins un } A) = \mathrm{Card}(\text{total}) - \mathrm{C
 :::attention[Erreur fatale à éviter sur « au moins un »]
 Dans une urne de $5$ rouges et $4$ bleues, le nombre de tirages simultanés de $3$ boules contenant **au moins une rouge** n'est **PAS** $\binom{5}{1}\times\binom{8}{2} = 140$ (cela compte plusieurs fois les tirages à 2 ou 3 rouges !). Le bon calcul par complémentaire est $\binom{9}{3} - \binom{4}{3} = 84 - 4 = 80$.
 :::
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Principes additif et multiplicatif** : $\mathrm{Card}(A \cup B) = \mathrm{Card}(A) + \mathrm{Card}(B) - \mathrm{Card}(A \cap B)$ (somme directe si disjoints) et $\mathrm{Card}(E_1 \times \dots \times E_p) = \mathrm{Card}(E_1) \times \dots \times \mathrm{Card}(E_p)$.
+- **Les 4 modèles de dénombrement** : $k$-uplet avec répétition ($n^k$), arrangement sans répétition ($A_n^k = \frac{n!}{(n-k)!}$), permutation ($n!$, avec $0! = 1$), et combinaison sans ordre ($\binom{n}{k} = \frac{n!}{k!(n-k)!}$).
+- **Valeurs remarquables des coefficients binomiaux** : $\binom{n}{0} = \binom{n}{n} = 1$, $\binom{n}{1} = n$, $\binom{n}{2} = \frac{n(n-1)}{2}$.
+- **Propriétés et démonstrations exigibles au Bac** : symétrie $\binom{n}{k} = \binom{n}{n-k}$, **relation de Pascal** $\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}$ (preuve combinatoire ou algébrique), et **nombre total de parties** d'un ensemble à $n$ éléments $\sum_{k=0}^{n} \binom{n}{k} = 2^n$.
+- **Stratégies de dénombrement** : principe multiplicatif pour « exactement $p$ de type $A$ et $q$ de type $B$ » ($\binom{n_A}{p} \times \binom{n_B}{q}$) et **passage au complémentaire** pour « au moins un ».
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **Modalités exactes du tirage ou du choix** (successif avec ou sans remise, simultané, postes distincts ou comité sans rôle) : toujours précisées dans l'énoncé pour identifier si l'ordre compte et si les répétitions sont autorisées.
+- **Calculatrice en mode examen** : fonctions `nCr` ($\binom{n}{k}$), `nPr` ($A_n^k$) et `!` ($n!$) autorisées pour le calcul numérique (la formule littérale exacte doit néanmoins toujours figurer sur la copie).
+- **Squelette d'algorithme / script Python** (ex. calcul de factorielle ou construction du triangle de Pascal) fourni lorsqu'une question d'algorithmique porte sur le dénombrement.
+:::

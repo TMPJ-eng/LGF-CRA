@@ -170,3 +170,20 @@ On verse de l'acide chlorhydrique **en excès** (pour que tout le calcaire $\mat
 - **Ne pas oublier le facteur de dilution $F$** ($F = 10$ pour le sirop de menthe, $F = 20$ pour le sérum physiologique) avant de conclure !
 - **Colorant jaune dans le sirop de menthe** : le sirop de menthe vert contient aussi un colorant jaune (tartrazine E102, $\lambda_{\max} \approx 420\ \mathrm{nm}$), mais à $\lambda_{\max} \approx 640\ \mathrm{nm}$ seul le Bleu patenté V absorbe, ce qui permet de le doser sans interférence.
 :::
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Spectrophotométrie UV-visible et loi de Beer-Lambert** : $A(\lambda) = \varepsilon_\lambda \cdot \ell \cdot c = k \cdot c$ ($A$ sans unité, $c$ en $\mathrm{mol\cdot L^{-1}}$, valable en solution diluée $A < 1{,}5\text{–}2$) ; réglage à $\lambda_{\max}$ (ou longueur d'onde sélective dans un mélange) et réalisation du **blanc** avec le solvant ; domaine visible $400\text{–}800\ \mathrm{nm}$ et lien entre radiation absorbée et **couleur complémentaire**.
+- **Conductimétrie et loi de Kohlrausch** : conductance $G = \dfrac{1}{R} = \sigma \cdot \dfrac{S}{\ell}$ (en $\mathrm{S}$) et conductivité $\sigma = \sum_i \lambda_i \cdot [X_i]$ (en $\mathrm{S\cdot m^{-1}}$) ; **conversion impérative** : $[X_i]$ en $\mathrm{mol\cdot m^{-3}}$ ($1\ \mathrm{mol\cdot L^{-1}} = 10^3\ \mathrm{mol\cdot m^{-3}}$) ; valable pour $c < 10^{-2}\ \mathrm{mol\cdot L^{-1}}$ en incluant **tous** les ions présents (y compris les ions spectateurs).
+- **Protocole du dosage par étalonnage** : méthode physique **non destructive** en 5 étapes (étalonnage/blanc, gamme étalon par dilutions à la pipette et fiole jaugées, droite $A = f(c)$ ou $\sigma = f(c)$ passant par l'origine, mesure de la solution inconnue encadrée dans la gamme, calcul final $c_0 = F \cdot c_{\text{dil}}$ et $C_m = c_0 \cdot M$).
+- **Lecture d'un spectre infrarouge (IR)** : axe des abscisses en nombre d'onde $\tilde{\nu} = 1/\lambda$ ($\mathrm{cm}^{-1}$) orienté de droite à gauche, bandes d'absorption dirigées vers le bas, zone exploitable ($1300\text{–}4000\ \mathrm{cm}^{-1}$) vs empreinte digitale ($< 1500\ \mathrm{cm}^{-1}$) ; savoir relier les bandes aux groupes caractéristiques.
+- **Loi des gaz parfaits et conversions SI** : $P \cdot V = n \cdot R \cdot T$ et $V_m = \dfrac{V}{n} = \dfrac{R \cdot T}{P}$ ; $P$ en $\mathrm{Pa}$ ($1\ \mathrm{bar} = 10^5\ \mathrm{Pa}$, $1\ \mathrm{hPa} = 10^2\ \mathrm{Pa}$), $V$ en $\mathrm{m^3}$ ($1\ \mathrm{L} = 10^{-3}\ \mathrm{m^3}$, $1\ \mathrm{mL} = 10^{-6}\ \mathrm{m^3}$), $T(\mathrm{K}) = \theta(^\circ\mathrm{C}) + 273{,}15$.
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **Table des bandes d'absorption IR** : les plages de nombres d'onde ($\mathrm{cm}^{-1}$), largeurs et intensités des liaisons ($\mathrm{O{-}H}$, $\mathrm{C=O}$, $\mathrm{N{-}H}$, $\mathrm{C{-}H}$...) sont **toujours fournies** dans le sujet (aucune valeur numérique n'est à retenir par cœur).
+- **Conductivités molaires ioniques $\lambda_i$** : toujours données dans un tableau (en $\mathrm{S\cdot m^2\cdot mol^{-1}}$ ou $\mathrm{mS\cdot m^2\cdot mol^{-1}}$) à la température de l'expérience.
+- **Constantes et données chimiques** : constante des gaz parfaits $R = 8{,}314\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}$, nombre d'Avogadro $N_A = 6{,}02 \times 10^{23}\ \mathrm{mol^{-1}}$, masses molaires $M$, cercle chromatique si nécessaire, coefficient $\varepsilon_\lambda$ et épaisseur de cuve $\ell$.
+- **Données expérimentales et réglementaires** : spectres UV-visible ou IR enregistrés, tableaux de mesures, DJA et critères de conformité (écart relatif maximal ou incertitudes-types).
+:::

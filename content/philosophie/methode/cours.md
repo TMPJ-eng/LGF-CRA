@@ -131,3 +131,21 @@ Une introduction réussie comporte toujours :
 3. **La problématique** (tension entre une première thèse et sa limite / critique).
 4. **L'annonce claire des grandes étapes du plan** (qui approfondissent la question au lieu de juxtaposer « oui » et « non »).
 :::
+
+---
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Définitions méthodologiques** : **problème** (question philosophique précise et difficulté qu'elle soulève), **thèse** (réponse centrale de l'auteur), **plan** (2 ou 3 grands mouvements articulés — *« le texte n'est pas un saucisson »*), **art** (productions humaines qui touchent notre sensibilité et procurent un plaisir), **devenir** chez Nietzsche (changement incessant et part du hasard, opposé au destin/providence).
+- **Structure des deux épreuves** :
+  - *Explication de texte* : **Problème → Thèse → Plan en 2 ou 3 mouvements** (sans paraphrase linéaire ; commentaire critique seulement lorsqu'une difficulté réelle ou une confrontation féconde se présente).
+  - *Dissertation* : **analyse des termes → reformulation → problématique (thèse initiale + limite/critique) → annonce d'un plan progressif** (jamais un plan « pour / contre »).
+- **Les 3 sens de « Peut-on ? »** : **1. Moral** (*est-ce bien ?*), **2. Politique / juridique** (*a-t-on le droit ? censure ?*), **3. Factuel / technique** (*en est-on capable ?*) — et penser l'**alternative** face aux limites du langage (actes, gestes, corps, art).
+- **Repères et exemples du cours** : **Nietzsche** sur le libre arbitre (invention des théologiens pour rendre coupable, punir et contrôler ; *« on a dépouillé le devenir de son innocence »*), **Spinoza** (*Lettre à Schuller* comme modèle de texte linéaire), le travail et l'écœurement (besoin/nécessité vs désir répétitif), *« L'art n'est-il qu'un jeu ? »* (repérer le restrictif *« ne… que »*), *« Peut-on tout dire ? »* (cas du médecin face à un patient en fin de vie).
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **En explication de texte** : l'extrait complet à expliquer, accompagné du **nom de l'auteur**, du **titre de l'œuvre** et de sa **date** — mais jamais la problématique, la thèse ni le découpage en mouvements (à dégager soi-même au brouillon).
+- **En dissertation** : uniquement l'**intitulé nu de la question** (deux sujets au choix au Bac) — sans définition de départ, sans plan imposé et sans liste d'auteurs ou de distinctions conceptuelles à mobiliser.
+:::

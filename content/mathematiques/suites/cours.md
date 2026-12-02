@@ -163,3 +163,22 @@ $$(1+a)^n \ge 1 + na \quad (a > 0) \qquad ; \qquad u_{n+1} = f(u_n) \text{ conve
 :::methode[Algorithme de seuil]
 Pour trouver le premier rang $n$ tel que $u_n>A$ : `n ← 0 ; u ← u0 ; Tant que u ≤ A : n ← n+1 ; u ← f(u) ; Afficher n`.
 :::
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Raisonnement par récurrence** : les 3 étapes obligatoires (initialisation, hérédité, conclusion) et savoir expliquer pourquoi l'initialisation est indispensable.
+- **Inégalité de Bernoulli et sa démonstration (exigible au Bac)** : pour tout réel $a \ge 0$ et tout $n \in \mathbb{N}$, $(1 + a)^n \ge 1 + na$.
+- **Limites usuelles et opérations** : $\lim n = \lim n^2 = \lim \sqrt{n} = +\infty$, $\lim \frac{1}{n} = \lim \frac{1}{n^2} = \lim \frac{1}{\sqrt{n}} = 0$, les **4 formes indéterminées** ($\infty - \infty$, $0 \times \infty$, $\frac{\infty}{\infty}$, $\frac{0}{0}$) et les techniques de levée (factorisation par le terme dominant, quantité conjuguée).
+- **Limite de $q^n$ et sa démonstration pour $q > 1$ (exigible au Bac)** : les 4 cas selon $q$ ($q \le -1$, $-1 < q < 1$, $q = 1$, $q > 1$), preuve via Bernoulli et comparaison.
+- **Théorèmes de comparaison, des gendarmes et de convergence monotone** : croissante majorée $\implies$ convergente ; décroissante minorée $\implies$ convergente ; corollaires de divergence (croissante non majorée $\implies +\infty$, démonstration exigible).
+- **Suites arithmétiques et géométriques** : termes généraux ($u_n = u_0 + nr$, $u_n = u_0 q^n$, $u_n = u_p q^{n-p}$) et somme géométrique $1 + q + \dots + q^n = \frac{1 - q^{n+1}}{1 - q}$ ($q \ne 1$).
+- **Théorème du point fixe** : si $u_{n+1} = f(u_n)$ converge vers $\ell$ et $f$ est continue en $\ell$, alors $f(\ell) = \ell$.
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **Suite auxiliaire** (ex. $v_n = u_n - \ell$ ou $v_n = \frac{1}{u_n - a}$) : généralement **fournie** dans l'énoncé pour se ramener à une suite géométrique ou arithmétique ; il faut savoir prouver la nature de $(v_n)$, exprimer $v_n$ puis $u_n$ en fonction de $n$.
+- **Encadrement ou borne à prouver par récurrence** (ex. « Montrer par récurrence que $0 \le u_n \le 3$ ») et étude de la fonction associée $f$ lorsqu'elle est non triviale.
+- **Squelette d'algorithme / script Python de recherche de seuil** (boucle `while`) à compléter ou interpréter (condition d'arrêt et signification de la valeur renvoyée).
+- **Calculatrice en mode examen** (mode suites / table de valeurs) pour conjecturer la monotonie et la limite avant de démontrer.
+:::

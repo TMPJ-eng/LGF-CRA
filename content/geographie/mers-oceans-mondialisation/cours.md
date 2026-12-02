@@ -130,3 +130,18 @@ Pour réussir un croquis (ou une étude de cartes) sur les mers et océans dans 
 :::attention[Corrélation flux matériels / flux immatériels]
 Au Bac, si l'on vous demande de comparer une carte du trafic maritime et une carte des câbles sous-marins, montrez qu'ils **se superposent presque parfaitement** : les flux matériels (marchandises) et immatériels (informations et capitaux) empruntent les mêmes routes et relient les mêmes grands pôles (Amérique du Nord, Europe, Asie-Pacifique).
 :::
+
+---
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Chiffres clés** : **71 %** de la surface terrestre ; **> 1 milliard** d'hommes nourris et **> 100 millions de tonnes** de poissons/an ; **32 %** des stocks surexploités (2018, contre **10 %** en 1974) ; **30 %** de la production et **28 %** des réserves mondiales d'hydrocarbures en offshore ; **90 %** des flux commerciaux mondiaux par mer ; porte-conteneurs jusqu'à **> 21 000 conteneurs** ; **99 %** des flux immatériels via **1,3 million de km** de câbles sous-marins (**40 %** commandés par les **GAFAM**, ex. **Marea**, 2018) ; **28 millions** de croisiéristes (2018) ; **30 %** du commerce mondial et **90 %** du commerce chinois par des détroits ; **40 %** du trafic mondial de pétrole par **Ormuz** ; nouveau canal de **Suez (2015)** : jusqu'à **97 navires/jour** (contre 49) ; **15 des 20** plus grands ports mondiaux en Chine (contre 4 en 2000) ; **-40 %** de temps de trajet via les routes arctiques.
+- **Noms et localisations indispensables** : **4 grandes façades maritimes** (**Asie orientale**, **Northern Range** du Havre à Hambourg, **côte Est** et **côte Pacifique** d'Amérique du Nord) ; **détroits stratégiques** (**Malacca**, **Ormuz**, **Bab el-Mandeb**, **Gibraltar**) ; **canaux** (**Suez**, **Panama**) ; exemples précis (**Tanger**, **San Pedro**, **usine marémotrice de la Rance**) ; **routes arctiques** (**Nord-Est** et **Nord-Ouest**) ; marges (**Afrique**, **Amérique du Sud**).
+- **Vocabulaire géographique et acteurs** : **maritimisation**, **ZIP**, **ressources halieutiques**, **surpêche**, **navires-usines**, **aquaculture / algoculture**, **offshore**, **nodules polymétalliques**, **conteneurisation**, **gigantisme** et **spécialisation navale**, **Nouvelles routes de la soie** (**Xi Jinping, 2013**), **GAFAM** (Microsoft, Facebook), **MSC Croisières / Royal Caribbean**, distinction **1re puissance commerciale maritime (Chine)** vs **1re puissance militaire navale (États-Unis)**.
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **En étude critique de document(s)** : cartes de trafic maritime ou de câbles sous-marins, classements portuaires, graphiques ou textes avec **titres, sources, dates et légendes** — mais jamais les définitions géographiques ni les grands ordres de grandeur de comparaison (ex. superposition des 90 % de flux matériels et 99 % de flux immatériels).
+- **Pour le croquis de géographie** : le **fond de carte muet** (et parfois un texte support à transposer) est fourni — mais **jamais la nomenclature** (noms des façades, détroits, canaux), **jamais les figurés** ni la **légende organisée en 3 thèmes hiérarchisés**.
+:::

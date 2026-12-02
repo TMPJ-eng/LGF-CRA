@@ -189,3 +189,22 @@ $$z = \dfrac{\left|\mathrm{pH}_{\text{mes}} - \mathrm{pH}_{\text{réf}}\right|}{
 - **Diluer par $100$** un acide fort fait augmenter le pH de **$+2$ unités** (et non $\times 100$ !).
 - **Sources d'incertitudes** : incertitude de la verrerie (cumulée lors des dilutions en cascade !), qualité de l'étalonnage du pH-mètre, rinçage/essuyage imparfait de la sonde, variation de température et dissolution du $\mathrm{CO_2}$ atmosphérique dans les solutions très diluées ($S_6, S_7$).
 :::
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Définitions de Brønsted** : un acide $\mathrm{AH}$ cède au moins un proton $\mathrm{H^+}$, une base $\mathrm{A^-}$ capte au moins un proton $\mathrm{H^+}$ ; notation d'un couple $\text{Acide}/\text{Base}$ ; définition d'une espèce amphotère (ampholyte, ex. $\mathrm{H_2O}$ et $\mathrm{HCO_3^-}$).
+- **Couples acide/base usuels** : $\mathrm{H_3O^+}/\mathrm{H_2O}$, $\mathrm{H_2O}/\mathrm{HO^-}$, acides carboxyliques $\mathrm{R{-}COOH}/\mathrm{R{-}COO^-}$, amines $\mathrm{R{-}NH_3^+}/\mathrm{R{-}NH_2}$, $\mathrm{NH_4^+}/\mathrm{NH_3}$, $\mathrm{CO_2,H_2O}/\mathrm{HCO_3^-}$ et $\mathrm{HCO_3^-}/\mathrm{CO_3^{2-}}$ ; savoir écrire une demi-équation protonique et l'équation bilan sans $\mathrm{H^+}$ libre.
+- **Définition du pH et calcul inverse** : $\mathrm{pH} = -\log\!\left(\dfrac{[\mathrm{H_3O^+}]}{c^\circ}\right) \iff [\mathrm{H_3O^+}] = c^\circ \cdot 10^{-\mathrm{pH}}$ avec $c^\circ = 1{,}0\ \mathrm{mol\cdot L^{-1}}$ (logarithme décimal $\log$, valable pour des solutions diluées $[\mathrm{H_3O^+}] \le 5 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}$).
+- **Acide fort vs acide faible** : taux d'avancement final $\tau = \dfrac{x_f}{x_{\max}} = \dfrac{[\mathrm{H_3O^+}]_f}{c}$ ; acide fort ($\tau = 1$, $\mathrm{pH} = -\log(c/c^\circ)$, diluer $10$ fois fait augmenter le $\mathrm{pH}$ de $+1$) vs acide faible ($\tau < 1$, $\mathrm{pH} > -\log(c/c^\circ)$).
+- **Produit ionique $K_e$, constante d'acidité $K_A$ et relation d'Henderson** : $K_e = \dfrac{[\mathrm{H_3O^+}][\mathrm{HO^-}]}{(c^\circ)^2}$, $K_A = \dfrac{[\mathrm{A^-}]_{\text{éq}}[\mathrm{H_3O^+}]_{\text{éq}}}{[\mathrm{AH}]_{\text{éq}}\,c^\circ} = 10^{-\mathrm{pK_A}}$, $\mathrm{pK_A} = -\log K_A$ et $\mathrm{pH} = \mathrm{pK_A} + \log\!\left(\dfrac{[\mathrm{A^-}]_{\text{éq}}}{[\mathrm{AH}]_{\text{éq}}}\right)$.
+- **Diagramme de prédominance et solution tampon** : $\mathrm{pH} < \mathrm{pK_A} \implies \mathrm{AH}$ prédomine ; $\mathrm{pH} > \mathrm{pK_A} \implies \mathrm{A^-}$ prédomine ; $\mathrm{pH} = \mathrm{pK_A} \implies [\mathrm{AH}] = [\mathrm{A^-}]$ ; plus le $\mathrm{pK_A}$ est petit, plus l'acide est fort.
+- **Quantités de matière, dilution et TP** : $n = \dfrac{m}{M} = c \cdot V$, conservation de la matière lors d'une dilution $c_0 V_0 = c_1 V_1$ ($F = c_0/c_1 = V_1/V_0 > 1$), protocole de dilution (pipette jaugée + fiole jaugée), étalonnage du pH-mètre avec 2 tampons, z-score $z = \dfrac{|x_{\text{mes}} - x_{\text{réf}}|}{u(x)}$ (compatible si $z < 2$).
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **Constantes physico-chimiques** : valeur numérique du produit ionique de l'eau $K_e = 1{,}0 \times 10^{-14}$ (ou $\mathrm{pK_e} = 14{,}0$) à $25\,^\circ\mathrm{C}$ (ou sa valeur à une autre température si le sujet change de conditions).
+- **Données des couples acide/base** : valeurs numériques des $\mathrm{pK_A}$ ou $K_A$ des couples étudiés, ainsi que les formules chimiques des espèces non usuelles (indicateurs colorés, molécules organiques complexes).
+- **Données molaires et structurales** : masses molaires $M$, masses volumiques $\rho$, valeurs d'électronégativité (pour justifier la polarisation d'une liaison covalente).
+- **Documents et incertitudes** : diagrammes de distribution ($\%$ de $\mathrm{AH}$ et $\mathrm{A^-}$ en fonction du $\mathrm{pH}$, où l'intersection donne $\mathrm{pK_A}$), incertitudes-types $u(\mathrm{pH})$ ou $u(c)$ et éventuelles formules d'incertitude composée.
+:::

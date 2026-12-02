@@ -87,3 +87,21 @@ Si au voisinage de $a$ (ou $\pm\infty$), $g(x) \le f(x) \le h(x)$ et $\lim g(x) 
 $$\lim f(x) = \ell$$
 *Exemple :* Pour $x > 0$, $-1 \le \cos(x) \le 1 \implies 3 - \dfrac{1}{x} \le \dfrac{3x+\cos(x)}{x} \le 3 + \dfrac{1}{x}$. Comme les deux bornes tendent vers $3$ en $+\infty$, $\lim_{x\to+\infty} \dfrac{3x+\cos(x)}{x} = 3$.
 :::
+
+## À connaître PAR CŒUR vs Donné au contrôle / au Bac
+
+:::theoreme[À connaître PAR CŒUR (exigible sans document)]
+- **Limites de référence** : fonctions puissances ($x^n$, $\frac{1}{x^n}$ en $\pm\infty$ et en $0^\pm$), racine carrée, et fonction exponentielle ($\lim_{+\infty} \mathrm{e}^x = +\infty$, $\lim_{-\infty} \mathrm{e}^x = 0$, $\lim_{x \to 0} \frac{\mathrm{e}^x - 1}{x} = 1$).
+- **Croissances comparées avec l'exponentielle** (pour tout entier $n \ge 1$) : $\lim_{x \to +\infty} \frac{\mathrm{e}^x}{x^n} = +\infty$, $\lim_{x \to +\infty} x^n \mathrm{e}^{-x} = 0$, $\lim_{x \to -\infty} x^n \mathrm{e}^x = 0$ (et démonstration exigible de $\lim_{+\infty} \frac{\mathrm{e}^x}{x} = +\infty$).
+- **Opérations sur les limites et 4 formes indéterminées** ($\infty - \infty$, $0 \times \infty$, $\frac{\infty}{\infty}$, $\frac{0}{0}$) ainsi que les réflexes de levée (factorisation par le terme dominant, quantité conjuguée, taux d'accroissement $\lim_{x \to a} \frac{g(x)-g(a)}{x-a} = g'(a)$).
+- **Composition de limites** (rédaction en 3 étapes) et **limites à droite / à gauche** ($a^+$ et $a^-$ à l'aide du tableau de signes du dénominateur).
+- **Asymptotes et position relative** : asymptote horizontale $y = \ell$ (limite finie en $\pm\infty$), asymptote verticale $x = a$ (limite infinie en $a^\pm$), et étude du signe de $f(x) - \ell$.
+- **Théorèmes de comparaison et des gendarmes** (comparaison pour une limite infinie, encadrement pour une limite finie).
+:::
+
+:::prerequis[Donné dans l'énoncé au contrôle / au Bac (à savoir exploiter)]
+- **Écritures factorisées intermédiaires** : les sujets guident fréquemment par une question « Montrer que pour tout $x > 0$, $f(x) = \dots$, puis en déduire la limite en $+\infty$ » pour faire apparaître une croissance comparée.
+- **Encadrements ou fonctions auxiliaires** : dans les exercices avancés utilisant comparaison ou gendarmes, la fonction majorante/minorante est généralement introduite dans une question préalable.
+- **Courbe représentative ou tableau de variations partiel** pouvant être donné pour conjecturer les asymptotes ou vérifier la cohérence des limites obtenues.
+- **Calculatrice en mode examen** (graphique / table de valeurs) pour contrôler numériquement une limite en $\pm\infty$ ou en $a^\pm$ avant de rédiger la démonstration.
+:::
