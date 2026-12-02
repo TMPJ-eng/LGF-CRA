@@ -96,7 +96,7 @@ export function HomeDashboard({ chapters }: HomeDashboardProps) {
       <section className="mb-8 flex flex-col justify-between gap-6 rounded-2xl border border-border bg-surface p-6 shadow-xs sm:flex-row sm:items-center sm:p-8">
         <div className="max-w-xl">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-            Terminale Générale · LGF
+            Terminale Générale
           </p>
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
             Bac Révision
@@ -142,7 +142,7 @@ export function HomeDashboard({ chapters }: HomeDashboardProps) {
           {SUBJECT_ORDER.map((subjectId) => {
             const meta = SUBJECTS[subjectId];
             const subjectChapters = chapters.filter((c) => c.subject === subjectId);
-            const isComingSoon = subjectId === 'philosophie' || subjectId === 'histoire';
+            const isComingSoon = subjectChapters.length === 0;
 
             const avgPct =
               hydrated && subjectChapters.length > 0
@@ -303,19 +303,17 @@ export function HomeDashboard({ chapters }: HomeDashboardProps) {
         </div>
       )}
 
-      {/* Collaborative LGF Notice */}
+      {/* Collaborative Notice */}
       <section className="flex items-start gap-3.5 rounded-2xl border border-border bg-subtle/50 px-5 py-4">
         <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-ink-secondary">
           <Users className="h-4 w-4" />
         </span>
         <div className="text-xs leading-relaxed text-ink-secondary sm:text-sm">
-          <p className="font-semibold text-ink">
-            Projet collaboratif — basé uniquement sur les cours de LGF
-          </p>
+          <p className="font-semibold text-ink">Projet collaboratif</p>
           <p className="mt-0.5">
-            Cette plateforme regroupe exclusivement les chapitres et cours suivis à LGF. Tu veux
-            ajouter un nouveau chapitre, une autre matière ou compléter un cours ? Envoie-moi tes
-            documents (PDF, photos de cours ou fiches) pour que je les intègre au site !
+            Cette plateforme de révision de Terminale est un projet collaboratif ouvert. Si vous
+            souhaitez participer à son enrichissement (ajout ou mise à jour de chapitres, fiches ou
+            exercices), n’hésitez pas à manifester votre intérêt pour contribuer.
           </p>
         </div>
       </section>
