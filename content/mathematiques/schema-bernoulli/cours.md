@@ -3,65 +3,84 @@ title: "Schéma de Bernoulli et loi binomiale"
 subject: mathematiques
 chapterSlug: schema-bernoulli
 chapterNumber: 5
-subtitle: "Épreuve et schéma de Bernoulli, loi binomiale B(n, p), espérance, variance, écart-type et recherche de seuil"
-estimatedMinutes: 40
+subtitle: "Probabilités conditionnelles, épreuve et schéma de Bernoulli, loi binomiale B(n, p), espérance, variance, écart-type, probabilités cumulées et recherche de seuil"
+estimatedMinutes: 45
 sourceScope: lgf
 prerequisites:
-  - "Probabilités conditionnelles et arbres pondérés (Première)"
-  - "Variables aléatoires discrètes : espérance et variance (Première)"
-  - "Coefficients binomiaux (Terminale Ch.3)"
+  - "Probabilités conditionnelles, arbres pondérés et formule des probabilités totales (Première)"
+  - "Variables aléatoires discrètes : loi, espérance et variance (Première)"
+  - "Coefficients binomiaux $\\binom{n}{k}$ (Terminale Ch.3)"
 keyNotions:
   - "Épreuve et loi de Bernoulli"
-  - "Schéma de Bernoulli (indépendance)"
+  - "Schéma de Bernoulli (indépendance et répétition)"
   - "Loi binomiale B(n, p)"
   - "Espérance, variance et écart-type"
-  - "Probabilités cumulées et recherche de seuil"
+  - "Probabilités cumulées (discret)"
+  - "Recherche de seuil par logarithme népérien"
 sourceDocs:
   - "LGF/document/Mathématique/Cours_Maths_Terminale_Pronote/Chapitre 5 - Schéma de Bernoulli/T.C5 - 1.1 S1.pdf"
 ---
 
-## Épreuve et schéma de Bernoulli
+## 1. Rappels indispensables et épreuve de Bernoulli
 
 :::prerequis[Vu en Première]
-Deux événements $A$ et $B$ sont **indépendants** lorsque $P(A \cap B) = P(A) \times P(B)$. Dans un arbre pondéré, la probabilité d'un chemin est le **produit** des probabilités portées sur ses branches.
+Dans un **arbre pondéré** :
+- La somme des probabilités des branches issues d'un même nœud vaut toujours $1$.
+- La probabilité d'un chemin est le **produit** des probabilités de ses branches : $P(A \cap B) = P(A) \times P_A(B)$.
+- **Formule des probabilités totales** : si $A_1, \dots, A_k$ forment une partition de l'univers, $P(B) = P(A_1 \cap B) + \dots + P(A_k \cap B)$.
+- **Indépendance** : $A$ et $B$ sont indépendants $\iff P(A \cap B) = P(A) \times P(B) \iff P_A(B) = P(B)$.
 :::
 
-:::definition[Épreuve et schéma de Bernoulli]
-- Une **épreuve de Bernoulli** de paramètre $p \in [0;1]$ est une expérience aléatoire n'ayant que **deux issues** : le **succès** $S$ (probabilité $p$) et l'**échec** $\overline{S}$ (probabilité $1-p$).
-- Un **schéma de Bernoulli** de paramètres $n$ et $p$ est la répétition de **$n$ épreuves de Bernoulli identiques et indépendantes**.
+:::definition[Épreuve, loi et schéma de Bernoulli]
+- Une **épreuve de Bernoulli** de paramètre $p \in [0 ; 1]$ est une expérience aléatoire ne comportant que **deux issues** : le **succès $S$** (probabilité $p$) et l'**échec $\overline{S}$** (probabilité $1 - p$).
+- La variable aléatoire $Y$ qui vaut $1$ en cas de succès et $0$ en cas d'échec suit la **loi de Bernoulli** de paramètre $p$ : $E(Y) = p$ et $V(Y) = p(1 - p)$.
+- Un **schéma de Bernoulli** de paramètres $n$ et $p$ consiste à répéter **$n$ fois** la même épreuve de Bernoulli de manière **identique et indépendante**.
 :::
 
-:::methode[Justifier une loi binomiale au Bac (rédaction incontournable)]
-Pour obtenir tous les points de justification, citer impérativement les **4 éléments** :
-1. On répète **$n$ fois** une même épreuve de Bernoulli (succès $S$ de probabilité $p$) ;
-2. de manière **identique et indépendante** (tirage avec remise ou population assez grande assimilée à un tirage avec remise) ;
-3. $X$ compte le **nombre de succès** obtenus ;
-4. Donc $X$ suit la loi binomiale $\mathcal{B}(n ; p)$.
+:::methode[Justifier une loi binomiale au Bac (les 4 critères obligatoires)]
+Au Bac, toute question « Quelle loi suit $X$ ? Justifier » exige ces **4 éléments explicites** :
+1. On répète **$n$ fois** la même épreuve de Bernoulli (préciser le succès $S$ et sa probabilité $p$).
+2. Les répétitions sont **identiques et indépendantes** *(tirage avec remise, ou population très grande devant $n$ permettant d'assimiler le prélèvement à un tirage avec remise)*.
+3. La variable aléatoire $X$ compte le **nombre de succès** obtenus au cours des $n$ épreuves.
+4. **Conclusion** : $X$ suit la loi binomiale de paramètres $n$ et $p$, notée $X \sim \mathcal{B}(n ; p)$.
 :::
 
-## Loi binomiale $\mathcal{B}(n ; p)$
+## 2. Loi binomiale $\mathcal{B}(n ; p)$, espérance et variance
 
-:::formule[Loi de probabilité binomiale]{usage="Calculer la probabilité d'obtenir exactement $k$ succès lors de $n$ épreuves indépendantes" units="Probabilité sans unité comprise dans $[0;1]$" trap="Ne pas oublier le coefficient binomial $\binom{n}{k}$ devant $p^k(1-p)^{n-k}$ : il compte le nombre de chemins menant à $k$ succès !"}
+:::formule[Loi de probabilité binomiale]{usage="Calculer la probabilité exacte d'obtenir $k$ succès parmi $n$ épreuves indépendantes" units="Probabilité sans unité dans $[0 ; 1]$" trap="Le coefficient binomial $\binom{n}{k}$ est indispensable : il compte le nombre de chemins dans l'arbre comportant exactement $k$ succès et $n-k$ échecs"}
 Si $X \sim \mathcal{B}(n ; p)$, pour tout entier $k \in \{0, 1, \dots, n\}$ :
 $$P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}$$
+En particulier : $P(X = 0) = (1 - p)^n$ et $P(X = n) = p^n$.
+
+*Exemple :* On lance $4$ fois une pièce équilibrée ($X \sim \mathcal{B}(4 ; 0{,}5)$). La probabilité d'obtenir exactement $2$ Piles vaut $P(X = 2) = \binom{4}{2}(0{,}5)^2(0{,}5)^2 = 6 \times \dfrac{1}{16} = \dfrac{3}{8} = 0{,}375$.
 :::
 
-:::formule[Espérance, variance et écart-type de $\mathcal{B}(n;p)$]{usage="Déterminer le nombre moyen de succès attendus et la dispersion autour de cette moyenne" units="Même unité que $X$ pour $E(X)$ et $\sigma(X)$" trap="L'écart-type est la RACINE CARRÉE de la variance : $\sigma(X) = \sqrt{np(1-p)}$, et non $np(1-p)$ !"}
-$$E(X) = np \qquad ; \qquad V(X) = np(1 - p) \qquad ; \qquad \sigma(X) = \sqrt{np(1 - p)}$$
+:::formule[Espérance, variance et écart-type de $\mathcal{B}(n ; p)$]{usage="Interpréter le nombre moyen de succès attendus ($E(X)$) et mesurer la dispersion autour de cette moyenne ($\sigma(X)$)" units="$E(X)$ et $\sigma(X)$ ont la même unité que $X$ (nombre de succès)" trap="Ne pas confondre la variance $V(X) = np(1-p)$ et l'écart-type $\sigma(X) = \sqrt{np(1-p)}$ !"}
+$$E(X) = n p \qquad ; \qquad V(X) = n p (1 - p) \qquad ; \qquad \sigma(X) = \sqrt{n p (1 - p)}$$
 :::
 
-## Probabilités cumulées et recherche de seuil
+## 3. Probabilités cumulées et recherche de seuil
 
-:::attention[Inégalités strictes vs larges sur une variable discrète]
-Comme $X$ ne prend que des valeurs **entières** :
-- $P(X \ge 1) = 1 - P(X = 0) = 1 - (1 - p)^n$ (formule clé pour les recherches de seuil !).
-- $P(X \ge k) = 1 - P(X \le k - 1)$ (et **non** $1 - P(X \le k)$ !).
-- $P(X > k) = 1 - P(X \le k)$ et $P(X < k) = P(X \le k - 1)$.
+### Tableau de traduction des inégalités (variable discrète entière)
+
+| Événement demandé | Traduction pour la calculatrice (`BinomFRép` / `binomCDF`) | Piège à éviter |
+|---|---|---|
+| **Au plus $k$ succès** : $P(X \le k)$ | Direct : $P(X \le k)$ | — |
+| **Strictement moins de $k$** : $P(X < k)$ | $P(X \le k - 1)$ | Ne pas inclure $k$ ! |
+| **Au moins 1 succès** : $P(X \ge 1)$ | $1 - P(X = 0) = 1 - (1 - p)^n$ | Formule la plus rapide ! |
+| **Au moins $k$ succès** : $P(X \ge k)$ | $1 - P(X \le k - 1)$ | **Attention : $k - 1$, pas $k$ !** |
+| **Strictement plus de $k$** : $P(X > k)$ | $1 - P(X \le k)$ | Ici on enlève jusqu'à $k$ inclus |
+| **Entre $a$ et $b$ inclus** : $P(a \le X \le b)$ | $P(X \le b) - P(X \le a - 1)$ | Bien soustraire $a - 1$ (pour garder $a$) |
+
+:::attention[Sens de l'inégalité lors d'une recherche de seuil avec $\ln$]
+Comme $0 < 1 - p < 1$, on a toujours **$\ln(1 - p) < 0$** ! Lorsque tu divises les deux membres de l'inéquation par $\ln(1 - p)$, il faut **impérativement inverser le sens de l'inégalité**.
 :::
 
-:::methode[Trouver le plus petit entier $n$ tel que $P(X \ge 1) \ge 0{,}99$]
-1. Réécrire $P(X \ge 1) = 1 - P(X = 0) = 1 - (1 - p)^n$.
-2. Isoler la puissance : $1 - (1-p)^n \ge 0{,}99 \iff (1-p)^n \le 0{,}01$.
-3. Résoudre avec la calculatrice (tableur) ou la fonction $\ln$ : $n \ln(1-p) \le \ln(0{,}01)$, puis **inverser le sens de l'inégalité** en divisant par $\ln(1-p) < 0$ :
-$$n \ge \dfrac{\ln(0{,}01)}{\ln(1-p)}$$
+:::methode[Trouver le plus petit entier $n$ tel que $P(X \ge 1) \ge 0{,}99$ (exemple rédigé)]
+Soit $X \sim \mathcal{B}(n ; 0{,}15)$. On cherche le plus petit entier $n$ tel que $P(X \ge 1) \ge 0{,}99$ :
+1. Passer au complémentaire : $P(X \ge 1) = 1 - P(X = 0) = 1 - 0{,}85^n$.
+2. Isoler la puissance : $1 - 0{,}85^n \ge 0{,}99 \iff 0{,}85^n \le 0{,}01$.
+3. Appliquer la fonction $\ln$ (strictement croissante sur $]0;+\infty[$) : $n \ln(0{,}85) \le \ln(0{,}01)$.
+4. Diviser par $\ln(0{,}85) < 0$ (en inversant le sens !) : $n \ge \dfrac{\ln(0{,}01)}{\ln(0{,}85)} \approx 28{,}34$.
+5. **Conclusion** : le plus petit entier convenable est **$n = 29$**.
 :::

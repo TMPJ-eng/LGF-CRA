@@ -88,7 +88,12 @@ export function ChapterShell({ data }: ChapterShellProps) {
           Accueil
         </Link>
         <span>/</span>
-        <span className={subjectMeta.colors.textClass}>{subjectMeta.label}</span>
+        <Link
+          href={`/matiere/${summary.subject}/`}
+          className={`transition-opacity hover:opacity-80 ${subjectMeta.colors.textClass}`}
+        >
+          {subjectMeta.label}
+        </Link>
         <span>/</span>
         <span className="text-ink">{summary.frontmatter.title}</span>
       </nav>

@@ -3,69 +3,87 @@ title: "Limites de fonctions et asymptotes"
 subject: mathematiques
 chapterSlug: limites-fonctions
 chapterNumber: 4
-subtitle: "Limites en l'infini et en un réel, asymptotes horizontales et verticales, formes indéterminées, croissances comparées et théorèmes de comparaison"
-estimatedMinutes: 45
+subtitle: "Limites en l'infini et en un réel, asymptotes horizontales et verticales, opérations, formes indéterminées, composition, croissances comparées et théorèmes de comparaison"
+estimatedMinutes: 50
 sourceScope: lgf
 prerequisites:
-  - "Fonction exponentielle et fonctions de référence (Première)"
+  - "Fonction exponentielle, dérivée et variations (Première)"
   - "Limites de suites et théorème des gendarmes (Terminale Ch.1)"
 keyNotions:
-  - "Asymptote horizontale et verticale"
-  - "Opérations sur les limites"
-  - "Formes indéterminées"
-  - "Limites composées"
-  - "Croissances comparées avec exp"
-  - "Théorèmes de comparaison et d'encadrement"
+  - "Limites en l'infini et en un réel (droite/gauche)"
+  - "Asymptotes horizontales et verticales"
+  - "Opérations sur les limites et 4 formes indéterminées"
+  - "Croissances comparées avec l'exponentielle"
+  - "Limite d'une fonction composée"
+  - "Théorèmes de comparaison et des gendarmes"
 sourceDocs:
   - "LGF/document/Mathématique/Cours_Maths_Terminale_Pronote/Chapitre 4 - Limites de Fonctions/T.C4 - 0.1 Leçon.pdf"
 ---
 
-## Limites en $\pm\infty$, en un réel $a$ et asymptotes
+## 1. Limites en $\pm\infty$, en un réel $a$ et asymptotes
 
 :::prerequis[Vu en Première]
-La fonction exponentielle $x \mapsto \mathrm{e}^x$ est strictement positive et strictement croissante sur $\mathbb{R}$, avec $\mathrm{e}^0 = 1$ et $\mathrm{e}^{-x} = \dfrac{1}{\mathrm{e}^x}$.
+La fonction exponentielle $x \mapsto \mathrm{e}^x$ est définie, dérivable et **strictement positive** sur $\mathbb{R}$, avec $\mathrm{e}^0 = 1$, $\mathrm{e}^{a+b} = \mathrm{e}^a\mathrm{e}^b$, $\mathrm{e}^{-x} = \dfrac{1}{\mathrm{e}^x}$ et $(\mathrm{e}^{u})' = u'\mathrm{e}^u$.
 :::
 
-:::definition[Asymptote horizontale et asymptote verticale]
-- Si $\lim_{x \to +\infty} f(x) = \ell$ (ou en $-\infty$), la droite d'équation **$y = \ell$** est **asymptote horizontale** à la courbe $\mathcal{C}_f$ au voisinage de $+\infty$ (ou $-\infty$).
-- Si $\lim_{x \to a^+} f(x) = \pm\infty$ ou $\lim_{x \to a^-} f(x) = \pm\infty$, la droite d'équation **$x = a$** est **asymptote verticale** à $\mathcal{C}_f$.
+:::definition[Interprétation géométrique : asymptotes]
+Soit $\mathcal{C}_f$ la courbe représentative de $f$ dans un repère :
+- **Asymptote horizontale** : Si $\lim_{x \to +\infty} f(x) = \ell$ (ou en $-\infty$), avec $\ell \in \mathbb{R}$, alors la droite horizontale d'équation **$y = \ell$** est **asymptote horizontale** à $\mathcal{C}_f$ au voisinage de $+\infty$ (ou $-\infty$).
+- **Asymptote verticale** : Si $\lim_{x \to a^+} f(x) = \pm\infty$ ou $\lim_{x \to a^-} f(x) = \pm\infty$, alors la droite verticale d'équation **$x = a$** est **asymptote verticale** à $\mathcal{C}_f$.
+- **Position relative** par rapport à l'asymptote $y = \ell$ : étudier le signe de $f(x) - \ell$. Si $f(x) - \ell > 0$, $\mathcal{C}_f$ est **au-dessus** de l'asymptote.
 :::
 
-:::attention[Limite à droite et limite à gauche en $a$]
-Lorsque le dénominateur d'un quotient s'annule en $a$, il faut impérativement déterminer le **signe du dénominateur** (noté $0^+$ ou $0^-$) pour savoir si la limite vaut $+\infty$ ou $-\infty$ !
+:::attention[Limite à droite ($a^+$) et limite à gauche ($a^-$)]
+Quand le dénominateur $D(x)$ tend vers $0$ tandis que le numérateur $N(x)$ tend vers un réel non nul $\ell \ne 0$, il faut **obligatoirement faire un tableau de signes de $D(x)$** pour distinguer $0^+$ et $0^-$ !
+
+*Exemple :* Pour $f(x) = \dfrac{-3}{x - 2}$ :
+- Quand $x \to 2^+$ ($x > 2$), $x - 2 \to 0^+$, donc $\lim_{x \to 2^+} f(x) = -\infty$ (car $-3 < 0$).
+- Quand $x \to 2^-$ ($x < 2$), $x - 2 \to 0^-$, donc $\lim_{x \to 2^-} f(x) = +\infty$.
+La droite $x = 2$ est asymptote verticale.
 :::
 
-## Limites de référence et croissances comparées
+## 2. Limites de référence et croissances comparées
 
-:::formule[Limites de la fonction exponentielle et croissances comparées]{usage="Lever les formes indéterminées mêlant $x^n$ et $\mathrm{e}^x$ en $+\infty$ et $-\infty$" units="Sans unité ($n \in \mathbb{N}^*$)" trap="En $-\infty$, c'est $x^n \mathrm{e}^x \to 0$ (pas $\frac{\mathrm{e}^x}{x^n}$ !). Ne jamais écrire « par croissance comparée » sans faire apparaître exactement la forme du cours"}
-$$\lim_{x \to +\infty} \mathrm{e}^x = +\infty \qquad \text{et} \qquad \lim_{x \to -\infty} \mathrm{e}^x = 0$$
+:::formule[Limites de la fonction exponentielle et croissances comparées]{usage="Lever les formes indéterminées mêlant $x^n$ et $\mathrm{e}^x$ en $+\infty$ et en $-\infty$" units="Sans unité ($n \in \mathbb{N}^*$)" trap="En $-\infty$, la forme du cours est $x^n \mathrm{e}^x \to 0$. Au Bac, toujours faire apparaître EXACTEMENT $\frac{\mathrm{e}^x}{x^n}$ ou $x^n \mathrm{e}^x$ avant de citer la croissance comparée !"}
+$$\lim_{x \to +\infty} \mathrm{e}^x = +\infty \qquad ; \qquad \lim_{x \to -\infty} \mathrm{e}^x = 0$$
 Pour tout entier $n \ge 1$ :
-$$\lim_{x \to +\infty} \dfrac{\mathrm{e}^x}{x^n} = +\infty \qquad \text{et} \qquad \lim_{x \to -\infty} x^n \mathrm{e}^x = 0$$
-En particulier, $\lim_{x \to +\infty} \dfrac{x}{\mathrm{e}^x} = \lim_{x \to +\infty} x\mathrm{e}^{-x} = 0$.
+$$\lim_{x \to +\infty} \dfrac{\mathrm{e}^x}{x^n} = +\infty \qquad ; \qquad \lim_{x \to +\infty} \dfrac{x^n}{\mathrm{e}^x} = \lim_{x \to +\infty} x^n\mathrm{e}^{-x} = 0 \qquad ; \qquad \lim_{x \to -\infty} x^n \mathrm{e}^x = 0$$
 :::
 
-:::formule[Limites usuelles et taux d'accroissement]{usage="Calculer rapidement les limites de référence et lever une forme indéterminée $0/0$ en $0$" units="Sans unité" trap="Attention au signe en $0^+$ vs $0^-$ pour $\frac{1}{x}$ : $\lim_{0^+}\frac{1}{x} = +\infty$ mais $\lim_{0^-}\frac{1}{x} = -\infty$"}
-$$\lim_{x\to\pm\infty}\dfrac{1}{x^n} = 0 \quad (n \ge 1) \qquad ; \qquad \lim_{x\to 0}\dfrac{\mathrm{e}^x - 1}{x} = 1$$
+:::formule[Limites usuelles et taux d'accroissement]{usage="Calculer les limites de référence des puissances et lever une forme indéterminée $0/0$ en $a$ par dérivation" units="Sans unité" trap="Ne pas confondre $\lim_{0^+}\frac{1}{x} = +\infty$ et $\lim_{0^-}\frac{1}{x} = -\infty$"}
+$$\lim_{x\to\pm\infty}\dfrac{1}{x^n} = 0 \quad (n \ge 1) \qquad ; \qquad \lim_{x\to 0}\dfrac{\mathrm{e}^x - 1}{x} = 1 \qquad ; \qquad \lim_{x \to a}\dfrac{g(x)-g(a)}{x-a} = g'(a)$$
 :::
 
-## Formes indéterminées et méthodes de levée
+## 3. Opérations sur les limites et levée des 4 formes indéterminées
 
-Les 4 formes indéterminées (FI) sont : **$\infty - \infty$**, **$0 \times \infty$**, **$\dfrac{\infty}{\infty}$**, **$\dfrac{0}{0}$**.
+Les **4 formes indéterminées (FI)** sont : **$\infty - \infty$**, **$0 \times \infty$**, **$\dfrac{\infty}{\infty}$**, **$\dfrac{0}{0}$**.
+*(En revanche, $\dfrac{\infty}{0^+} = \infty$ et $\dfrac{0}{\infty} = 0$ ne sont PAS indéterminées !)*
 
-:::methode[Lever une forme indéterminée en 4 réflexes]
-1. **Polynôme ou fraction rationnelle en $\pm\infty$** : factoriser par le terme de plus haut degré ($x^n$).
-2. **Présence de $\mathrm{e}^x$ et de $x$** : factoriser par $\mathrm{e}^x$ (ou par $x$) pour faire apparaître $\dfrac{\mathrm{e}^x}{x}$ ou $x\mathrm{e}^x$ (croissance comparée).
-3. **Racines carrées ($\infty - \infty$)** : multiplier et diviser par l'**expression conjuguée**.
-4. **Quotient $\dfrac{0}{0}$ en un réel $a$** : factoriser par $(x-a)$ ou reconnaître un **taux d'accroissement** $\lim_{x \to a} \dfrac{g(x)-g(a)}{x-a} = g'(a)$.
+| Type d'expression | Forme indéterminée | Réflexe de levée | Exemple rédigé |
+|---|---|---|---|
+| **Polynôme** en $\pm\infty$ | $\infty - \infty$ | Factoriser par le **monôme de plus haut degré** | $2x^3 - 5x^2 = x^3(2 - \frac{5}{x}) \to +\infty$ |
+| **Fraction rationnelle** en $\pm\infty$ | $\frac{\infty}{\infty}$ | Factoriser numérateur et dénominateur par leur **plus haut degré** | $\dfrac{3x^2+1}{2x^2-x} = \dfrac{3+\frac{1}{x^2}}{2-\frac{1}{x}} \to \dfrac{3}{2}$ |
+| **Mélange $x$ et $\mathrm{e}^x$** en $+\infty$ | $\infty - \infty$ ou $\frac{\infty}{\infty}$ | Factoriser par **$\mathrm{e}^x$** ou **$x$** + croissance comparée | $\mathrm{e}^x - 5x = x\left(\dfrac{\mathrm{e}^x}{x} - 5\right) \to +\infty$ |
+| **Racines carrées** | $\infty - \infty$ | Multiplier haut et bas par l'**expression conjuguée** | $\sqrt{x^2+6x}-x = \dfrac{6x}{\sqrt{x^2+6x}+x} \to 3$ |
+| **Quotient en $a$** | $\frac{0}{0}$ | Factoriser par **$(x-a)$** ou **taux d'accroissement** | $\dfrac{x^2-4}{x-2} = x+2 \to 4$ |
+
+:::methode[Rédiger une limite par composition (ex. $\lim_{x\to+\infty}\mathrm{e}^{-2x+5}$)]
+Toujours rédiger en **3 lignes claires** :
+1. $\lim_{x \to +\infty} (-2x + 5) = -\infty$ (on pose $X = -2x + 5$).
+2. Or $\lim_{X \to -\infty} \mathrm{e}^X = 0$.
+3. Donc, **par composition**, $\lim_{x \to +\infty} \mathrm{e}^{-2x+5} = 0$.
 :::
 
-## Composition de limites et théorèmes de comparaison
+## 4. Théorèmes de comparaison et d'encadrement
 
-:::theoreme[Limite d'une fonction composée]
-Si $\lim_{x \to a} u(x) = b$ et $\lim_{X \to b} v(X) = c$ (où $a, b, c$ sont réels ou $\pm\infty$), alors :
-$$\lim_{x \to a} v(u(x)) = c$$
+:::theoreme[Théorèmes de comparaison (limites infinies)]
+Si, pour tout $x$ assez grand (au voisinage de $+\infty$) :
+- $f(x) \ge g(x)$ et $\lim_{x \to +\infty} g(x) = +\infty$, alors $\lim_{x \to +\infty} f(x) = +\infty$.
+- $f(x) \le g(x)$ et $\lim_{x \to +\infty} g(x) = -\infty$, alors $\lim_{x \to +\infty} f(x) = -\infty$.
 :::
 
-:::formule[Théorème des gendarmes (encadrement)]{usage="Déterminer la limite d'une fonction oscillante (avec $\sin x$, $\cos x$) encadrée par deux fonctions de même limite" units="Sans unité" trap="Les deux fonctions encadrantes $g$ et $h$ doivent converger vers la MÊME limite finie $\ell$"}
-Si, au voisinage de $a$ (ou $\pm\infty$), $g(x) \le f(x) \le h(x)$ et $\lim g(x) = \lim h(x) = \ell$, alors $\lim f(x) = \ell$.
+:::formule[Théorème des gendarmes (encadrement)]{usage="Trouver la limite finie d'une fonction oscillante contenant $\sin(x)$ ou $\cos(x)$" units="Sans unité" trap="Les deux fonctions encadrantes $g$ et $h$ doivent converger vers la MÊME limite finie $\ell$ ! Si elles ont deux limites différentes, on ne peut rien conclure"}
+Si au voisinage de $a$ (ou $\pm\infty$), $g(x) \le f(x) \le h(x)$ et $\lim g(x) = \lim h(x) = \ell \in \mathbb{R}$, alors :
+$$\lim f(x) = \ell$$
+*Exemple :* Pour $x > 0$, $-1 \le \cos(x) \le 1 \implies 3 - \dfrac{1}{x} \le \dfrac{3x+\cos(x)}{x} \le 3 + \dfrac{1}{x}$. Comme les deux bornes tendent vers $3$ en $+\infty$, $\lim_{x\to+\infty} \dfrac{3x+\cos(x)}{x} = 3$.
 :::

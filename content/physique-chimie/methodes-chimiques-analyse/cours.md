@@ -3,59 +3,76 @@ title: "Méthodes chimiques d'analyse : titrages directs"
 subject: physique-chimie
 chapterSlug: methodes-chimiques-analyse
 chapterNumber: 3
-subtitle: "Réaction support de titrage, équivalence, suivi pH-métrique, suivi conductimétrique et indicateurs colorés"
-estimatedMinutes: 45
+subtitle: "Protocole de titrage direct, réaction support, équivalence, suivi pH-métrique, suivi conductimétrique, choix d'indicateur coloré et exploitation quantitative"
+estimatedMinutes: 50
 sourceScope: lgf
 prerequisites:
-  - "Tableau d'avancement et réactif limitant (Première)"
-  - "Loi de Kohlrausch et conductivités molaires ioniques (Terminale Ch.2)"
+  - "Tableau d'avancement, réactif limitant et stœchiométrie (Première)"
+  - "Loi de Kohlrausch et conductivités molaires ioniques $\\lambda_i$ (Terminale Ch.2)"
 keyNotions:
   - "Réaction support (rapide, totale, unique)"
-  - "Relation à l'équivalence"
-  - "Titrage pH-métrique (méthode des tangentes / dérivée)"
-  - "Titrage conductimétrique (rupture de pente)"
-  - "Choix d'un indicateur coloré"
+  - "Montage et verrerie de précision"
+  - "Équivalence et relation stœchiométrique"
+  - "Suivi pH-métrique (tangentes / dérivée)"
+  - "Suivi conductimétrique (rupture de pente)"
+  - "Indicateur coloré et zone de virage"
 sourceDocs:
   - "LGF/document/Physique Chimie/Physique Chimie/Chapitre 3/T°Chap3 Méthodes chimiques d'analyse.pdf"
   - "LGF/document/Physique Chimie/Physique Chimie/Chapitre 3/T°Chap3TP2 Titrage conductimétrique Sel régénérant.pdf"
 ---
 
-## Principe d'un titrage direct et relation à l'équivalence
+## 1. Principe, montage et relation à l'équivalence
 
 :::prerequis[Vu en Première]
-Lors d'un titrage, la **solution titrante** (concentration connue $c_B$) est placée dans la **burette graduée**, tandis qu'un volume précis $V_A$ de **solution titrée** (concentration inconnue $c_A$) est prélevé à la **pipette jaugée** et placé dans le bécher sous agitation magnétique.
+Contrairement au dosage par étalonnage (méthode physique non destructive), un **titrage** est une **méthode chimique destructive** qui repose sur une réaction chimique entre l'espèce à doser (titrée) et une espèce de concentration connue (titrante).
+- **Verrerie de précision** : la solution titrée (volume $V_A$) est prélevée à la **pipette jaugée** et placée dans un bécher sur agitateur magnétique ; la solution titrante (concentration $c_B$) est placée dans la **burette graduée** (rincée préalablement avec la solution titrante).
 :::
 
 :::definition[Réaction support et équivalence]
-Une réaction chimique utilisable pour un titrage direct doit être **rapide**, **totale** et **unique**.
-L'**équivalence** (atteinte au volume versé $V_E$) est l'état où les réactifs titré et titrant ont été introduits dans les **proportions stœchiométriques** : il y a changement de réactif limitant (les deux réactifs sont totalement consommés à l'équivalence).
+Une réaction chimique utilisable comme **réaction support de titrage** doit être impérativement :
+1. **Rapide** (l'état final est atteint instantanément après chaque ajout) ;
+2. **Totale** (quasiment quantitative) ;
+3. **Unique** (aucune réaction parasite avec le solvant ou d'autres espèces).
+
+L'**équivalence** (au volume versé $V_E$) est l'état pour lequel les réactifs titré et titrant ont été introduits dans les **proportions stœchiométriques** : il y a **changement de réactif limitant** :
+- Avant $V_E$ : le réactif **titrant** (versé par la burette) est limitant.
+- À $V = V_E$ : les deux réactifs sont totalement consommés.
+- Après $V_E$ : le réactif **titré** (du bécher) est limitant, le titrant s'accumule en excès.
 :::
 
-:::formule[Relation à l'équivalence]{usage="Calculer la concentration inconnue $c_A$ (ou la quantité de matière $n_A$) de l'espèce titrée à partir du volume équivalent $V_E$" units="$c_A, c_B$ en $\mathrm{mol\cdot L^{-1}}$ ; $V_A, V_E$ dans la même unité ($\mathrm{mL}$ ou $\mathrm{L}$)" trap="Ne jamais oublier les coefficients stœchiométriques $a$ et $b$ ! Si $aA + bB \to \text{produits}$, c'est $\frac{n_A}{a} = \frac{n_{B,E}}{b}$ (on DIVISE par le coefficient, on ne multiplie pas !)"}
-Pour une réaction support $a\,\mathrm{A} + b\,\mathrm{B} \longrightarrow \text{produits}$ :
+:::formule[Relation à l'équivalence]{usage="Calculer la concentration inconnue $c_A$ (ou la quantité de matière $n_0(\mathrm{A})$) à partir du volume équivalent $V_E$" units="$c_A, c_B$ en $\mathrm{mol\cdot L^{-1}}$ ; $V_A, V_E$ dans la même unité (tous deux en $\mathrm{mL}$ ou tous deux en $\mathrm{L}$)" trap="Ne JAMAIS oublier les coefficients stœchiométriques $a$ et $b$ : on DIVISE par le coefficient ($n_A/a = n_{B,E}/b$), on ne multiplie pas !"}
+Pour la réaction support $a\,\mathrm{A} + b\,\mathrm{B} \longrightarrow \text{produits}$ :
 $$\dfrac{n_0(\mathrm{A})}{a} = \dfrac{n_E(\mathrm{B})}{b} \qquad \Longleftrightarrow \qquad \dfrac{c_A \cdot V_A}{a} = \dfrac{c_B \cdot V_E}{b}$$
+*Exemple :* On titre $V_A = 20{,}0\ \mathrm{mL}$ d'un diacide $\mathrm{H_2A}$ par $\mathrm{HO^-}$ ($c_B = 0{,}10\ \mathrm{mol\cdot L^{-1}}$) : $\mathrm{H_2A} + 2\,\mathrm{HO^-} \to \mathrm{A^{2-}} + 2\,\mathrm{H_2O}$. Ici $a=1, b=2$, donc $c_A V_A = \dfrac{c_B V_E}{2}$.
 :::
 
-:::formule[De la concentration au pourcentage massique (pureté / degré)]{usage="Remonter de la concentration molaire $c_0$ d'un produit commercial à sa masse pure $m$ et son pourcentage massique $w$" units="$m$ en $\mathrm{g}$, $n$ en $\mathrm{mol}$, $M$ en $\mathrm{g\cdot mol^{-1}}$, $C_m$ en $\mathrm{g\cdot L^{-1}}$, $w$ en $\%$" trap="Penser au facteur de dilution $F = V_{\text{fiole}}/V_{\text{pipette}}$ avant de calculer $c_0 = F \cdot c_{\text{dil}}$ !"}
+:::formule[Du titrage au pourcentage massique (pureté / degré)]{usage="Vérifier l'étiquette d'un produit commercial (vinaigre, détartrant, sel régénérant)" units="$m$ en $\mathrm{g}$, $M$ en $\mathrm{g\cdot mol^{-1}}$, $C_m$ en $\mathrm{g\cdot L^{-1}}$, $w$ en $\%$" trap="N'oublie jamais le facteur de dilution $F = V_{\text{fiole}}/V_{\text{pipette}}$ avant de calculer $c_0 = F \cdot c_{\text{dil}}$ !"}
 $$m = n \cdot M \qquad ; \qquad C_m = c_0 \cdot M \qquad ; \qquad w(\%) = \dfrac{m_{\text{espèce}}}{m_{\text{échantillon}}} \times 100$$
 :::
 
-## Suivi pH-métrique et indicateur coloré
+## 2. Suivi pH-métrique et titrage colorimétrique
 
-:::methode[Repérer l'équivalence d'un titrage pH-métrique]
-- **Méthode des tangentes parallèles** : tracer deux tangentes parallèles aux deux coudes de la courbe $\mathrm{pH} = f(V)$, puis la droite équidistante parallèle ; son intersection avec la courbe donne le point équivalent $E(V_E ; \mathrm{pH}_E)$.
-- **Méthode de la dérivée** : l'abscisse $V_E$ correspond à l'extremum (pic) de la courbe dérivée $\dfrac{\mathrm{d}\,\mathrm{pH}}{\mathrm{d}V} = f(V)$.
-- **Indicateur coloré** : pour un titrage colorimétrique, l'indicateur est bien choisi si sa **zone de virage contient $\mathrm{pH}_E$**.
+:::methode[Repérer $V_E$ en pH-métrie et choisir un indicateur coloré]
+1. **Méthode des tangentes parallèles** : tracer deux tangentes parallèles aux deux coudes de la courbe $\mathrm{pH} = f(V)$, tracer la droite parallèle équidistante : son intersection avec la courbe donne $E(V_E ; \mathrm{pH}_E)$.
+2. **Méthode de la dérivée** : l'abscisse $V_E$ est exactement l'abscisse du **pic (extremum)** de la courbe dérivée $\dfrac{\mathrm{d}\,\mathrm{pH}}{\mathrm{d}V} = f(V)$.
+3. **Indicateur coloré** : pour un titrage colorimétrique, on choisit un indicateur dont la **zone de virage encadre $\mathrm{pH}_E$** :
+   - Hélianthine : $3{,}1\text{–}4{,}4$ (titrage d'une base faible par acide fort) ;
+   - Bleu de bromothymol (BBT) : $6{,}0\text{–}7{,}6$ (acide fort + base forte, $\mathrm{pH}_E = 7$) ;
+   - Phénolphtaléine : $8{,}2\text{–}10{,}0$ (acide faible par base forte, $\mathrm{pH}_E \approx 8{,}5$).
 :::
 
-## Suivi conductimétrique
+## 3. Suivi conductimétrique
 
-:::theoreme[Rupture de pente en conductimétrie]
-Lors d'un titrage conductimétrique, on ajoute un grand volume d'eau distillée dans le bécher afin que la **dilution** due à l'ajout de solution titrante soit négligeable (ainsi $\sigma(V)$ est formée de **deux portions de droite**).
-- L'équivalence correspond à l'**intersection des deux droites** (rupture de pente).
-- La pente change car les ions consommés avant $V_E$ sont remplacés par d'autres ions de conductivité molaire ionique $\lambda_i$ différente, puis après $V_E$ les ions titrants s'accumulent en excès.
+:::theoreme[Allure de $\sigma = f(V)$ et rupture de pente]
+Lors d'un titrage conductimétrique, on ajoute un **grand volume d'eau distillée** ($150\text{–}200\ \mathrm{mL}$) dans le bécher pour deux raisons :
+1. Immerger correctement la cellule conductimétrique.
+2. Rendre la **dilution négligeable** durant l'ajout de titrant : ainsi $\sigma(V)$ est constituée de **deux portions de droite** dont l'intersection donne précisément $V_E$.
+
+**Comment expliquer le sens des pentes au Bac :**
+- **Avant $V_E$** : faire le bilan des ions consommés et formés, et comparer leurs conductivités molaires ioniques $\lambda_i$ (ex. $\lambda(\mathrm{H_3O^+}) = 35{,}0 \gg \lambda(\mathrm{Na^+}) = 5{,}0\ \mathrm{mS\cdot m^2\cdot mol^{-1}}$, donc remplacer $\mathrm{H_3O^+}$ par $\mathrm{Na^+}$ fait fortement **baisser** $\sigma$).
+- **Après $V_E$** : les ions apportés par la burette ne réagissent plus et s'accumulent $\implies \sigma$ **augmente** toujours après $V_E$.
 :::
 
-:::attention[L'eau ajoutée dans le bécher modifie-t-elle $V_E$ ?]
-**NON !** Ajouter de l'eau distillée dans le bécher pour immerger la sonde pH-métrique ou conductimétrique ne modifie **pas** la quantité de matière $n_0(\mathrm{A})$ présente dans le bécher, donc le volume équivalent $V_E$ reste strictement inchangé !
+:::attention[Effet de l'eau ajoutée dans le bécher]
+Ajouter de l'eau distillée dans le bécher (avant ou pendant le titrage) ne modifie **ni** la quantité de matière $n_0(\mathrm{A})$ présente dans le bécher, **ni** le volume équivalent $V_E$ ! En revanche, cela abaisse légèrement la conductivité globale.
 :::

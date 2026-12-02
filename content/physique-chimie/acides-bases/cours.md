@@ -3,76 +3,89 @@ title: "Transformations acide-base et mesure de pH"
 subject: physique-chimie
 chapterSlug: acides-bases
 chapterNumber: 1
-subtitle: "Couples acide/base au sens de Brønsted, ampholytes, réaction acide-base, définition du pH et schémas de Lewis"
-estimatedMinutes: 40
+subtitle: "Couples acide/base de Brønsted, ampholytes, réaction acide-base, pH, taux d'avancement, acides forts et faibles, produit ionique Ke, constante Ka/pKa et diagramme de prédominance"
+estimatedMinutes: 50
 sourceScope: lgf
 prerequisites:
-  - "Quantité de matière, concentration molaire $c = n/V$ et dilution (Première)"
-  - "Schémas de Lewis et polarité des liaisons (Première)"
+  - "Quantité de matière $n = m/M = cV$, concentration molaire et dilution $c_0 V_0 = c_1 V_1$ (Première)"
+  - "Schémas de Lewis, doublets non liants et polarité des liaisons (Première)"
 keyNotions:
-  - "Acide et base de Brønsted"
-  - "Couple acide/base conjugués"
-  - "Espèce amphotère (eau)"
-  - "Réaction acide-base"
-  - "Relation pH et concentration en ions oxonium"
-  - "Couples acides carboxyliques / amines"
+  - "Acide et base selon Brønsted"
+  - "Couples usuels et espèces amphotères"
+  - "Relation pH et concentration en H3O+"
+  - "Acide fort vs acide faible (taux d'avancement)"
+  - "Produit ionique de l'eau Ke"
+  - "Constante d'acidité Ka, pKa et diagramme de prédominance"
 sourceDocs:
   - "LGF/document/Physique Chimie/Physique Chimie/Chapitre 1/PDF.pdf"
   - "LGF/document/Physique Chimie/Physique Chimie/Chapitre 1/Exercice.pdf"
 ---
 
-## Acides, bases et couples selon Brønsted
+## 1. Acides, bases, couples conjugués et ampholytes
 
 :::prerequis[Vu en Première]
-La concentration molaire en soluté apporté vaut $c = \dfrac{n}{V}$ (en $\mathrm{mol\cdot L^{-1}}$). Lors d'une dilution, la quantité de matière se conserve : $c_0 V_0 = c_1 V_1$.
+- Quantité de matière : $n = \dfrac{m}{M} = c \cdot V$ (avec $c$ en $\mathrm{mol\cdot L^{-1}}$ et $V$ en $\mathrm{L}$).
+- Lors d'une **dilution** d'un facteur $F = \dfrac{V_{\text{fiole}}}{V_{\text{pipette}}}$, la quantité de matière se conserve : $c_0 V_0 = c_1 V_1 \implies c_1 = \dfrac{c_0}{F}$.
+- Une liaison covalente $\mathrm{A{-}B}$ est **polarisée** lorsque la différence d'électronégativité entre $\mathrm{A}$ et $\mathrm{B}$ est importante (ex. $\mathrm{O{-}H}$).
 :::
 
-:::definition[Acide et base au sens de Brønsted]
-- Un **acide** $\mathrm{AH}$ est une espèce chimique capable de **céder un proton $\mathrm{H^+}$** : $\mathrm{AH} = \mathrm{A^-} + \mathrm{H^+}$.
-- Une **base** $\mathrm{A^-}$ est une espèce chimique capable de **capter un proton $\mathrm{H^+}$** : $\mathrm{A^-} + \mathrm{H^+} = \mathrm{AH}$.
-- Un **couple acide/base** se note toujours **$\text{Acide}/\text{Base}$** (exemple : $\mathrm{CH_3COOH}/\mathrm{CH_3COO^-}$, $\mathrm{NH_4^+}/\mathrm{NH_3}$).
+:::definition[Acide, base et couple conjugué (Brønsted)]
+- Un **acide** $\mathrm{AH}$ est une espèce chimique (molécule ou ion) capable de **céder au moins un proton $\mathrm{H^+}$** : $\mathrm{AH} = \mathrm{A^-} + \mathrm{H^+}$.
+- Une **base** $\mathrm{A^-}$ est une espèce chimique capable de **capter au moins un proton $\mathrm{H^+}$** : $\mathrm{A^-} + \mathrm{H^+} = \mathrm{AH}$.
+- Deux espèces qui se transforment l'une en l'autre par échange d'un proton forment un **couple acide/base**, toujours noté **$\text{Acide}/\text{Base}$**.
 :::
 
-:::attention[Espèces amphotères (ampholytes)]
-Une espèce **amphotère** peut jouer le rôle d'acide dans un couple et de base dans un autre. L'eau $\mathrm{H_2O}$ est l'ampholyte fondamental :
-- Couple $\mathrm{H_3O^+}/\mathrm{H_2O}$ (l'eau est **base**) ;
-- Couple $\mathrm{H_2O}/\mathrm{HO^-}$ (l'eau est **acide**).
-Autre exemple classique au Bac : l'ion hydrogénocarbonate $\mathrm{HCO_3^-}$ (dans $\mathrm{CO_2,H_2O}/\mathrm{HCO_3^-}$ et $\mathrm{HCO_3^-}/\mathrm{CO_3^{2-}}$).
-:::
+### Couples acide/base incontournables au Bac
 
-:::methode[Écrire une équation de réaction acide-base]
-1. Identifier les deux couples $\mathrm{A_1H}/\mathrm{A_1^-}$ et $\mathrm{A_2H}/\mathrm{A_2^-}$ mis en jeu.
-2. Écrire les deux demi-équations protoniques en plaçant les réactifs à gauche.
-3. Additionner membre à membre : les protons $\mathrm{H^+}$ n'apparaissent **jamais** dans l'équation bilan !
+| Famille | Couple $\text{Acide}/\text{Base}$ | Demi-équation protonique | Remarque structurale (Lewis) |
+|---|---|---|---|
+| **Eau (base)** | $\mathrm{H_3O^+}/\mathrm{H_2O}$ | $\mathrm{H_3O^+} = \mathrm{H_2O} + \mathrm{H^+}$ | L'oxygène de $\mathrm{H_2O}$ possède 2 doublets non liants |
+| **Eau (acide)** | $\mathrm{H_2O}/\mathrm{HO^-}$ | $\mathrm{H_2O} = \mathrm{HO^-} + \mathrm{H^+}$ | $\mathrm{H_2O}$ est **amphotère** (ampholyte) |
+| **Acides carboxyliques** | $\mathrm{R{-}COOH}/\mathrm{R{-}COO^-}$ | $\mathrm{R{-}COOH} = \mathrm{R{-}COO^-} + \mathrm{H^+}$ | Liaison $\mathrm{O{-}H}$ fortement polarisée |
+| **Amines / Ammoniac** | $\mathrm{R{-}NH_3^+}/\mathrm{R{-}NH_2}$ et $\mathrm{NH_4^+}/\mathrm{NH_3}$ | $\mathrm{NH_4^+} = \mathrm{NH_3} + \mathrm{H^+}$ | Doublet non liant sur l'atome d'azote $\mathrm{N}$ |
+| **Acide carbonique** | $\mathrm{CO_2,H_2O}/\mathrm{HCO_3^-}$ et $\mathrm{HCO_3^-}/\mathrm{CO_3^{2-}}$ | $\mathrm{HCO_3^-} = \mathrm{CO_3^{2-}} + \mathrm{H^+}$ | $\mathrm{HCO_3^-}$ est un ampholyte classique au Bac |
+
+:::methode[Écrire une équation de réaction acide-base sans erreur]
+1. Repérer l'acide $\mathrm{A_1H}$ et la base $\mathrm{A_2^-}$ qui réagissent, ainsi que leurs couples conjugués.
+2. Écrire les deux demi-équations protoniques en plaçant les réactifs à gauche :
+   - $\mathrm{A_1H} = \mathrm{A_1^-} + \mathrm{H^+}$
+   - $\mathrm{A_2^-} + \mathrm{H^+} = \mathrm{A_2H}$
+3. Additionner membre à membre : les protons $\mathrm{H^+}$ se simplifient et **n'apparaissent jamais** dans l'équation bilan :
 $$\mathrm{A_1H} + \mathrm{A_2^-} \rightleftharpoons \mathrm{A_1^-} + \mathrm{A_2H}$$
 :::
 
-## Mesure de pH et concentration en ions oxonium
+## 2. Définition du pH, acides forts et acides faibles
 
-:::formule[Définition du pH et relation inverse]{usage="Calculer le pH d'une solution aqueuse diluée à partir de $[\mathrm{H_3O^+}]$ ou inversement" units="$[\mathrm{H_3O^+}]$ en $\mathrm{mol\cdot L^{-1}}$, $c^\circ = 1{,}0\ \mathrm{mol\cdot L^{-1}}$, $\mathrm{pH}$ sans unité" trap="Utiliser le logarithme DÉCIMAL $\log$ (base 10) et non $\ln$ ! Valable pour des solutions suffisamment diluées ($[\mathrm{H_3O^+}] \le 5 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}$)"}
+:::formule[Définition du pH et calcul inverse de $[\mathrm{H_3O^+}]$]{usage="Calculer le pH d'une solution aqueuse diluée connaissant $[\mathrm{H_3O^+}]$ ou déterminer $[\mathrm{H_3O^+}]$ à partir d'une mesure au pH-mètre" units="$[\mathrm{H_3O^+}]$ en $\mathrm{mol\cdot L^{-1}}$ ; $c^\circ = 1{,}0\ \mathrm{mol\cdot L^{-1}}$ ; $\mathrm{pH}$ sans unité" trap="Toujours utiliser $\log$ (logarithme décimal en base 10) et JAMAIS $\ln$ ! Valable pour des solutions diluées ($[\mathrm{H_3O^+}] \le 5 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}$)"}
 $$\mathrm{pH} = -\log\!\left(\dfrac{[\mathrm{H_3O^+}]}{c^\circ}\right) \qquad \Longleftrightarrow \qquad [\mathrm{H_3O^+}] = c^\circ \times 10^{-\mathrm{pH}}$$
 :::
 
-:::attention[Sens de variation et chiffres significatifs du pH]
-- Plus une solution est **acide**, plus $[\mathrm{H_3O^+}]$ est **grande**, et plus le **pH est petit** ($\mathrm{pH} < 7$ à $25\,^\circ\mathrm{C}$).
-- Si on dilue $10$ fois une solution d'acide fort, $[\mathrm{H_3O^+}]$ est divisée par $10$ et le $\mathrm{pH}$ **augmente de $1$ unité**.
-- Une incertitude de $0{,}05$ unité pH correspond déjà à une incertitude relative d'environ $12\,\%$ sur $[\mathrm{H_3O^+}]$.
+:::definition[Acide fort vs acide faible (taux d'avancement final $\tau$)]
+Pour un acide $\mathrm{AH}$ de concentration apportée $c$ réagissant avec l'eau ($\mathrm{AH} + \mathrm{H_2O} \rightleftharpoons \mathrm{A^-} + \mathrm{H_3O^+}$), le **taux d'avancement final** vaut :
+$$\tau = \dfrac{x_f}{x_{\max}} = \dfrac{[\mathrm{H_3O^+}]_f}{c}$$
+- **Acide fort** (ex. $\mathrm{HCl}, \mathrm{HNO_3}$) : réaction **totale** ($\tau = 1$), donc $[\mathrm{H_3O^+}]_f = c$ et $\mathbf{\mathrm{pH} = -\log(c/c^\circ)}$.
+- **Acide faible** (ex. $\mathrm{CH_3COOH}$) : réaction **non totale** ($\tau < 1$), donc $[\mathrm{H_3O^+}]_f < c$ et $\mathbf{\mathrm{pH} > -\log(c/c^\circ)}$.
+
+*Exemple rédigé :* Une solution d'acide éthanoïque à $c = 1{,}0 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}$ a un $\mathrm{pH} = 3{,}40$.
+- Si l'acide était fort, on aurait $\mathrm{pH} = -\log(10^{-2}) = 2{,}00$.
+- Ici $[\mathrm{H_3O^+}]_f = 10^{-3{,}40} \approx 4{,}0 \times 10^{-4}\ \mathrm{mol\cdot L^{-1}}$, d'où $\tau = \dfrac{4{,}0 \times 10^{-4}}{1{,}0 \times 10^{-2}} = 0{,}040 = 4{,}0\,\% < 1$ : c'est un **acide faible**.
 :::
 
-:::theoreme[Couples organiques et structure de Lewis]
-- Un **acide carboxylique** $\mathrm{R{-}COOH}$ possède une liaison $\mathrm{O{-}H}$ fortement polarisée : il cède facilement $\mathrm{H^+}$ pour former l'ion carboxylate $\mathrm{R{-}COO^-}$.
-- Une **amine** $\mathrm{R{-}NH_2}$ possède un **doublet non liant** sur l'atome d'azote $\mathrm{N}$ : elle capte un proton $\mathrm{H^+}$ pour former l'ion alkylammonium $\mathrm{R{-}NH_3^+}$.
+:::attention[Effet d'une dilution par $10$ et précision du pH-mètre]
+- Diluer $10$ fois une solution d'acide fort divise $[\mathrm{H_3O^+}]$ par $10$ et fait **augmenter le pH de $+1$ unité**.
+- Avant toute mesure, le pH-mètre doit être **étalonné** avec deux solutions tampons (ex. $\mathrm{pH} = 7$ et $\mathrm{pH} = 4$) en rinçant la sonde à l'eau distillée entre chaque immersion.
 :::
 
-## Produit ionique de l'eau, $K_A$, $\mathrm{pK_A}$ et prédominance
+## 3. Produit ionique $K_e$, constante d'acidité $K_A$ et prédominance
 
-:::formule[Produit ionique de l'eau $K_e$ et constante d'acidité $K_A$]{usage="Relier $[\mathrm{H_3O^+}]$, $[\mathrm{HO^-}]$ et le $\mathrm{pH}$ d'une solution, et situer la force d'un acide faible via son $\mathrm{pK_A}$" units="$K_e, K_A, \mathrm{pK_A}$ sans unité ; concentrations en $\mathrm{mol\cdot L^{-1}}$" trap="À $25\,^\circ\mathrm{C}$, $K_e = 1{,}0 \times 10^{-14}$ ($\mathrm{pK_e} = 14{,}0$) : une solution est neutre si $\mathrm{pH} = 7{,}0$. Plus le $\mathrm{pK_A}$ est petit, plus l'acide $\mathrm{AH}$ est fort"}
-$$K_e = \dfrac{[\mathrm{H_3O^+}]\cdot[\mathrm{HO^-}]}{(c^\circ)^2} = 1{,}0 \times 10^{-14} \ (\text{à } 25\,^\circ\mathrm{C}) \qquad ; \qquad K_A = \dfrac{[\mathrm{A^-}]\cdot[\mathrm{H_3O^+}]}{[\mathrm{AH}]\cdot c^\circ} = 10^{-\mathrm{pK_A}}$$
-$$\mathrm{pH} = \mathrm{pK_A} + \log\!\left(\dfrac{[\mathrm{A^-}]}{[\mathrm{AH}]}\right)$$
+:::formule[Produit ionique de l'eau $K_e$, constante $K_A$ et relation d'Henderson]{usage="Relier $[\mathrm{H_3O^+}]$ et $[\mathrm{HO^-}]$ (autoprotolyse de l'eau), calculer $K_A$/$\mathrm{pK_A}$ et déterminer l'espèce prédominante selon le pH" units="$K_e, K_A, \mathrm{pK_A}$ sans unité ; concentrations en $\mathrm{mol\cdot L^{-1}}$" trap="À $25\,^\circ\mathrm{C}$, $K_e = 1{,}0 \times 10^{-14}$ ($\mathrm{pK_e} = 14{,}0$). Plus le $\mathrm{pK_A}$ est PETIT, plus l'acide $\mathrm{AH}$ est FORT (et sa base conjuguée $\mathrm{A^-}$ est faible) !"}
+$$2\,\mathrm{H_2O}_{(l)} \rightleftharpoons \mathrm{H_3O^+}_{(aq)} + \mathrm{HO^-}_{(aq)} \qquad ; \qquad K_e = \dfrac{[\mathrm{H_3O^+}]\cdot[\mathrm{HO^-}]}{(c^\circ)^2} = 1{,}0 \times 10^{-14} \ (\text{à } 25\,^\circ\mathrm{C})$$
+$$K_A = \dfrac{[\mathrm{A^-}]_{\text{éq}}\cdot[\mathrm{H_3O^+}]_{\text{éq}}}{[\mathrm{AH}]_{\text{éq}}\cdot c^\circ} = 10^{-\mathrm{pK_A}} \qquad \Longleftrightarrow \qquad \mathrm{pH} = \mathrm{pK_A} + \log\!\left(\dfrac{[\mathrm{A^-}]_{\text{éq}}}{[\mathrm{AH}]_{\text{éq}}}\right)$$
 :::
 
-:::methode[Lire un diagramme de prédominance]
-- Si $\mathrm{pH} < \mathrm{pK_A}$ : l'espèce **acide $\mathrm{AH}$** prédomine ($[\mathrm{AH}] > [\mathrm{A^-}]$).
-- Si $\mathrm{pH} > \mathrm{pK_A}$ : l'espèce **basique $\mathrm{A^-}$** prédomine ($[\mathrm{A^-}] > [\mathrm{AH}]$).
-- Si $\mathrm{pH} = \mathrm{pK_A}$ : $[\mathrm{AH}] = [\mathrm{A^-}]$ (zone tampon pour $\mathrm{pH} = \mathrm{pK_A} \pm 1$).
+:::methode[Exploiter un diagramme de prédominance et une solution tampon]
+D'après $\mathrm{pH} = \mathrm{pK_A} + \log\dfrac{[\mathrm{A^-}]}{[\mathrm{AH}]}$ :
+- Si **$\mathrm{pH} < \mathrm{pK_A}$** : $\log\frac{[\mathrm{A^-}]}{[\mathrm{AH}]} < 0 \implies [\mathrm{AH}] > [\mathrm{A^-}]$ (**l'acide $\mathrm{AH}$ prédomine**).
+- Si **$\mathrm{pH} > \mathrm{pK_A}$** : $[\mathrm{A^-}] > [\mathrm{AH}]$ (**la base $\mathrm{A^-}$ prédomine**).
+- Si **$\mathrm{pH} = \mathrm{pK_A}$** : $[\mathrm{AH}] = [\mathrm{A^-}]$ (à $\mathrm{pK_A} \pm 1$, on obtient une **solution tampon** dont le pH varie peu par ajout modéré d'acide, de base ou d'eau).
 :::

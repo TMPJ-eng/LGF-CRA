@@ -2,8 +2,9 @@
 
 import {
   ArrowRight,
+  Award,
+  BookOpen,
   Calculator,
-  CheckCircle2,
   ClipboardCheck,
   Download,
   History,
@@ -23,21 +24,17 @@ interface HomeDashboardProps {
   chapters: ChapterSummary[];
 }
 
-function computeChapterPercent(ch: ChapterSummary, prog?: ChapterProgressState): number {
+export function computeChapterPercent(ch: ChapterSummary, prog?: ChapterProgressState): number {
   if (!prog) return 0;
   let score = 0;
-  // 25% cours lu
   if (prog.courseRead) score += 25;
-  // 25% quiz (>= 12/20 = full 25, sinon proportionnel)
   if (prog.bestQuizScore !== null) {
     score += Math.min(25, Math.round((prog.bestQuizScore / 20) * 25));
   }
-  // 25% flashcards maîtrisées
   if (ch.flashcardCount > 0) {
     const mastered = Object.values(prog.flashcards).filter((s) => s === 'mastered').length;
     score += Math.round((Math.min(mastered, ch.flashcardCount) / ch.flashcardCount) * 25);
   }
-  // 25% exercices maîtrisés
   if (ch.exerciseCount > 0) {
     const mastered = Object.values(prog.exercises).filter((e) => e.rating === 'mastered').length;
     score += Math.round((Math.min(mastered, ch.exerciseCount) / ch.exerciseCount) * 25);
@@ -94,19 +91,19 @@ export function HomeDashboard({ chapters }: HomeDashboardProps) {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       {/* Hero */}
       <section className="mb-8 flex flex-col justify-between gap-6 rounded-2xl border border-border bg-surface p-6 shadow-xs sm:flex-row sm:items-center sm:p-8">
-        <div className="max-w-2xl">
+        <div className="max-w-xl">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-            Terminale Générale · Spécialités Maths & Physique-Chimie
+            Terminale Générale · LGF
           </p>
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            Bac Révision — Espace de préparation
+            Bac Révision
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-            Fiches de cours structurées, mode Formulaire Express, quiz corrigés, flashcards,
-            exercices MathLive & annales officielles. Progression sauvegardée localement sans compte.
+            Choisis une matière pour accéder à ses cours détaillés, quiz, flashcards et exercices,
+            ou lance directement un sujet d’annale ou un contrôle blanc.
           </p>
         </div>
 
@@ -115,7 +112,7 @@ export function HomeDashboard({ chapters }: HomeDashboardProps) {
             href="/annales/"
             className="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
           >
-            <ClipboardCheck className="h-4 w-4" />
+            <Award className="h-4 w-4" />
             <span>Annales Bac</span>
           </Link>
           <Link
@@ -135,24 +132,109 @@ export function HomeDashboard({ chapters }: HomeDashboardProps) {
         </div>
       </section>
 
-      {/* Collaborative LGF Notice */}
-      <section className="mb-8 flex items-start gap-3.5 rounded-2xl border border-border bg-subtle/50 px-5 py-4">
-        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-ink-secondary">
-          <Users className="h-4 w-4" />
-        </span>
-        <div className="text-xs leading-relaxed text-ink-secondary sm:text-sm">
-          <p className="font-semibold text-ink">
-            Projet collaboratif — basé uniquement sur les cours de LGF
-          </p>
-          <p className="mt-0.5">
-            Cette plateforme regroupe exclusivement les chapitres et cours suivis à LGF. Tu veux
-            ajouter un nouveau chapitre, une autre matière ou compléter un cours ? Envoie-moi tes
-            documents (PDF, photos de cours ou fiches) pour que je les intègre au site !
-          </p>
+      {/* Step 1: Subject Picker Grid (clean, no chapter wall) */}
+      <section className="mb-8">
+        <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          1. Choisir une matière
+        </h2>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          {SUBJECT_ORDER.map((subjectId) => {
+            const meta = SUBJECTS[subjectId];
+            const subjectChapters = chapters.filter((c) => c.subject === subjectId);
+            const isComingSoon = subjectId === 'philosophie' || subjectId === 'histoire';
+
+            const avgPct =
+              hydrated && subjectChapters.length > 0
+                ? Math.round(
+                    subjectChapters.reduce((sum, ch) => {
+                      const prog = state.chapters[chapterKey(ch.subject, ch.chapterSlug)];
+                      return sum + computeChapterPercent(ch, prog);
+                    }, 0) / subjectChapters.length
+                  )
+                : 0;
+
+            if (isComingSoon) {
+              return (
+                <div
+                  key={subjectId}
+                  className={`flex flex-col justify-between rounded-2xl border border-border border-l-2 bg-surface/60 p-6 opacity-80 ${meta.colors.accentBorderClass}`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span className={`h-2.5 w-2.5 rounded-full ${meta.colors.dotClass}`} />
+                        <h3 className="text-lg font-semibold text-ink">{meta.label}</h3>
+                      </div>
+                      <span className="rounded-full border border-border bg-subtle px-2.5 py-0.5 text-[11px] font-medium text-ink-muted">
+                        Bientôt
+                      </span>
+                    </div>
+                    <p className="mt-2 text-sm text-ink-secondary">{meta.description}</p>
+                  </div>
+
+                  <p className="mt-5 text-xs text-ink-muted">
+                    {subjectId === 'philosophie'
+                      ? 'Les 31 repères officiels sont déjà disponibles dans la '
+                      : 'La frise chronologique (1929–nos jours) est déjà disponible dans la '}
+                    <Link href="/outils/" className="underline hover:text-ink">
+                      Boîte à Outils
+                    </Link>
+                    .
+                  </p>
+                </div>
+              );
+            }
+
+            return (
+              <Link
+                key={subjectId}
+                href={`/matiere/${subjectId}/`}
+                data-testid={`subject-card-${subjectId}`}
+                className={`group flex flex-col justify-between rounded-2xl border border-border border-l-2 bg-surface p-6 shadow-xs transition-all hover:border-ink-muted/60 hover:shadow-sm ${meta.colors.accentBorderClass}`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <span className={`h-2.5 w-2.5 rounded-full ${meta.colors.dotClass}`} />
+                      <h3 className="text-lg font-semibold text-ink">{meta.label}</h3>
+                    </div>
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${meta.colors.badgeClass}`}
+                    >
+                      {meta.trackLabel}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                    {meta.description}
+                  </p>
+                </div>
+
+                <div className="mt-6">
+                  <div className="mb-2 flex items-center justify-between text-xs">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-ink-secondary">
+                      <BookOpen className="h-3.5 w-3.5" />
+                      {subjectChapters.length} chapitres disponibles
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-medium text-ink">
+                      <span>Ouvrir ({avgPct}%)</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-subtle">
+                    <div
+                      className={`h-full rounded-full transition-all duration-300 ${meta.colors.dotClass}`}
+                      style={{ width: `${avgPct}%` }}
+                    />
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
-      {/* Last visited chapter + local backup bar */}
+      {/* Resume last visited chapter + Backup bar */}
       <section className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         {lastVisitedSummary ? (
           <Link
@@ -178,8 +260,7 @@ export function HomeDashboard({ chapters }: HomeDashboardProps) {
           </Link>
         ) : (
           <div className="flex-1 text-xs text-ink-muted">
-            {chapters.length} chapitre{chapters.length > 1 ? 's' : ''} disponible
-            {chapters.length > 1 ? 's' : ''} · Sauvegarde locale automatique
+            Progression sauvegardée localement dans ton navigateur (sans compte).
           </div>
         )}
 
@@ -222,123 +303,21 @@ export function HomeDashboard({ chapters }: HomeDashboardProps) {
         </div>
       )}
 
-      {/* 4 Subjects Grid */}
-      <section className="grid gap-6 md:grid-cols-2">
-        {SUBJECT_ORDER.map((subjectId) => {
-          const meta = SUBJECTS[subjectId];
-          const subjectChapters = chapters.filter((c) => c.subject === subjectId);
-          const isComingSoon = subjectId === 'philosophie' || subjectId === 'histoire';
-
-          return (
-            <div
-              key={subjectId}
-              className={`rounded-2xl border border-border border-l-2 bg-surface p-6 shadow-xs ${meta.colors.accentBorderClass}`}
-            >
-              <div className="mb-3 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span className={`h-2 w-2 rounded-full ${meta.colors.dotClass}`} />
-                  <h2 className="text-lg font-semibold text-ink">{meta.label}</h2>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  {isComingSoon && (
-                    <span className="rounded-full border border-border bg-subtle px-2.5 py-0.5 text-[11px] font-medium text-ink-muted">
-                      Bientôt
-                    </span>
-                  )}
-                  <span
-                    className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${meta.colors.badgeClass}`}
-                  >
-                    {meta.trackLabel}
-                  </span>
-                </div>
-              </div>
-
-              <p className="mb-4 text-sm text-ink-secondary">{meta.description}</p>
-
-              {isComingSoon ? (
-                <div className="rounded-xl border border-dashed border-border bg-subtle/50 px-4 py-3.5 text-xs leading-relaxed text-ink-muted">
-                  <p className="font-medium text-ink-secondary">
-                    Chapitres complets bientôt disponibles.
-                  </p>
-                  <p className="mt-1">
-                    {subjectId === 'philosophie'
-                      ? 'Les 31 repères officiels de Philosophie sont déjà consultables dans la '
-                      : 'La frise chronologique d’Histoire (1929–nos jours) est déjà consultable dans la '}
-                    <Link href="/outils/" className="underline hover:text-ink">
-                      Boîte à Outils
-                    </Link>
-                    .
-                  </p>
-                </div>
-              ) : subjectChapters.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-border bg-subtle/50 px-3.5 py-3 text-xs text-ink-muted">
-                  Aucun chapitre publié pour le moment.
-                </p>
-              ) : (
-                <ul className="space-y-2.5">
-                  {subjectChapters.map((ch) => {
-                    const key = chapterKey(ch.subject, ch.chapterSlug);
-                    const prog = hydrated ? state.chapters[key] : undefined;
-                    const pct = computeChapterPercent(ch, prog);
-
-                    return (
-                      <li key={ch.chapterSlug}>
-                        <Link
-                          href={`/matiere/${ch.subject}/${ch.chapterSlug}/`}
-                          className="group block rounded-xl border border-border-subtle bg-subtle/40 px-3.5 py-3 transition-colors hover:border-border hover:bg-subtle"
-                        >
-                          <div className="flex items-center justify-between gap-3">
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-2">
-                                <span className="font-mono text-[11px] text-ink-muted">
-                                  Ch.{ch.frontmatter.chapterNumber}
-                                </span>
-                                <span className="truncate text-sm font-medium text-ink">
-                                  {ch.frontmatter.title}
-                                </span>
-                                {prog?.courseRead && (
-                                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                                )}
-                              </div>
-                              <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-ink-muted">
-                                <span>{ch.quizCount} QCM</span>
-                                <span>·</span>
-                                <span>{ch.flashcardCount} flashcards</span>
-                                <span>·</span>
-                                <span>{ch.exerciseCount} exos</span>
-                                {prog?.bestQuizScore !== null &&
-                                  prog?.bestQuizScore !== undefined && (
-                                    <>
-                                      <span>·</span>
-                                      <span className="font-medium text-ink-secondary">
-                                        Quiz {prog.bestQuizScore}/20
-                                      </span>
-                                    </>
-                                  )}
-                              </div>
-                            </div>
-
-                            <div className="flex shrink-0 items-center gap-2">
-                              <span className="font-mono text-[11px] text-ink-muted">{pct}%</span>
-                              <ArrowRight className="h-3.5 w-3.5 text-ink-muted transition-transform group-hover:translate-x-0.5" />
-                            </div>
-                          </div>
-
-                          <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-border-subtle">
-                            <div
-                              className={`h-full rounded-full transition-all duration-300 ${meta.colors.dotClass}`}
-                              style={{ width: `${pct}%` }}
-                            />
-                          </div>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </div>
-          );
-        })}
+      {/* Collaborative LGF Notice */}
+      <section className="flex items-start gap-3.5 rounded-2xl border border-border bg-subtle/50 px-5 py-4">
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-ink-secondary">
+          <Users className="h-4 w-4" />
+        </span>
+        <div className="text-xs leading-relaxed text-ink-secondary sm:text-sm">
+          <p className="font-semibold text-ink">
+            Projet collaboratif — basé uniquement sur les cours de LGF
+          </p>
+          <p className="mt-0.5">
+            Cette plateforme regroupe exclusivement les chapitres et cours suivis à LGF. Tu veux
+            ajouter un nouveau chapitre, une autre matière ou compléter un cours ? Envoie-moi tes
+            documents (PDF, photos de cours ou fiches) pour que je les intègre au site !
+          </p>
+        </div>
       </section>
     </div>
   );

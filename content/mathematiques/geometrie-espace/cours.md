@@ -3,87 +3,101 @@ title: "Géométrie dans l'espace : vecteurs, droites et plans"
 subject: mathematiques
 chapterSlug: geometrie-espace
 chapterNumber: 2
-subtitle: "Vecteurs de l'espace, orthogonalité, produit scalaire, représentations paramétriques de droites et équations cartésiennes de plans"
-estimatedMinutes: 50
+subtitle: "Vecteurs de l'espace, bases, produit scalaire, orthogonalité, représentations paramétriques de droites, équations cartésiennes de plans, projeté orthogonal et volume"
+estimatedMinutes: 55
 sourceScope: lgf
 prerequisites:
-  - "Vecteurs et produit scalaire dans le plan (Première)"
+  - "Vecteurs, colinéarité et produit scalaire dans le plan (Première)"
   - "Équation cartésienne d'une droite dans le plan (Première)"
+  - "Résolution de systèmes linéaires 2×2 et 3×2"
 keyNotions:
-  - "Vecteurs coplanaires"
-  - "Base et repère de l'espace"
-  - "Produit scalaire dans l'espace"
-  - "Représentation paramétrique de droite"
-  - "Vecteur normal et équation cartésienne de plan"
-  - "Projeté orthogonal et distance"
+  - "Vecteurs coplanaires et base de l'espace"
+  - "Positions relatives de droites et de plans"
+  - "Produit scalaire et norme en repère orthonormé"
+  - "Orthogonalité droite/droite et droite/plan"
+  - "Représentation paramétrique d'une droite"
+  - "Vecteur normal et équation cartésienne d'un plan"
+  - "Projeté orthogonal, distance et volume d'un tétraèdre"
 sourceDocs:
   - "LGF/document/Mathématique/Cours_Maths_Terminale_Pronote/Chapitre 2 - Géométrie dans l'espace/T.C2 - 0.1 Leçon.pdf"
 ---
 
-## Vecteurs, droites et plans de l'espace
+## 1. Vecteurs, bases et positions relatives dans l'espace
 
 :::prerequis[Vu en Première]
-Dans le plan muni d'un repère orthonormé, si $\vec{u}\begin{pmatrix}x\\y\end{pmatrix}$ et $\vec{v}\begin{pmatrix}x'\\y'\end{pmatrix}$, alors $\vec{u}\cdot\vec{v} = xx'+yy'$ et $\vec{u}\perp\vec{v} \iff \vec{u}\cdot\vec{v}=0$. En Terminale, on ajoute simplement la troisième coordonnée $z$.
+Dans le plan muni d'un repère orthonormé, pour $A(x_A;y_A)$ et $B(x_B;y_B)$ :
+- $\overrightarrow{AB}\begin{pmatrix}x_B - x_A \\ y_B - y_A\end{pmatrix}$ et milieu $I\left(\dfrac{x_A+x_B}{2} ; \dfrac{y_A+y_B}{2}\right)$.
+- $\vec{u}\cdot\vec{v} = xx' + yy'$ et $\vec{u}\perp\vec{v} \iff \vec{u}\cdot\vec{v} = 0$.
+En Terminale, toutes ces formules s'étendent directement à l'espace en ajoutant la troisième coordonnée $z$ (la **cote**).
 :::
 
 :::definition[Vecteurs coplanaires et base de l'espace]
-Trois vecteurs $\vec{u}, \vec{v}, \vec{w}$ de l'espace sont **coplanaires** s'il existe des réels $a, b, c$ non tous nuls tels que $a\vec{u}+b\vec{v}+c\vec{w}=\vec{0}$ (équivalent : l'un des trois est combinaison linéaire des deux autres si deux sont non colinéaires).
-Trois vecteurs **non coplanaires** $(\vec{i}, \vec{j}, \vec{k})$ forment une **base de l'espace** : tout vecteur $\vec{u}$ s'écrit de manière unique $\vec{u} = x\vec{i}+y\vec{j}+z\vec{k}$.
+- Trois vecteurs $\vec{u}, \vec{v}, \vec{w}$ sont **coplanaires** si et seulement s'ils peuvent être représentés dans un même plan. Si $\vec{u}$ et $\vec{v}$ ne sont pas colinéaires, cela équivaut à l'existence d'un unique couple de réels $(\alpha, \beta)$ tel que :
+$$\vec{w} = \alpha\vec{u} + \beta\vec{v}$$
+- Trois vecteurs **non coplanaires** $(\vec{i}, \vec{j}, \vec{k})$ forment une **base de l'espace** : tout vecteur $\vec{u}$ de l'espace s'écrit de manière **unique** $\vec{u} = x\vec{i} + y\vec{j} + z\vec{k}$.
+- Une base est **orthonormée** si les trois vecteurs sont deux à deux orthogonaux et de norme $1$.
 :::
 
-:::methode[Montrer que 4 points $A, B, C, D$ sont coplanaires]
-Calculer les coordonnées des vecteurs $\overrightarrow{AB}$, $\overrightarrow{AC}$ et $\overrightarrow{AD}$. Vérifier si $\overrightarrow{AB}$ et $\overrightarrow{AC}$ ne sont pas colinéaires, puis chercher s'il existe deux réels $\alpha, \beta$ tels que $\overrightarrow{AD} = \alpha\overrightarrow{AB} + \beta\overrightarrow{AC}$ (système de 3 équations à 2 inconnues : résoudre avec 2 équations et vérifier dans la 3e).
+### Tableau récapitulatif des positions relatives
+
+| Objets | Cas 1 | Cas 2 | Cas 3 |
+|---|---|---|---|
+| **2 droites $(d_1), (d_2)$** | **Coplanaires parallèles** (strictes ou confondues) : $\vec{u}_1, \vec{u}_2$ colinéaires | **Coplanaires sécantes** : 1 point commun (système $t, s$ compatible) | **Non coplanaires** : ni parallèles ni sécantes (système incompatible) |
+| **Droite $(d)$ et plan $\mathcal{P}$** | **Parallèles** ($\vec{u}\cdot\vec{n} = 0$) : strictement ou $(d)\subset\mathcal{P}$ | **Sécants** ($\vec{u}\cdot\vec{n} \ne 0$) : 1 point d'intersection | **Orthogonaux** : $\vec{u}$ et $\vec{n}$ colinéaires |
+| **2 plans $\mathcal{P}_1, \mathcal{P}_2$** | **Parallèles** (stricts ou confondus) : $\vec{n}_1, \vec{n}_2$ colinéaires | **Sécants** selon une **droite** : $\vec{n}_1, \vec{n}_2$ non colinéaires | **Perpendiculaires** : $\vec{n}_1 \cdot \vec{n}_2 = 0$ |
+
+:::methode[Montrer que 4 points $A, B, C, D$ sont coplanaires (exemple rédigé)]
+1. Calculer $\overrightarrow{AB}$, $\overrightarrow{AC}$ et $\overrightarrow{AD}$.
+2. Vérifier que $\overrightarrow{AB}$ et $\overrightarrow{AC}$ ne sont pas colinéaires (donc $A, B, C$ définissent un plan).
+3. Chercher $\alpha, \beta \in \mathbb{R}$ tels que $\overrightarrow{AD} = \alpha\overrightarrow{AB} + \beta\overrightarrow{AC}$ : résoudre avec 2 coordonnées et **vérifier obligatoirement** dans la 3e coordonnée !
+
+*Exemple :* $\overrightarrow{AB}(1;2;0)$, $\overrightarrow{AC}(0;1;1)$, $\overrightarrow{AD}(2;5;1)$. On a $x : \alpha = 2$, $z : \beta = 1$. On vérifie $y : 2(2) + 1(1) = 5$ — c'est exact ! Donc $\overrightarrow{AD} = 2\overrightarrow{AB} + \overrightarrow{AC}$ et les 4 points sont coplanaires.
 :::
 
-## Produit scalaire et orthogonalité
+## 2. Produit scalaire, norme et orthogonalité
 
-:::formule[Produit scalaire et norme en repère orthonormé]{usage="Tester l'orthogonalité de deux vecteurs, calculer une longueur ou un angle dans l'espace" units="Sans unité (produit scalaire) ; unité de longueur (norme)" trap="Valable UNIQUEMENT dans un repère orthonormé ! Ne pas oublier les parenthèses autour des coordonnées négatives"}
-Dans un repère orthonormé $(O; \vec{i}, \vec{j}, \vec{k})$, pour $\vec{u}\begin{pmatrix}x\\y\\z\end{pmatrix}$ et $\vec{v}\begin{pmatrix}x'\\y'\\z'\end{pmatrix}$ :
-$$\vec{u}\cdot\vec{v} = xx' + yy' + zz' \qquad \text{et} \qquad \|\vec{u}\| = \sqrt{x^2 + y^2 + z^2}$$
+:::formule[Produit scalaire, norme et angle en repère orthonormé]{usage="Tester l'orthogonalité de deux vecteurs, calculer une longueur $AB$ ou déterminer l'angle géométrique $\theta = \widehat{(\vec{u},\vec{v})}$" units="Produit scalaire sans unité ; norme en unité de longueur ; $\theta$ en degrés ou radians" trap="Valable UNIQUEMENT en repère orthonormé ! Ne pas oublier les parenthèses autour des coordonnées négatives dans $x^2 + y^2 + z^2$"}
+Pour $\vec{u}\begin{pmatrix}x\\y\\z\end{pmatrix}$ et $\vec{v}\begin{pmatrix}x'\\y'\\z'\end{pmatrix}$ :
+$$\vec{u}\cdot\vec{v} = xx' + yy' + zz' = \|\vec{u}\|\cdot\|\vec{v}\|\cdot\cos(\theta) \qquad ; \qquad \|\vec{u}\| = \sqrt{x^2 + y^2 + z^2}$$
 $$\vec{u} \perp \vec{v} \iff \vec{u}\cdot\vec{v} = 0$$
 :::
 
 :::theoreme[Orthogonalité d'une droite et d'un plan]
 Une droite $(d)$ de vecteur directeur $\vec{u}$ est **orthogonale à un plan $\mathcal{P}$** dirigé par deux vecteurs non colinéaires $\vec{v}$ et $\vec{w}$ si et seulement si $\vec{u}$ est orthogonal à $\vec{v}$ **et** à $\vec{w}$ :
 $$\vec{u}\cdot\vec{v} = 0 \quad \text{et} \quad \vec{u}\cdot\vec{w} = 0$$
-Dans ce cas, $\vec{u}$ est orthogonal à **tous** les vecteurs du plan $\mathcal{P}$ : c'est un **vecteur normal** à $\mathcal{P}$.
+**Conséquence fondamentale :** $\vec{u}$ est alors orthogonal à **toutes** les droites contenues dans $\mathcal{P}$ (c'est un **vecteur normal** à $\mathcal{P}$).
 :::
 
-:::attention[Droites orthogonales vs perpendiculaires]
-Dans l'espace, deux droites sont **orthogonales** si leurs vecteurs directeurs sont orthogonaux (elles ne sont pas forcément sécantes !). Elles sont **perpendiculaires** si elles sont orthogonales **et** sécantes (donc coplanaires).
+:::attention[Droites orthogonales vs droites perpendiculaires]
+Dans l'espace, deux droites sont **orthogonales** si leurs vecteurs directeurs vérifient $\vec{u}_1\cdot\vec{u}_2 = 0$ — elles ne se coupent pas forcément (ex. deux arêtes non coplanaires d'un cube) ! Elles sont **perpendiculaires** si elles sont orthogonales **et sécantes**.
 :::
 
-## Représentation paramétrique d'une droite
+## 3. Représentation paramétrique d'une droite
 
-:::formule[Représentation paramétrique d'une droite]{usage="Décrire tous les points $M(x;y;z)$ d'une droite passant par $A(x_A;y_A;z_A)$ de vecteur directeur $\vec{u}(a;b;c)$" units="Paramètre $t \in \mathbb{R}$ sans unité" trap="Une droite possède une infinité de représentations paramétriques (choix du point $A$ et du multiple de $\vec{u}$). Pour tester l'intersection de deux droites, utiliser DEUX paramètres différents ($t$ et $s$) !"}
-$$\begin{cases} x = x_A + a t \\ y = y_A + b t \\ z = z_A + c t \end{cases} \quad (t \in \mathbb{R})$$
+:::formule[Représentation paramétrique d'une droite]{usage="Exprimer les coordonnées de tout point $M(x;y;z)$ d'une droite $(d)$ passant par $A(x_A;y_A;z_A)$ et de vecteur directeur $\vec{u}(a;b;c)$" units="Paramètre réel $t \in \mathbb{R}$" trap="Une droite possède une infinité de représentations paramétriques. Pour tester l'intersection de deux droites, il est OBLIGATOIRE d'utiliser deux paramètres différents ($t$ et $s$) !"}
+$$M(x;y;z) \in (d) \iff \exists t \in \mathbb{R},\ \begin{cases} x = x_A + a t \\ y = y_A + b t \\ z = z_A + c t \end{cases}$$
 :::
 
-:::methode[Intersection de deux droites $(d_1)$ et $(d_2)$]
-1. Vérifier si leurs vecteurs directeurs $\vec{u}_1$ et $\vec{u}_2$ sont colinéaires (si oui : droites parallèles ou confondues).
-2. Sinon, utiliser deux paramètres distincts $t$ et $s$ et résoudre le système de 3 équations à 2 inconnues $x_1(t)=x_2(s)$, $y_1(t)=y_2(s)$, $z_1(t)=z_2(s)$.
-3. S'il existe un unique couple $(t,s)$ vérifiant les **3** équations, les droites sont sécantes ; sinon elles sont **non coplanaires**.
+:::methode[Tester si un point appartient à $(d)$ ou trouver l'intersection de $(d_1)$ et $(d_2)$]
+- **Appartenance d'un point $B(x_B;y_B;z_B)$ à $(d)$** : calculer la valeur de $t$ donnée par chaque ligne ; $B \in (d)$ si et seulement si les **trois lignes donnent le même réel $t$**.
+- **Intersection de $(d_1)$ et $(d_2)$** : poser $t$ pour $(d_1)$ et $s$ pour $(d_2)$, résoudre le système des 2 premières équations pour trouver $(t, s)$, puis **vérifier la 3e équation**. Si elle est vérifiée, les droites sont sécantes au point obtenu en remplaçant $t$ dans $(d_1)$ ; sinon elles sont non coplanaires.
 :::
 
-## Équation cartésienne d'un plan et projeté orthogonal
+## 4. Équation cartésienne d'un plan, projeté orthogonal et volume
 
-:::formule[Équation cartésienne d'un plan]{usage="Caractériser un plan $\mathcal{P}$ de vecteur normal $\vec{n}(a;b;c)$ non nul" units="Coefficients réels $(a,b,c) \ne (0,0,0)$" trap="Les coordonnées du vecteur normal se lisent directement devant $x, y, z$ ; si une variable manque (ex. $2x - z + 1 = 0$), sa coordonnée vaut $0$, donc $\vec{n}(2;0;-1)$"}
-Un plan $\mathcal{P}$ de vecteur normal $\vec{n}\begin{pmatrix}a\\b\\c\end{pmatrix}$ admet une équation cartésienne de la forme :
-$$ax + by + cz + d = 0$$
-où $d = -(ax_A + by_A + cz_A)$ pour tout point $A(x_A;y_A;z_A) \in \mathcal{P}$.
+:::formule[Équation cartésienne d'un plan]{usage="Caractériser l'ensemble des points $M(x;y;z)$ d'un plan $\mathcal{P}$ de vecteur normal $\vec{n}(a;b;c) \ne \vec{0}$" units="Réels $(a,b,c) \ne (0,0,0)$" trap="Si une lettre est absente (ex. $2y + z - 10 = 0$), le coefficient devant $x$ vaut $0$, donc $\vec{n}(0;2;1)$ !"}
+$$M(x;y;z) \in \mathcal{P} \iff ax + by + cz + d = 0 \qquad \text{avec } d = -(ax_A + by_A + cz_A) \text{ pour } A \in \mathcal{P}$$
 :::
 
-:::methode[Trouver le projeté orthogonal $H$ d'un point $M$ sur un plan $\mathcal{P}$]
-1. Écrire une représentation paramétrique de la droite $(d)$ passant par $M$ et dirigée par un vecteur normal $\vec{n}$ à $\mathcal{P}$.
-2. Substituer $x(t), y(t), z(t)$ dans l'équation cartésienne $ax+by+cz+d=0$ de $\mathcal{P}$ pour trouver $t_H$.
-3. Remplacer $t_H$ dans le système paramétrique pour obtenir les coordonnées de $H$. La distance de $M$ à $\mathcal{P}$ vaut alors $MH$.
+:::methode[Trouver le projeté orthogonal $H$ d'un point $M$ sur un plan $\mathcal{P}$ (rédaction Bac)]
+1. $H$ est l'intersection de $\mathcal{P}$ et de la droite $(\Delta)$ passant par $M$ et de vecteur directeur $\vec{n}$ (vecteur normal à $\mathcal{P}$).
+2. Écrire une représentation paramétrique de $(\Delta) : x = x_M + at,\ y = y_M + bt,\ z = z_M + ct$.
+3. Injecter dans $ax + by + cz + d = 0$ : on obtient une équation du 1er degré en $t$ qui donne $t_H = -\dfrac{ax_M+by_M+cz_M+d}{a^2+b^2+c^2}$.
+4. Remplacer $t_H$ dans $(\Delta)$ pour lire les coordonnées exactes de $H$.
+
+*Exemple :* $M(1;0;2)$ et $\mathcal{P} : 2x - y + 2z - 12 = 0$ ($\vec{n}(2;-1;2)$). $(\Delta) : x = 1+2t, y = -t, z = 2+2t$. Injection : $2(1+2t) - (-t) + 2(2+2t) - 12 = 0 \iff 9t - 6 = 0 \iff t_H = \frac{2}{3}$. D'où $H\left(\frac{7}{3}; -\frac{2}{3}; \frac{10}{3}\right)$ et $MH = |t_H|\cdot\|\vec{n}\| = \frac{2}{3} \times 3 = 2$.
 :::
 
-:::formule[Distance d'un point à un plan]{usage="Calculer directement la distance $d(M,\mathcal{P}) = MH$ sans chercher $H$ (ou vérifier le résultat de $MH$)" units="Unité du repère orthonormé" trap="Ne pas oublier la valeur absolue au numérateur ni la racine carrée de $a^2+b^2+c^2$ au dénominateur"}
-Pour $M(x_M;y_M;z_M)$ et $\mathcal{P} : ax + by + cz + d = 0$ :
-$$d(M, \mathcal{P}) = \dfrac{|ax_M + by_M + cz_M + d|}{\sqrt{a^2 + b^2 + c^2}}$$
-:::
-
-:::formule[Angle géométrique et volume d'un tétraèdre]{usage="Calculer l'angle $\theta$ entre deux vecteurs non nuls ou le volume d'un tétraèdre" units="$\theta$ en radians ou degrés ; volume en $u^3$" trap="Ne pas oublier le facteur $\frac{1}{3}$ dans le volume du tétraèdre (comme une pyramide)"}
-$$\cos(\theta) = \dfrac{\vec{u}\cdot\vec{v}}{\|\vec{u}\|\cdot\|\vec{v}\|} \qquad ; \qquad V_{\text{tétraèdre}} = \dfrac{1}{3} \times \mathcal{B}_{\text{base}} \times h$$
+:::formule[Distance point-plan et volume d'un tétraèdre]{usage="Calculer directement la hauteur $h = d(M,\mathcal{P})$ et le volume d'un tétraèdre $ABCD$" units="Longueur ($u$) et volume ($u^3$)" trap="Ne jamais oublier la valeur absolue $|ax_M+by_M+cz_M+d|$, la racine carrée $\sqrt{a^2+b^2+c^2}$, ni le facteur $\frac{1}{3}$ dans le volume du tétraèdre"}
+$$d(M, \mathcal{P}) = \dfrac{|ax_M + by_M + cz_M + d|}{\sqrt{a^2 + b^2 + c^2}} \qquad ; \qquad V_{\text{tétraèdre}} = \dfrac{1}{3} \times \mathcal{B}_{\text{base}} \times h$$
 :::
