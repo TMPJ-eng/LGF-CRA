@@ -6,6 +6,7 @@ import { isValidSubjectId, SUBJECT_ORDER } from '@/lib/subjects';
 import type {
   ChapterData,
   ChapterSummary,
+  Exercise,
   ExercicesFile,
   FlashcardsFile,
   QuizFile,
@@ -14,6 +15,13 @@ import type {
 } from '@/types/content';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
+
+export async function extractChapterFormulasHtml(rawMd: string): Promise<string> {
+  const blocks = rawMd.match(/:::formule[\s\S]*?\n:::/g);
+  if (!blocks || blocks.length === 0) return '';
+  const compiled = await compileCourseMarkdown(blocks.join('\n\n'));
+  return compiled.html;
+}
 
 function readJsonSafe<T>(filePath: string, fallback: T): T {
   try {
@@ -125,6 +133,7 @@ export async function getChapterData(
 
   const rawMd = fs.readFileSync(coursPath, 'utf8');
   const course = await compileCourseMarkdown(rawMd);
+  const formulasHtml = await extractChapterFormulasHtml(rawMd);
 
   const quiz = readJsonSafe<QuizFile>(path.join(chapterDir, 'quiz.json'), {
     subject,
@@ -164,6 +173,7 @@ export async function getChapterData(
     quiz,
     flashcards,
     exercices,
+    formulasHtml,
   };
 }
 
@@ -196,6 +206,43 @@ export async function getAllQuizPoolsForControle(): Promise<
         chapterSlug: ch.chapterSlug,
         chapterTitle: ch.frontmatter.title,
         questions: quiz.questions,
+      });
+    }
+  }
+
+  return pools;
+}
+
+export interface ControleExercisePool {
+  subject: SubjectId;
+  chapterSlug: string;
+  chapterTitle: string;
+  formulasHtml: string;
+  exercices: Exercise[];
+}
+
+export async function getAllExercisePoolsForControle(): Promise<ControleExercisePool[]> {
+  const chapters = await getAllChapters();
+  const pools: ControleExercisePool[] = [];
+
+  for (const ch of chapters) {
+    const chapterDir = path.join(CONTENT_DIR, ch.subject, ch.chapterSlug);
+    const exPath = path.join(chapterDir, 'exercices.json');
+    const exFile = readJsonSafe<ExercicesFile>(exPath, {
+      subject: ch.subject,
+      chapterSlug: ch.chapterSlug,
+      exercices: [],
+    });
+    if (Array.isArray(exFile.exercices) && exFile.exercices.length > 0) {
+      const coursPath = path.join(chapterDir, 'cours.md');
+      const rawMd = fs.existsSync(coursPath) ? fs.readFileSync(coursPath, 'utf8') : '';
+      const formulasHtml = rawMd ? await extractChapterFormulasHtml(rawMd) : '';
+      pools.push({
+        subject: ch.subject,
+        chapterSlug: ch.chapterSlug,
+        chapterTitle: ch.frontmatter.title,
+        formulasHtml,
+        exercices: exFile.exercices,
       });
     }
   }

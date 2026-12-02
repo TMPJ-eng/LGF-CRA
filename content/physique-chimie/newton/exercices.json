@@ -114,6 +114,83 @@
           "expectedDisplay": "$v \\approx 3{,}67\\ \\mathrm{km\\cdot s^{-1}}$"
         }
       ]
+    },
+    {
+      "id": "new-ex-3",
+      "title": "Sujet complet type DS/Bac — Étude complète d'un satellite en orbite circulaire et masse de Mars (à l'écrit)",
+      "notion": "Problème complet Newton & Kepler",
+      "difficulty": "bac",
+      "estimatedMinutes": 35,
+      "isAnnale": false,
+      "reflexeCle": "Sujet classique de mécanique spatiale : 1) référentiel + force gravitationnelle ; 2) projection dans Frenet pour montrer $v = \\text{cte}$ et trouver $v(r)$ ; 3) période $T$ et 3e loi de Kepler ; 4) déduire la masse $M$ de l'astre central.",
+      "context": "Phobos est l'un des satellites naturels de Mars. Son mouvement autour de Mars est assimilé à une trajectoire circulaire de rayon $r = 9{,}38 \\times 10^6\\ \\mathrm{m}$ et de période de révolution $T = 7{,}65\\ \\mathrm{h}$.\nDonnée : $G = 6{,}67 \\times 10^{-11}\\ \\mathrm{m^3\\cdot kg^{-1}\\cdot s^{-2}}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Système, référentiel et mouvement uniforme",
+          "prompt": "Rédiger sur feuille le bilan des forces et l'application de la 2e loi de Newton dans le repère de Frenet pour démontrer que le mouvement circulaire de Phobos est uniforme et établir $v = \\sqrt{\\dfrac{G M_{\\text{Mars}}}{r}}$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Précise : système = Phobos ($m$), référentiel = marso-centrique galiléen, force unique = $\\vec{F} = G\\frac{M_{\\text{Mars}} m}{r^2}\\vec{u}_N$.",
+            "Projette sur $\\vec{u}_T$ ($\\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$) puis sur $\\vec{u}_N$ ($\\frac{v^2}{r} = G\\frac{M_{\\text{Mars}}}{r^2}$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Cadre de l'étude",
+              "content": "Système : Phobos de masse $m$. Référentiel : marso-centrique supposé galiléen. Force unique : $\\vec{F} = G\\dfrac{M_{\\text{Mars}} m}{r^2}\\vec{u}_N$."
+            },
+            {
+              "title": "Projection dans Frenet",
+              "content": "D'après la 2e loi de Newton, $\\vec{a} = G\\dfrac{M_{\\text{Mars}}}{r^2}\\vec{u}_N$. Sur $\\vec{u}_T$ : $a_T = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0 \\implies v = \\text{cte}$ (mouvement uniforme). Sur $\\vec{u}_N$ : $\\dfrac{v^2}{r} = G\\dfrac{M_{\\text{Mars}}}{r^2} \\implies v = \\sqrt{\\dfrac{G M_{\\text{Mars}}}{r}}$."
+            }
+          ],
+          "expectedDisplay": "Mouvement circulaire uniforme, $v = \\sqrt{\\dfrac{G M_{\\text{Mars}}}{r}}$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Vitesse orbitale de Phobos",
+          "prompt": "À partir de $r = 9{,}38 \\times 10^6\\ \\mathrm{m}$ et $T = 7{,}65\\ \\mathrm{h}$, calculer la vitesse $v$ de Phobos en $\\mathrm{km\\cdot s^{-1}}$ (arrondie à $0{,}05$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2.14",
+          "expectedNumeric": 2.14,
+          "tolerance": 0.05,
+          "unit": "km/s",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Convertis $T$ en secondes : $7{,}65 \\times 3600 = 27\\,540\\ \\mathrm{s}$, puis utilise $v = \\dfrac{2\\pi r}{T}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $v$",
+              "content": "$T = 7{,}65 \\times 3600 = 2{,}754 \\times 10^4\\ \\mathrm{s}$. $v = \\dfrac{2\\pi \\times 9{,}38 \\times 10^6}{2{,}754 \\times 10^4} \\approx 2{,}14 \\times 10^3\\ \\mathrm{m\\cdot s^{-1}} = 2{,}14\\ \\mathrm{km\\cdot s^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$v \\approx 2{,}14\\ \\mathrm{km\\cdot s^{-1}}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Masse de Mars par la 3e loi de Kepler",
+          "prompt": "En utilisant $\\dfrac{T^2}{r^3} = \\dfrac{4\\pi^2}{G M_{\\text{Mars}}}$, calculer la masse de Mars en $10^{23}\\ \\mathrm{kg}$ (arrondie à $0{,}1$ près, ex. pour $6{,}4 \\times 10^{23}$, saisir `6.4`).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "6.4",
+          "expectedNumeric": 6.44,
+          "tolerance": 0.15,
+          "unit": "×10²³ kg",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Isole $M_{\\text{Mars}} = \\dfrac{4\\pi^2 r^3}{G T^2}$ en unités SI."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $M_{\\text{Mars}}$",
+              "content": "$M_{\\text{Mars}} = \\dfrac{4\\pi^2 (9{,}38 \\times 10^6)^3}{6{,}67 \\times 10^{-11} \\times (2{,}754 \\times 10^4)^2} \\approx 6{,}44 \\times 10^{23}\\ \\mathrm{kg}$."
+            }
+          ],
+          "expectedDisplay": "$M_{\\text{Mars}} \\approx 6{,}4 \\times 10^{23}\\ \\mathrm{kg}$"
+        }
+      ]
     }
   ]
 }

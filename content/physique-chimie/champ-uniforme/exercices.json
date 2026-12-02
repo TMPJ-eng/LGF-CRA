@@ -95,6 +95,82 @@
           "expectedDisplay": "$v \\approx 1{,}33 \\times 10^7\\ \\mathrm{m\\cdot s^{-1}}$"
         }
       ]
+    },
+    {
+      "id": "cu-ex-3",
+      "title": "Sujet complet type DS/Bac — Lancer de basket : équations horaires, flèche et panier (à l'écrit)",
+      "notion": "Problème complet champ de pesanteur",
+      "difficulty": "bac",
+      "estimatedMinutes": 35,
+      "isAnnale": false,
+      "reflexeCle": "Toujours dérouler dans l'ordre : PFD $\\implies \\vec{a} = \\vec{g} \\implies$ primitives pour $\\vec{v}(t)$ puis $\\overrightarrow{OM}(t) \\implies$ élimination de $t$ pour $z(x)$.",
+      "context": "Un basketteur lance un ballon depuis une hauteur $z_0 = 2{,}10\\ \\mathrm{m}$ ($x_0 = 0$) avec une vitesse initiale $v_0 = 8{,}00\\ \\mathrm{m\\cdot s^{-1}}$ faisant un angle $\\alpha = 50^\\circ$ avec l'horizontale. Le centre du panier est situé à $x_P = 4{,}60\\ \\mathrm{m}$ et $z_P = 3{,}05\\ \\mathrm{m}$.\nOn néglige les frottements et on prend $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Équations horaires par intégration",
+          "prompt": "Rédiger sur feuille l'application de la 2e loi de Newton et les primitives pour établir $x(t)$ et $z(t)$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "$a_x = 0$ et $a_z = -g$, avec $v_{0x} = v_0\\cos\\alpha$ et $v_{0z} = v_0\\sin\\alpha$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "2e loi de Newton & primitives",
+              "content": "$\\vec{a} = \\vec{g} \\implies v_x(t) = v_0\\cos\\alpha$, $v_z(t) = -gt + v_0\\sin\\alpha$, puis $x(t) = (v_0\\cos\\alpha)t$ et $z(t) = -\\frac{1}{2}gt^2 + (v_0\\sin\\alpha)t + z_0$."
+            }
+          ],
+          "expectedDisplay": "$x(t) = (v_0\\cos\\alpha)t$ et $z(t) = -\\frac{1}{2}gt^2 + (v_0\\sin\\alpha)t + z_0$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Instant et altitude au sommet (flèche)",
+          "prompt": "Calculer l'altitude maximale $z_S$ atteinte par le ballon en mètres (arrondie à $0{,}01\\ \\mathrm{m}$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "4.02",
+          "expectedNumeric": 4.02,
+          "tolerance": 0.05,
+          "unit": "m",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Au sommet, $v_z(t_S) = 0 \\implies t_S = \\dfrac{v_0\\sin(50^\\circ)}{g} \\approx 0{,}625\\ \\mathrm{s}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Instant du sommet",
+              "content": "$t_S = \\dfrac{8{,}00\\sin(50^\\circ)}{9{,}81} \\approx 0{,}625\\ \\mathrm{s}$."
+            },
+            {
+              "title": "Altitude maximale",
+              "content": "$z_S = -\\dfrac{1}{2}(9{,}81)(0{,}625)^2 + 8{,}00\\sin(50^\\circ)(0{,}625) + 2{,}10 \\approx 4{,}02\\ \\mathrm{m}$."
+            }
+          ],
+          "expectedDisplay": "$z_S \\approx 4{,}02\\ \\mathrm{m}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Le tir est-il réussi ?",
+          "prompt": "Calculer l'altitude $z(x_P)$ du ballon à l'abscisse $x_P = 4{,}60\\ \\mathrm{m}$ du panier (en mètres, arrondie à $0{,}01\\ \\mathrm{m}$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "3.04",
+          "expectedNumeric": 3.04,
+          "tolerance": 0.05,
+          "unit": "m",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Calcule $t_P = \\dfrac{4{,}60}{8{,}00\\cos(50^\\circ)} \\approx 0{,}895\\ \\mathrm{s}$, puis $z(t_P)$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $z(x_P)$",
+              "content": "$t_P = \\dfrac{4{,}60}{8{,}00\\cos(50^\\circ)} \\approx 0{,}895\\ \\mathrm{s}$, d'où $z(t_P) = -\\frac{1}{2}(9{,}81)(0{,}895)^2 + 8{,}00\\sin(50^\\circ)(0{,}895) + 2{,}10 \\approx 3{,}04\\ \\mathrm{m} \\approx z_P$ : le panier est réussi !"
+            }
+          ],
+          "expectedDisplay": "$z(x_P) \\approx 3{,}04\\ \\mathrm{m} \\approx 3{,}05\\ \\mathrm{m}$ (panier réussi !)"
+        }
+      ]
     }
   ]
 }

@@ -145,6 +145,85 @@
           "expectedDisplay": "$V(X) = \\dfrac{3}{4} = 0{,}75$"
         }
       ]
+    },
+    {
+      "id": "ber-ex-3",
+      "title": "Sujet complet type DS/Bac — Arbre pondéré, probabilités totales et loi binomiale (à l'écrit)",
+      "notion": "Problème complet de probabilités",
+      "difficulty": "bac",
+      "estimatedMinutes": 30,
+      "isAnnale": false,
+      "reflexeCle": "Structure type Bac en probabilités : Partie A = arbre pondéré + formule des probabilités totales + Bayes ; Partie B = échantillon de taille $n$ modélisé par $\\mathcal{B}(n;p)$ + calcul d'espérance / seuil.",
+      "context": "Dans un lycée, $60\\,\\%$ des élèves sont en filière générale ($G$) et $40\\,\\%$ en filière technologique ($T$). Parmi les élèves de $G$, $80\\,\\%$ souhaitent poursuivre en études longues ($L$) ; parmi ceux de $T$, $35\\,\\%$ souhaitent poursuivre en études longues ($L$).",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Probabilité totale $P(L)$",
+          "prompt": "Construire l'arbre pondéré sur feuille, puis calculer $P(L)$ à l'aide de la formule des probabilités totales.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.62",
+          "expectedNumeric": 0.62,
+          "tolerance": 0.005,
+          "keyboardPreset": "proba",
+          "hints": [
+            "$P(L) = P(G)\\times P_G(L) + P(T)\\times P_T(L) = 0{,}60\\times 0{,}80 + 0{,}40\\times 0{,}35$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Formule des probabilités totales",
+              "content": "$G$ et $T$ forment une partition de l'univers : $P(L) = 0{,}60 \\times 0{,}80 + 0{,}40 \\times 0{,}35 = 0{,}48 + 0{,}14 = 0{,}62$."
+            }
+          ],
+          "expectedDisplay": "$P(L) = 0{,}62$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Probabilité conditionnelle inverse",
+          "prompt": "Sachant qu'un élève interrogé au hasard souhaite faire des études longues ($L$), quelle est la probabilité $P_L(G)$ qu'il soit en filière générale (arrondie à $10^{-3}$ près) ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.774",
+          "expectedNumeric": 0.7742,
+          "tolerance": 0.002,
+          "keyboardPreset": "proba",
+          "hints": [
+            "$P_L(G) = \\dfrac{P(G \\cap L)}{P(L)} = \\dfrac{0{,}48}{0{,}62}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $P_L(G)$",
+              "content": "$P_L(G) = \\dfrac{0{,}48}{0{,}62} = \\dfrac{24}{31} \\approx 0{,}774$."
+            }
+          ],
+          "expectedDisplay": "$P_L(G) = \\dfrac{24}{31} \\approx 0{,}774$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Loi binomiale",
+          "prompt": "On interroge $10$ élèves au hasard de manière indépendante. On note $X$ le nombre d'élèves souhaitant faire des études longues ($L$). Calculer $E(X)$ puis $P(X \\ge 1)$ (arrondi à $10^{-4}$ près).",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "6.2",
+          "expectedNumeric": 6.2,
+          "tolerance": 0.01,
+          "keyboardPreset": "proba",
+          "hints": [
+            "$X \\sim \\mathcal{B}(10 ; 0{,}62)$, donc $E(X) = 10 \\times 0{,}62$ (saisir $E(X)$ ci-dessus, et vérifier $P(X \\ge 1) = 1 - 0{,}38^{10}$ dans le corrigé)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Espérance",
+              "content": "$X \\sim \\mathcal{B}(10 ; 0{,}62)$, donc $E(X) = 10 \\times 0{,}62 = 6{,}2$."
+            },
+            {
+              "title": "Calcul de $P(X \\ge 1)$",
+              "content": "$P(X \\ge 1) = 1 - P(X = 0) = 1 - (1 - 0{,}62)^{10} = 1 - 0{,}38^{10} \\approx 0{,}9999$."
+            }
+          ],
+          "expectedDisplay": "$E(X) = 6{,}2$ et $P(X \\ge 1) \\approx 0{,}9999$."
+        }
+      ]
     }
   ]
 }

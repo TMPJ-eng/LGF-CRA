@@ -83,3 +83,7 @@ où $d = -(ax_A + by_A + cz_A)$ pour tout point $A(x_A;y_A;z_A) \in \mathcal{P}$
 Pour $M(x_M;y_M;z_M)$ et $\mathcal{P} : ax + by + cz + d = 0$ :
 $$d(M, \mathcal{P}) = \dfrac{|ax_M + by_M + cz_M + d|}{\sqrt{a^2 + b^2 + c^2}}$$
 :::
+
+:::formule[Angle géométrique et volume d'un tétraèdre]{usage="Calculer l'angle $\theta$ entre deux vecteurs non nuls ou le volume d'un tétraèdre" units="$\theta$ en radians ou degrés ; volume en $u^3$" trap="Ne pas oublier le facteur $\frac{1}{3}$ dans le volume du tétraèdre (comme une pyramide)"}
+$$\cos(\theta) = \dfrac{\vec{u}\cdot\vec{v}}{\|\vec{u}\|\cdot\|\vec{v}\|} \qquad ; \qquad V_{\text{tétraèdre}} = \dfrac{1}{3} \times \mathcal{B}_{\text{base}} \times h$$
+:::

@@ -63,3 +63,16 @@ $$\mathrm{pH} = -\log\!\left(\dfrac{[\mathrm{H_3O^+}]}{c^\circ}\right) \qquad \L
 - Un **acide carboxylique** $\mathrm{R{-}COOH}$ possède une liaison $\mathrm{O{-}H}$ fortement polarisée : il cède facilement $\mathrm{H^+}$ pour former l'ion carboxylate $\mathrm{R{-}COO^-}$.
 - Une **amine** $\mathrm{R{-}NH_2}$ possède un **doublet non liant** sur l'atome d'azote $\mathrm{N}$ : elle capte un proton $\mathrm{H^+}$ pour former l'ion alkylammonium $\mathrm{R{-}NH_3^+}$.
 :::
+
+## Produit ionique de l'eau, $K_A$, $\mathrm{pK_A}$ et prédominance
+
+:::formule[Produit ionique de l'eau $K_e$ et constante d'acidité $K_A$]{usage="Relier $[\mathrm{H_3O^+}]$, $[\mathrm{HO^-}]$ et le $\mathrm{pH}$ d'une solution, et situer la force d'un acide faible via son $\mathrm{pK_A}$" units="$K_e, K_A, \mathrm{pK_A}$ sans unité ; concentrations en $\mathrm{mol\cdot L^{-1}}$" trap="À $25\,^\circ\mathrm{C}$, $K_e = 1{,}0 \times 10^{-14}$ ($\mathrm{pK_e} = 14{,}0$) : une solution est neutre si $\mathrm{pH} = 7{,}0$. Plus le $\mathrm{pK_A}$ est petit, plus l'acide $\mathrm{AH}$ est fort"}
+$$K_e = \dfrac{[\mathrm{H_3O^+}]\cdot[\mathrm{HO^-}]}{(c^\circ)^2} = 1{,}0 \times 10^{-14} \ (\text{à } 25\,^\circ\mathrm{C}) \qquad ; \qquad K_A = \dfrac{[\mathrm{A^-}]\cdot[\mathrm{H_3O^+}]}{[\mathrm{AH}]\cdot c^\circ} = 10^{-\mathrm{pK_A}}$$
+$$\mathrm{pH} = \mathrm{pK_A} + \log\!\left(\dfrac{[\mathrm{A^-}]}{[\mathrm{AH}]}\right)$$
+:::
+
+:::methode[Lire un diagramme de prédominance]
+- Si $\mathrm{pH} < \mathrm{pK_A}$ : l'espèce **acide $\mathrm{AH}$** prédomine ($[\mathrm{AH}] > [\mathrm{A^-}]$).
+- Si $\mathrm{pH} > \mathrm{pK_A}$ : l'espèce **basique $\mathrm{A^-}$** prédomine ($[\mathrm{A^-}] > [\mathrm{AH}]$).
+- Si $\mathrm{pH} = \mathrm{pK_A}$ : $[\mathrm{AH}] = [\mathrm{A^-}]$ (zone tampon pour $\mathrm{pH} = \mathrm{pK_A} \pm 1$).
+:::

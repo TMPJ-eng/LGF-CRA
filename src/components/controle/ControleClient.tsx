@@ -4,18 +4,23 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Clock,
+  FileText,
   History,
+  Layers,
+  ListChecks,
   Play,
   RotateCcw,
   XCircle,
 } from 'lucide-react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { ExerciseRunner, type PartSelfStatus } from '@/components/exercises/ExerciseRunner';
 import { useStorage } from '@/components/providers/StorageProvider';
 import { MathText } from '@/components/ui/MathText';
+import type { ControleExercisePool } from '@/lib/content';
 import { checkMathAnswer } from '@/lib/math-eval';
 import { SUBJECTS } from '@/lib/subjects';
-import type { QuizQuestion, SubjectId } from '@/types/content';
+import type { Exercise, QuizQuestion, SubjectId } from '@/types/content';
 import type { ControleRecord } from '@/types/storage';
 
 export interface ControlePool {
@@ -26,13 +31,23 @@ export interface ControlePool {
 }
 
 interface ControleClientProps {
-  pools: ControlePool[];
+  quizPools: ControlePool[];
+  exercisePools: ControleExercisePool[];
 }
+
+type ControleFormat = 'written' | 'quiz' | 'mixed';
 
 interface ExamQuestion {
   question: QuizQuestion;
   chapterSlug: string;
   chapterTitle: string;
+}
+
+interface ExamExercise {
+  exercise: Exercise;
+  chapterSlug: string;
+  chapterTitle: string;
+  formulasHtml: string;
 }
 
 type ExamAnswer = {
@@ -47,28 +62,71 @@ function formatClock(sec: number): string {
   return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
 }
 
-export function ControleClient({ pools }: ControleClientProps) {
+export function ControleClient({ quizPools, exercisePools }: ControleClientProps) {
   const { state, addControleRecord } = useStorage();
 
   const availableSubjects = useMemo(() => {
     const set = new Set<SubjectId>();
-    for (const p of pools) set.add(p.subject);
+    for (const p of quizPools) set.add(p.subject);
+    for (const p of exercisePools) set.add(p.subject);
     return Array.from(set);
-  }, [pools]);
+  }, [quizPools, exercisePools]);
 
   const [subject, setSubject] = useState<SubjectId>(availableSubjects[0] ?? 'mathematiques');
-  const subjectPools = useMemo(() => pools.filter((p) => p.subject === subject), [pools, subject]);
+  const [format, setFormat] = useState<ControleFormat>('written');
+
+  const subjectQuizPools = useMemo(
+    () => quizPools.filter((p) => p.subject === subject),
+    [quizPools, subject]
+  );
+  const subjectExPools = useMemo(
+    () => exercisePools.filter((p) => p.subject === subject),
+    [exercisePools, subject]
+  );
+
+  const chapterOptions = useMemo(() => {
+    const map = new Map<string, { slug: string; title: string; qCount: number; exCount: number }>();
+    for (const p of subjectQuizPools) {
+      map.set(p.chapterSlug, {
+        slug: p.chapterSlug,
+        title: p.chapterTitle,
+        qCount: p.questions.length,
+        exCount: 0,
+      });
+    }
+    for (const p of subjectExPools) {
+      const prev = map.get(p.chapterSlug);
+      if (prev) {
+        prev.exCount = p.exercices.length;
+      } else {
+        map.set(p.chapterSlug, {
+          slug: p.chapterSlug,
+          title: p.chapterTitle,
+          qCount: 0,
+          exCount: p.exercices.length,
+        });
+      }
+    }
+    return Array.from(map.values());
+  }, [subjectQuizPools, subjectExPools]);
 
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>(() =>
-    pools.filter((p) => p.subject === (availableSubjects[0] ?? 'mathematiques')).map((p) => p.chapterSlug)
+    chapterOptions.map((c) => c.slug)
   );
-  const [questionLimit, setQuestionLimit] = useState<number>(10);
-  const [durationMin, setDurationMin] = useState<number>(15);
+  const [questionLimit, setQuestionLimit] = useState<number>(8);
+  const [exerciseLimit, setExerciseLimit] = useState<number>(2);
+  const [durationMin, setDurationMin] = useState<number>(40);
 
   const [phase, setPhase] = useState<'setup' | 'running' | 'summary'>('setup');
   const [examQuestions, setExamQuestions] = useState<ExamQuestion[]>([]);
-  const [currentIdx, setCurrentIdx] = useState(0);
+  const [examExercises, setExamExercises] = useState<ExamExercise[]>([]);
+  const [runningSection, setRunningSection] = useState<'written' | 'quiz'>('written');
+  const [currentQIdx, setCurrentQIdx] = useState(0);
+  const [currentExIdx, setCurrentExIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, ExamAnswer>>({});
+  const [partStatuses, setPartStatuses] = useState<Record<string, Record<string, PartSelfStatus>>>(
+    {}
+  );
   const [remainingSec, setRemainingSec] = useState(0);
   const [lastRecord, setLastRecord] = useState<ControleRecord | null>(null);
   const [evalMap, setEvalMap] = useState<Record<string, boolean>>({});
@@ -78,7 +136,17 @@ export function ControleClient({ pools }: ControleClientProps) {
 
   const handleChangeSubject = (nextSubject: SubjectId) => {
     setSubject(nextSubject);
-    setSelectedSlugs(pools.filter((p) => p.subject === nextSubject).map((p) => p.chapterSlug));
+    const slugs = new Set<string>();
+    for (const p of quizPools) if (p.subject === nextSubject) slugs.add(p.chapterSlug);
+    for (const p of exercisePools) if (p.subject === nextSubject) slugs.add(p.chapterSlug);
+    setSelectedSlugs(Array.from(slugs));
+  };
+
+  const handleChangeFormat = (nextFormat: ControleFormat) => {
+    setFormat(nextFormat);
+    if (nextFormat === 'quiz') setDurationMin(15);
+    else if (nextFormat === 'written') setDurationMin(40);
+    else setDurationMin(45);
   };
 
   const toggleSlug = (slug: string) => {
@@ -87,11 +155,26 @@ export function ControleClient({ pools }: ControleClientProps) {
     );
   };
 
-  const availableCount = useMemo(() => {
-    return subjectPools
-      .filter((p) => selectedSlugs.includes(p.chapterSlug))
-      .reduce((acc, p) => acc + p.questions.length, 0);
-  }, [subjectPools, selectedSlugs]);
+  const availableQuizCount = useMemo(
+    () =>
+      subjectQuizPools
+        .filter((p) => selectedSlugs.includes(p.chapterSlug))
+        .reduce((acc, p) => acc + p.questions.length, 0),
+    [subjectQuizPools, selectedSlugs]
+  );
+
+  const availableExCount = useMemo(
+    () =>
+      subjectExPools
+        .filter((p) => selectedSlugs.includes(p.chapterSlug))
+        .reduce((acc, p) => acc + p.exercices.length, 0),
+    [subjectExPools, selectedSlugs]
+  );
+
+  const canStart =
+    (format === 'quiz' && availableQuizCount > 0) ||
+    (format === 'written' && availableExCount > 0) ||
+    (format === 'mixed' && (availableQuizCount > 0 || availableExCount > 0));
 
   const finishExam = useCallback(
     (timedOut: boolean) => {
@@ -100,8 +183,10 @@ export function ControleClient({ pools }: ControleClientProps) {
 
       const perChapter: Record<string, { correct: number; total: number }> = {};
       const nextEval: Record<string, boolean> = {};
-      let correctCount = 0;
+      let earnedUnits = 0;
+      let totalUnits = 0;
 
+      // 1. Score QCM / numeric questions
       for (const item of examQuestions) {
         const q = item.question;
         const ans = answers[q.id];
@@ -119,7 +204,9 @@ export function ControleClient({ pools }: ControleClientProps) {
         }
 
         nextEval[q.id] = isCorrect;
-        if (isCorrect) correctCount += 1;
+        totalUnits += 1;
+        if (isCorrect) earnedUnits += 1;
+
         if (!perChapter[item.chapterSlug]) {
           perChapter[item.chapterSlug] = { correct: 0, total: 0 };
         }
@@ -127,20 +214,46 @@ export function ControleClient({ pools }: ControleClientProps) {
         if (isCorrect) perChapter[item.chapterSlug].correct += 1;
       }
 
+      // 2. Score written exercise steps (ok = 1, partial = 0.5, wrong/unmarked = 0)
+      for (const exItem of examExercises) {
+        const exMap = partStatuses[exItem.exercise.id] ?? {};
+        if (!perChapter[exItem.chapterSlug]) {
+          perChapter[exItem.chapterSlug] = { correct: 0, total: 0 };
+        }
+        for (const part of exItem.exercise.parts) {
+          const st = exMap[part.id];
+          totalUnits += 1;
+          perChapter[exItem.chapterSlug].total += 1;
+          if (st === 'ok') {
+            earnedUnits += 1;
+            perChapter[exItem.chapterSlug].correct += 1;
+          } else if (st === 'partial') {
+            earnedUnits += 0.5;
+            perChapter[exItem.chapterSlug].correct += 0.5;
+          }
+        }
+      }
+
       const elapsedSec = Math.max(1, Math.round((Date.now() - startTimeRef.current) / 1000));
-      const totalCount = examQuestions.length;
-      const score20 = totalCount > 0 ? Math.round((correctCount / totalCount) * 20 * 10) / 10 : 0;
+      const score20 = totalUnits > 0 ? Math.round((earnedUnits / totalUnits) * 20 * 10) / 10 : 0;
+
+      const chapterSlugs = Array.from(
+        new Set([
+          ...examQuestions.map((e) => e.chapterSlug),
+          ...examExercises.map((e) => e.chapterSlug),
+        ])
+      );
 
       const record: ControleRecord = {
         id: `ctrl-${Date.now()}`,
         dateIso: new Date().toISOString(),
         subject,
-        chapterSlugs: Array.from(new Set(examQuestions.map((e) => e.chapterSlug))),
+        chapterSlugs,
         durationSec: elapsedSec,
         timeLimitSec: durationMin * 60,
         score20,
-        correctCount,
-        totalCount,
+        correctCount: Math.round(earnedUnits * 10) / 10,
+        totalCount: totalUnits,
         perChapter,
         timedOut,
       };
@@ -150,7 +263,7 @@ export function ControleClient({ pools }: ControleClientProps) {
       addControleRecord(record);
       setPhase('summary');
     },
-    [examQuestions, answers, subject, durationMin, addControleRecord]
+    [examQuestions, examExercises, answers, partStatuses, subject, durationMin, addControleRecord]
   );
 
   // Countdown timer
@@ -170,36 +283,72 @@ export function ControleClient({ pools }: ControleClientProps) {
   }, [phase, finishExam]);
 
   const startExam = () => {
-    const pool: ExamQuestion[] = [];
-    for (const p of subjectPools) {
-      if (!selectedSlugs.includes(p.chapterSlug)) continue;
-      for (const q of p.questions) {
-        pool.push({ question: q, chapterSlug: p.chapterSlug, chapterTitle: p.chapterTitle });
+    const qPool: ExamQuestion[] = [];
+    if (format === 'quiz' || format === 'mixed') {
+      for (const p of subjectQuizPools) {
+        if (!selectedSlugs.includes(p.chapterSlug)) continue;
+        for (const q of p.questions) {
+          qPool.push({ question: q, chapterSlug: p.chapterSlug, chapterTitle: p.chapterTitle });
+        }
+      }
+      for (let i = qPool.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [qPool[i], qPool[j]] = [qPool[j], qPool[i]];
       }
     }
-    // Fisher-Yates shuffle
-    for (let i = pool.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
+
+    const exPool: ExamExercise[] = [];
+    if (format === 'written' || format === 'mixed') {
+      for (const p of subjectExPools) {
+        if (!selectedSlugs.includes(p.chapterSlug)) continue;
+        for (const ex of p.exercices) {
+          exPool.push({
+            exercise: ex,
+            chapterSlug: p.chapterSlug,
+            chapterTitle: p.chapterTitle,
+            formulasHtml: p.formulasHtml,
+          });
+        }
+      }
+      // Prioritize longer DS/Bac exercises (more parts / difficulty === 'bac') then shuffle within tiers
+      exPool.sort((a, b) => {
+        const scoreA = a.exercise.parts.length * 2 + (a.exercise.difficulty === 'bac' ? 2 : 0);
+        const scoreB = b.exercise.parts.length * 2 + (b.exercise.difficulty === 'bac' ? 2 : 0);
+        return scoreB - scoreA;
+      });
+      // Mild shuffle among top candidates so sessions vary while favoring big written exercises
+      const topSlice = exPool.slice(0, Math.max(exerciseLimit * 2, 4));
+      for (let i = topSlice.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [topSlice[i], topSlice[j]] = [topSlice[j], topSlice[i]];
+      }
+      exPool.splice(0, topSlice.length, ...topSlice);
     }
-    const picked = pool.slice(0, Math.min(questionLimit, pool.length));
-    if (picked.length === 0) return;
+
+    const pickedQ = qPool.slice(0, Math.min(questionLimit, qPool.length));
+    const pickedEx = exPool.slice(0, Math.min(exerciseLimit, exPool.length));
+
+    if (pickedQ.length === 0 && pickedEx.length === 0) return;
 
     submittedRef.current = false;
     startTimeRef.current = Date.now();
-    setExamQuestions(picked);
+    setExamQuestions(pickedQ);
+    setExamExercises(pickedEx);
+    setRunningSection(pickedEx.length > 0 ? 'written' : 'quiz');
     setAnswers({});
+    setPartStatuses({});
     setEvalMap({});
-    setCurrentIdx(0);
+    setCurrentQIdx(0);
+    setCurrentExIdx(0);
     setRemainingSec(durationMin * 60);
     setPhase('running');
   };
 
-  if (pools.length === 0) {
+  if (quizPools.length === 0 && exercisePools.length === 0) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
         <div className="rounded-2xl border border-border bg-surface p-8 text-center text-sm text-ink-muted">
-          Aucun quiz de chapitre n’est encore disponible pour lancer un contrôle blanc.
+          Aucun contenu disponible pour lancer un contrôle blanc.
         </div>
       </div>
     );
@@ -217,14 +366,66 @@ export function ControleClient({ pools }: ControleClientProps) {
               Mode Contrôle / Bac Blanc
             </h1>
             <p className="mt-1.5 text-sm text-ink-secondary">
-              Compose une série chronométrée multi-chapitres avec navigation libre entre questions
-              et bilan détaillé sur 20.
+              Entraîne-toi avec de vrais gros exercices à faire à l’écrit (avec correction étape
+              par étape et bouton « Trou de formule ? ») ou en mode QCM chronométré.
             </p>
 
-            {/* Subject selector */}
+            {/* 1. Format */}
             <div className="mt-6">
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                1. Matière
+                1. Type de contrôle
+              </p>
+              <div className="grid gap-2.5 sm:grid-cols-3">
+                {(
+                  [
+                    {
+                      id: 'written',
+                      title: 'Sujet Écrit (Type DS / Bac)',
+                      desc: 'Gros exercices rédigés sur feuille, correction par étape & trou de formule',
+                      icon: <FileText className="h-4 w-4" />,
+                    },
+                    {
+                      id: 'mixed',
+                      title: 'Bac Blanc Mixte',
+                      desc: 'Questions rapides (QCM) + gros exercices à faire à l’écrit',
+                      icon: <Layers className="h-4 w-4" />,
+                    },
+                    {
+                      id: 'quiz',
+                      title: 'QCM & Calcul rapide',
+                      desc: 'Série chronométrée auto-corrigée pour tester tes réflexes',
+                      icon: <ListChecks className="h-4 w-4" />,
+                    },
+                  ] as const
+                ).map((item) => {
+                  const active = format === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      data-testid={`format-${item.id}`}
+                      onClick={() => handleChangeFormat(item.id)}
+                      className={`rounded-xl border p-3.5 text-left transition-all ${
+                        active
+                          ? 'border-ink bg-subtle/80 text-ink ring-1 ring-ink/20'
+                          : 'border-border bg-surface text-ink-secondary hover:bg-subtle/40'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+                        {item.icon}
+                        <span>{item.title}</span>
+                      </div>
+                      <p className="mt-1 text-xs leading-snug text-ink-muted">{item.desc}</p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 2. Subject selector */}
+            <div className="mt-6">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                2. Matière
               </p>
               <div className="flex flex-wrap gap-2">
                 {availableSubjects.map((s) => {
@@ -249,34 +450,34 @@ export function ControleClient({ pools }: ControleClientProps) {
               </div>
             </div>
 
-            {/* Chapter selector */}
+            {/* 3. Chapter selector */}
             <div className="mt-6">
               <div className="mb-2 flex items-center justify-between">
                 <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                  2. Chapitres inclus ({selectedSlugs.length}/{subjectPools.length})
+                  3. Chapitres inclus ({selectedSlugs.length}/{chapterOptions.length})
                 </p>
                 <button
                   type="button"
                   onClick={() =>
                     setSelectedSlugs(
-                      selectedSlugs.length === subjectPools.length
+                      selectedSlugs.length === chapterOptions.length
                         ? []
-                        : subjectPools.map((p) => p.chapterSlug)
+                        : chapterOptions.map((c) => c.slug)
                     )
                   }
                   className="text-xs font-medium text-ink-secondary underline hover:text-ink"
                 >
-                  {selectedSlugs.length === subjectPools.length
+                  {selectedSlugs.length === chapterOptions.length
                     ? 'Tout désélectionner'
                     : 'Tout sélectionner'}
                 </button>
               </div>
               <div className="grid gap-2 sm:grid-cols-2">
-                {subjectPools.map((p) => {
-                  const checked = selectedSlugs.includes(p.chapterSlug);
+                {chapterOptions.map((ch) => {
+                  const checked = selectedSlugs.includes(ch.slug);
                   return (
                     <label
-                      key={p.chapterSlug}
+                      key={ch.slug}
                       className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-sm transition-colors ${
                         checked
                           ? 'border-ink bg-subtle/70 text-ink'
@@ -287,13 +488,13 @@ export function ControleClient({ pools }: ControleClientProps) {
                         <input
                           type="checkbox"
                           checked={checked}
-                          onChange={() => toggleSlug(p.chapterSlug)}
+                          onChange={() => toggleSlug(ch.slug)}
                           className="h-4 w-4 rounded border-border"
                         />
-                        <span className="truncate font-medium">{p.chapterTitle}</span>
+                        <span className="truncate font-medium">{ch.title}</span>
                       </span>
-                      <span className="shrink-0 font-mono text-xs text-ink-muted">
-                        {p.questions.length} q.
+                      <span className="shrink-0 font-mono text-[11px] text-ink-muted">
+                        {ch.exCount} ex · {ch.qCount} q
                       </span>
                     </label>
                   );
@@ -301,36 +502,62 @@ export function ControleClient({ pools }: ControleClientProps) {
               </div>
             </div>
 
-            {/* Params */}
+            {/* 4. Volume & Duration */}
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <div>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                  3. Nombre de questions
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {[5, 10, 15, 20].map((n) => (
-                    <button
-                      key={n}
-                      type="button"
-                      onClick={() => setQuestionLimit(n)}
-                      className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
-                        questionLimit === n
-                          ? 'border-ink bg-ink text-canvas'
-                          : 'border-border bg-surface text-ink-secondary hover:bg-subtle'
-                      }`}
-                    >
-                      {n} questions
-                    </button>
-                  ))}
+              {(format === 'written' || format === 'mixed') && (
+                <div>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                    Nombre de gros exercices écrits
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {[1, 2, 3].map((n) => (
+                      <button
+                        key={n}
+                        type="button"
+                        onClick={() => setExerciseLimit(n)}
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                          exerciseLimit === n
+                            ? 'border-ink bg-ink text-canvas'
+                            : 'border-border bg-surface text-ink-secondary hover:bg-subtle'
+                        }`}
+                      >
+                        {n} exercice{n > 1 ? 's' : ''}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
+
+              {(format === 'quiz' || format === 'mixed') && (
+                <div>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                    Nombre de questions QCM
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {[5, 8, 12, 15].map((n) => (
+                      <button
+                        key={n}
+                        type="button"
+                        onClick={() => setQuestionLimit(n)}
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                          questionLimit === n
+                            ? 'border-ink bg-ink text-canvas'
+                            : 'border-border bg-surface text-ink-secondary hover:bg-subtle'
+                        }`}
+                      >
+                        {n} questions
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div>
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                  4. Durée du chronomètre
+                  Durée du chronomètre
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {[10, 15, 20, 30].map((m) => (
+                  {[15, 30, 40, 60].map((m) => (
                     <button
                       key={m}
                       type="button"
@@ -350,14 +577,15 @@ export function ControleClient({ pools }: ControleClientProps) {
 
             <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-5">
               <p className="text-xs text-ink-secondary">
-                Pool disponible : <strong className="text-ink">{availableCount}</strong> question
-                {availableCount > 1 ? 's' : ''} (tirage de{' '}
-                <strong className="text-ink">{Math.min(questionLimit, availableCount)}</strong>)
+                Disponible sur la sélection :{' '}
+                <strong className="text-ink">{availableExCount}</strong> exercice
+                {availableExCount > 1 ? 's' : ''} ·{' '}
+                <strong className="text-ink">{availableQuizCount}</strong> QCM
               </p>
               <button
                 type="button"
                 data-testid="start-controle-btn"
-                disabled={availableCount === 0}
+                disabled={!canStart}
                 onClick={startExam}
                 className="inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-sm font-medium text-canvas transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
@@ -393,7 +621,7 @@ export function ControleClient({ pools }: ControleClientProps) {
                         })}
                       </span>
                       <span className="text-ink-secondary">
-                        ({rec.correctCount}/{rec.totalCount} · {formatClock(rec.durationSec)})
+                        ({rec.correctCount}/{rec.totalCount} pts · {formatClock(rec.durationSec)})
                       </span>
                     </div>
                     <span className="rounded-md border border-border bg-surface px-2 py-0.5 font-mono font-semibold text-ink">
@@ -407,18 +635,37 @@ export function ControleClient({ pools }: ControleClientProps) {
         </div>
       )}
 
-      {phase === 'running' && examQuestions[currentIdx] && (
+      {phase === 'running' && (
         <div className="space-y-5">
           {/* Top bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-5 py-3.5 shadow-xs">
-            <div className="flex items-center gap-3 text-sm">
+            <div className="flex flex-wrap items-center gap-3 text-sm">
               <ClipboardCheck className="h-4 w-4 text-ink-muted" />
               <span className="font-semibold text-ink">
-                Question {currentIdx + 1} / {examQuestions.length}
+                {SUBJECTS[subject].shortLabel} — Contrôle Blanc
               </span>
-              <span className="hidden text-xs text-ink-muted sm:inline">
-                ({examQuestions[currentIdx].chapterTitle})
-              </span>
+              {examExercises.length > 0 && examQuestions.length > 0 && (
+                <div className="flex gap-1 rounded-lg border border-border bg-subtle p-0.5 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setRunningSection('written')}
+                    className={`rounded-md px-2.5 py-1 font-medium ${
+                      runningSection === 'written' ? 'bg-surface text-ink shadow-2xs' : 'text-ink-muted'
+                    }`}
+                  >
+                    Écrit ({examExercises.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRunningSection('quiz')}
+                    className={`rounded-md px-2.5 py-1 font-medium ${
+                      runningSection === 'quiz' ? 'bg-surface text-ink shadow-2xs' : 'text-ink-muted'
+                    }`}
+                  >
+                    QCM ({examQuestions.length})
+                  </button>
+                </div>
+              )}
             </div>
 
             <div className="flex items-center gap-3">
@@ -438,127 +685,174 @@ export function ControleClient({ pools }: ControleClientProps) {
                 onClick={() => finishExam(false)}
                 className="rounded-xl bg-ink px-3.5 py-1.5 text-xs font-medium text-canvas transition-opacity hover:opacity-90"
               >
-                Terminer & corriger
+                Terminer & noter /20
               </button>
             </div>
           </div>
 
-          {/* Free question navigation */}
-          <div className="flex flex-wrap gap-1.5">
-            {examQuestions.map((item, idx) => {
-              const ans = answers[item.question.id];
-              const answered =
-                ans?.choiceIdx !== undefined || Boolean(ans?.numericText?.trim());
-              const isCurrent = idx === currentIdx;
-              return (
-                <button
-                  key={item.question.id}
-                  type="button"
-                  onClick={() => setCurrentIdx(idx)}
-                  className={`h-8 w-8 rounded-lg border font-mono text-xs font-medium transition-colors ${
-                    isCurrent
-                      ? 'border-ink bg-ink text-canvas'
-                      : answered
-                        ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-                        : 'border-border bg-surface text-ink-secondary hover:bg-subtle'
-                  }`}
-                >
-                  {idx + 1}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Current question */}
-          {(() => {
-            const current = examQuestions[currentIdx].question;
-            const currentAns = answers[current.id];
-            return (
-              <div className="rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-8">
-                <p className="mb-2 text-xs font-medium text-ink-muted">{current.notion}</p>
-                <div className="text-base font-medium leading-relaxed text-ink">
-                  <MathText text={current.prompt} as="div" />
+          {/* Written Exercises Section */}
+          {runningSection === 'written' && examExercises.length > 0 && (
+            <div className="space-y-4">
+              {examExercises.length > 1 && (
+                <div className="flex flex-wrap gap-2">
+                  {examExercises.map((exItem, idx) => (
+                    <button
+                      key={exItem.exercise.id}
+                      type="button"
+                      onClick={() => setCurrentExIdx(idx)}
+                      className={`rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors ${
+                        idx === currentExIdx
+                          ? 'border-ink bg-ink text-canvas'
+                          : 'border-border bg-surface text-ink-secondary hover:bg-subtle'
+                      }`}
+                    >
+                      Exercice {idx + 1} · {exItem.chapterTitle}
+                    </button>
+                  ))}
                 </div>
+              )}
 
-                {current.type === 'mcq' && current.choices && (
-                  <div className="mt-5 grid gap-2.5">
-                    {current.choices.map((choice, idx) => {
-                      const selected = currentAns?.choiceIdx === idx;
-                      return (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() =>
+              {examExercises[currentExIdx] && (
+                <ExerciseRunner
+                  exercise={examExercises[currentExIdx].exercise}
+                  subject={subject}
+                  formulasHtml={examExercises[currentExIdx].formulasHtml}
+                  partStatuses={partStatuses[examExercises[currentExIdx].exercise.id] ?? {}}
+                  onPartStatusChange={(partId, st) =>
+                    setPartStatuses((prev) => ({
+                      ...prev,
+                      [examExercises[currentExIdx].exercise.id]: {
+                        ...(prev[examExercises[currentExIdx].exercise.id] ?? {}),
+                        [partId]: st,
+                      },
+                    }))
+                  }
+                />
+              )}
+            </div>
+          )}
+
+          {/* QCM Section */}
+          {runningSection === 'quiz' && examQuestions[currentQIdx] && (
+            <div className="space-y-4">
+              <div className="flex flex-wrap gap-1.5">
+                {examQuestions.map((item, idx) => {
+                  const ans = answers[item.question.id];
+                  const answered =
+                    ans?.choiceIdx !== undefined || Boolean(ans?.numericText?.trim());
+                  const isCurrent = idx === currentQIdx;
+                  return (
+                    <button
+                      key={item.question.id}
+                      type="button"
+                      onClick={() => setCurrentQIdx(idx)}
+                      className={`h-8 w-8 rounded-lg border font-mono text-xs font-medium transition-colors ${
+                        isCurrent
+                          ? 'border-ink bg-ink text-canvas'
+                          : answered
+                            ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                            : 'border-border bg-surface text-ink-secondary hover:bg-subtle'
+                      }`}
+                    >
+                      {idx + 1}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {(() => {
+                const current = examQuestions[currentQIdx].question;
+                const currentAns = answers[current.id];
+                return (
+                  <div className="rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-8">
+                    <p className="mb-2 text-xs font-medium text-ink-muted">
+                      {examQuestions[currentQIdx].chapterTitle} · {current.notion}
+                    </p>
+                    <div className="text-base font-medium leading-relaxed text-ink">
+                      <MathText text={current.prompt} as="div" />
+                    </div>
+
+                    {current.type === 'mcq' && current.choices && (
+                      <div className="mt-5 grid gap-2.5">
+                        {current.choices.map((choice, idx) => {
+                          const selected = currentAns?.choiceIdx === idx;
+                          return (
+                            <button
+                              key={idx}
+                              type="button"
+                              onClick={() =>
+                                setAnswers((prev) => ({
+                                  ...prev,
+                                  [current.id]: { choiceIdx: idx },
+                                }))
+                              }
+                              className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-all ${
+                                selected
+                                  ? 'border-accent-math bg-accent-math/10 text-ink ring-1 ring-accent-math/30'
+                                  : 'border-border bg-surface text-ink hover:bg-subtle/60'
+                              }`}
+                            >
+                              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-current/25 text-xs font-semibold">
+                                {String.fromCharCode(65 + idx)}
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <MathText text={choice} />
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {current.type === 'numeric' && (
+                      <div className="mt-5">
+                        <input
+                          type="text"
+                          value={currentAns?.numericText ?? ''}
+                          onChange={(e) =>
                             setAnswers((prev) => ({
                               ...prev,
-                              [current.id]: { choiceIdx: idx },
+                              [current.id]: { numericText: e.target.value },
                             }))
                           }
-                          className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-all ${
-                            selected
-                              ? 'border-accent-math bg-accent-math/10 text-ink ring-1 ring-accent-math/30'
-                              : 'border-border bg-surface text-ink hover:bg-subtle/60'
-                          }`}
+                          placeholder="Saisir ta réponse numérique…"
+                          className="w-full max-w-md rounded-xl border border-border bg-canvas px-4 py-2.5 text-sm text-ink focus:border-accent-math focus:outline-none"
+                        />
+                      </div>
+                    )}
+
+                    <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
+                      <button
+                        type="button"
+                        disabled={currentQIdx === 0}
+                        onClick={() => setCurrentQIdx((i) => Math.max(0, i - 1))}
+                        className="rounded-xl border border-border bg-surface px-4 py-2 text-xs font-medium text-ink-secondary hover:bg-subtle disabled:opacity-40"
+                      >
+                        ← Précédente
+                      </button>
+                      {currentQIdx + 1 < examQuestions.length ? (
+                        <button
+                          type="button"
+                          onClick={() => setCurrentQIdx((i) => i + 1)}
+                          className="rounded-xl bg-ink px-4 py-2 text-xs font-medium text-canvas"
                         >
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-current/25 text-xs font-semibold">
-                            {String.fromCharCode(65 + idx)}
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <MathText text={choice} />
-                          </span>
+                          Suivante →
                         </button>
-                      );
-                    })}
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => finishExam(false)}
+                          className="rounded-xl bg-ink px-4 py-2 text-xs font-medium text-canvas"
+                        >
+                          Terminer & noter /20 →
+                        </button>
+                      )}
+                    </div>
                   </div>
-                )}
-
-                {current.type === 'numeric' && (
-                  <div className="mt-5">
-                    <input
-                      type="text"
-                      value={currentAns?.numericText ?? ''}
-                      onChange={(e) =>
-                        setAnswers((prev) => ({
-                          ...prev,
-                          [current.id]: { numericText: e.target.value },
-                        }))
-                      }
-                      placeholder="Saisir ta réponse numérique…"
-                      className="w-full max-w-md rounded-xl border border-border bg-canvas px-4 py-2.5 text-sm text-ink focus:border-accent-math focus:outline-none"
-                    />
-                  </div>
-                )}
-
-                <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
-                  <button
-                    type="button"
-                    disabled={currentIdx === 0}
-                    onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-                    className="rounded-xl border border-border bg-surface px-4 py-2 text-xs font-medium text-ink-secondary hover:bg-subtle disabled:opacity-40"
-                  >
-                    ← Précédente
-                  </button>
-                  {currentIdx + 1 < examQuestions.length ? (
-                    <button
-                      type="button"
-                      onClick={() => setCurrentIdx((i) => i + 1)}
-                      className="rounded-xl bg-ink px-4 py-2 text-xs font-medium text-canvas"
-                    >
-                      Suivante →
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => finishExam(false)}
-                      className="rounded-xl bg-ink px-4 py-2 text-xs font-medium text-canvas"
-                    >
-                      Rendre la copie →
-                    </button>
-                  )}
-                </div>
-              </div>
-            );
-          })()}
+                );
+              })()}
+            </div>
+          )}
         </div>
       )}
 
@@ -572,7 +866,7 @@ export function ControleClient({ pools }: ControleClientProps) {
               {lastRecord.score20} <span className="text-xl text-ink-muted">/ 20</span>
             </p>
             <p className="mt-1 text-sm text-ink-secondary">
-              {lastRecord.correctCount} / {lastRecord.totalCount} bonnes réponses · Durée :{' '}
+              {lastRecord.correctCount} / {lastRecord.totalCount} points · Durée :{' '}
               {formatClock(lastRecord.durationSec)}
             </p>
             <div className="mt-6 flex justify-center gap-3">
@@ -587,39 +881,77 @@ export function ControleClient({ pools }: ControleClientProps) {
             </div>
           </div>
 
-          {/* Correction list */}
-          <div className="space-y-3">
-            <h2 className="text-sm font-semibold text-ink">Correction détaillée</h2>
-            {examQuestions.map((item, idx) => {
-              const ok = Boolean(evalMap[item.question.id]);
-              return (
-                <div
-                  key={item.question.id}
-                  className={`rounded-xl border p-4 ${
-                    ok
-                      ? 'border-emerald-500/30 bg-emerald-500/5'
-                      : 'border-rose-500/30 bg-rose-500/5'
-                  }`}
-                >
-                  <div className="flex items-start gap-2.5">
-                    {ok ? (
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                    ) : (
-                      <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
-                    )}
-                    <div className="min-w-0 flex-1 text-sm">
-                      <p className="font-medium text-ink">
-                        Q{idx + 1}. <MathText text={item.question.prompt} />
-                      </p>
-                      <p className="mt-1.5 text-xs text-ink-secondary">
-                        <MathText text={item.question.explanation} />
-                      </p>
+          {examExercises.length > 0 && (
+            <div className="space-y-3">
+              <h2 className="text-sm font-semibold text-ink">Bilan des exercices écrits</h2>
+              {examExercises.map((exItem) => {
+                const stMap = partStatuses[exItem.exercise.id] ?? {};
+                return (
+                  <div
+                    key={exItem.exercise.id}
+                    className="rounded-xl border border-border bg-surface p-4 text-xs"
+                  >
+                    <p className="font-semibold text-ink">{exItem.exercise.title}</p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {exItem.exercise.parts.map((p, idx) => {
+                        const st = stMap[p.id];
+                        return (
+                          <span
+                            key={p.id}
+                            className={`rounded-md border px-2 py-0.5 ${
+                              st === 'ok'
+                                ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                                : st === 'partial'
+                                  ? 'border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300'
+                                  : 'border-border bg-subtle text-ink-muted'
+                            }`}
+                          >
+                            Q{idx + 1} :{' '}
+                            {st === 'ok' ? 'Réussi' : st === 'partial' ? 'Partiel' : 'À revoir'}
+                          </span>
+                        );
+                      })}
                     </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          )}
+
+          {examQuestions.length > 0 && (
+            <div className="space-y-3">
+              <h2 className="text-sm font-semibold text-ink">Correction détaillée QCM</h2>
+              {examQuestions.map((item, idx) => {
+                const ok = Boolean(evalMap[item.question.id]);
+                return (
+                  <div
+                    key={item.question.id}
+                    className={`rounded-xl border p-4 ${
+                      ok
+                        ? 'border-emerald-500/30 bg-emerald-500/5'
+                        : 'border-rose-500/30 bg-rose-500/5'
+                    }`}
+                  >
+                    <div className="flex items-start gap-2.5">
+                      {ok ? (
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      ) : (
+                        <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
+                      )}
+                      <div className="min-w-0 flex-1 text-sm">
+                        <p className="font-medium text-ink">
+                          Q{idx + 1}. <MathText text={item.question.prompt} />
+                        </p>
+                        <p className="mt-1.5 text-xs text-ink-secondary">
+                          <MathText text={item.question.explanation} />
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
     </div>

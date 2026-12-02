@@ -124,6 +124,101 @@
           "expectedDisplay": "$c_A = 3{,}6 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$"
         }
       ]
+    },
+    {
+      "id": "mca-ex-3",
+      "title": "Sujet complet type DS/Bac — Titrage complet d'un produit ménager ammoniacal (à l'écrit)",
+      "notion": "Problème complet de titrage",
+      "difficulty": "bac",
+      "estimatedMinutes": 35,
+      "isAnnale": false,
+      "reflexeCle": "Enchaînement complet de titrage au Bac : 1) équation support + qualités ; 2) protocole & dilution ; 3) relation à l'équivalence $c_B V_B = c_A V_E$ ; 4) incertitude / facteur de dilution ; 5) choix de l'indicateur coloré.",
+      "context": "On souhaite vérifier la concentration en ammoniac $\\mathrm{NH_3}$ d'un nettoyant ménager commercial ($S_0$). On dilue $20$ fois $S_0$ pour obtenir une solution $S_1$. On prélève $V_1 = 20{,}0\\ \\mathrm{mL}$ de $S_1$ que l'on titre par de l'acide chlorhydrique ($\\mathrm{H_3O^+ + Cl^-}$) de concentration $c_A = 5{,}00 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$.\nLe suivi pH-métrique donne un volume équivalent $V_E = 18{,}0\\ \\mathrm{mL}$ et $\\mathrm{pH}_E = 5{,}4$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Équation support du titrage",
+          "prompt": "Écrire sur feuille l'équation de la réaction support du titrage entre $\\mathrm{NH_3}$ et $\\mathrm{H_3O^+}$ et rappeler les 3 propriétés qu'elle doit vérifier.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Couples : $\\mathrm{NH_4^+}/\\mathrm{NH_3}$ et $\\mathrm{H_3O^+}/\\mathrm{H_2O}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Équation et qualités",
+              "content": "$\\mathrm{NH_3}_{(aq)} + \\mathrm{H_3O^+}_{(aq)} \\longrightarrow \\mathrm{NH_4^+}_{(aq)} + \\mathrm{H_2O}_{(l)}$. Elle doit être **rapide, totale et unique**."
+            }
+          ],
+          "expectedDisplay": "$\\mathrm{NH_3} + \\mathrm{H_3O^+} \\to \\mathrm{NH_4^+} + \\mathrm{H_2O}$ (rapide, totale, unique)."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Concentration $c_1$ de la solution diluée",
+          "prompt": "Calculer la concentration $c_1$ en ammoniac de la solution diluée $S_1$ en $\\mathrm{mol\\cdot L^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.045",
+          "expectedNumeric": 0.045,
+          "tolerance": 0.001,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Stœchiométrie $1:1$ : $c_1 V_1 = c_A V_E \\implies c_1 = \\dfrac{5{,}00\\times 10^{-2} \\times 18{,}0}{20{,}0}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Relation à l'équivalence",
+              "content": "$c_1 = \\dfrac{5{,}00 \\times 10^{-2} \\times 18{,}0}{20{,}0} = 4{,}50 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$c_1 = 4{,}50 \\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Concentration $c_0$ du produit commercial",
+          "prompt": "En déduire la concentration $c_0$ en ammoniac du nettoyant commercial $S_0$ en $\\mathrm{mol\\cdot L^{-1}}$.",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0.9",
+          "expectedNumeric": 0.9,
+          "tolerance": 0.02,
+          "unit": "mol/L",
+          "keyboardPreset": "physique",
+          "hints": [
+            "Multiplie $c_1$ par le facteur de dilution $F = 20$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Facteur de dilution",
+              "content": "$c_0 = 20 \\times 4{,}50 \\times 10^{-2} = 0{,}900\\ \\mathrm{mol\\cdot L^{-1}}$."
+            }
+          ],
+          "expectedDisplay": "$c_0 = 0{,}900\\ \\mathrm{mol\\cdot L^{-1}}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Choix de l'indicateur coloré",
+          "prompt": "Sachant que $\\mathrm{pH}_E = 5{,}4$, quel indicateur coloré permettrait un titrage colorimétrique ?",
+          "inputMode": "mcq",
+          "choices": [
+            "Phénolphtaléine (zone de virage $8{,}2\\text{–}10{,}0$)",
+            "Rouge de méthyle (zone de virage $4{,}2\\text{–}6{,}2$)",
+            "Hélianthine (zone de virage $3{,}1\\text{–}4{,}4$)",
+            "Bleu de bromothymol (zone de virage $6{,}0\\text{–}7{,}6$)"
+          ],
+          "correctIndex": 1,
+          "hints": [
+            "La zone de virage doit contenir $\\mathrm{pH}_E = 5{,}4$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Encadrement de $\\mathrm{pH}_E$",
+              "content": "$4{,}2 < 5{,}4 < 6{,}2$, donc seul le **rouge de méthyle** convient."
+            }
+          ],
+          "expectedDisplay": "Rouge de méthyle ($4{,}2\\text{–}6{,}2$)."
+        }
+      ]
     }
   ]
 }

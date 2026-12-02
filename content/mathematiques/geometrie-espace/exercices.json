@@ -172,6 +172,98 @@
           "expectedDisplay": "$I(3 ; 0 ; 7)$, donc $x_I = 3$."
         }
       ]
+    },
+    {
+      "id": "geo-ex-4",
+      "title": "Sujet complet type DS/Bac — Cube, orthogonalité, plan et volume d'un tétraèdre (à l'écrit)",
+      "notion": "Problème complet dans l'espace",
+      "difficulty": "bac",
+      "estimatedMinutes": 35,
+      "isAnnale": false,
+      "reflexeCle": "Dans un cube $ABCDEFGH$ d'arête $1$, choisir le repère orthonormé $(A; \\overrightarrow{AB}, \\overrightarrow{AD}, \\overrightarrow{AE})$. Toutes les questions (orthogonalité, équation de plan, intersection, volume) deviennent alors des calculs analytiques simples !",
+      "context": "On considère un cube $ABCDEFGH$ d'arête $1$ muni du repère orthonormé $(A ; \\overrightarrow{AB}, \\overrightarrow{AD}, \\overrightarrow{AE})$.\nOn rappelle les coordonnées : $A(0;0;0)$, $B(1;0;0)$, $D(0;1;0)$, $E(0;0;1)$, $C(1;1;0)$, $F(1;0;1)$, $G(1;1;1)$, $H(0;1;1)$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Orthogonalité droite / plan",
+          "prompt": "Démontrer sur feuille que la droite $(AG)$ est orthogonale au plan $(BDE)$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Calcule les coordonnées de $\\overrightarrow{AG}(1;1;1)$, $\\overrightarrow{BD}(-1;1;0)$ et $\\overrightarrow{BE}(-1;0;1)$.",
+            "Montre que $\\overrightarrow{AG}\\cdot\\overrightarrow{BD} = 0$ et $\\overrightarrow{AG}\\cdot\\overrightarrow{BE} = 0$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Produits scalaires",
+              "content": "$\\overrightarrow{BD}(-1;1;0)$ et $\\overrightarrow{BE}(-1;0;1)$ ne sont pas colinéaires (ils dirigent $(BDE)$). $\\overrightarrow{AG}\\cdot\\overrightarrow{BD} = -1+1+0 = 0$ et $\\overrightarrow{AG}\\cdot\\overrightarrow{BE} = -1+0+1 = 0$, donc $(AG) \\perp (BDE)$."
+            }
+          ],
+          "expectedDisplay": "$\\overrightarrow{AG}$ est normal au plan $(BDE)$."
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Équation cartésienne de $(BDE)$",
+          "prompt": "Le plan $(BDE)$ a pour équation cartésienne $x + y + z + d = 0$. Que vaut $d$ ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "-1",
+          "expectedNumeric": -1,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Utilise le fait que $B(1;0;0) \\in (BDE)$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $d$",
+              "content": "$B(1;0;0) \\in (BDE) \\iff 1 + 0 + 0 + d = 0 \\iff d = -1$, soit $(BDE) : x + y + z - 1 = 0$."
+            }
+          ],
+          "expectedDisplay": "$d = -1$ ($x + y + z - 1 = 0$)."
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Projeté orthogonal $K$ de $A$ sur $(BDE)$",
+          "prompt": "Déterminer sur feuille la représentation paramétrique de $(AG)$, puis en déduire le paramètre $t_K$ de l'intersection $K$ de $(AG)$ et $(BDE)$.",
+          "inputMode": "mathlive",
+          "evalMode": "exact-fraction",
+          "expectedLatex": "\\frac{1}{3}",
+          "expectedNumeric": 0.333333,
+          "tolerance": 0.005,
+          "keyboardPreset": "maths",
+          "hints": [
+            "$(AG)$ passe par $A(0;0;0)$ et a pour vecteur directeur $\\overrightarrow{AG}(1;1;1)$, donc $x=t, y=t, z=t$.",
+            "Substitue dans $x + y + z - 1 = 0$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Paramétrage et intersection",
+              "content": "$(AG) : x = t, y = t, z = t$. Dans $(BDE)$ : $t + t + t - 1 = 0 \\iff t_K = \\dfrac{1}{3}$, donc $K\\left(\\frac{1}{3};\\frac{1}{3};\\frac{1}{3}\\right)$."
+            }
+          ],
+          "expectedDisplay": "$t_K = \\dfrac{1}{3}$, soit $K\\left(\\frac{1}{3};\\frac{1}{3};\\frac{1}{3}\\right)$."
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Volume du tétraèdre $ABDE$",
+          "prompt": "En utilisant les trois arêtes orthogonales issues de $A$ ($AB = AD = AE = 1$), calculer le volume $V$ du tétraèdre $ABDE$ (fraction exacte).",
+          "inputMode": "mathlive",
+          "evalMode": "exact-fraction",
+          "expectedLatex": "\\frac{1}{6}",
+          "expectedNumeric": 0.166667,
+          "tolerance": 0.005,
+          "keyboardPreset": "maths",
+          "hints": [
+            "Prends comme base le triangle rectangle $ABD$ d'aire $\\frac{1}{2} \\times 1 \\times 1 = \\frac{1}{2}$ et comme hauteur $AE = 1$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul du volume",
+              "content": "$V = \\dfrac{1}{3} \\times \\mathcal{A}(ABD) \\times AE = \\dfrac{1}{3} \\times \\dfrac{1}{2} \\times 1 = \\dfrac{1}{6}$."
+            }
+          ],
+          "expectedDisplay": "$V = \\dfrac{1}{6}$"
+        }
+      ]
     }
   ]
 }

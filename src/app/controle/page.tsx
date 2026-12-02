@@ -1,9 +1,12 @@
 import React from 'react';
 
 import { ControleClient } from '@/components/controle/ControleClient';
-import { getAllQuizPoolsForControle } from '@/lib/content';
+import { getAllExercisePoolsForControle, getAllQuizPoolsForControle } from '@/lib/content';
 
 export default async function ControlePage() {
-  const pools = await getAllQuizPoolsForControle();
-  return <ControleClient pools={pools} />;
+  const [quizPools, exercisePools] = await Promise.all([
+    getAllQuizPoolsForControle(),
+    getAllExercisePoolsForControle(),
+  ]);
+  return <ControleClient quizPools={quizPools} exercisePools={exercisePools} />;
 }

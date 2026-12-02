@@ -189,6 +189,7 @@ export function ChapterShell({ data }: ChapterShellProps) {
             subject={summary.subject}
             chapterSlug={summary.chapterSlug}
             exercices={exercices}
+            formulasHtml={data.formulasHtml}
           />
         )}
       </div>

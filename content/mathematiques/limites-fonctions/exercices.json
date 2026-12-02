@@ -178,6 +178,100 @@
           "expectedDisplay": "$4$ (asymptote horizontale $y = 4$ en $+\\infty$)."
         }
       ]
+    },
+    {
+      "id": "lim-ex-4",
+      "title": "Sujet complet type DS/Bac — Étude de fonction avec exponentielle, limites et TVI (à l'écrit)",
+      "notion": "Étude complète de fonction",
+      "difficulty": "bac",
+      "estimatedMinutes": 35,
+      "isAnnale": false,
+      "reflexeCle": "Enchaînement classique d'analyse au Bac : 1) limites aux bornes (croissance comparée en $+\\infty$) ; 2) asymptote éventuelle ; 3) dérivée $f'(x)$ factorisée par $\\mathrm{e}^{-x} > 0$ ; 4) tableau de variations ; 5) théorème des valeurs intermédiaires.",
+      "context": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x) = (x + 2)\\mathrm{e}^{-x}$. On note $\\mathcal{C}_f$ sa courbe représentative.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Limite en $-\\infty$",
+          "prompt": "Déterminer sur feuille $\\lim_{x \\to -\\infty} f(x)$ (justifier sans forme indéterminée).",
+          "inputMode": "self-eval",
+          "hints": [
+            "$\\lim_{x\\to -\\infty} (x+2) = -\\infty$ et $\\lim_{x\\to -\\infty} \\mathrm{e}^{-x} = +\\infty$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Produit de limites",
+              "content": "Quand $x \\to -\\infty$, $-x \\to +\\infty$ donc $\\mathrm{e}^{-x} \\to +\\infty$. Comme $x+2 \\to -\\infty$, par produit $\\lim_{x\\to -\\infty} f(x) = -\\infty$."
+            }
+          ],
+          "expectedDisplay": "$\\lim_{x \\to -\\infty} f(x) = -\\infty$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Limite en $+\\infty$ et asymptote",
+          "prompt": "Déterminer $\\lim_{x \\to +\\infty} f(x)$ en développant $(x+2)\\mathrm{e}^{-x} = \\dfrac{x}{\\mathrm{e}^x} + \\dfrac{2}{\\mathrm{e}^x}$. Quelle asymptote en déduit-on ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "0",
+          "expectedNumeric": 0,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Par croissance comparée, $\\lim_{x\\to +\\infty} \\frac{x}{\\mathrm{e}^x} = 0$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Croissance comparée",
+              "content": "$\\lim_{x\\to +\\infty} \\frac{x}{\\mathrm{e}^x} = 0$ et $\\lim_{x\\to +\\infty} \\frac{2}{\\mathrm{e}^x} = 0$, donc $\\lim_{x\\to +\\infty} f(x) = 0$. La droite $y = 0$ est asymptote horizontale à $\\mathcal{C}_f$ en $+\\infty$."
+            }
+          ],
+          "expectedDisplay": "$0$ (asymptote horizontale $y = 0$ en $+\\infty$)."
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Dérivée et extremum",
+          "prompt": "Calculer $f'(x)$ sur feuille sous la forme $(-x - 1)\\mathrm{e}^{-x}$, puis déterminer la valeur exacte du maximum de $f$ sur $\\mathbb{R}$ (atteint en $x = -1$).",
+          "inputMode": "mathlive",
+          "evalMode": "symbolic",
+          "expectedLatex": "e",
+          "expectedNumeric": 2.71828,
+          "tolerance": 0.01,
+          "keyboardPreset": "maths",
+          "hints": [
+            "Dérivée d'un produit $(uv)' = u'v + uv'$ : $f'(x) = 1\\cdot\\mathrm{e}^{-x} + (x+2)(-\\mathrm{e}^{-x}) = (-x-1)\\mathrm{e}^{-x}$.",
+            "$f'(-1) = 0$, $f$ est croissante sur $]-\\infty;-1]$ et décroissante sur $[-1;+\\infty[$, donc le maximum vaut $f(-1) = 1\\cdot\\mathrm{e}^1 = \\mathrm{e}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $f'(x)$",
+              "content": "$f'(x) = \\mathrm{e}^{-x} - (x+2)\\mathrm{e}^{-x} = (-x-1)\\mathrm{e}^{-x}$. Comme $\\mathrm{e}^{-x} > 0$, $f'(x)$ est du signe de $-x-1$."
+            },
+            {
+              "title": "Maximum",
+              "content": "$f$ atteint son maximum en $x = -1$, et $f(-1) = (-1+2)\\mathrm{e}^{1} = \\mathrm{e} \\approx 2{,}72$."
+            }
+          ],
+          "expectedDisplay": "$f(-1) = \\mathrm{e} \\approx 2{,}72$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Nombre de solutions de $f(x) = 1$",
+          "prompt": "À l'aide du tableau de variations et du théorème des valeurs intermédiaires, combien de solutions l'équation $f(x) = 1$ admet-elle sur $\\mathbb{R}$ ?",
+          "inputMode": "mathlive",
+          "evalMode": "numeric",
+          "expectedLatex": "2",
+          "expectedNumeric": 2,
+          "keyboardPreset": "numeric",
+          "hints": [
+            "Regarde les deux intervalles de monotonie : $]-\\infty ; -1]$ (de $-\\infty$ à $\\mathrm{e} > 1$) et $[-1 ; +\\infty[$ (de $\\mathrm{e} > 1$ à $0 < 1$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Application du TVI sur chaque intervalle",
+              "content": "Sur $]-\\infty ; -1]$, $f$ est continue et strictement croissante de $-\\infty$ à $\\mathrm{e} > 1$ : $1$ solution. Sur $[-1 ; +\\infty[$, $f$ est continue et strictement décroissante de $\\mathrm{e} > 1$ à $0$ : $1$ solution. Total : **2 solutions**."
+            }
+          ],
+          "expectedDisplay": "$2$ solutions"
+        }
+      ]
     }
   ]
 }

@@ -334,6 +334,112 @@
           "expectedDisplay": "$\\ell = 6$"
         }
       ]
+    },
+    {
+      "id": "suites-ex-5",
+      "title": "Sujet complet type DS/Bac — Suite homographique, récurrence et suite auxiliaire (à l'écrit)",
+      "notion": "Problème complet sur les suites",
+      "difficulty": "bac",
+      "estimatedMinutes": 35,
+      "isAnnale": false,
+      "reflexeCle": "Problème classique de DS : 1) étudier $f(x)$ pour montrer $u_n \\in [a;b]$ par récurrence ; 2) étudier le sens de variation ; 3) montrer la convergence ; 4) utiliser la suite auxiliaire $v_n$ géométrique pour trouver la forme explicite et la limite.",
+      "context": "On considère la suite $(u_n)$ définie par $u_0 = 0$ et, pour tout entier naturel $n$, $u_{n+1} = \\dfrac{2u_n + 3}{u_n + 2}$.\nOn admet que pour tout $x \\in [0 ; 2]$, $f(x) = \\dfrac{2x + 3}{x + 2}$ est strictement croissante et vérifie $f([0 ; 2]) \\subset [0 ; 2]$.",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Question 1 — Calcul des premiers termes",
+          "prompt": "Calculer $u_1$ et $u_2$ sous forme de fractions irréductibles. Saisir la valeur exacte de $u_2$.",
+          "inputMode": "mathlive",
+          "evalMode": "exact-fraction",
+          "expectedLatex": "\\frac{12}{7}",
+          "expectedNumeric": 1.7142857,
+          "tolerance": 0.001,
+          "keyboardPreset": "maths",
+          "hints": [
+            "Calcule d'abord $u_1 = \\frac{2(0)+3}{0+2} = \\frac{3}{2}$.",
+            "Puis $u_2 = \\frac{2(3/2)+3}{3/2+2} = \\frac{6}{7/2}$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $u_1$",
+              "content": "$u_1 = \\dfrac{2 \\times 0 + 3}{0 + 2} = \\dfrac{3}{2}$."
+            },
+            {
+              "title": "Calcul de $u_2$",
+              "content": "$u_2 = \\dfrac{2 \\times \\frac{3}{2} + 3}{\\frac{3}{2} + 2} = \\dfrac{6}{\\frac{7}{2}} = \\dfrac{12}{7}$."
+            }
+          ],
+          "expectedDisplay": "$u_1 = \\dfrac{3}{2}$ et $u_2 = \\dfrac{12}{7}$"
+        },
+        {
+          "id": "p2",
+          "label": "Question 2 — Récurrence : bornes et monotonie",
+          "prompt": "Démontrer par récurrence sur feuille que pour tout $n \\in \\mathbb{N}$, $0 \\le u_n \\le u_{n+1} \\le 2$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Initialisation ($n=0$) : $0 \\le u_0 = 0 \\le u_1 = 1{,}5 \\le 2$.",
+            "Hérédité : comme $f$ est croissante sur $[0;2]$, applique $f$ à l'encadrement $0 \\le u_k \\le u_{k+1} \\le 2$, sachant que $f(0) = 1{,}5 \\ge 0$ et $f(2) = \\frac{7}{4} \\le 2$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Initialisation ($n=0$)",
+              "content": "$u_0 = 0$ et $u_1 = \\frac{3}{2} = 1{,}5$, donc $0 \\le u_0 \\le u_1 \\le 2$ est vraie."
+            },
+            {
+              "title": "Hérédité",
+              "content": "Supposons $0 \\le u_k \\le u_{k+1} \\le 2$. Comme $f$ est croissante sur $[0;2]$, on a $f(0) \\le f(u_k) \\le f(u_{k+1}) \\le f(2)$, soit $\\frac{3}{2} \\le u_{k+1} \\le u_{k+2} \\le \\frac{7}{4}$. Comme $0 \\le \\frac{3}{2}$ et $\\frac{7}{4} \\le 2$, on conclut $0 \\le u_{k+1} \\le u_{k+2} \\le 2$."
+            }
+          ],
+          "expectedDisplay": "Pour tout $n \\in \\mathbb{N}$, $0 \\le u_n \\le u_{n+1} \\le 2$."
+        },
+        {
+          "id": "p3",
+          "label": "Question 3 — Convergence et valeur de la limite",
+          "prompt": "Justifier que $(u_n)$ converge vers un réel $\\ell \\in [0;2]$, puis résoudre $f(\\ell) = \\ell$ sur $[0;2]$ pour trouver $\\ell$.",
+          "inputMode": "mathlive",
+          "evalMode": "symbolic",
+          "expectedLatex": "\\sqrt{3}",
+          "expectedNumeric": 1.73205,
+          "tolerance": 0.005,
+          "keyboardPreset": "maths",
+          "hints": [
+            "$(u_n)$ est croissante et majorée par $2$, donc elle converge vers $\\ell \\in [0;2]$.",
+            "Résous $\\dfrac{2\\ell + 3}{\\ell + 2} = \\ell \\iff \\ell^2 + 2\\ell = 2\\ell + 3 \\iff \\ell^2 = 3$."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Théorème de convergence monotone",
+              "content": "$(u_n)$ est croissante et majorée par $2$, donc elle converge vers $\\ell \\in [0 ; 2]$."
+            },
+            {
+              "title": "Équation du point fixe",
+              "content": "Par continuité de $f$, $\\ell = \\dfrac{2\\ell + 3}{\\ell + 2} \\iff \\ell^2 = 3$. Comme $\\ell \\ge 0$, $\\ell = \\sqrt{3}$."
+            }
+          ],
+          "expectedDisplay": "$\\ell = \\sqrt{3}$"
+        },
+        {
+          "id": "p4",
+          "label": "Question 4 — Suite auxiliaire géométrique",
+          "prompt": "On pose $v_n = \\dfrac{u_n - \\sqrt{3}}{u_n + \\sqrt{3}}$. Démontrer sur feuille que $(v_n)$ est géométrique de raison $q = \\dfrac{2 - \\sqrt{3}}{2 + \\sqrt{3}}$ et exprimer $v_n$ en fonction de $n$.",
+          "inputMode": "self-eval",
+          "hints": [
+            "Remplace $u_{n+1}$ par $\\dfrac{2u_n + 3}{u_n + 2}$ au numérateur et au dénominateur de $v_{n+1}$.",
+            "Multiplie haut et bas par $(u_n + 2)$, puis regroupe les termes en $u_n$ et les constantes (en utilisant $3 = (\\sqrt{3})^2$)."
+          ],
+          "solutionSteps": [
+            {
+              "title": "Calcul de $v_{n+1}$",
+              "content": "$v_{n+1} = \\dfrac{(2u_n+3) - \\sqrt{3}(u_n+2)}{(2u_n+3) + \\sqrt{3}(u_n+2)} = \\dfrac{(2-\\sqrt{3})u_n + (3-2\\sqrt{3})}{(2+\\sqrt{3})u_n + (3+2\\sqrt{3})} = \\dfrac{(2-\\sqrt{3})(u_n - \\sqrt{3})}{(2+\\sqrt{3})(u_n + \\sqrt{3})} = \\dfrac{2-\\sqrt{3}}{2+\\sqrt{3}} v_n$."
+            },
+            {
+              "title": "Forme explicite",
+              "content": "Avec $v_0 = -1$, on obtient $v_n = -\\left(\\dfrac{2-\\sqrt{3}}{2+\\sqrt{3}}\\right)^n$."
+            }
+          ],
+          "expectedDisplay": "$v_n = -\\left(\\dfrac{2-\\sqrt{3}}{2+\\sqrt{3}}\\right)^n$"
+        }
+      ]
     }
   ]
 }

@@ -228,6 +228,7 @@ export interface ChapterData {
   quiz: QuizFile;
   flashcards: FlashcardsFile;
   exercices: ExercicesFile;
+  formulasHtml?: string;
 }
 
 export type SearchItemKind =

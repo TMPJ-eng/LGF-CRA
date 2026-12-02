@@ -56,3 +56,8 @@ $$\vec{F}_e = q\vec{E} \qquad ; \qquad E = \dfrac{|U|}{d} \qquad ; \qquad \vec{a
 :::attention[Poids négligeable devant la force électrique]
 Pour un électron ou un proton dans un condensateur, le rapport $F_e / P$ dépasse généralement $10^{10}$ : on néglige systématiquement le poids devant la force électrostatique $\vec{F}_e$ (après l'avoir justifié ou si l'énoncé le précise).
 :::
+
+:::formule[Approche énergétique (énergie mécanique et théorème de l'énergie cinétique)]{usage="Calculer rapidement la vitesse finale d'un projectile ou d'une particule chargée accélérée sous une tension $U$" units="$E_c, E_{pp}, E_m$ en $\mathrm{J}$ ; $m$ en $\mathrm{kg}$ ; $v$ en $\mathrm{m\cdot s^{-1}}$ ; $q$ en $\mathrm{C}$ ; $U$ en $\mathrm{V}$" trap="Attention au signe de $q U_{AB}$ : pour un électron ($q = -e < 0$), il accélère vers les potentiels CROISSANTS ($U_{AB} = V_A - V_B < 0 \implies qU_{AB} > 0$)"}
+$$\text{Pesanteur (sans frottements) : } \dfrac{1}{2}m v_B^2 + m g z_B = \dfrac{1}{2}m v_A^2 + m g z_A$$
+$$\text{Champ électrique : } \Delta E_c = \dfrac{1}{2}m v_B^2 - \dfrac{1}{2}m v_A^2 = q \cdot U_{AB}$$
+:::
