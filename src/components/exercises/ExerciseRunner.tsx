@@ -60,7 +60,8 @@ interface ExercisePartCardProps {
   part: ExerciseQuestionPart;
   partIndex: number;
   subject: SubjectId;
-  forceRevealSolution: boolean;
+  solutionOpen: boolean;
+  onToggleSolution: () => void;
   isActiveStep?: boolean;
   onFocusStep?: () => void;
   partStatus?: PartSelfStatus;
@@ -73,7 +74,8 @@ function ExercisePartCard({
   part,
   partIndex,
   subject,
-  forceRevealSolution,
+  solutionOpen,
+  onToggleSolution,
   isActiveStep = false,
   onFocusStep,
   partStatus,
@@ -84,13 +86,6 @@ function ExercisePartCard({
   const [evalResult, setEvalResult] = useState<MathEvalResult | null>(null);
   const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
   const [hintsShown, setHintsShown] = useState(0);
-  const [solutionOpen, setSolutionOpen] = useState(false);
-
-  useEffect(() => {
-    if (forceRevealSolution) {
-      setSolutionOpen(true);
-    }
-  }, [forceRevealSolution]);
 
   const defaultPreset =
     part.keyboardPreset ?? (subject === 'physique-chimie' ? 'physique' : 'maths');
@@ -127,8 +122,6 @@ function ExercisePartCard({
     }
   };
 
-  const effectiveSolutionOpen = solutionOpen || forceRevealSolution;
-
   return (
     <div
       id={`${exercise.id}-${part.id}`}
@@ -145,7 +138,7 @@ function ExercisePartCard({
             {partIndex + 1}
           </span>
           <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-            {part.label}
+            <MathText text={part.label} />
           </span>
         </div>
 
@@ -295,14 +288,14 @@ function ExercisePartCard({
         <button
           type="button"
           data-testid={`correct-step-${part.id}`}
-          onClick={() => setSolutionOpen((v) => !v)}
+          onClick={onToggleSolution}
           className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
-            effectiveSolutionOpen
+            solutionOpen
               ? 'border-ink bg-ink text-canvas'
               : 'border-border bg-surface text-ink-secondary hover:bg-subtle hover:text-ink'
           }`}
         >
-          {effectiveSolutionOpen ? (
+          {solutionOpen ? (
             <>
               <ChevronUp className="h-3.5 w-3.5" />
               <span>Masquer la correction</span>
@@ -332,7 +325,7 @@ function ExercisePartCard({
       )}
 
       {/* Step-by-step solution + step self-eval */}
-      {effectiveSolutionOpen && (
+      {solutionOpen && (
         <div className="mt-3 space-y-3 rounded-xl border border-border bg-surface p-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
             Corrigé détaillé de l’étape
@@ -415,16 +408,33 @@ export function ExerciseRunner({
 }: ExerciseRunnerProps) {
   const [showFormulas, setShowFormulas] = useState(false);
   const [showReflexe, setShowReflexe] = useState(false);
-  const [revealAll, setRevealAll] = useState(false);
+  const [openSolutions, setOpenSolutions] = useState<Record<string, boolean>>({});
   const [activeStepIdx, setActiveStepIdx] = useState(0);
 
   // Reset per-exercise toggles when exercise changes
   useEffect(() => {
     setShowFormulas(false);
     setShowReflexe(false);
-    setRevealAll(false);
+    setOpenSolutions({});
     setActiveStepIdx(0);
   }, [exercise.id]);
+
+  const allRevealed =
+    exercise.parts.length > 0 && exercise.parts.every((p) => Boolean(openSolutions[p.id]));
+
+  const toggleAllSolutions = () => {
+    if (allRevealed) {
+      setOpenSolutions({});
+    } else {
+      const next: Record<string, boolean> = {};
+      for (const p of exercise.parts) next[p.id] = true;
+      setOpenSolutions(next);
+    }
+  };
+
+  const togglePartSolution = (partId: string) => {
+    setOpenSolutions((prev) => ({ ...prev, [partId]: !prev[partId] }));
+  };
 
   return (
     <div className="min-w-0 space-y-5 rounded-2xl border border-border bg-surface p-5 shadow-xs sm:p-7">
@@ -498,15 +508,15 @@ export function ExerciseRunner({
           <button
             type="button"
             data-testid="correct-all-btn"
-            onClick={() => setRevealAll((v) => !v)}
+            onClick={toggleAllSolutions}
             className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${
-              revealAll
+              allRevealed
                 ? 'border-ink bg-ink text-canvas'
                 : 'border-border bg-subtle/70 text-ink-secondary hover:bg-subtle hover:text-ink'
             }`}
           >
-            {revealAll ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-            <span>{revealAll ? 'Tout masquer' : 'Corriger tout l’exercice'}</span>
+            {allRevealed ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+            <span>{allRevealed ? 'Tout masquer' : 'Corriger tout l’exercice'}</span>
           </button>
         </div>
 
@@ -588,7 +598,8 @@ export function ExerciseRunner({
             part={part}
             partIndex={idx}
             subject={subject}
-            forceRevealSolution={revealAll}
+            solutionOpen={Boolean(openSolutions[part.id])}
+            onToggleSolution={() => togglePartSolution(part.id)}
             isActiveStep={activeStepIdx === idx}
             onFocusStep={() => setActiveStepIdx(idx)}
             partStatus={partStatuses[part.id]}
