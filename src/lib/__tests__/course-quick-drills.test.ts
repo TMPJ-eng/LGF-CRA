@@ -4,6 +4,7 @@ import { describe, it } from 'node:test';
 import katex from 'katex';
 
 import { getQuickDrillsForChapter } from '@/lib/course-quick-drills';
+import { getSimpleExplainersForChapter } from '@/lib/simple-explainers';
 import type { SubjectId } from '@/types/content';
 
 const INLINE_MATH_RE = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
@@ -59,6 +60,19 @@ describe('CourseQuickDrills (all 20 chapters)', () => {
         assertValidKatex(d.keyTakeaway, `${d.id}/keyTakeaway`);
         for (const c of d.choices) assertValidKatex(c, `${d.id}/choice`);
         for (const s of d.howToApply) assertValidKatex(s, `${d.id}/step`);
+      }
+    }
+  });
+
+  it('provides at least 2 simple explainers with valid KaTeX for every chapter', () => {
+    for (const [subject, slug] of ALL_CHAPTERS) {
+      const items = getSimpleExplainersForChapter(subject, slug);
+      assert.ok(items.length >= 2, `${subject}/${slug} should have >= 2 simple explainers (got ${items.length})`);
+      for (const it of items) {
+        assertValidKatex(it.formulaOrNotion, `${it.id}/title`);
+        assertValidKatex(it.inPlainFrench, `${it.id}/inPlainFrench`);
+        assertValidKatex(it.whenToUse, `${it.id}/whenToUse`);
+        assertValidKatex(it.realExample, `${it.id}/realExample`);
       }
     }
   });

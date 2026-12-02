@@ -1,9 +1,10 @@
 'use client';
 
-import { BookOpenCheck, CheckCircle2, FileText, List, Sparkles } from 'lucide-react';
+import { BookOpenCheck, CheckCircle2, FileText, HelpCircle, List, Sparkles } from 'lucide-react';
 import React, { useState } from 'react';
 
 import { CourseQuickDrills } from '@/components/chapter/CourseQuickDrills';
+import { CourseSimpleExplainer } from '@/components/chapter/CourseSimpleExplainer';
 import { CourseVisualExample } from '@/components/chapter/CourseVisualExample';
 import { useStorage } from '@/components/providers/StorageProvider';
 import { MathText } from '@/components/ui/MathText';
@@ -47,6 +48,15 @@ export function CourseTab({ subject, chapterSlug, course }: CourseTabProps) {
               <Sparkles className="h-3.5 w-3.5" />
               <span>{expressLabel}</span>
             </button>
+
+            <a
+              href="#comprendre-simplement"
+              onClick={() => setExpressMode(false)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-3 py-1.5 text-xs font-medium text-indigo-700 transition-colors hover:bg-indigo-500/20 dark:text-indigo-300"
+            >
+              <HelpCircle className="h-3.5 w-3.5" />
+              <span>Pas compris ?</span>
+            </a>
 
             {course.toc.length > 0 && (
               <button
@@ -126,6 +136,7 @@ export function CourseTab({ subject, chapterSlug, course }: CourseTabProps) {
             dangerouslySetInnerHTML={{ __html: course.html }}
           />
 
+          {!expressMode && <CourseSimpleExplainer subject={subject} chapterSlug={chapterSlug} />}
           {!expressMode && <CourseVisualExample chapterSlug={chapterSlug} />}
           {!expressMode && <CourseQuickDrills subject={subject} chapterSlug={chapterSlug} />}
 
