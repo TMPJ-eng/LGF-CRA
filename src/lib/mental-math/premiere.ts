@@ -82,6 +82,261 @@ export const PREMIERE_MENTAL_GENERATORS: MentalExerciseGenerator[] = [
       };
     },
   },
+  // =========================================================================
+  // VARIABLES ALÉATOIRES DE PREMIÈRE (4 générateurs 100 % de tête)
+  // =========================================================================
+  {
+    id: 'prem-va-loi-case-manquante',
+    subject: 'mathematiques',
+    chapterSlug: 'schema-bernoulli',
+    notion: 'Loi de probabilité : retrouver p (1re)',
+    level: 'premiere',
+    tags: ['proba-premiere', 'premiere'],
+    generate: (rng) => {
+      const useFraction = rng.next() < 0.45;
+      if (useFraction) {
+        const cases = [
+          { probs: ['\\dfrac{1}{4}', 'p', '\\dfrac{1}{2}'], num: 1, den: 4, sumStr: '\\dfrac{1}{4} + \\dfrac{1}{2} = \\dfrac{3}{4}' },
+          { probs: ['\\dfrac{1}{6}', '\\dfrac{1}{3}', 'p'], num: 1, den: 2, sumStr: '\\dfrac{1}{6} + \\dfrac{2}{6} = \\dfrac{3}{6} = \\dfrac{1}{2}' },
+          { probs: ['\\dfrac{1}{5}', '\\dfrac{2}{5}', 'p'], num: 2, den: 5, sumStr: '\\dfrac{1}{5} + \\dfrac{2}{5} = \\dfrac{3}{5}' },
+          { probs: ['\\dfrac{1}{8}', 'p', '\\dfrac{5}{8}'], num: 1, den: 4, sumStr: '\\dfrac{1}{8} + \\dfrac{5}{8} = \\dfrac{6}{8} = \\dfrac{3}{4}' },
+          { probs: ['\\dfrac{1}{3}', '\\dfrac{1}{6}', 'p', '\\dfrac{1}{6}'], num: 1, den: 3, sumStr: '\\dfrac{2}{6} + \\dfrac{1}{6} + \\dfrac{1}{6} = \\dfrac{4}{6} = \\dfrac{2}{3}' },
+        ];
+        const c = pick(rng, cases);
+        const values = c.probs.length === 4 ? ['-1', '0', '2', '5'] : ['0', '2', '5'];
+        const ansVal = c.num / c.den;
+        return {
+          generatorId: 'prem-va-loi-case-manquante',
+          subject: 'mathematiques',
+          chapterSlug: 'schema-bernoulli',
+          notion: 'Loi de probabilité : case manquante (1re)',
+          level: 'premiere',
+          inputKind: 'numeric',
+          prompt: `On donne la loi de probabilité d'une variable aléatoire $X$. Calculer de tête la probabilité manquante **$p$**.`,
+          visual: {
+            kind: 'law-table',
+            values,
+            probs: c.probs,
+          },
+          inputHint: 'Fraction (ex. 1/4) ou décimal',
+          evalOptions: {
+            mode: 'numeric',
+            expectedNumeric: ansVal,
+            expectedLatex: `\\frac{${c.num}}{${c.den}}`,
+            tolerance: 1e-4,
+          },
+          answerDisplay: `$p = ${formatFracLatex(c.num, c.den)}$`,
+          mentalTip: `La somme des probabilités d'une loi vaut toujours $1$ : on additionne les autres cases (${c.sumStr}), puis $p = 1 - \\text{somme} = ${formatFracLatex(c.num, c.den)}$.`,
+        };
+      }
+
+      const decCases = [
+        { p1: 0.2, p2: 0.35, p3: 0.15, missing: 0.3 },
+        { p1: 0.15, p2: 0.25, p3: 0.4, missing: 0.2 },
+        { p1: 0.3, p2: 0.1, p3: 0.25, missing: 0.35 },
+        { p1: 0.45, p2: 0.2, p3: 0.1, missing: 0.25 },
+        { p1: 0.12, p2: 0.38, p3: 0.3, missing: 0.2 },
+      ];
+      const d = pick(rng, decCases);
+      const pos = randInt(rng, 0, 3);
+      const known = [formatDecFr(d.p1), formatDecFr(d.p2), formatDecFr(d.p3)];
+      known.splice(pos, 0, 'p');
+      const sumKnown = Number((1 - d.missing).toFixed(2));
+      return {
+        generatorId: 'prem-va-loi-case-manquante',
+        subject: 'mathematiques',
+        chapterSlug: 'schema-bernoulli',
+        notion: 'Loi de probabilité : case manquante (1re)',
+        level: 'premiere',
+        inputKind: 'numeric',
+        prompt: `Le tableau ci-dessous définit la loi de probabilité d'une variable aléatoire $X$. Calculer de tête la probabilité manquante **$p$**.`,
+        visual: {
+          kind: 'law-table',
+          values: ['-2', '0', '3', '6'],
+          probs: known,
+        },
+        inputHint: 'Décimal attendu (ex. 0,25)',
+        evalOptions: { mode: 'numeric', expectedNumeric: d.missing, tolerance: 1e-4 },
+        answerDisplay: `$p = ${formatDecFr(d.missing)}$`,
+        mentalTip: `La somme des probabilités vaut toujours $1$ : les autres cases totalisent $${formatDecFr(d.p1)} + ${formatDecFr(d.p2)} + ${formatDecFr(d.p3)} = ${formatDecFr(sumKnown)}$, donc $p = 1 - ${formatDecFr(sumKnown)} = ${formatDecFr(d.missing)}$.`,
+      };
+    },
+  },
+  {
+    id: 'prem-va-esperance',
+    subject: 'mathematiques',
+    chapterSlug: 'schema-bernoulli',
+    notion: 'Espérance E(X) d’une variable aléatoire (1re)',
+    level: 'premiere',
+    tags: ['proba-premiere', 'premiere'],
+    generate: (rng) => {
+      const probTriples: Array<[number, number, number]> = [
+        [0.5, 0.3, 0.2],
+        [0.4, 0.4, 0.2],
+        [0.5, 0.25, 0.25],
+        [0.6, 0.2, 0.2],
+        [0.2, 0.5, 0.3],
+      ];
+      const [p1, p2, p3] = pick(rng, probTriples);
+      const x1 = pick(rng, [-4, -2, 0, 2]);
+      const x2 = pick(rng, [2, 4, 6]);
+      const x3 = pick(rng, [4, 8, 10]);
+      const t1 = Number((x1 * p1).toFixed(2));
+      const t2 = Number((x2 * p2).toFixed(2));
+      const t3 = Number((x3 * p3).toFixed(2));
+      const esp = Number((t1 + t2 + t3).toFixed(2));
+      return {
+        generatorId: 'prem-va-esperance',
+        subject: 'mathematiques',
+        chapterSlug: 'schema-bernoulli',
+        notion: 'Espérance E(X) = Σ x_i p_i (1re)',
+        level: 'premiere',
+        inputKind: 'numeric',
+        prompt: `Calculer de tête l'espérance **$E(X)$** de la variable aléatoire $X$ dont la loi est donnée ci-dessous.`,
+        visual: {
+          kind: 'law-table',
+          values: [String(x1), String(x2), String(x3)],
+          probs: [formatDecFr(p1), formatDecFr(p2), formatDecFr(p3)],
+        },
+        inputHint: 'Entier ou décimal exact (ex. 2,4)',
+        evalOptions: { mode: 'numeric', expectedNumeric: esp, tolerance: 1e-4 },
+        answerDisplay: `$E(X) = ${formatDecFr(esp)}$`,
+        mentalTip: `Multiplie chaque colonne puis additionne : $E(X) = (${x1})\\times ${formatDecFr(p1)} + ${x2}\\times ${formatDecFr(p2)} + ${x3}\\times ${formatDecFr(p3)} = ${formatDecFr(t1)} + ${formatDecFr(t2)} + ${formatDecFr(t3)} = ${formatDecFr(esp)}$.`,
+      };
+    },
+  },
+  {
+    id: 'prem-va-jeu-equitable',
+    subject: 'mathematiques',
+    chapterSlug: 'schema-bernoulli',
+    notion: 'Jeu équitable : E(X) = 0 (1re)',
+    level: 'premiere',
+    tags: ['proba-premiere', 'premiere'],
+    generate: (rng) => {
+      const findMissingGain = rng.next() < 0.55;
+      if (findMissingGain) {
+        // Retrouver le gain manquant g (entier propre) pour que E(X) = 0
+        const setups = [
+          { x1: -2, p1: 0.5, x2: 1, p2: 0.2, p3: 0.3, g: 0 }, // replaced below with exact integer g
+          { x1: -4, p1: 0.5, x2: 0, p2: 0.25, p3: 0.25, g: 8 },
+          { x1: -3, p1: 0.5, x2: 1, p2: 0.3, p3: 0.2, g: 6 },
+          { x1: -5, p1: 0.4, x2: 0, p2: 0.4, p3: 0.2, g: 10 },
+          { x1: -2, p1: 0.6, x2: 1, p2: 0.2, p3: 0.2, g: 5 },
+          { x1: -6, p1: 0.5, x2: 2, p2: 0.25, p3: 0.25, g: 10 },
+          { x1: -4, p1: 0.6, x2: 2, p2: 0.2, p3: 0.2, g: 10 },
+        ];
+        const s = pick(rng, setups.slice(1));
+        const knownPart = Number((s.x1 * s.p1 + s.x2 * s.p2).toFixed(2));
+        return {
+          generatorId: 'prem-va-jeu-equitable',
+          subject: 'mathematiques',
+          chapterSlug: 'schema-bernoulli',
+          notion: 'Jeu équitable : trouver le gain g (1re)',
+          level: 'premiere',
+          inputKind: 'numeric',
+          unit: '€',
+          prompt: `Un jeu a pour gain algébrique $X$ (en €). Quelle valeur doit prendre le gain manquant **$g$** pour que le jeu soit **équitable** ($E(X) = 0$) ?`,
+          visual: {
+            kind: 'law-table',
+            values: [String(s.x1), String(s.x2), 'g'],
+            probs: [formatDecFr(s.p1), formatDecFr(s.p2), formatDecFr(s.p3)],
+          },
+          inputHint: 'Entier en €',
+          evalOptions: { mode: 'numeric', expectedNumeric: s.g, tolerance: 0 },
+          answerDisplay: `$g = ${s.g}\\,\\text{€}$`,
+          mentalTip: `Un jeu est équitable $\\iff E(X) = 0$. Les deux premières colonnes donnent $${formatDecFr(knownPart)}$, donc $${formatDecFr(s.p3)}\\,g = ${formatDecFr(-knownPart)} \\implies g = \\dfrac{${formatDecFr(-knownPart)}}{${formatDecFr(s.p3)}} = ${s.g}\\,\\text{€}$.`,
+        };
+      }
+
+      // Variante QCM : le jeu est-il équitable ?
+      const isFair = rng.next() < 0.5;
+      const fairSetups = [
+        { vals: ['-2', '0', '4'], probs: [0.5, 0.25, 0.25], esp: 0 },
+        { vals: ['-3', '1', '6'], probs: [0.5, 0.3, 0.2], esp: 0 },
+        { vals: ['-4', '2', '6'], probs: [0.5, 0.25, 0.25], esp: 0 },
+      ];
+      const unfairSetups = [
+        { vals: ['-2', '0', '3'], probs: [0.5, 0.25, 0.25], esp: -0.25 },
+        { vals: ['-3', '2', '6'], probs: [0.5, 0.3, 0.2], esp: 0.3 },
+        { vals: ['-5', '1', '6'], probs: [0.5, 0.25, 0.25], esp: -0.75 },
+      ];
+      const chosen = isFair ? pick(rng, fairSetups) : pick(rng, unfairSetups);
+      return {
+        generatorId: 'prem-va-jeu-equitable',
+        subject: 'mathematiques',
+        chapterSlug: 'schema-bernoulli',
+        notion: 'Jeu équitable : E(X) = 0 ? (1re)',
+        level: 'premiere',
+        inputKind: 'mcq',
+        prompt: `Le gain algébrique $X$ (en €) d'un jeu suit la loi ci-dessous. Ce jeu est-il **équitable** ?`,
+        visual: {
+          kind: 'law-table',
+          values: chosen.vals,
+          probs: chosen.probs.map((p) => formatDecFr(p)),
+        },
+        choices: [
+          'Oui, le jeu est équitable ($E(X) = 0$)',
+          'Non, le jeu n’est pas équitable ($E(X) \\neq 0$)',
+        ],
+        correctIndex: isFair ? 0 : 1,
+        answerDisplay: isFair
+          ? 'Oui ($E(X) = 0$)'
+          : `Non ($E(X) = ${formatDecFr(chosen.esp)}\\,\\text{€} \\neq 0$)`,
+        mentalTip: `Calcule $E(X) = \\sum x_i p_i = ${formatDecFr(chosen.esp)}$. Un jeu est équitable si et seulement si $E(X) = 0$.`,
+      };
+    },
+  },
+  {
+    id: 'prem-va-variance-ecart-type',
+    subject: 'mathematiques',
+    chapterSlug: 'schema-bernoulli',
+    notion: 'Variance V(X) et écart-type σ(X) (1re)',
+    level: 'premiere',
+    tags: ['proba-premiere', 'premiere'],
+    generate: (rng) => {
+      // Lois calibrées : E(X) entier exact, V(X) carré parfait pour σ(X) faisable de tête !
+      const cases = [
+        // Symétriques autour de E(X) : (x - E)^2 est identique des deux côtés !
+        { vals: ['-2', '2'], probs: [0.5, 0.5], esp: 0, v: 4, sigma: 2 },
+        { vals: ['-3', '3'], probs: [0.5, 0.5], esp: 0, v: 9, sigma: 3 },
+        { vals: ['1', '5'], probs: [0.5, 0.5], esp: 3, v: 4, sigma: 2 },
+        { vals: ['2', '8'], probs: [0.5, 0.5], esp: 5, v: 9, sigma: 3 },
+        { vals: ['0', '8'], probs: [0.5, 0.5], esp: 4, v: 16, sigma: 4 },
+        // 3 valeurs symétriques : 0.25*(-d)^2 + 0.5*0 + 0.25*(+d)^2 = 0.5*d^2 -> choisir d=2 => V=2 ; ou p=0.5/0.5
+        // Pour 3 valeurs avec V carré parfait : p = (0.2, 0.6, 0.2) et d=5 => V = 0.4*25 = 10 ;
+        // p = (0.25, 0.5, 0.25) -> V = 0.5*d^2 ; avec p = (0.125, 0.75, 0.125) et d=4 => V = 0.25*16 = 4 (sigma=2) !
+        { vals: ['0', '2', '4'], probs: [0.25, 0.5, 0.25], esp: 2, v: 2, sigma: null },
+        { vals: ['-2', '0', '2'], probs: [0.25, 0.5, 0.25], esp: 0, v: 2, sigma: null },
+        { vals: ['0', '5', '10'], probs: [0.2, 0.6, 0.2], esp: 5, v: 10, sigma: null },
+      ];
+      const askSigma = rng.next() < 0.55;
+      const pool = askSigma ? cases.filter((c) => c.sigma !== null) : cases;
+      const c = pick(rng, pool);
+      const ans = askSigma ? c.sigma! : c.v;
+      return {
+        generatorId: 'prem-va-variance-ecart-type',
+        subject: 'mathematiques',
+        chapterSlug: 'schema-bernoulli',
+        notion: askSigma ? 'Écart-type σ(X) de tête (1re)' : 'Variance V(X) de tête (1re)',
+        level: 'premiere',
+        inputKind: 'numeric',
+        prompt: `La variable aléatoire $X$ suit la loi ci-dessous (on vérifie vite que $E(X) = ${c.esp}$). Calculer de tête ${askSigma ? "l'**écart-type $\\sigma(X)$**" : 'la **variance $V(X)$**'}.`,
+        visual: {
+          kind: 'law-table',
+          values: c.vals,
+          probs: c.probs.map((p) => formatDecFr(p)),
+        },
+        inputHint: 'Entier positif attendu',
+        evalOptions: { mode: 'numeric', expectedNumeric: ans, tolerance: 0 },
+        answerDisplay: askSigma
+          ? `$\\sigma(X) = \\sqrt{${c.v}} = ${c.sigma}$`
+          : `$V(X) = ${c.v}$`,
+        mentalTip: askSigma
+          ? `1) Écarts à $E(X) = ${c.esp}$ : chaque valeur est à distance $|x_i - ${c.esp}| = ${c.sigma}$, donc $(x_i - E(X))^2 = ${c.v}$. 2) Ainsi $V(X) = ${c.v}$ et $\\sigma(X) = \\sqrt{${c.v}} = ${c.sigma}$.`
+          : `Utilise $V(X) = \\sum p_i (x_i - E(X))^2$ autour de $E(X) = ${c.esp}$ : les écarts au carré pondérés donnent directement $V(X) = ${c.v}$.`,
+      };
+    },
+  },
   {
     id: 'prem-derivee-polynome',
     subject: 'mathematiques',

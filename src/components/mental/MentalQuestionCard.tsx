@@ -358,6 +358,66 @@ function ContingencyTableView({
   );
 }
 
+function LawTableView({
+  visual,
+}: {
+  visual: Extract<MentalVisual, { kind: 'law-table' }>;
+}) {
+  const isMissingCell = (raw: string) => {
+    const clean = raw.replace(/\$/g, '').trim();
+    return clean === '?' || clean === 'p' || clean === 'g';
+  };
+
+  return (
+    <div className="my-3 overflow-x-auto rounded-xl border border-border-subtle bg-surface p-3">
+      <table className="mx-auto w-full max-w-md border-collapse text-center text-sm">
+        <tbody>
+          <tr>
+            <th className="border border-border bg-subtle/80 px-3 py-2 font-semibold text-ink whitespace-nowrap">
+              <MathText text={`$${visual.valueHeader ?? 'x_i'}$`} />
+            </th>
+            {visual.values.map((val, idx) => {
+              const missing = isMissingCell(val);
+              return (
+                <td
+                  key={idx}
+                  className={`border border-border px-3 py-2 font-medium ${
+                    missing
+                      ? 'bg-amber-100 text-base font-extrabold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                      : 'text-ink'
+                  }`}
+                >
+                  <MathText text={`$${val}$`} />
+                </td>
+              );
+            })}
+          </tr>
+          <tr>
+            <th className="border border-border bg-subtle/50 px-3 py-2 font-semibold text-ink whitespace-nowrap">
+              <MathText text={`$${visual.probHeader ?? 'P(X = x_i)'}$`} />
+            </th>
+            {visual.probs.map((prob, idx) => {
+              const missing = isMissingCell(prob);
+              return (
+                <td
+                  key={idx}
+                  className={`border border-border px-3 py-2 font-medium ${
+                    missing
+                      ? 'bg-amber-100 text-base font-extrabold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                      : 'text-ink'
+                  }`}
+                >
+                  <MathText text={`$${prob}$`} />
+                </td>
+              );
+            })}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function MentalQuestionCard({
   question,
   chapterTitle,
@@ -547,6 +607,7 @@ export function MentalQuestionCard({
       {question.visual?.kind === 'contingency-table' && (
         <ContingencyTableView visual={question.visual} />
       )}
+      {question.visual?.kind === 'law-table' && <LawTableView visual={question.visual} />}
 
       {/* Mode 1 : QCM */}
       {question.inputKind === 'mcq' && question.choices && (

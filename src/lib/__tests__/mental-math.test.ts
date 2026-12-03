@@ -41,14 +41,25 @@ describe('Exos de tête — Mental Math Registry', () => {
     }
   });
 
-  it('provides all 13 Première probability mental-math generators (proba-13)', () => {
+  it('provides all 13 Première probability mental-math generators (proba-13) intact and includes the 4 VA Première generators in proba-premiere & premiere', () => {
     const proba13 = getGeneratorsForFilter({ kind: 'proba-13' });
     assert.equal(proba13.length, 13, `Expected exactly 13 proba-13 generators, got ${proba13.length}`);
-    const probaPremiere = getGeneratorsForFilter({ kind: 'proba-premiere' });
-    assert.ok(
-      probaPremiere.length >= 13,
-      `Expected >= 13 Première probability generators, got ${probaPremiere.length}`
-    );
+
+    const vaIds = [
+      'prem-va-loi-case-manquante',
+      'prem-va-esperance',
+      'prem-va-jeu-equitable',
+      'prem-va-variance-ecart-type',
+    ];
+    const proba13Ids = new Set(proba13.map((g) => g.id));
+    const probaPremIds = new Set(getGeneratorsForFilter({ kind: 'proba-premiere' }).map((g) => g.id));
+    const premIds = new Set(getGeneratorsForFilter({ kind: 'premiere' }).map((g) => g.id));
+
+    for (const id of vaIds) {
+      assert.equal(proba13Ids.has(id), false, `${id} must NOT be in proba-13`);
+      assert.equal(probaPremIds.has(id), true, `${id} must be in proba-premiere`);
+      assert.equal(premIds.has(id), true, `${id} must be in premiere`);
+    }
   });
 
   it('generates valid KaTeX and self-consistent answers across multiple seeds for every generator', () => {

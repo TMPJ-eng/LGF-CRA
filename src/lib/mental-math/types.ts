@@ -27,6 +27,13 @@ export type MentalVisual =
       rowTotals: [string, string];
       colTotals: [string, string];
       grandTotal: string;
+    }
+  | {
+      kind: 'law-table';
+      values: string[];
+      probs: string[];
+      valueHeader?: string;
+      probHeader?: string;
     };
 
 export interface MentalQuestion {
