@@ -11,6 +11,7 @@ import {
   Link2,
   Upload,
   Users,
+  Zap,
 } from 'lucide-react';
 import Link from 'next/link';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -157,6 +158,13 @@ export function HomeDashboard({ chapters }: HomeDashboardProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            href="/exos-de-tete/"
+            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
+          >
+            <Zap className="h-4 w-4" />
+            <span>Exos de tête</span>
+          </Link>
           <Link
             href="/annales/"
             className="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-medium text-canvas transition-opacity hover:opacity-90"

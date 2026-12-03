@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Zap } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 
@@ -127,6 +127,13 @@ export function SubjectChaptersView({ subject, chapters }: SubjectChaptersViewPr
                     className="rounded-lg border border-border bg-subtle/60 px-2.5 py-1 text-ink-secondary transition-colors hover:border-ink-muted hover:text-ink"
                   >
                     Cours
+                  </Link>
+                  <Link
+                    href={`/matiere/${ch.subject}/${ch.chapterSlug}/?tab=de-tete`}
+                    className="inline-flex items-center gap-1 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 font-semibold text-amber-800 transition-colors hover:bg-amber-500/20 dark:text-amber-300"
+                  >
+                    <Zap className="h-3 w-3" />
+                    De tête
                   </Link>
                   <Link
                     href={`/matiere/${ch.subject}/${ch.chapterSlug}/?tab=quiz`}

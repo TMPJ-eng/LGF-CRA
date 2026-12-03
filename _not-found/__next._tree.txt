@@ -2,4 +2,4 @@
 :HL["/LGF-CRA/_next/static/css/67b49289f55ac319.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"HkAGV5JtmWpb2l1HEuGsV","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"A9o8xJPSzX_CqxPJulXRh","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
