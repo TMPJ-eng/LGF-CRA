@@ -9,6 +9,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { MathText } from '@/components/ui/MathText';
@@ -166,6 +167,12 @@ function pickBestCourseHeading(
   question: MentalQuestion,
   toc?: Array<{ id: string; text: string }>
 ): { id: string; text: string } | null {
+  // 1. Ancre explicite sur la question (priorité absolue)
+  if (question.courseAnchor) {
+    const matched = toc?.find((h) => h.id === question.courseAnchor);
+    return matched ?? { id: question.courseAnchor, text: question.notion };
+  }
+
   if (!toc || toc.length === 0) return null;
 
   // Exclure la section finale "À connaître par cœur" pour viser le vrai passage explicatif
@@ -442,6 +449,7 @@ export function MentalQuestionCard({
   const [showTipBefore, setShowTipBefore] = useState(false);
   const [showQuickCourse, setShowQuickCourse] = useState(false);
 
+  const router = useRouter();
   const quickExplainer = useMemo(() => pickBestExplainer(question), [question]);
   const bestHeading = useMemo(
     () => pickBestCourseHeading(question, courseToc),
@@ -452,6 +460,15 @@ export function MentalQuestionCard({
     const base = `/matiere/${question.subject}/${question.chapterSlug}/?tab=cours`;
     return bestHeading ? `${base}#${bestHeading.id}` : base;
   }, [question.subject, question.chapterSlug, bestHeading]);
+
+  // Indice sans spoiler avant validation : ne révèle jamais le résultat numérique de la question
+  const spoilerFreeHint = useMemo(() => {
+    if (question.hintBefore) return question.hintBefore;
+    if (quickExplainer) {
+      return `**Rappel méthode :** ${quickExplainer.formulaOrNotion}. ${quickExplainer.whenToUse}`;
+    }
+    return `Identifie la formule clé liée à **${question.notion}** puis simplifie les valeurs de tête sans calculatrice.`;
+  }, [question.hintBefore, question.notion, quickExplainer]);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -529,7 +546,7 @@ export function MentalQuestionCard({
     [feedback.kind, question.inputKind, question.correctIndex, onOutcome]
   );
 
-  // Raccourcis clavier (Entrée après correction, 1-4 pour QCM)
+  // Raccourcis clavier (Entrée après correction, C pour ouvrir le cours en cas d'erreur, 1-4 pour QCM)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -543,6 +560,23 @@ export function MentalQuestionCard({
         return;
       }
 
+      if (
+        feedback.kind === 'wrong' &&
+        !isTyping &&
+        (e.key === 'c' || e.key === 'C') &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey
+      ) {
+        e.preventDefault();
+        if (onOpenCourse) {
+          onOpenCourse(bestHeading?.id);
+        } else {
+          router.push(courseHref);
+        }
+        return;
+      }
+
       if (feedback.kind === 'idle' && question.inputKind === 'mcq' && !isTyping) {
         const num = Number(e.key);
         if (num >= 1 && num <= (question.choices?.length ?? 0)) {
@@ -553,7 +587,17 @@ export function MentalQuestionCard({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [feedback.kind, question.inputKind, question.choices?.length, onNext, handleSelectMcq]);
+  }, [
+    feedback.kind,
+    question.inputKind,
+    question.choices?.length,
+    onNext,
+    handleSelectMcq,
+    onOpenCourse,
+    bestHeading?.id,
+    router,
+    courseHref,
+  ]);
 
   const subjectMeta = SUBJECTS[question.subject];
   const allTreeFilled = TREE_KEYS.every((k) => treeValues[k].trim().length > 0);
@@ -844,7 +888,7 @@ export function MentalQuestionCard({
 
       {showTipBefore && feedback.kind === 'idle' && (
         <div className="mt-2.5 overflow-x-auto rounded-xl border border-amber-200/80 bg-amber-50/70 p-3 text-xs leading-relaxed text-amber-950 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-100 sm:text-sm">
-          <MathText text={question.mentalTip} as="div" />
+          <MathText text={spoilerFreeHint} as="div" />
         </div>
       )}
 
@@ -906,9 +950,12 @@ export function MentalQuestionCard({
                   >
                     <BookOpen className="h-4 w-4 shrink-0" />
                     <span>
-                      Revoir le passage précis du cours
+                      Revoir cette notion dans le cours
                       {bestHeading ? ` (« ${bestHeading.text.replace(/\$[^$]*\$/g, '').trim().slice(0, 38)}… »)` : ''}
                     </span>
+                    <kbd className="hidden rounded border border-indigo-300/80 bg-surface px-1.5 py-0.5 font-mono text-[10px] font-bold text-indigo-700 dark:border-indigo-700 dark:text-indigo-300 sm:inline">
+                      C
+                    </kbd>
                     <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                   </button>
                 ) : (
@@ -918,9 +965,12 @@ export function MentalQuestionCard({
                   >
                     <BookOpen className="h-4 w-4 shrink-0" />
                     <span>
-                      Revoir le passage précis du cours
+                      Revoir cette notion dans le cours
                       {bestHeading ? ` (« ${bestHeading.text.replace(/\$[^$]*\$/g, '').trim().slice(0, 38)}… »)` : ''}
                     </span>
+                    <kbd className="hidden rounded border border-indigo-300/80 bg-surface px-1.5 py-0.5 font-mono text-[10px] font-bold text-indigo-700 dark:border-indigo-700 dark:text-indigo-300 sm:inline">
+                      C
+                    </kbd>
                     <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                   </Link>
                 )}

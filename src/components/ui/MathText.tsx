@@ -13,7 +13,10 @@ function escapeHtml(str: string): string {
 
 function renderInlineFormatting(text: string): string {
   let out = escapeHtml(text);
-  out = out.replace(/`([^`]+)`/g, '<code class="rounded bg-subtle px-1 py-0.5 font-mono text-[0.875em]">$1</code>');
+  out = out.replace(
+    /`([^`]+)`/g,
+    '<code class="rounded bg-subtle px-1 py-0.5 font-mono text-[0.875em]">$1</code>'
+  );
   out = out.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-ink">$1</strong>');
   out = out.replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
   return out;
@@ -22,21 +25,31 @@ function renderInlineFormatting(text: string): string {
 export function renderMathMarkdownToHtml(input: string): string {
   if (!input) return '';
 
-  // Tokenize $$...$$ and $...$ math segments first so markdown formatting doesn't touch LaTeX
-  const tokens: Array<{ type: 'text' | 'display' | 'inline'; value: string }> = [];
+  // Remplace d'abord $$...$$ et $...$ par des marqueurs neutres afin que **...** / *...*
+  // englobant des formules KaTeX (ex. **$E(X)$**) soient bien formatés en gras/italique.
+  const mathHtmlList: string[] = [];
   let i = 0;
-  let buf = '';
+  let placeholderText = '';
 
-  const flushBuf = () => {
-    if (buf) {
-      tokens.push({ type: 'text', value: buf });
-      buf = '';
+  const pushMath = (expr: string, displayMode: boolean) => {
+    const idx = mathHtmlList.length;
+    try {
+      mathHtmlList.push(
+        katex.renderToString(expr, {
+          displayMode,
+          throwOnError: false,
+          strict: false,
+        })
+      );
+    } catch {
+      mathHtmlList.push(`<code>${escapeHtml(expr)}</code>`);
     }
+    placeholderText += `\uE000MATH${idx}\uE001`;
   };
 
   while (i < input.length) {
     if (input[i] === '\\' && input[i + 1] === '$') {
-      buf += '$';
+      placeholderText += '$';
       i += 2;
       continue;
     }
@@ -44,8 +57,7 @@ export function renderMathMarkdownToHtml(input: string): string {
     if (input[i] === '$' && input[i + 1] === '$') {
       const end = input.indexOf('$$', i + 2);
       if (end !== -1) {
-        flushBuf();
-        tokens.push({ type: 'display', value: input.slice(i + 2, end).trim() });
+        pushMath(input.slice(i + 2, end).trim(), true);
         i = end + 2;
         continue;
       }
@@ -62,43 +74,27 @@ export function renderMathMarkdownToHtml(input: string): string {
         end += 1;
       }
       if (end < input.length && input[end] === '$' && end > i + 1) {
-        flushBuf();
-        tokens.push({ type: 'inline', value: input.slice(i + 1, end).trim() });
+        pushMath(input.slice(i + 1, end).trim(), false);
         i = end + 1;
         continue;
       }
     }
 
-    buf += input[i];
+    placeholderText += input[i];
     i += 1;
   }
-  flushBuf();
 
-  const htmlParts = tokens.map((tok) => {
-    if (tok.type === 'display' || tok.type === 'inline') {
-      try {
-        return katex.renderToString(tok.value, {
-          displayMode: tok.type === 'display',
-          throwOnError: false,
-          strict: false,
-        });
-      } catch {
-        return `<code>${escapeHtml(tok.value)}</code>`;
-      }
-    }
+  const lines = placeholderText.split('\n');
+  const formatted = lines
+    .map((line, idx) => {
+      const htmlLine = renderInlineFormatting(line);
+      return idx === 0 ? htmlLine : `<br />${htmlLine}`;
+    })
+    .join('');
 
-    // Handle line breaks & simple bullet lists
-    const lines = tok.value.split('\n');
-    return lines
-      .map((line, idx) => {
-        const formatted = renderInlineFormatting(line);
-        if (idx === 0) return formatted;
-        return `<br />${formatted}`;
-      })
-      .join('');
+  return formatted.replace(/\uE000MATH(\d+)\uE001/g, (_, idxStr: string) => {
+    return mathHtmlList[Number(idxStr)] ?? '';
   });
-
-  return htmlParts.join('');
 }
 
 interface MathTextProps {

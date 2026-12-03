@@ -73,6 +73,7 @@ export type MentalFilterMode =
   | { kind: 'all' }
   | { kind: 'proba-premiere' }
   | { kind: 'proba-13' }
+  | { kind: 'va-premiere' }
   | { kind: 'premiere' }
   | { kind: 'subject'; subject: SubjectId }
   | { kind: 'chapter'; subject: SubjectId; chapterSlug: string }
@@ -86,6 +87,8 @@ export function getGeneratorsForFilter(filter: MentalFilterMode): MentalExercise
       return MENTAL_GENERATORS.filter((g) => g.tags?.includes('proba-premiere'));
     case 'proba-13':
       return MENTAL_GENERATORS.filter((g) => g.tags?.includes('proba-13'));
+    case 'va-premiere':
+      return MENTAL_GENERATORS.filter((g) => g.tags?.includes('va-premiere'));
     case 'premiere':
       return MENTAL_GENERATORS.filter(
         (g) => g.level === 'premiere' || g.tags?.includes('premiere')

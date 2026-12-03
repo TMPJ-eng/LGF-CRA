@@ -34,7 +34,7 @@ export function ChapterShell({ data }: ChapterShellProps) {
     touchLastVisited(summary.subject, summary.chapterSlug);
   }, [summary.subject, summary.chapterSlug, touchLastVisited]);
 
-  // Support deep links from SearchModal (?tab=exercices or #ex-id)
+  // Support deep links from SearchModal / Exos de tête (?tab=cours#anchor)
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
@@ -47,6 +47,15 @@ export function ChapterShell({ data }: ChapterShellProps) {
       tabParam === 'exercices'
     ) {
       setActiveTab(tabParam);
+    }
+    const hash = window.location.hash.replace(/^#/, '');
+    if (hash && (!tabParam || tabParam === 'cours')) {
+      setTimeout(() => {
+        const el = document.getElementById(decodeURIComponent(hash));
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 120);
     }
   }, []);
 

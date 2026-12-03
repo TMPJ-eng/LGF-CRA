@@ -55,6 +55,11 @@ export function MentalMathClient({ chapters }: MentalMathClientProps) {
     []
   );
 
+  const vaPremiereList = useMemo(
+    () => getGeneratorsForFilter({ kind: 'va-premiere' }),
+    []
+  );
+
   const activePoolSize = useMemo(() => getGeneratorsForFilter(filter).length, [filter]);
 
   const loadNextQuestion = useCallback(
@@ -88,6 +93,7 @@ export function MentalMathClient({ chapters }: MentalMathClientProps) {
   const selectValue = useMemo(() => {
     if (filter.kind === 'all') return 'all';
     if (filter.kind === 'proba-13') return 'proba-13';
+    if (filter.kind === 'va-premiere') return 'va-premiere';
     if (filter.kind === 'proba-premiere') return 'proba-premiere';
     if (filter.kind === 'premiere') return 'premiere';
     if (filter.kind === 'subject') return `subject:${filter.subject}`;
@@ -98,6 +104,7 @@ export function MentalMathClient({ chapters }: MentalMathClientProps) {
   const handleSelectChange = (value: string) => {
     if (value === 'all') setFilter({ kind: 'all' });
     else if (value === 'proba-13') setFilter({ kind: 'proba-13' });
+    else if (value === 'va-premiere') setFilter({ kind: 'va-premiere' });
     else if (value === 'proba-premiere') setFilter({ kind: 'proba-premiere' });
     else if (value === 'premiere') setFilter({ kind: 'premiere' });
     else if (value.startsWith('subject:')) {
@@ -187,6 +194,18 @@ export function MentalMathClient({ chapters }: MentalMathClientProps) {
 
           <button
             type="button"
+            onClick={() => setFilter({ kind: 'va-premiere' })}
+            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+              filter.kind === 'va-premiere'
+                ? 'border-indigo-600 bg-indigo-600 text-white dark:border-indigo-500 dark:bg-indigo-500'
+                : 'border-border bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink'
+            }`}
+          >
+            Variables aléatoires (1re)
+          </button>
+
+          <button
+            type="button"
             onClick={() => setFilter({ kind: 'proba-premiere' })}
             className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
               filter.kind === 'proba-premiere'
@@ -240,15 +259,25 @@ export function MentalMathClient({ chapters }: MentalMathClientProps) {
             <option value="proba-13">
               ★ Les 13 exercices de Probabilités conditionnelles (100 % de tête)
             </option>
+            <option value="va-premiere">
+              ★ Variables aléatoires (Première — 4 exercices de tête)
+            </option>
             <option value="proba-premiere">
-              Toutes les Probabilités conditionnelles (Première)
+              Toutes les Probabilités & Variables aléatoires (Première)
             </option>
             <option value="all">
               Mélange — Tous les chapitres ({chapters.length} chapitres)
             </option>
             <option value="premiere">
-              Rappels de Première (Probabilités, Dérivées, 2nd degré, Trigo, Exp…)
+              Rappels de Première (Probabilités, Variables aléatoires, Dérivées, 2nd degré, Trigo…)
             </option>
+            <optgroup label="Variables aléatoires (1re) — 4 exercices">
+              {vaPremiereList.map((g) => (
+                <option key={g.id} value={`generator:${g.id}`}>
+                  {g.notion}
+                </option>
+              ))}
+            </optgroup>
             <optgroup label="S'entraîner sur 1 des 13 exercices de Probabilités">
               {proba13List.map((g) => (
                 <option key={g.id} value={`generator:${g.id}`}>

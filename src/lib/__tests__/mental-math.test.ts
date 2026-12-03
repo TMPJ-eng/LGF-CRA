@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import katex from 'katex';
 
-import { getAllChapters } from '@/lib/content';
+import { renderMathMarkdownToHtml } from '@/components/ui/MathText';
+import { getAllChapters, getChapterData } from '@/lib/content';
 import { checkMathAnswer } from '@/lib/math-eval';
 import {
   createSeededRng,
@@ -26,7 +27,7 @@ function assertValidInlineKatex(text: string, context: string) {
 }
 
 describe('Exos de tête — Mental Math Registry', () => {
-  it('covers every single chapter in content/ with at least 2 generators', async () => {
+  it('covers every single chapter in content/ with at least 8 generators for sciences and 2 for humanities', async () => {
     const chapters = await getAllChapters();
     assert.ok(chapters.length >= 20, `Expected at least 20 chapters, got ${chapters.length}`);
 
@@ -41,7 +42,7 @@ describe('Exos de tête — Mental Math Registry', () => {
     }
   });
 
-  it('provides all 13 Première probability mental-math generators (proba-13) intact and includes the 4 VA Première generators in proba-premiere & premiere', () => {
+  it('keeps proba-13 intact (13) and exposes all 4 VA Première generators in va-premiere, proba-premiere & premiere', () => {
     const proba13 = getGeneratorsForFilter({ kind: 'proba-13' });
     assert.equal(proba13.length, 13, `Expected exactly 13 proba-13 generators, got ${proba13.length}`);
 
@@ -52,13 +53,51 @@ describe('Exos de tête — Mental Math Registry', () => {
       'prem-va-variance-ecart-type',
     ];
     const proba13Ids = new Set(proba13.map((g) => g.id));
+    const vaPremIds = new Set(getGeneratorsForFilter({ kind: 'va-premiere' }).map((g) => g.id));
     const probaPremIds = new Set(getGeneratorsForFilter({ kind: 'proba-premiere' }).map((g) => g.id));
     const premIds = new Set(getGeneratorsForFilter({ kind: 'premiere' }).map((g) => g.id));
 
+    assert.equal(vaPremIds.size, 4, `Expected exactly 4 va-premiere generators, got ${vaPremIds.size}`);
     for (const id of vaIds) {
       assert.equal(proba13Ids.has(id), false, `${id} must NOT be in proba-13`);
+      assert.equal(vaPremIds.has(id), true, `${id} must be in va-premiere`);
       assert.equal(probaPremIds.has(id), true, `${id} must be in proba-premiere`);
       assert.equal(premIds.has(id), true, `${id} must be in premiere`);
+    }
+  });
+
+  it('renders bold markdown wrapping KaTeX (**$E(X)$**) without raw asterisks', () => {
+    const html = renderMathMarkdownToHtml(
+      "Calculer de tête l'espérance **$E(X)$** et la **variance $V(X)$**."
+    );
+    assert.ok(html.includes('<strong'), 'Expected <strong> tag in rendered HTML');
+    assert.equal(html.includes('**'), false, `Raw ** leaked into HTML: ${html}`);
+  });
+
+  it('guarantees strictly distinct sorted x_i in prem-va-esperance, spoiler-free hintBefore, and valid courseAnchor', async () => {
+    const chData = await getChapterData('mathematiques', 'schema-bernoulli');
+    assert.ok(chData, 'Expected schema-bernoulli chapter data');
+    const tocIds = new Set(chData.course.toc.map((h) => h.id));
+
+    const vaGens = getGeneratorsForFilter({ kind: 'va-premiere' });
+    for (const gen of vaGens) {
+      assert.ok(
+        gen.courseAnchor && tocIds.has(gen.courseAnchor),
+        `${gen.id}: courseAnchor "${gen.courseAnchor}" not found in schema-bernoulli TOC (${[...tocIds].join(', ')})`
+      );
+      const rng = createSeededRng(777);
+      for (let i = 0; i < 25; i += 1) {
+        const q = gen.generate(rng);
+        assert.ok(q.hintBefore && q.hintBefore.length > 10, `${gen.id}: missing hintBefore`);
+        assertValidInlineKatex(q.hintBefore, `${gen.id} hintBefore`);
+        if (gen.id === 'prem-va-esperance' && q.visual?.kind === 'law-table') {
+          const nums = q.visual.values.map(Number);
+          assert.equal(new Set(nums).size, nums.length, `Duplicate x_i found: ${nums.join(', ')}`);
+          for (let k = 1; k < nums.length; k += 1) {
+            assert.ok(nums[k - 1]! < nums[k]!, `x_i not strictly ascending: ${nums.join(', ')}`);
+          }
+        }
+      }
     }
   });
 

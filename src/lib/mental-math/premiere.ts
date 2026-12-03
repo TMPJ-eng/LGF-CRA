@@ -91,8 +91,10 @@ export const PREMIERE_MENTAL_GENERATORS: MentalExerciseGenerator[] = [
     chapterSlug: 'schema-bernoulli',
     notion: 'Loi de probabilité : retrouver p (1re)',
     level: 'premiere',
-    tags: ['proba-premiere', 'premiere'],
+    tags: ['proba-premiere', 'va-premiere', 'premiere'],
+    courseAnchor: 'variables-aléatoires-discrètes-première--loi-espérance-jeu-équitable-et-variance',
     generate: (rng) => {
+      const anchor = 'variables-aléatoires-discrètes-première--loi-espérance-jeu-équitable-et-variance';
       const useFraction = rng.next() < 0.45;
       if (useFraction) {
         const cases = [
@@ -126,7 +128,9 @@ export const PREMIERE_MENTAL_GENERATORS: MentalExerciseGenerator[] = [
             tolerance: 1e-4,
           },
           answerDisplay: `$p = ${formatFracLatex(c.num, c.den)}$`,
+          hintBefore: `Dans toute loi de probabilité, la somme des probabilités vaut toujours $1$ : $\\sum P(X = x_i) = 1$. Additionne les fractions connues (au même dénominateur) puis calcule $1 - \\text{somme}$.`,
           mentalTip: `La somme des probabilités d'une loi vaut toujours $1$ : on additionne les autres cases (${c.sumStr}), puis $p = 1 - \\text{somme} = ${formatFracLatex(c.num, c.den)}$.`,
+          courseAnchor: anchor,
         };
       }
 
@@ -158,7 +162,9 @@ export const PREMIERE_MENTAL_GENERATORS: MentalExerciseGenerator[] = [
         inputHint: 'Décimal attendu (ex. 0,25)',
         evalOptions: { mode: 'numeric', expectedNumeric: d.missing, tolerance: 1e-4 },
         answerDisplay: `$p = ${formatDecFr(d.missing)}$`,
+        hintBefore: `La somme des probabilités d'une loi vaut toujours $1$ : $\\sum P(X = x_i) = 1$. Additionne les 3 probabilités connues puis prends le complément à $1$.`,
         mentalTip: `La somme des probabilités vaut toujours $1$ : les autres cases totalisent $${formatDecFr(d.p1)} + ${formatDecFr(d.p2)} + ${formatDecFr(d.p3)} = ${formatDecFr(sumKnown)}$, donc $p = 1 - ${formatDecFr(sumKnown)} = ${formatDecFr(d.missing)}$.`,
+        courseAnchor: anchor,
       };
     },
   },
@@ -168,8 +174,10 @@ export const PREMIERE_MENTAL_GENERATORS: MentalExerciseGenerator[] = [
     chapterSlug: 'schema-bernoulli',
     notion: 'Espérance E(X) d’une variable aléatoire (1re)',
     level: 'premiere',
-    tags: ['proba-premiere', 'premiere'],
+    tags: ['proba-premiere', 'va-premiere', 'premiere'],
+    courseAnchor: 'variables-aléatoires-discrètes-première--loi-espérance-jeu-équitable-et-variance',
     generate: (rng) => {
+      const anchor = 'variables-aléatoires-discrètes-première--loi-espérance-jeu-équitable-et-variance';
       const probTriples: Array<[number, number, number]> = [
         [0.5, 0.3, 0.2],
         [0.4, 0.4, 0.2],
@@ -178,9 +186,10 @@ export const PREMIERE_MENTAL_GENERATORS: MentalExerciseGenerator[] = [
         [0.2, 0.5, 0.3],
       ];
       const [p1, p2, p3] = pick(rng, probTriples);
-      const x1 = pick(rng, [-4, -2, 0, 2]);
-      const x2 = pick(rng, [2, 4, 6]);
-      const x3 = pick(rng, [4, 8, 10]);
+      // Intervalles disjoints garantissant strictement x1 < x2 < x3 (zéro doublon)
+      const x1 = pick(rng, [-4, -2, 0]);
+      const x2 = pick(rng, [2, 4]);
+      const x3 = pick(rng, [6, 8, 10]);
       const t1 = Number((x1 * p1).toFixed(2));
       const t2 = Number((x2 * p2).toFixed(2));
       const t3 = Number((x3 * p3).toFixed(2));
@@ -201,7 +210,9 @@ export const PREMIERE_MENTAL_GENERATORS: MentalExerciseGenerator[] = [
         inputHint: 'Entier ou décimal exact (ex. 2,4)',
         evalOptions: { mode: 'numeric', expectedNumeric: esp, tolerance: 1e-4 },
         answerDisplay: `$E(X) = ${formatDecFr(esp)}$`,
+        hintBefore: `Utilise la formule de l'espérance : $E(X) = \\sum x_i \\, P(X = x_i)$. Multiplie chaque valeur $x_i$ par sa probabilité $p_i$, puis additionne les 3 produits.`,
         mentalTip: `Multiplie chaque colonne puis additionne : $E(X) = (${x1})\\times ${formatDecFr(p1)} + ${x2}\\times ${formatDecFr(p2)} + ${x3}\\times ${formatDecFr(p3)} = ${formatDecFr(t1)} + ${formatDecFr(t2)} + ${formatDecFr(t3)} = ${formatDecFr(esp)}$.`,
+        courseAnchor: anchor,
       };
     },
   },
@@ -211,13 +222,13 @@ export const PREMIERE_MENTAL_GENERATORS: MentalExerciseGenerator[] = [
     chapterSlug: 'schema-bernoulli',
     notion: 'Jeu équitable : E(X) = 0 (1re)',
     level: 'premiere',
-    tags: ['proba-premiere', 'premiere'],
+    tags: ['proba-premiere', 'va-premiere', 'premiere'],
+    courseAnchor: 'variables-aléatoires-discrètes-première--loi-espérance-jeu-équitable-et-variance',
     generate: (rng) => {
+      const anchor = 'variables-aléatoires-discrètes-première--loi-espérance-jeu-équitable-et-variance';
       const findMissingGain = rng.next() < 0.55;
       if (findMissingGain) {
-        // Retrouver le gain manquant g (entier propre) pour que E(X) = 0
         const setups = [
-          { x1: -2, p1: 0.5, x2: 1, p2: 0.2, p3: 0.3, g: 0 }, // replaced below with exact integer g
           { x1: -4, p1: 0.5, x2: 0, p2: 0.25, p3: 0.25, g: 8 },
           { x1: -3, p1: 0.5, x2: 1, p2: 0.3, p3: 0.2, g: 6 },
           { x1: -5, p1: 0.4, x2: 0, p2: 0.4, p3: 0.2, g: 10 },
@@ -225,7 +236,7 @@ export const PREMIERE_MENTAL_GENERATORS: MentalExerciseGenerator[] = [
           { x1: -6, p1: 0.5, x2: 2, p2: 0.25, p3: 0.25, g: 10 },
           { x1: -4, p1: 0.6, x2: 2, p2: 0.2, p3: 0.2, g: 10 },
         ];
-        const s = pick(rng, setups.slice(1));
+        const s = pick(rng, setups);
         const knownPart = Number((s.x1 * s.p1 + s.x2 * s.p2).toFixed(2));
         return {
           generatorId: 'prem-va-jeu-equitable',
@@ -244,11 +255,12 @@ export const PREMIERE_MENTAL_GENERATORS: MentalExerciseGenerator[] = [
           inputHint: 'Entier en €',
           evalOptions: { mode: 'numeric', expectedNumeric: s.g, tolerance: 0 },
           answerDisplay: `$g = ${s.g}\\,\\text{€}$`,
+          hintBefore: `Un jeu est équitable lorsque $E(X) = 0$. Écris $x_1 p_1 + x_2 p_2 + g \\cdot p_3 = 0$ puis isole $g$.`,
           mentalTip: `Un jeu est équitable $\\iff E(X) = 0$. Les deux premières colonnes donnent $${formatDecFr(knownPart)}$, donc $${formatDecFr(s.p3)}\\,g = ${formatDecFr(-knownPart)} \\implies g = \\dfrac{${formatDecFr(-knownPart)}}{${formatDecFr(s.p3)}} = ${s.g}\\,\\text{€}$.`,
+          courseAnchor: anchor,
         };
       }
 
-      // Variante QCM : le jeu est-il équitable ?
       const isFair = rng.next() < 0.5;
       const fairSetups = [
         { vals: ['-2', '0', '4'], probs: [0.5, 0.25, 0.25], esp: 0 },
@@ -282,7 +294,9 @@ export const PREMIERE_MENTAL_GENERATORS: MentalExerciseGenerator[] = [
         answerDisplay: isFair
           ? 'Oui ($E(X) = 0$)'
           : `Non ($E(X) = ${formatDecFr(chosen.esp)}\\,\\text{€} \\neq 0$)`,
+        hintBefore: `Un jeu est équitable si et seulement si son espérance est nulle : $E(X) = \\sum x_i p_i = 0$.`,
         mentalTip: `Calcule $E(X) = \\sum x_i p_i = ${formatDecFr(chosen.esp)}$. Un jeu est équitable si et seulement si $E(X) = 0$.`,
+        courseAnchor: anchor,
       };
     },
   },
@@ -292,19 +306,16 @@ export const PREMIERE_MENTAL_GENERATORS: MentalExerciseGenerator[] = [
     chapterSlug: 'schema-bernoulli',
     notion: 'Variance V(X) et écart-type σ(X) (1re)',
     level: 'premiere',
-    tags: ['proba-premiere', 'premiere'],
+    tags: ['proba-premiere', 'va-premiere', 'premiere'],
+    courseAnchor: 'variables-aléatoires-discrètes-première--loi-espérance-jeu-équitable-et-variance',
     generate: (rng) => {
-      // Lois calibrées : E(X) entier exact, V(X) carré parfait pour σ(X) faisable de tête !
+      const anchor = 'variables-aléatoires-discrètes-première--loi-espérance-jeu-équitable-et-variance';
       const cases = [
-        // Symétriques autour de E(X) : (x - E)^2 est identique des deux côtés !
         { vals: ['-2', '2'], probs: [0.5, 0.5], esp: 0, v: 4, sigma: 2 },
         { vals: ['-3', '3'], probs: [0.5, 0.5], esp: 0, v: 9, sigma: 3 },
         { vals: ['1', '5'], probs: [0.5, 0.5], esp: 3, v: 4, sigma: 2 },
         { vals: ['2', '8'], probs: [0.5, 0.5], esp: 5, v: 9, sigma: 3 },
         { vals: ['0', '8'], probs: [0.5, 0.5], esp: 4, v: 16, sigma: 4 },
-        // 3 valeurs symétriques : 0.25*(-d)^2 + 0.5*0 + 0.25*(+d)^2 = 0.5*d^2 -> choisir d=2 => V=2 ; ou p=0.5/0.5
-        // Pour 3 valeurs avec V carré parfait : p = (0.2, 0.6, 0.2) et d=5 => V = 0.4*25 = 10 ;
-        // p = (0.25, 0.5, 0.25) -> V = 0.5*d^2 ; avec p = (0.125, 0.75, 0.125) et d=4 => V = 0.25*16 = 4 (sigma=2) !
         { vals: ['0', '2', '4'], probs: [0.25, 0.5, 0.25], esp: 2, v: 2, sigma: null },
         { vals: ['-2', '0', '2'], probs: [0.25, 0.5, 0.25], esp: 0, v: 2, sigma: null },
         { vals: ['0', '5', '10'], probs: [0.2, 0.6, 0.2], esp: 5, v: 10, sigma: null },
@@ -331,9 +342,13 @@ export const PREMIERE_MENTAL_GENERATORS: MentalExerciseGenerator[] = [
         answerDisplay: askSigma
           ? `$\\sigma(X) = \\sqrt{${c.v}} = ${c.sigma}$`
           : `$V(X) = ${c.v}$`,
+        hintBefore: askSigma
+          ? `Calcule d'abord la variance $V(X) = \\sum p_i (x_i - E(X))^2$ autour de $E(X) = ${c.esp}$, puis prends la racine carrée : $\\sigma(X) = \\sqrt{V(X)}$.`
+          : `Utilise la formule centrée : $V(X) = \\sum p_i (x_i - E(X))^2$ autour de $E(X) = ${c.esp}$ (ou $E(X^2) - E(X)^2$).`,
         mentalTip: askSigma
           ? `1) Écarts à $E(X) = ${c.esp}$ : chaque valeur est à distance $|x_i - ${c.esp}| = ${c.sigma}$, donc $(x_i - E(X))^2 = ${c.v}$. 2) Ainsi $V(X) = ${c.v}$ et $\\sigma(X) = \\sqrt{${c.v}} = ${c.sigma}$.`
           : `Utilise $V(X) = \\sum p_i (x_i - E(X))^2$ autour de $E(X) = ${c.esp}$ : les écarts au carré pondérés donnent directement $V(X) = ${c.v}$.`,
+        courseAnchor: anchor,
       };
     },
   },

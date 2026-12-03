@@ -64,6 +64,17 @@ Et pour diviser deux fractions, multiplie par l'inverse : $\dfrac{3/10}{3/5} = \
 Entraîne-toi en illimité dans l'onglet **Exos de tête** (filtre *Probabilités — Première & Terminale*) !
 :::
 
+### Variables aléatoires discrètes (Première) : loi, espérance, jeu équitable et variance
+
+:::formule[Loi de probabilité, espérance, variance et écart-type (Première)]{usage="Retrouver une probabilité manquante $p$, calculer un gain moyen $E(X)$, vérifier si un jeu est équitable et mesurer la dispersion autour de la moyenne" units="$E(X)$ et $\sigma(X)$ ont la même unité que $X$ (ex. €) ; $V(X)$ est en unité au carré" trap="Ne jamais oublier de prendre la racine carrée pour passer de la variance $V(X)$ à l'écart-type $\sigma(X) = \sqrt{V(X)}$, et vérifier que $\sum P(X = x_i) = 1$."}
+Soit $X$ une variable aléatoire prenant les valeurs distinctes $x_1, x_2, \dots, x_r$ avec les probabilités $p_i = P(X = x_i)$ :
+- **Condition de loi de probabilité** : $p_1 + p_2 + \dots + p_r = 1$ (avec chaque $p_i \in [0 ; 1]$).
+- **Espérance** (valeur moyenne attendue) : $E(X) = \sum_{i=1}^r x_i p_i$.
+- **Jeu équitable** : un jeu de gain algébrique $X$ est équitable $\iff E(X) = 0$.
+- **Variance et écart-type** :
+$$V(X) = \sum_{i=1}^r p_i \bigl(x_i - E(X)\bigr)^2 = E(X^2) - \bigl(E(X)\bigr)^2 \qquad ; \qquad \sigma(X) = \sqrt{V(X)}$$
+:::
+
 :::definition[Épreuve, loi et schéma de Bernoulli]
 - Une **épreuve de Bernoulli** de paramètre $p \in [0 ; 1]$ est une expérience aléatoire ne comportant que **deux issues** : le **succès $S$** (probabilité $p$) et l'**échec $\overline{S}$** (probabilité $1 - p$).
 - La variable aléatoire $Y$ qui vaut $1$ en cas de succès et $0$ en cas d'échec suit la **loi de Bernoulli** de paramètre $p$ : $E(Y) = p$ et $V(Y) = p(1 - p)$.

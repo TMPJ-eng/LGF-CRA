@@ -67,8 +67,12 @@ export interface MentalQuestion {
   evalOptions?: MathEvalOptions;
   /** Réponse canonique affichée dans la correction (Markdown + KaTeX) */
   answerDisplay: string;
-  /** Astuce de calcul mental ultra-rapide (sans calculatrice) */
+  /** Indice / formule affiché AVANT validation (ne révèle jamais le résultat numérique) */
+  hintBefore?: string;
+  /** Astuce de calcul mental complète (affichée APRÈS validation) */
   mentalTip: string;
+  /** Ancre exacte dans la TOC du cours du chapitre (ex. "variables-aleatoires-discretes-...") */
+  courseAnchor?: string;
 }
 
 export interface MentalRng {
@@ -84,8 +88,10 @@ export interface MentalExerciseGenerator {
   level: MentalLevel;
   /** Numéro optionnel (1..13) pour les séries numérotées */
   orderIndex?: number;
-  /** Tag thématique optionnel pour les filtres rapides (ex. 'proba-premiere', 'premiere') */
+  /** Tag thématique optionnel pour les filtres rapides (ex. 'proba-premiere', 'va-premiere', 'premiere') */
   tags?: string[];
+  /** Ancre exacte optionnelle dans la TOC du cours du chapitre */
+  courseAnchor?: string;
   generate: (rng: MentalRng) => MentalQuestion;
 }
 
