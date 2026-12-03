@@ -1,12 +1,15 @@
 'use client';
 
 import {
+  ArrowRight,
+  BookOpen,
   CheckCircle2,
   Lightbulb,
   RefreshCw,
   XCircle,
 } from 'lucide-react';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { MathText } from '@/components/ui/MathText';
 import { checkMathAnswer } from '@/lib/math-eval';
@@ -15,6 +18,10 @@ import type {
   MentalVisual,
   TreeBranchKey,
 } from '@/lib/mental-math/registry';
+import {
+  getSimpleExplainersForChapter,
+  type SimpleExplainerItem,
+} from '@/lib/simple-explainers';
 import { SUBJECTS } from '@/lib/subjects';
 
 export type MentalFeedback =
@@ -26,11 +33,172 @@ interface MentalQuestionCardProps {
   question: MentalQuestion;
   chapterTitle?: string;
   poolSize?: number;
+  /** Ancres TOC du cours correspondant pour pointer vers le passage précis */
+  courseToc?: Array<{ id: string; text: string }>;
   onOutcome: (isCorrect: boolean) => void;
   onNext: () => void;
+  /** Optionnel : quand on est déjà dans la page d'un chapitre, bascule sur l'onglet Cours et scrolle vers l'ancre */
+  onOpenCourse?: (anchorId?: string) => void;
 }
 
 const TREE_KEYS: TreeBranchKey[] = ['a', 'notA', 'ba', 'notBA', 'bNotA', 'notBNotA'];
+
+const PREMIERE_FALLBACK_EXPLAINERS: Array<{ keywords: string[]; item: SimpleExplainerItem }> = [
+  {
+    keywords: ['dériv', 'derive', 'polynôme', 'polynome'],
+    item: {
+      id: 'prem-deriv',
+      formulaOrNotion: 'Dérivation usuelle : $(x^n)\' = n x^{n-1}$',
+      visual: 'curve',
+      inPlainFrench: 'Pour dériver une puissance $a x^n$, tu fais descendre l’exposant devant en multipliant et tu baisses l’exposant de $1$. Une constante seule donne toujours $0$.',
+      whenToUse: 'Dès qu’on demande une dérivée $f\'(x)$, un sens de variation ou une équation de tangente.',
+      realExample: '$(3x^4 - 5x + 7)\' = 12x^3 - 5$.',
+    },
+  },
+  {
+    keywords: ['discriminant', 'second degré', 'racine', 'delta', 'somme'],
+    item: {
+      id: 'prem-deg2',
+      formulaOrNotion: 'Second degré : $\\Delta = b^2 - 4ac$ et somme $S = -\\frac{b}{a}$',
+      visual: 'curve',
+      inPlainFrench: 'Le signe de $\\Delta$ dit immédiatement combien il y a de racines ($2$ si $\\Delta > 0$, $1$ si $\\Delta = 0$, $0$ si $\\Delta < 0$). Et la somme des racines vaut toujours $-b/a$.',
+      whenToUse: 'Pour résoudre $ax^2 + bx + c = 0$ ou connaître son signe sans calculatrice.',
+      realExample: 'Pour $x^2 - 5x + 6 = 0$ : $\\Delta = 25 - 24 = 1$, somme $S = 5$, produit $P = 6$ (racines $2$ et $3$).',
+    },
+  },
+  {
+    keywords: ['trigo', 'cos', 'sin', 'cercle'],
+    item: {
+      id: 'prem-trigo',
+      formulaOrNotion: 'Cercle trigonométrique : valeurs remarquables',
+      visual: 'orbit',
+      inPlainFrench: 'Sur le cercle de rayon $1$, $\\cos(\\theta)$ est l’abscisse (horizontal) et $\\sin(\\theta)$ est l’ordonnée (vertical). Retiens l’escalier $\\frac{1}{2} < \\frac{\\sqrt{2}}{2} < \\frac{\\sqrt{3}}{2}$.',
+      whenToUse: 'Pour lire instantanément $\\cos$ et $\\sin$ de $0, \\frac{\\pi}{6}, \\frac{\\pi}{4}, \\frac{\\pi}{3}, \\frac{\\pi}{2}, \\pi$.',
+      realExample: 'À $\\frac{\\pi}{3}$ ($60^\\circ$), on est haut mais peu à droite : $\\cos(\\frac{\\pi}{3}) = \\frac{1}{2}$ et $\\sin(\\frac{\\pi}{3}) = \\frac{\\sqrt{3}}{2}$.',
+    },
+  },
+  {
+    keywords: ['exp', 'exponentielle'],
+    item: {
+      id: 'prem-exp',
+      formulaOrNotion: 'Exponentielle : $e^a \\times e^b = e^{a+b}$ et $\\frac{e^a}{e^b} = e^{a-b}$',
+      visual: 'curve',
+      inPlainFrench: 'L’exponentielle transforme les produits en sommes d’exposants et les quotients en soustractions, exactement comme les puissances de $10$.',
+      whenToUse: 'Pour simplifier une expression avec $e^x$ ou résoudre une équation.',
+      realExample: '$\\frac{e^5 \\times e^2}{e^3} = e^{5 + 2 - 3} = e^4$.',
+    },
+  },
+  {
+    keywords: ['scalaire'],
+    item: {
+      id: 'prem-scal',
+      formulaOrNotion: 'Produit scalaire : $\\overrightarrow{u}\\cdot\\overrightarrow{v} = \\|\\overrightarrow{u}\\|\\cdot\\|\\overrightarrow{v}\\|\\cdot\\cos(\\theta)$',
+      visual: 'beam',
+      inPlainFrench: 'Le produit scalaire mesure à quel point deux vecteurs pointent dans la même direction. S’ils sont perpendiculaires ($\\frac{\\pi}{2}$), il vaut $0$.',
+      whenToUse: 'Pour calculer un angle, un travail de force ou prouver une orthogonalité.',
+      realExample: 'Si $\\|\\overrightarrow{u}\\| = 4$, $\\|\\overrightarrow{v}\\| = 3$ et $\\theta = \\frac{\\pi}{3}$ : $4 \\times 3 \\times \\frac{1}{2} = 6$.',
+    },
+  },
+];
+
+function pickBestExplainer(question: MentalQuestion): SimpleExplainerItem | null {
+  const haystack = `${question.notion} ${question.prompt}`.toLowerCase();
+
+  // Cas spécial : Probabilités conditionnelles (Première) — rappel ciblé ultra-clair
+  if (
+    question.chapterSlug === 'schema-bernoulli' &&
+    question.level === 'premiere'
+  ) {
+    return {
+      id: 'quick-proba-cond',
+      formulaOrNotion: 'Probabilités conditionnelles : $P_A(B) = \\dfrac{P(A \\cap B)}{P(A)}$',
+      visual: 'decision',
+      inPlainFrench:
+        '« Sachant $A$ » signifie qu’on réduit l’univers uniquement à $A$ : on divise donc toujours par $P(A)$ (l’évènement en indice). Dans un arbre, un chemin se multiplie, deux chemins qui mènent au même résultat s’additionnent (probabilités totales), et les branches d’un même nœud somment à $1$.',
+      whenToUse:
+        'Dès qu’il y a un arbre pondéré, un tableau d’effectifs, une question d’indépendance ($P(A\\cap B) = P(A)P(B)$) ou une inversion $P_B(A)$ (Bayes).',
+      realExample:
+        'Si $P(A) = 0{,}4$ et $P(A\\cap B) = 0{,}12$, alors $P_A(B) = \\frac{0{,}12}{0{,}4} = \\frac{12}{40} = 0{,}3$.',
+    };
+  }
+
+  if (question.chapterSlug === 'premiere-maths') {
+    const found = PREMIERE_FALLBACK_EXPLAINERS.find((e) =>
+      e.keywords.some((kw) => haystack.includes(kw))
+    );
+    return found?.item ?? PREMIERE_FALLBACK_EXPLAINERS[0]!.item;
+  }
+
+  const list = getSimpleExplainersForChapter(question.subject, question.chapterSlug);
+  if (list.length === 0) return null;
+
+  const words = haystack
+    .replace(/[^a-zàâçéèêëîïôûùüÿñ0-9]+/g, ' ')
+    .split(' ')
+    .filter((w) => w.length >= 4);
+
+  let best = list[0]!;
+  let bestScore = -1;
+  for (const item of list) {
+    const target = `${item.formulaOrNotion} ${item.inPlainFrench} ${item.whenToUse}`.toLowerCase();
+    let score = 0;
+    for (const w of words) {
+      if (target.includes(w)) score += 1;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      best = item;
+    }
+  }
+  return best;
+}
+
+function normalizeForMatch(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function pickBestCourseHeading(
+  question: MentalQuestion,
+  toc?: Array<{ id: string; text: string }>
+): { id: string; text: string } | null {
+  if (!toc || toc.length === 0) return null;
+
+  // Exclure la section finale "À connaître par cœur" pour viser le vrai passage explicatif
+  const candidates = toc.filter((h) => !normalizeForMatch(h.text).includes('par coeur'));
+  const pool = candidates.length > 0 ? candidates : toc;
+
+  // Cas spécial Probabilités conditionnelles (Première) -> pointe pile sur la sous-partie dédiée
+  if (question.chapterSlug === 'schema-bernoulli' && question.level === 'premiere') {
+    const condHeading = pool.find((h) =>
+      normalizeForMatch(h.text).includes('probabilites conditionnelles')
+    );
+    if (condHeading) return condHeading;
+  }
+
+  const queryWords = normalizeForMatch(`${question.notion} ${question.prompt}`)
+    .split(' ')
+    .filter((w) => w.length >= 3);
+
+  let best = pool[0]!;
+  let bestScore = -1;
+  for (const h of pool) {
+    const target = normalizeForMatch(h.text);
+    let score = 0;
+    for (const w of queryWords) {
+      if (target.includes(w)) score += w.length >= 5 ? 3 : 1;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      best = h;
+    }
+  }
+  return best;
+}
 
 function StaticTreeSvg({
   n1,
@@ -194,8 +362,10 @@ export function MentalQuestionCard({
   question,
   chapterTitle,
   poolSize,
+  courseToc,
   onOutcome,
   onNext,
+  onOpenCourse,
 }: MentalQuestionCardProps) {
   const [inputValue, setInputValue] = useState('');
   const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
@@ -210,6 +380,18 @@ export function MentalQuestionCard({
   const [treeResults, setTreeResults] = useState<Partial<Record<TreeBranchKey, boolean>>>({});
   const [feedback, setFeedback] = useState<MentalFeedback>({ kind: 'idle' });
   const [showTipBefore, setShowTipBefore] = useState(false);
+  const [showQuickCourse, setShowQuickCourse] = useState(false);
+
+  const quickExplainer = useMemo(() => pickBestExplainer(question), [question]);
+  const bestHeading = useMemo(
+    () => pickBestCourseHeading(question, courseToc),
+    [question, courseToc]
+  );
+  const courseHref = useMemo(() => {
+    if (question.chapterSlug === 'premiere-maths') return '/outils/';
+    const base = `/matiere/${question.subject}/${question.chapterSlug}/?tab=cours`;
+    return bestHeading ? `${base}#${bestHeading.id}` : base;
+  }, [question.subject, question.chapterSlug, bestHeading]);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -221,6 +403,7 @@ export function MentalQuestionCard({
     setTreeResults({});
     setFeedback({ kind: 'idle' });
     setShowTipBefore(false);
+    setShowQuickCourse(false);
 
     if (
       question.inputKind !== 'mcq' &&
@@ -649,6 +832,70 @@ export function MentalQuestionCard({
             </div>
             <MathText text={question.mentalTip} as="div" />
           </div>
+
+          {/* Boutons "Revoir le passage précis du cours" en cas d'erreur */}
+          {feedback.kind === 'wrong' && (
+            <div className="mt-3">
+              <div className="flex flex-wrap items-center gap-2">
+                {onOpenCourse ? (
+                  <button
+                    type="button"
+                    onClick={() => onOpenCourse(bestHeading?.id)}
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-indigo-300 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-800 transition-colors hover:bg-indigo-100 dark:border-indigo-700/70 dark:bg-indigo-950/60 dark:text-indigo-200 dark:hover:bg-indigo-950/90 sm:text-sm"
+                  >
+                    <BookOpen className="h-4 w-4 shrink-0" />
+                    <span>
+                      Revoir le passage précis du cours
+                      {bestHeading ? ` (« ${bestHeading.text.replace(/\$[^$]*\$/g, '').trim().slice(0, 38)}… »)` : ''}
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                  </button>
+                ) : (
+                  <Link
+                    href={courseHref}
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-indigo-300 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-800 transition-colors hover:bg-indigo-100 dark:border-indigo-700/70 dark:bg-indigo-950/60 dark:text-indigo-200 dark:hover:bg-indigo-950/90 sm:text-sm"
+                  >
+                    <BookOpen className="h-4 w-4 shrink-0" />
+                    <span>
+                      Revoir le passage précis du cours
+                      {bestHeading ? ` (« ${bestHeading.text.replace(/\$[^$]*\$/g, '').trim().slice(0, 38)}… »)` : ''}
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                  </Link>
+                )}
+
+                {quickExplainer && (
+                  <button
+                    type="button"
+                    onClick={() => setShowQuickCourse((v) => !v)}
+                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-xs font-medium text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
+                  >
+                    {showQuickCourse ? 'Masquer le mini-rappel' : 'Mini-rappel sur place'}
+                  </button>
+                )}
+              </div>
+
+              {showQuickCourse && quickExplainer && (
+                <div className="mt-3 space-y-2 overflow-x-auto rounded-xl border border-indigo-200/90 bg-surface p-3.5 text-xs leading-relaxed text-ink-secondary shadow-2xs dark:border-indigo-800/60 sm:p-4 sm:text-sm">
+                  <div className="font-semibold text-indigo-700 dark:text-indigo-300">
+                    <MathText text={quickExplainer.formulaOrNotion} />
+                  </div>
+                  <p className="text-ink">
+                    <strong className="font-semibold">En clair : </strong>
+                    <MathText text={quickExplainer.inPlainFrench} />
+                  </p>
+                  <p>
+                    <strong className="font-semibold text-ink">Quand l’utiliser : </strong>
+                    <MathText text={quickExplainer.whenToUse} />
+                  </p>
+                  <div className="rounded-lg border border-border-subtle bg-canvas/70 p-2.5 text-ink">
+                    <strong className="font-semibold">Exemple concret : </strong>
+                    <MathText text={quickExplainer.realExample} />
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
 
           {question.inputKind === 'mcq' && (
             <div className="mt-3 flex justify-end">

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import React from 'react';
 
 import { MentalMathClient } from '@/components/mental/MentalMathClient';
-import { getAllChapters } from '@/lib/content';
+import { getAllChapters, getChapterData } from '@/lib/content';
 import {
   getGeneratorsForChapter,
   VIRTUAL_MENTAL_CHAPTERS,
@@ -17,6 +17,19 @@ export const metadata: Metadata = {
 
 export default async function ExosDeTetePage() {
   const realChapters = await getAllChapters();
+  const realDescriptors = await Promise.all(
+    realChapters.map(async (ch) => {
+      const data = await getChapterData(ch.subject, ch.chapterSlug);
+      return {
+        subject: ch.subject,
+        chapterSlug: ch.chapterSlug,
+        chapterNumber: ch.frontmatter.chapterNumber,
+        title: ch.frontmatter.title,
+        generatorCount: getGeneratorsForChapter(ch.subject, ch.chapterSlug).length,
+        toc: (data?.course.toc ?? []).map((h) => ({ id: h.id, text: h.text })),
+      };
+    })
+  );
 
   const descriptors: MentalChapterDescriptor[] = [
     ...VIRTUAL_MENTAL_CHAPTERS.map((v) => ({
@@ -27,13 +40,7 @@ export default async function ExosDeTetePage() {
       isVirtual: true,
       generatorCount: getGeneratorsForChapter(v.subject, v.chapterSlug).length,
     })),
-    ...realChapters.map((ch) => ({
-      subject: ch.subject,
-      chapterSlug: ch.chapterSlug,
-      chapterNumber: ch.frontmatter.chapterNumber,
-      title: ch.frontmatter.title,
-      generatorCount: getGeneratorsForChapter(ch.subject, ch.chapterSlug).length,
-    })),
+    ...realDescriptors,
   ];
 
   return <MentalMathClient chapters={descriptors} />;

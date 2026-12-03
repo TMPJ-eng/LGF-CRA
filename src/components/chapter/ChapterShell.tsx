@@ -211,6 +211,18 @@ export function ChapterShell({ data }: ChapterShellProps) {
             subject={summary.subject}
             chapterSlug={summary.chapterSlug}
             chapterTitle={summary.frontmatter.title}
+            courseToc={course.toc}
+            onOpenCourse={(anchorId) => {
+              setActiveTab('cours');
+              if (anchorId && typeof window !== 'undefined') {
+                setTimeout(() => {
+                  const el = document.getElementById(anchorId);
+                  if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
+                }, 80);
+              }
+            }}
           />
         )}
         {activeTab === 'quiz' && (

@@ -50,6 +50,8 @@ export interface MentalChapterDescriptor {
   title: string;
   isVirtual?: boolean;
   generatorCount: number;
+  /** Ancres exactes des sections du cours (pour pointer vers le passage précis en cas d'erreur) */
+  toc?: Array<{ id: string; text: string }>;
 }
 
 /** Chapitres virtuels transversaux (ex. Rappels de Première hors chapitre Terminale unique) */

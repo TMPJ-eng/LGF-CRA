@@ -111,14 +111,22 @@ export function MentalMathClient({ chapters }: MentalMathClientProps) {
   };
 
   const successRate = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : null;
+  const activeChapter = useMemo(() => {
+    if (!question) return null;
+    return (
+      chapters.find(
+        (c) => c.subject === question.subject && c.chapterSlug === question.chapterSlug
+      ) ?? null
+    );
+  }, [question, chapters]);
+
   const activeChapterTitle = useMemo(() => {
     if (!question) return '';
-    const found = chapters.find(
-      (c) => c.subject === question.subject && c.chapterSlug === question.chapterSlug
-    );
-    if (!found) return question.chapterSlug;
-    return found.isVirtual ? found.title : `Ch. ${found.chapterNumber} — ${found.title}`;
-  }, [question, chapters]);
+    if (!activeChapter) return question.chapterSlug;
+    return activeChapter.isVirtual
+      ? activeChapter.title
+      : `Ch. ${activeChapter.chapterNumber} — ${activeChapter.title}`;
+  }, [question, activeChapter]);
 
   return (
     <div className="mx-auto max-w-4xl px-3 py-4 pb-24 sm:px-6 sm:py-8 md:pb-12">
@@ -277,6 +285,7 @@ export function MentalMathClient({ chapters }: MentalMathClientProps) {
           <MentalQuestionCard
             question={question}
             chapterTitle={activeChapterTitle}
+            courseToc={activeChapter?.toc}
             poolSize={activePoolSize}
             onOutcome={handleOutcome}
             onNext={() => loadNextQuestion(filter, question.generatorId)}

@@ -17,12 +17,16 @@ interface ChapterMentalTabProps {
   subject: SubjectId;
   chapterSlug: string;
   chapterTitle: string;
+  courseToc?: Array<{ id: string; text: string }>;
+  onOpenCourse?: (anchorId?: string) => void;
 }
 
 export function ChapterMentalTab({
   subject,
   chapterSlug,
   chapterTitle,
+  courseToc,
+  onOpenCourse,
 }: ChapterMentalTabProps) {
   const chapterGenerators = useMemo(
     () => getGeneratorsForChapter(subject, chapterSlug),
@@ -195,6 +199,8 @@ export function ChapterMentalTab({
         <MentalQuestionCard
           question={question}
           chapterTitle={chapterTitle}
+          courseToc={courseToc}
+          onOpenCourse={onOpenCourse}
           poolSize={
             selectedGeneratorId === 'all'
               ? chapterGenerators.length
