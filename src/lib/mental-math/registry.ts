@@ -1,6 +1,7 @@
 import { HUMANITIES_MENTAL_GENERATORS } from '@/lib/mental-math/humanities';
 import { MATHS_MENTAL_GENERATORS } from '@/lib/mental-math/maths';
 import { PHYSIQUE_CHIMIE_MENTAL_GENERATORS } from '@/lib/mental-math/physique-chimie';
+import { PHYSIQUE_MECA_ONDES_GENERATORS } from '@/lib/mental-math/physique-meca-ondes';
 import { PREMIERE_MENTAL_GENERATORS } from '@/lib/mental-math/premiere';
 import { PROBA_13_MENTAL_GENERATORS } from '@/lib/mental-math/proba-13';
 import {
@@ -38,6 +39,7 @@ export const MENTAL_GENERATORS: readonly MentalExerciseGenerator[] = [
   ...MATHS_MENTAL_GENERATORS,
   ...PREMIERE_MENTAL_GENERATORS,
   ...PHYSIQUE_CHIMIE_MENTAL_GENERATORS,
+  ...PHYSIQUE_MECA_ONDES_GENERATORS,
   ...HUMANITIES_MENTAL_GENERATORS,
 ];
 

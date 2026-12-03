@@ -32,9 +32,11 @@ describe('Exos de tête — Mental Math Registry', () => {
 
     for (const ch of chapters) {
       const gens = getGeneratorsForChapter(ch.subject, ch.chapterSlug);
+      const minRequired =
+        ch.subject === 'mathematiques' || ch.subject === 'physique-chimie' ? 8 : 2;
       assert.ok(
-        gens.length >= 2,
-        `Chapter ${ch.subject}/${ch.chapterSlug} must have at least 2 mental-math generators (found ${gens.length})`
+        gens.length >= minRequired,
+        `Chapter ${ch.subject}/${ch.chapterSlug} must have at least ${minRequired} mental-math generators (found ${gens.length})`
       );
     }
   });
