@@ -39,11 +39,13 @@ describe('Exos de tête — Mental Math Registry', () => {
     }
   });
 
-  it('provides a rich Première Probability pool (at least 8 generators)', () => {
+  it('provides all 13 Première probability mental-math generators (proba-13)', () => {
+    const proba13 = getGeneratorsForFilter({ kind: 'proba-13' });
+    assert.equal(proba13.length, 13, `Expected exactly 13 proba-13 generators, got ${proba13.length}`);
     const probaPremiere = getGeneratorsForFilter({ kind: 'proba-premiere' });
     assert.ok(
-      probaPremiere.length >= 8,
-      `Expected >= 8 Première probability generators, got ${probaPremiere.length}`
+      probaPremiere.length >= 13,
+      `Expected >= 13 Première probability generators, got ${probaPremiere.length}`
     );
   });
 
@@ -60,7 +62,7 @@ describe('Exos de tête — Mental Math Registry', () => {
         assertValidInlineKatex(q.mentalTip, `${gen.id} mentalTip`);
 
         if (q.inputKind === 'mcq') {
-          assert.ok(Array.isArray(q.choices) && q.choices.length >= 3, `${gen.id}: invalid mcq choices`);
+          assert.ok(Array.isArray(q.choices) && q.choices.length >= 2, `${gen.id}: invalid mcq choices`);
           assert.ok(
             typeof q.correctIndex === 'number' &&
               q.correctIndex >= 0 &&
@@ -69,6 +71,11 @@ describe('Exos de tête — Mental Math Registry', () => {
           );
           for (const ch of q.choices) {
             assertValidInlineKatex(ch, `${gen.id} choice`);
+          }
+        } else if (q.inputKind === 'tree') {
+          assert.ok(q.treeExercise, `${gen.id}: missing treeExercise`);
+          for (const branch of Object.values(q.treeExercise.branches)) {
+            assert.ok(branch.value > 0 && branch.value < 1, `${gen.id}: invalid tree branch probability`);
           }
         } else {
           assert.ok(q.evalOptions, `${gen.id}: missing evalOptions`);

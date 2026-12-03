@@ -1,9 +1,33 @@
 import type { MathEvalOptions } from '@/lib/math-eval';
 import type { SubjectId } from '@/types/content';
 
-export type MentalInputKind = 'numeric' | 'expression' | 'mcq';
+export type MentalInputKind = 'numeric' | 'expression' | 'mcq' | 'tree';
 
 export type MentalLevel = 'terminale' | 'premiere';
+
+export type TreeBranchKey = 'a' | 'notA' | 'ba' | 'notBA' | 'bNotA' | 'notBNotA';
+
+export interface TreeBranchExpected {
+  value: number;
+  label: string;
+}
+
+export type MentalVisual =
+  | {
+      kind: 'tree-static';
+      n1: string;
+      n2: string;
+      probs: Record<TreeBranchKey, string>;
+    }
+  | {
+      kind: 'contingency-table';
+      rowLabels: [string, string];
+      colLabels: [string, string];
+      cells: [[string, string], [string, string]];
+      rowTotals: [string, string];
+      colTotals: [string, string];
+      grandTotal: string;
+    };
 
 export interface MentalQuestion {
   /** Identifiant du générateur ayant produit cette question */
@@ -17,6 +41,14 @@ export interface MentalQuestion {
   inputKind: MentalInputKind;
   /** Énoncé court (Markdown + KaTeX) */
   prompt: string;
+  /** Visuel optionnel (arbre pondéré SVG ou tableau d'effectifs) */
+  visual?: MentalVisual;
+  /** Pour inputKind === 'tree' : arbre interactif à 6 branches */
+  treeExercise?: {
+    n1: string;
+    n2: string;
+    branches: Record<TreeBranchKey, TreeBranchExpected>;
+  };
   /** Sous-indication facultative (ex. "Donner une fraction simplifiée ou un décimal") */
   inputHint?: string;
   /** Unité attendue affichée à côté du champ (ex. "dB", "km") */
@@ -43,6 +75,8 @@ export interface MentalExerciseGenerator {
   chapterSlug: string;
   notion: string;
   level: MentalLevel;
+  /** Numéro optionnel (1..13) pour les séries numérotées */
+  orderIndex?: number;
   /** Tag thématique optionnel pour les filtres rapides (ex. 'proba-premiere', 'premiere') */
   tags?: string[];
   generate: (rng: MentalRng) => MentalQuestion;
@@ -112,9 +146,14 @@ export function formatSigned(n: number): string {
   return n >= 0 ? `+ ${n}` : `- ${Math.abs(n)}`;
 }
 
-export function formatDecFr(n: number, maxDecimals = 3): string {
+export function formatDecFr(n: number, maxDecimals = 4): string {
   const rounded = Number(n.toFixed(maxDecimals));
   return String(rounded).replace('.', '{,}');
+}
+
+export function formatDecPlain(n: number, maxDecimals = 4): string {
+  const rounded = Number(n.toFixed(maxDecimals));
+  return String(rounded).replace('.', ',');
 }
 
 /** Construit un QCM dont les choix sont mélangés aléatoirement tout en conservant le bon index */

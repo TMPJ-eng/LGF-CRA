@@ -1,19 +1,21 @@
 'use client';
 
-import { BookOpen, CheckCircle2, Clock, HelpCircle, Layers, PenTool } from 'lucide-react';
+import { BookOpen, CheckCircle2, Clock, HelpCircle, Layers, PenTool, Zap } from 'lucide-react';
 import Link from 'next/link';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
+import { ChapterMentalTab } from '@/components/chapter/ChapterMentalTab';
 import { CourseTab } from '@/components/chapter/CourseTab';
 import { ExercicesTab } from '@/components/chapter/ExercicesTab';
 import { FlashcardsTab } from '@/components/chapter/FlashcardsTab';
 import { QuizTab } from '@/components/chapter/QuizTab';
 import { useStorage } from '@/components/providers/StorageProvider';
+import { getGeneratorsForChapter } from '@/lib/mental-math/registry';
 import { chapterKey } from '@/lib/storage';
 import { SUBJECTS } from '@/lib/subjects';
 import type { ChapterData } from '@/types/content';
 
-type TabId = 'cours' | 'quiz' | 'flashcards' | 'exercices';
+type TabId = 'cours' | 'de-tete' | 'quiz' | 'flashcards' | 'exercices';
 
 interface ChapterShellProps {
   data: ChapterData;
@@ -39,6 +41,7 @@ export function ChapterShell({ data }: ChapterShellProps) {
     const tabParam = params.get('tab');
     if (
       tabParam === 'cours' ||
+      tabParam === 'de-tete' ||
       tabParam === 'quiz' ||
       tabParam === 'flashcards' ||
       tabParam === 'exercices'
@@ -46,6 +49,11 @@ export function ChapterShell({ data }: ChapterShellProps) {
       setActiveTab(tabParam);
     }
   }, []);
+
+  const mentalCount = useMemo(
+    () => getGeneratorsForChapter(summary.subject, summary.chapterSlug).length,
+    [summary.subject, summary.chapterSlug]
+  );
 
   const masteredCards = flashcards.cards.filter(
     (c) => progress?.flashcards?.[c.id] === 'mastered'
@@ -59,6 +67,12 @@ export function ChapterShell({ data }: ChapterShellProps) {
       id: 'cours',
       label: 'Cours & Fiche',
       icon: <BookOpen className="h-4 w-4" />,
+    },
+    {
+      id: 'de-tete',
+      label: 'Exos de tête',
+      count: mentalCount > 0 ? `${mentalCount}` : undefined,
+      icon: <Zap className="h-4 w-4" />,
     },
     {
       id: 'quiz',
@@ -134,6 +148,19 @@ export function ChapterShell({ data }: ChapterShellProps) {
         {summary.frontmatter.subtitle && (
           <p className="mt-1.5 text-sm text-ink-secondary">{summary.frontmatter.subtitle}</p>
         )}
+
+        {mentalCount > 0 && activeTab !== 'de-tete' && (
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveTab('de-tete')}
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-800 transition-colors hover:bg-indigo-100 dark:border-indigo-800/60 dark:bg-indigo-950/50 dark:text-indigo-200 dark:hover:bg-indigo-950/80 sm:text-sm"
+            >
+              <Zap className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+              Faire des exos rapides de tête ({mentalCount} générateurs sans calculatrice)
+            </button>
+          </div>
+        )}
       </header>
 
       {/* 4 Tabs */}
@@ -177,6 +204,13 @@ export function ChapterShell({ data }: ChapterShellProps) {
             subject={summary.subject}
             chapterSlug={summary.chapterSlug}
             course={course}
+          />
+        )}
+        {activeTab === 'de-tete' && (
+          <ChapterMentalTab
+            subject={summary.subject}
+            chapterSlug={summary.chapterSlug}
+            chapterTitle={summary.frontmatter.title}
           />
         )}
         {activeTab === 'quiz' && (

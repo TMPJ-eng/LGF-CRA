@@ -2,6 +2,7 @@ import { HUMANITIES_MENTAL_GENERATORS } from '@/lib/mental-math/humanities';
 import { MATHS_MENTAL_GENERATORS } from '@/lib/mental-math/maths';
 import { PHYSIQUE_CHIMIE_MENTAL_GENERATORS } from '@/lib/mental-math/physique-chimie';
 import { PREMIERE_MENTAL_GENERATORS } from '@/lib/mental-math/premiere';
+import { PROBA_13_MENTAL_GENERATORS } from '@/lib/mental-math/proba-13';
 import {
   createRandomRng,
   pick,
@@ -17,6 +18,9 @@ export type {
   MentalLevel,
   MentalQuestion,
   MentalRng,
+  MentalVisual,
+  TreeBranchExpected,
+  TreeBranchKey,
 } from '@/lib/mental-math/types';
 export { createRandomRng, createSeededRng } from '@/lib/mental-math/types';
 
@@ -30,6 +34,7 @@ export { createRandomRng, createSeededRng } from '@/lib/mental-math/types';
  * Le chapitre apparaîtra automatiquement dans l'onglet "Exos de tête" et dans le mode "Mélange".
  */
 export const MENTAL_GENERATORS: readonly MentalExerciseGenerator[] = [
+  ...PROBA_13_MENTAL_GENERATORS,
   ...MATHS_MENTAL_GENERATORS,
   ...PREMIERE_MENTAL_GENERATORS,
   ...PHYSIQUE_CHIMIE_MENTAL_GENERATORS,
@@ -63,9 +68,11 @@ export const VIRTUAL_MENTAL_CHAPTERS: ReadonlyArray<{
 export type MentalFilterMode =
   | { kind: 'all' }
   | { kind: 'proba-premiere' }
+  | { kind: 'proba-13' }
   | { kind: 'premiere' }
   | { kind: 'subject'; subject: SubjectId }
-  | { kind: 'chapter'; subject: SubjectId; chapterSlug: string };
+  | { kind: 'chapter'; subject: SubjectId; chapterSlug: string }
+  | { kind: 'generator'; generatorId: string };
 
 export function getGeneratorsForFilter(filter: MentalFilterMode): MentalExerciseGenerator[] {
   switch (filter.kind) {
@@ -73,6 +80,8 @@ export function getGeneratorsForFilter(filter: MentalFilterMode): MentalExercise
       return [...MENTAL_GENERATORS];
     case 'proba-premiere':
       return MENTAL_GENERATORS.filter((g) => g.tags?.includes('proba-premiere'));
+    case 'proba-13':
+      return MENTAL_GENERATORS.filter((g) => g.tags?.includes('proba-13'));
     case 'premiere':
       return MENTAL_GENERATORS.filter(
         (g) => g.level === 'premiere' || g.tags?.includes('premiere')
@@ -83,6 +92,8 @@ export function getGeneratorsForFilter(filter: MentalFilterMode): MentalExercise
       return MENTAL_GENERATORS.filter(
         (g) => g.subject === filter.subject && g.chapterSlug === filter.chapterSlug
       );
+    case 'generator':
+      return MENTAL_GENERATORS.filter((g) => g.id === filter.generatorId);
   }
 }
 
