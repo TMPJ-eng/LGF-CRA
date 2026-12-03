@@ -457,8 +457,11 @@ export function MentalQuestionCard({
   );
   const courseHref = useMemo(() => {
     if (question.chapterSlug === 'premiere-maths') return '/outils/';
-    const base = `/matiere/${question.subject}/${question.chapterSlug}/?tab=cours`;
-    return bestHeading ? `${base}#${bestHeading.id}` : base;
+    if (!bestHeading) {
+      return `/matiere/${question.subject}/${question.chapterSlug}/?tab=cours`;
+    }
+    const encoded = encodeURIComponent(bestHeading.id);
+    return `/matiere/${question.subject}/${question.chapterSlug}/?tab=cours&section=${encoded}#${encoded}`;
   }, [question.subject, question.chapterSlug, bestHeading]);
 
   // Indice sans spoiler avant validation : ne révèle jamais le résultat numérique de la question
@@ -572,7 +575,7 @@ export function MentalQuestionCard({
         if (onOpenCourse) {
           onOpenCourse(bestHeading?.id);
         } else {
-          router.push(courseHref);
+          router.push(courseHref, { scroll: false });
         }
         return;
       }
@@ -961,6 +964,7 @@ export function MentalQuestionCard({
                 ) : (
                   <Link
                     href={courseHref}
+                    scroll={false}
                     className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-indigo-300 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-800 transition-colors hover:bg-indigo-100 dark:border-indigo-700/70 dark:bg-indigo-950/60 dark:text-indigo-200 dark:hover:bg-indigo-950/90 sm:text-sm"
                   >
                     <BookOpen className="h-4 w-4 shrink-0" />

@@ -2,7 +2,7 @@
 
 import { BookOpen, CheckCircle2, Clock, HelpCircle, Layers, PenTool, Zap } from 'lucide-react';
 import Link from 'next/link';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { ChapterMentalTab } from '@/components/chapter/ChapterMentalTab';
 import { CourseTab } from '@/components/chapter/CourseTab';
@@ -34,7 +34,60 @@ export function ChapterShell({ data }: ChapterShellProps) {
     touchLastVisited(summary.subject, summary.chapterSlug);
   }, [summary.subject, summary.chapterSlug, touchLastVisited]);
 
-  // Support deep links from SearchModal / Exos de tête (?tab=cours#anchor)
+  const scrollToCourseSection = useCallback((rawId: string) => {
+    if (typeof window === 'undefined' || !rawId) return;
+    let decoded = rawId;
+    try {
+      decoded = decodeURIComponent(rawId);
+    } catch {
+      decoded = rawId;
+    }
+
+    const doScroll = () => {
+      const el = document.getElementById(decoded) ?? document.getElementById(rawId);
+      if (!el) return false;
+      const headerOffset = 84;
+      const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      el.classList.add(
+        'rounded-lg',
+        'bg-indigo-500/15',
+        'px-2',
+        '-mx-2',
+        'ring-2',
+        'ring-indigo-500/50',
+        'transition-colors'
+      );
+      window.setTimeout(() => {
+        el.classList.remove('bg-indigo-500/15', 'ring-2', 'ring-indigo-500/50');
+      }, 2600);
+      return true;
+    };
+
+    // Double tentative pour attendre la peinture KaTeX / layout mobile iPhone
+    window.requestAnimationFrame(() => {
+      if (!doScroll()) {
+        window.setTimeout(() => {
+          if (!doScroll()) {
+            window.setTimeout(doScroll, 280);
+          }
+        }, 120);
+      } else {
+        // Ajustement fin si le layout iOS Safari a légèrement bougé après le rendu
+        window.setTimeout(() => {
+          const el = document.getElementById(decoded) ?? document.getElementById(rawId);
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          if (Math.abs(rect.top - 84) > 36) {
+            const top = rect.top + window.scrollY - 84;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          }
+        }, 320);
+      }
+    });
+  }, []);
+
+  // Support deep links from SearchModal / Exos de tête (?tab=cours&section=...#anchor)
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
@@ -48,16 +101,12 @@ export function ChapterShell({ data }: ChapterShellProps) {
     ) {
       setActiveTab(tabParam);
     }
-    const hash = window.location.hash.replace(/^#/, '');
-    if (hash && (!tabParam || tabParam === 'cours')) {
-      setTimeout(() => {
-        const el = document.getElementById(decodeURIComponent(hash));
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 120);
+    const targetSection =
+      params.get('section') || window.location.hash.replace(/^#/, '');
+    if (targetSection && (!tabParam || tabParam === 'cours')) {
+      scrollToCourseSection(targetSection);
     }
-  }, []);
+  }, [scrollToCourseSection]);
 
   const mentalCount = useMemo(
     () => getGeneratorsForChapter(summary.subject, summary.chapterSlug).length,
@@ -223,13 +272,8 @@ export function ChapterShell({ data }: ChapterShellProps) {
             courseToc={course.toc}
             onOpenCourse={(anchorId) => {
               setActiveTab('cours');
-              if (anchorId && typeof window !== 'undefined') {
-                setTimeout(() => {
-                  const el = document.getElementById(anchorId);
-                  if (el) {
-                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }
-                }, 80);
+              if (anchorId) {
+                scrollToCourseSection(anchorId);
               }
             }}
           />
