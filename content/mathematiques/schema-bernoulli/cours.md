@@ -31,6 +31,39 @@ Dans un **arbre pondéré** :
 - **Indépendance** : $A$ et $B$ sont indépendants $\iff P(A \cap B) = P(A) \times P(B) \iff P_A(B) = P(B)$.
 :::
 
+### Probabilités conditionnelles (Première) : réflexes de calcul mental sans calculatrice
+
+En Première comme en Terminale, la quasi-totalité des questions de probabilités conditionnelles repose sur **5 formules courtes** qu'il faut savoir retourner instantanément de tête :
+
+:::formule[Boîte à outils Probabilités conditionnelles (Première)]{usage="Calculer $P_A(B)$, $P(A \cap B)$, $P(A \cup B)$, $P(B)$ ou tester l'indépendance sans calculatrice ni brouillon" units="Probabilité sans unité, toujours comprise entre $0$ et $1$" trap="Ne jamais confondre $P_A(B)$ (sachant $A$) et $P_B(A)$ (sachant $B$) : le dénominateur est toujours l'événement mis en indice ! Et attention : $P_{\overline{A}}(B) \neq 1 - P_A(B)$, c'est $P_A(\overline{B}) = 1 - P_A(B)$."}
+1. **Probabilité conditionnelle** (pour $P(A) \neq 0$) :
+$$P_A(B) = \dfrac{P(A \cap B)}{P(A)} \quad \Longleftrightarrow \quad P(A \cap B) = P(A) \times P_A(B) \quad \Longleftrightarrow \quad P(A) = \dfrac{P(A \cap B)}{P_A(B)}$$
+2. **Complémentaire (à nœud fixé)** :
+$$P(\overline{A}) = 1 - P(A) \qquad ; \qquad P_A(\overline{B}) = 1 - P_A(B)$$
+3. **Réunion de deux événements** :
+$$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$
+4. **Formule des probabilités totales** (partition $\{A, \overline{A}\}$) :
+$$P(B) = P(A \cap B) + P(\overline{A} \cap B) = P(A) \times P_A(B) + P(\overline{A}) \times P_{\overline{A}}(B)$$
+5. **Indépendance** :
+$$A \text{ et } B \text{ indépendants} \iff P(A \cap B) = P(A) \times P(B) \iff P_A(B) = P(B)$$
+:::
+
+| Ce que l'énoncé te donne | Ce qu'on te demande | Réflexe mental (sans feuille) | Exemple éclair |
+|---|---|---|---|
+| $P(A)$ et $P(A \cap B)$ | $P_A(B)$ | Diviser l'intersection par l'événement « sachant » : $\dfrac{P(A \cap B)}{P(A)}$ | $P(A) = 0{,}4$ et $P(A \cap B) = 0{,}12 \implies P_A(B) = \dfrac{12}{40} = \dfrac{3}{10} = 0{,}3$ |
+| $P(A)$ et $P_A(B)$ | $P(A \cap B)$ | Multiplier les deux branches du chemin | $P(A) = \dfrac{3}{5}$ et $P_A(B) = \dfrac{1}{3} \implies P(A \cap B) = \dfrac{1}{5}$ |
+| $P(A \cap B)$ et $P_A(B)$ | $P(A)$ | Isoler $P(A) = \dfrac{P(A \cap B)}{P_A(B)}$ | $P(A \cap B) = 0{,}24$ et $P_A(B) = 0{,}6 \implies P(A) = \dfrac{24}{60} = 0{,}4$ |
+| $P(A \cap B)$ et $P(\overline{A} \cap B)$ | $P(B)$ | Additionner les deux chemins qui mènent à $B$ | $0{,}18 + 0{,}27 = 0{,}45$ |
+| $P(A)$, $P(B)$ et $P(A \cap B)$ | $P(A \cup B)$ | Additionner puis retirer l'intersection comptée deux fois | $0{,}5 + 0{,}4 - 0{,}15 = 0{,}75$ |
+| $P(A)$, $P(B)$ et $P(A \cap B)$ | Indépendants ? | Comparer $P(A) \times P(B)$ à $P(A \cap B)$ | $0{,}5 \times 0{,}6 = 0{,}30$ : oui si $P(A \cap B) = 0{,}30$ |
+
+:::methode[Astuce calcul mental : transformer les décimaux en entiers ou fractions simples]
+Pour diviser deux probabilités décimales sans calculatrice, multiplie numérateur et dénominateur par $10$ ou $100$ :
+$$\dfrac{0{,}18}{0{,}6} = \dfrac{18}{60} = \dfrac{3}{10} = 0{,}3 \qquad ; \qquad \dfrac{0{,}15}{0{,}25} = \dfrac{15}{25} = \dfrac{3}{5} = 0{,}6$$
+Et pour diviser deux fractions, multiplie par l'inverse : $\dfrac{3/10}{3/5} = \dfrac{3}{10} \times \dfrac{5}{3} = \dfrac{5}{10} = \dfrac{1}{2}$.
+Entraîne-toi en illimité dans l'onglet **Exos de tête** (filtre *Probabilités — Première & Terminale*) !
+:::
+
 :::definition[Épreuve, loi et schéma de Bernoulli]
 - Une **épreuve de Bernoulli** de paramètre $p \in [0 ; 1]$ est une expérience aléatoire ne comportant que **deux issues** : le **succès $S$** (probabilité $p$) et l'**échec $\overline{S}$** (probabilité $1 - p$).
 - La variable aléatoire $Y$ qui vaut $1$ en cas de succès et $0$ en cas d'échec suit la **loi de Bernoulli** de paramètre $p$ : $E(Y) = p$ et $V(Y) = p(1 - p)$.

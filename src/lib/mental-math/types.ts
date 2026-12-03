@@ -1,0 +1,136 @@
+import type { MathEvalOptions } from '@/lib/math-eval';
+import type { SubjectId } from '@/types/content';
+
+export type MentalInputKind = 'numeric' | 'expression' | 'mcq';
+
+export type MentalLevel = 'terminale' | 'premiere';
+
+export interface MentalQuestion {
+  /** Identifiant du générateur ayant produit cette question */
+  generatorId: string;
+  subject: SubjectId;
+  /** Slug du chapitre dans content/<subject>/<chapterSlug>, ou slug virtuel (ex. premiere-maths) */
+  chapterSlug: string;
+  /** Sous-thème affiché en badge (ex. "Probabilités conditionnelles (1re)") */
+  notion: string;
+  level: MentalLevel;
+  inputKind: MentalInputKind;
+  /** Énoncé court (Markdown + KaTeX) */
+  prompt: string;
+  /** Sous-indication facultative (ex. "Donner une fraction simplifiée ou un décimal") */
+  inputHint?: string;
+  /** Unité attendue affichée à côté du champ (ex. "dB", "km") */
+  unit?: string;
+  /** Pour inputKind === 'mcq' */
+  choices?: string[];
+  correctIndex?: number;
+  /** Pour inputKind === 'numeric' | 'expression' */
+  evalOptions?: MathEvalOptions;
+  /** Réponse canonique affichée dans la correction (Markdown + KaTeX) */
+  answerDisplay: string;
+  /** Astuce de calcul mental ultra-rapide (sans calculatrice) */
+  mentalTip: string;
+}
+
+export interface MentalRng {
+  /** Flottant pseudo-aléatoire dans [0, 1[ */
+  next: () => number;
+}
+
+export interface MentalExerciseGenerator {
+  id: string;
+  subject: SubjectId;
+  chapterSlug: string;
+  notion: string;
+  level: MentalLevel;
+  /** Tag thématique optionnel pour les filtres rapides (ex. 'proba-premiere', 'premiere') */
+  tags?: string[];
+  generate: (rng: MentalRng) => MentalQuestion;
+}
+
+export function createSeededRng(seed: number): MentalRng {
+  let state = seed >>> 0 || 0x6d2b79f5;
+  return {
+    next: () => {
+      state = (state + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(state ^ (state >>> 15), 1 | state);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    },
+  };
+}
+
+export function createRandomRng(): MentalRng {
+  return { next: () => Math.random() };
+}
+
+export function randInt(rng: MentalRng, min: number, max: number): number {
+  return Math.floor(rng.next() * (max - min + 1)) + min;
+}
+
+export function pick<T>(rng: MentalRng, items: readonly T[]): T {
+  return items[Math.floor(rng.next() * items.length)]!;
+}
+
+export function shuffleWithRng<T>(rng: MentalRng, items: readonly T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng.next() * (i + 1));
+    [arr[i], arr[j]] = [arr[j]!, arr[i]!];
+  }
+  return arr;
+}
+
+export function gcd(a: number, b: number): number {
+  let x = Math.abs(Math.round(a));
+  let y = Math.abs(Math.round(b));
+  while (y !== 0) {
+    const t = y;
+    y = x % y;
+    x = t;
+  }
+  return x || 1;
+}
+
+export function simplifyFraction(num: number, den: number): [number, number] {
+  if (den === 0) return [num, 1];
+  const sign = den < 0 ? -1 : 1;
+  const n = Math.round(num) * sign;
+  const d = Math.abs(Math.round(den));
+  const g = gcd(n, d);
+  return [n / g, d / g];
+}
+
+export function formatFracLatex(num: number, den: number): string {
+  const [n, d] = simplifyFraction(num, den);
+  if (d === 1) return `${n}`;
+  if (n < 0) return `-\\dfrac{${Math.abs(n)}}{${d}}`;
+  return `\\dfrac{${n}}{${d}}`;
+}
+
+export function formatSigned(n: number): string {
+  return n >= 0 ? `+ ${n}` : `- ${Math.abs(n)}`;
+}
+
+export function formatDecFr(n: number, maxDecimals = 3): string {
+  const rounded = Number(n.toFixed(maxDecimals));
+  return String(rounded).replace('.', '{,}');
+}
+
+/** Construit un QCM dont les choix sont mélangés aléatoirement tout en conservant le bon index */
+export function buildShuffledMcq(
+  rng: MentalRng,
+  correctChoice: string,
+  distractors: readonly string[]
+): { choices: string[]; correctIndex: number } {
+  const uniqueDistractors = distractors.filter((d) => d !== correctChoice).slice(0, 3);
+  const tagged = [
+    { text: correctChoice, isCorrect: true },
+    ...uniqueDistractors.map((text) => ({ text, isCorrect: false })),
+  ];
+  const shuffled = shuffleWithRng(rng, tagged);
+  return {
+    choices: shuffled.map((item) => item.text),
+    correctIndex: shuffled.findIndex((item) => item.isCorrect),
+  };
+}

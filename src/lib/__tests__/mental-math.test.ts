@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import katex from 'katex';
+
+import { getAllChapters } from '@/lib/content';
+import { checkMathAnswer } from '@/lib/math-eval';
+import {
+  createSeededRng,
+  generateMentalQuestion,
+  getGeneratorsForChapter,
+  getGeneratorsForFilter,
+  MENTAL_GENERATORS,
+} from '@/lib/mental-math/registry';
+
+function assertValidInlineKatex(text: string, context: string) {
+  const regex = /\$([^$]+)\$/g;
+  let match: RegExpExecArray | null;
+  while ((match = regex.exec(text)) !== null) {
+    const expr = match[1]!.trim();
+    if (!expr) continue;
+    assert.doesNotThrow(
+      () => katex.renderToString(expr, { throwOnError: true, strict: false }),
+      `Invalid KaTeX in ${context}: ${expr}`
+    );
+  }
+}
+
+describe('Exos de tête — Mental Math Registry', () => {
+  it('covers every single chapter in content/ with at least 2 generators', async () => {
+    const chapters = await getAllChapters();
+    assert.ok(chapters.length >= 20, `Expected at least 20 chapters, got ${chapters.length}`);
+
+    for (const ch of chapters) {
+      const gens = getGeneratorsForChapter(ch.subject, ch.chapterSlug);
+      assert.ok(
+        gens.length >= 2,
+        `Chapter ${ch.subject}/${ch.chapterSlug} must have at least 2 mental-math generators (found ${gens.length})`
+      );
+    }
+  });
+
+  it('provides a rich Première Probability pool (at least 8 generators)', () => {
+    const probaPremiere = getGeneratorsForFilter({ kind: 'proba-premiere' });
+    assert.ok(
+      probaPremiere.length >= 8,
+      `Expected >= 8 Première probability generators, got ${probaPremiere.length}`
+    );
+  });
+
+  it('generates valid KaTeX and self-consistent answers across multiple seeds for every generator', () => {
+    for (const gen of MENTAL_GENERATORS) {
+      const rng = createSeededRng(42);
+      for (let i = 0; i < 6; i += 1) {
+        const q = gen.generate(rng);
+        assert.equal(q.generatorId, gen.id);
+        assert.ok(q.prompt.length > 10, `${gen.id}: prompt too short`);
+        assert.ok(q.mentalTip.length > 10, `${gen.id}: mentalTip too short`);
+        assertValidInlineKatex(q.prompt, `${gen.id} prompt`);
+        assertValidInlineKatex(q.answerDisplay, `${gen.id} answerDisplay`);
+        assertValidInlineKatex(q.mentalTip, `${gen.id} mentalTip`);
+
+        if (q.inputKind === 'mcq') {
+          assert.ok(Array.isArray(q.choices) && q.choices.length >= 3, `${gen.id}: invalid mcq choices`);
+          assert.ok(
+            typeof q.correctIndex === 'number' &&
+              q.correctIndex >= 0 &&
+              q.correctIndex < q.choices.length,
+            `${gen.id}: invalid correctIndex`
+          );
+          for (const ch of q.choices) {
+            assertValidInlineKatex(ch, `${gen.id} choice`);
+          }
+        } else {
+          assert.ok(q.evalOptions, `${gen.id}: missing evalOptions`);
+          if (q.evalOptions.mode === 'numeric' && typeof q.evalOptions.expectedNumeric === 'number') {
+            assert.ok(Number.isFinite(q.evalOptions.expectedNumeric), `${gen.id}: non-finite expectedNumeric`);
+            const check = checkMathAnswer(String(q.evalOptions.expectedNumeric), q.evalOptions);
+            assert.equal(check.isCorrect, true, `${gen.id}: expectedNumeric fails self-check`);
+          }
+          if (q.evalOptions.mode === 'symbolic' && q.evalOptions.expectedLatex) {
+            const check = checkMathAnswer(q.evalOptions.expectedLatex, q.evalOptions);
+            assert.equal(check.isCorrect, true, `${gen.id}: expectedLatex fails self-check`);
+          }
+        }
+      }
+    }
+  });
+
+  it('generates mixed questions cleanly without repeating the same generator consecutively', () => {
+    const rng = createSeededRng(123);
+    const q1 = generateMentalQuestion({ kind: 'all' }, { rng });
+    assert.ok(q1);
+    const q2 = generateMentalQuestion(
+      { kind: 'all' },
+      { rng, excludeGeneratorId: q1.generatorId }
+    );
+    assert.ok(q2);
+    assert.notEqual(q1.generatorId, q2.generatorId);
+  });
+});

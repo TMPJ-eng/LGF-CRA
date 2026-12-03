@@ -14,6 +14,7 @@ const eslintConfig = [
       'a-revoir/**',
       'annales/**',
       'controle/**',
+      'exos-de-tete/**',
       'matiere/**',
       'outils/**',
       'mathlive/**',

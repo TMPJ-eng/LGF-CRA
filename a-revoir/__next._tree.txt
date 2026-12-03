@@ -1,5 +1,5 @@
 :HL["/LGF-CRA/_next/static/css/592cb530be7ba03a.css","style"]
-:HL["/LGF-CRA/_next/static/css/0631b53ac1626edc.css","style"]
+:HL["/LGF-CRA/_next/static/css/a53c6219738405dc.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"a-revoir","h":96,"c":"$Q2"}]]
-0:{"b":"HVDflA32RQQLYAJYRnRc-","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"-tYeWmgCqnAAI5oVIqHMX","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

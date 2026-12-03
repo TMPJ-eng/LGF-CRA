@@ -16,6 +16,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
   const pathname = usePathname() || '/';
 
   const isCoursActive = pathname === '/' || pathname.startsWith('/matiere');
+  const isMentalActive = pathname.startsWith('/exos-de-tete');
   const isAnnalesActive = pathname.startsWith('/annales');
   const isControleActive = pathname.startsWith('/controle');
   const isReviewActive = pathname.startsWith('/a-revoir');
@@ -48,6 +49,16 @@ export function Header({ onOpenSearch }: HeaderProps) {
               }`}
             >
               Cours
+            </Link>
+            <Link
+              href="/exos-de-tete/"
+              className={`rounded-lg px-2 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:px-2.5 sm:text-sm ${
+                isMentalActive
+                  ? 'bg-subtle text-ink'
+                  : 'text-ink-secondary hover:bg-subtle/60 hover:text-ink'
+              }`}
+            >
+              Exos de tête
             </Link>
             <Link
               href="/annales/"
